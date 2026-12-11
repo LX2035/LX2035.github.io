@@ -1,0 +1,987 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="近期体验了一把R329，200块的价格这个性能还是很不错的，感觉在将来可做很多应用。 这里我展示下官方淘宝页下面的介绍  R329是**矽速科技（Sipeed）**基于全志（Allwinner）R329设计的开发板，内置的周易AIPU处理器同时支持智能语音和视频图像处理，开发者可以直接在开发板上跑通相关CV,              NLP **              等AI模型。 矽速称其">
+<meta property="og:type" content="article">
+<meta property="og:title" content="R329上手体验记录">
+<meta property="og:url" content="https://lx2035.github.io/2022/01/10/122324305_R329%E4%B8%8A%E6%89%8B%E4%BD%93%E9%AA%8C%E8%AE%B0%E5%BD%95/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="近期体验了一把R329，200块的价格这个性能还是很不错的，感觉在将来可做很多应用。 这里我展示下官方淘宝页下面的介绍  R329是**矽速科技（Sipeed）**基于全志（Allwinner）R329设计的开发板，内置的周易AIPU处理器同时支持智能语音和视频图像处理，开发者可以直接在开发板上跑通相关CV,              NLP **              等AI模型。 矽速称其">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/82976fa63315e08b70e3773f16b00cc7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/56dc388ff0bd5279553735b033bc2aa0.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/943c699349dd4399f6d04e6612de6c99.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b6db3326c557cfbcfb70266057484f67.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8e3012235d6efb4bc0d72b08935885ce.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/9f6a6201622978488d32dfa5ce3c9997.jpeg">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/80bf2a18e071a9568bd801e8c80cdcc0.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/420ae2405c1945d87b091d5c118bb93a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/9be0c301e501581d30006ac58ddec3fd.jpeg">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d53121c88ac96ec8e906b079eef0a6ab.jpeg">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/dd6d6a13436ffd075abea3b146391ba7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/5478aefa2ba34eb6cce4482c3961ec2a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/1a2034da964b44304d7963df5c36ad4c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/54ead65ff9f5f2c518b6943c3af13397.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a5b1661e157156fb466c099ea259e7ef.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/062d53b4913aac7e0cee19486008853a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f87f1ef4c444cee72d8ee4c68de11c96.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b047de958f7978a34989f25b8972409a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/27311af8cfb707129409b0c9c0bedd10.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d536bdc8402c2933bdee6e7bb2199b76.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a48d8f3cccd21ba845209a9982a9f334.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/fe23aa106a1d9a8857d4958bd732b7aa.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/437e89d8412ec1c9c43db5363cc48fc6.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/773dcd916fc09bc9fe30590a3076bce8.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/bb9b2ce8cbb0d26b4ccd857e773ddcff.jpeg">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/68c28d93ea95042d144f1adc1fd58542.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/54bc5f444ada9de916280f1318bf964b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/bf3f844558cc56c673f4c5462a2b706c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/cad595c5841a646104096f3e88e0072f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/cdeedef944f5ae433bb899e24c07c06c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/37afb43ae34d9221fbcd4f6f4f0b615e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/6f453fffc5e291dff18d8edb90418833.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/73de8aae5fd1caa8cdfefc1402da9781.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a85e78d6bde7033645e0c332b10f0202.jpeg">
+<meta property="article:published_time" content="2022-01-10T08:06:32.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.787Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="linux">
+<meta property="article:tag" content="python">
+<meta property="article:tag" content="嵌入式硬件">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/82976fa63315e08b70e3773f16b00cc7.png">
+  
+  
+  
+  <title>R329上手体验记录 - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="R329上手体验记录"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2022-01-10 16:06" pubdate>
+          2022年1月10日 下午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">R329上手体验记录</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>近期体验了一把R329，200块的价格这个性能还是很不错的，感觉在将来可做很多应用。</p>
+<p>这里我展示下官方淘宝页下面的介绍</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/82976fa63315e08b70e3773f16b00cc7.png" srcset="/img/loading.gif" lazyload></p>
+<p>R329是**矽速科技（Sipeed）**基于全志（Allwinner）R329设计的开发板，内置的周易AIPU处理器同时支持智能语音和视频图像处理，开发者可以直接在开发板上跑通相关CV,<br>              NLP **<br>              等AI模型。</p>
+<p>矽速称其为 MaixSense，并为其定制了开发工具Maixpy3,Maixpy3是基于jupyter进行开发的，比单纯命令行人性化一点</p>
+<p>可以从下面界面开始学习这款板子<a target="_blank" rel="noopener" href="https://wiki.sipeed.com/hardware/zh/maixII/M2A/MaixSense/maixsense.html">MaixSense 简介 - Sipeed Wiki</a></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/56dc388ff0bd5279553735b033bc2aa0.png" srcset="/img/loading.gif" lazyload></p>
+<p>学习的资源网站还有</p>
+<p><a target="_blank" rel="noopener" href="https://aijishu.com/a/1060000000214253">R329开发板产品介绍 - 极术社区 - 连接开发者与智能计算生态 (aijishu.com)</a></p>
+<p><a target="_blank" rel="noopener" href="https://bbs.sipeed.com/cate/39/seq/1">MaixSense - Sipeed 开源社区</a></p>
+<p><strong>下面记录下我入门过程</strong></p>
+<p>1.烧录系统，我选择了armbian系统，因为官方写了这个适合<strong>嵌入式入门玩家</strong>。。。</p>
+<p>去官网下载好镜像，可能会有更新，或者去Maxipy3交流群下载，群号 **756313869 **</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/943c699349dd4399f6d04e6612de6c99.png" srcset="/img/loading.gif" lazyload></p>
+<p>然后还是使用两个工具（这里建议内存卡大于4g，我用的是16g的）</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b6db3326c557cfbcfb70266057484f67.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/8e3012235d6efb4bc0d72b08935885ce.png" srcset="/img/loading.gif" lazyload></p>
+<p>也都是基本操作了，相关软件使用和下载在我其他烧录镜像的记录博文有说明，可查看，这里不再赘述</p>
+<p>烧录好镜像后准备一根type的数据线，注意数据线一定要是可以正常用的，能通信的，R329 可以通过 otg 外接 HID 设备直接在屏幕上启动控制台进行操作，也可以通过常用的串口启动控制台，板子上内置了ch340驱动，所以电脑也需要预先装好ch340驱动，然后我们检测端口。</p>
+<p>这里我推荐用串口调试软件比较方便，当然也可以用设备管理器之类的，都没有影响</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/9f6a6201622978488d32dfa5ce3c9997.jpeg" srcset="/img/loading.gif" lazyload></p>
+<p>其他的都是蓝牙鼠标哈，只有COM3是我们需要的</p>
+<p>这里我们按照官方的来，用<strong>Xshell</strong>工具来调试，官网地址<a target="_blank" rel="noopener" href="https://www.xshell.com/zh/xshell/">XSHELL - NetSarang Website</a></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/80bf2a18e071a9568bd801e8c80cdcc0.png" srcset="/img/loading.gif" lazyload></p>
+<p>然后新建会话，选择串口，选择和R329连接的口，然后选择<br>              波特率 **<br>              为115200，这里注意就算没有串口，它也会显示一个串口，不用管他，那个一般不是真的串口，连不上的。</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/420ae2405c1945d87b091d5c118bb93a.png" srcset="/img/loading.gif" lazyload></p>
+<p>这里连接方式选择串口</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/9be0c301e501581d30006ac58ddec3fd.jpeg" srcset="/img/loading.gif" lazyload></p>
+<p>选择对应的端口和波特率</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/d53121c88ac96ec8e906b079eef0a6ab.jpeg" srcset="/img/loading.gif" lazyload></p>
+<p>之后就能看到打印信息了，要尽快哦，不然他都打印完了才打开就看不到了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/dd6d6a13436ffd075abea3b146391ba7.png" srcset="/img/loading.gif" lazyload></p>
+<p>一般第一次开机需要登陆密码，密码有点要求，<strong>设复杂点，不复杂通过不了，也不用记，因为以后你也用不上了，这个密码就一次，重新刷系统也用不上了。</strong></p>
+<p>之后会让你选默认的shell，这里选bash</p>
+<p>然后可以创建一个日常用户用，这个有啥用，ssh啥的就能用啊，密码自己随便设，不用很复杂，也很舒的。当然第一次开机会提示你新建一个用户，这里我用不是第一次，普通的方法。</p>
+<p>输入</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cobol">sudo useradd 11<br></code></pre></td></tr></table></figure>
+
+<p>就添加了一个用户，然后加密码</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cobol">sudo passwd 11<br></code></pre></td></tr></table></figure>
+
+<p>就会提示你输密码了，要输两次，之后就会提示你密码输入成功</p>
+<p>之后输入</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cobol">su 11<br></code></pre></td></tr></table></figure>
+
+<p>这里同样的，如果需要返回root用户就是</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs undefined">sudo root<br></code></pre></td></tr></table></figure>
+
+<p>如果我们不想要这个了用户了 ，就把这个用户删除掉就行了，输入</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs undefined">userdel -r lx<br></code></pre></td></tr></table></figure>
+
+<p>不过一般我们还是希望给这个新建的用户一些权限的，这样方便我们后续的一些开发，需要我们进入etc&#x2F;sudoers这个文件，在root下面加入一个命令，这样就可以了，之后再lx2035这个用户里面，输入sudo开头就有足够的权限了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/5478aefa2ba34eb6cce4482c3961ec2a.png" srcset="/img/loading.gif" lazyload></p>
+<p>不过一般我们root就行了，root权限多，输入</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs undefined">root<br></code></pre></td></tr></table></figure>
+
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/1a2034da964b44304d7963df5c36ad4c.png" srcset="/img/loading.gif" lazyload></p>
+<p>就进去了，然后我们开始测试，按照官方的来哈</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cobol">echo &quot;hello R329&quot;&gt;/dev/tty0<br></code></pre></td></tr></table></figure>
+
+<p>把文本信息重定向到屏幕，输完看看小屏幕</p>
+<p>测试<br>              摄像头 **<br>              ，这里不得不提下这个type-c的设计，正反插，真舒服，输入</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cobol">ffmpeg -i /dev/video0 -vframes 1  -s 240*240 -pix_fmt rgb565le  -vf transpose=2,transpose=2 -f fbdev /dev/fb0<br></code></pre></td></tr></table></figure>
+
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/54ead65ff9f5f2c518b6943c3af13397.png" srcset="/img/loading.gif" lazyload></p>
+<p>屏幕上就会显示摄像头拍到的图片了</p>
+<p>然后是联网，输入</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs undefined">nmtui<br></code></pre></td></tr></table></figure>
+
+<p>进入可视化配网<img src="https://i-blog.csdnimg.cn/blog_migrate/a5b1661e157156fb466c099ea259e7ef.png" srcset="/img/loading.gif" lazyload></p>
+<p>选择需要的网络，添加即可</p>
+<p>这个终端有点不太正常，经常会有残留，如果这样输入下</p>
+<figure class="highlight scss"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs scss"><span class="hljs-attribute">clear</span><br></code></pre></td></tr></table></figure>
+
+<p>清除下就行，能好看点</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/062d53b4913aac7e0cee19486008853a.png" srcset="/img/loading.gif" lazyload></p>
+<p>配好网之后我们来查看下本机ip地址，这里和电脑win的命令是一样的</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs undefined">ifconfig<br></code></pre></td></tr></table></figure>
+
+<p>输出下面内容，就是我们的ip了，<strong>这里可以稍微记一下，后面有用处</strong></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/f87f1ef4c444cee72d8ee4c68de11c96.png" srcset="/img/loading.gif" lazyload></p>
+<p>下面是配置源，输入</p>
+<figure class="highlight lua"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs lua">armbian-<span class="hljs-built_in">config</span><br></code></pre></td></tr></table></figure>
+
+<p>选择personal</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b047de958f7978a34989f25b8972409a.png" srcset="/img/loading.gif" lazyload></p>
+<p>镜像选择</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/27311af8cfb707129409b0c9c0bedd10.png" srcset="/img/loading.gif" lazyload></p>
+<p>选择即可</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/d536bdc8402c2933bdee6e7bb2199b76.png" srcset="/img/loading.gif" lazyload></p>
+<p>时区选择</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a48d8f3cccd21ba845209a9982a9f334.png" srcset="/img/loading.gif" lazyload></p>
+<p>设置中文，选中zh.GBK和zh.UTF-8,，然后勾选zh_CN.UTF8设置为系统默认语言</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/fe23aa106a1d9a8857d4958bd732b7aa.png" srcset="/img/loading.gif" lazyload></p>
+<p>之后下载中文包</p>
+<figure class="highlight csharp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs csharp">apt-<span class="hljs-keyword">get</span> install fonts-wqy-zenhei<br></code></pre></td></tr></table></figure>
+
+<p>再次重启变为中文，就跟我的开机一样了</p>
+<hr>
+<p>然后我们先按照官方的跑下1000类物体分类<br>              模型 **</p>
+<p><a target="_blank" rel="noopener" href="https://dl.sipeed.com/shareURL/MaixII/MaixII-A/example">模型链接：下载站 - Sipeed</a></p>
+<p>这里我先用ssh连上R329，关于这个工具的使用，可以参见我的上一篇文章</p>
+<p><a target="_blank" rel="noopener" href="https://blog.csdn.net/m0_51220742/article/details/122296366">全能终端神器——MobaXterm体验_m0_51220742的博客-CSDN博客</a></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/437e89d8412ec1c9c43db5363cc48fc6.png" srcset="/img/loading.gif" lazyload></p>
+<p>将文件拖拽进去即可</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/773dcd916fc09bc9fe30590a3076bce8.png" srcset="/img/loading.gif" lazyload></p>
+<p>之后我们进入所在目录，解压</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cobol">tar -xvf zhouyi_test.tar<br></code></pre></td></tr></table></figure>
+
+<p>在进入，按照操作执行</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs cobol">##授予执行权限<br>cd zhouyi_test<br>chmod 777 run.sh<br>##执行1000类物体分类<br>./run.sh<br></code></pre></td></tr></table></figure>
+
+<p>测试效果如下</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/bb9b2ce8cbb0d26b4ccd857e773ddcff.jpeg" srcset="/img/loading.gif" lazyload></p>
+<h3 id="之后我们来用maxipy3来开发这个"><a href="#之后我们来用maxipy3来开发这个" class="headerlink" title="之后我们来用maxipy3来开发这个"></a>之后我们来用maxipy3来开发这个</h3><p>sipeed家的maxipy3的地址<a target="_blank" rel="noopener" href="https://wiki.sipeed.com/soft/maixpy3/zh/install/install.html">安装 MaixPy3 环境 - Sipeed Wiki</a></p>
+<p>R329安装maxipy3，输入</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cobol">pip install maixpy3<br></code></pre></td></tr></table></figure>
+
+<p>更新</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cobol">pip install -U Maixpy3<br></code></pre></td></tr></table></figure>
+
+<p>输入</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cobol">maixpy3_rpycs<br></code></pre></td></tr></table></figure>
+
+<p>开启maxipy3</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/68c28d93ea95042d144f1adc1fd58542.png" srcset="/img/loading.gif" lazyload></p>
+<p>R329就会停在这个页面了，已经启动</p>
+<p>然后我们要装下win上的mixpy3</p>
+<p>下载地址：<a target="_blank" rel="noopener" href="https://wiki.sipeed.com/soft/maixpy3/zh/tools/MaixPy3_IDE.html">安装 MaixPy3 IDE - Sipeed Wiki</a></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/54bc5f444ada9de916280f1318bf964b.png" srcset="/img/loading.gif" lazyload></p>
+<p>安装好的就这样，跟maxipy差不多</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/bf3f844558cc56c673f4c5462a2b706c.png" srcset="/img/loading.gif" lazyload></p>
+<p>之后启动运行，进入如下</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/cad595c5841a646104096f3e88e0072f.png" srcset="/img/loading.gif" lazyload></p>
+<p>右上角选择RPyc-Python</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/cdeedef944f5ae433bb899e24c07c06c.png" srcset="/img/loading.gif" lazyload></p>
+<p>输入下面代码，连接</p>
+<figure class="highlight swift"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs swift"><span class="hljs-variable">$connect</span>(<span class="hljs-string">&quot;192.168.0.111&quot;</span>)<br><span class="hljs-keyword">import</span> platform<br><span class="hljs-built_in">print</span>(platform.uname())<br></code></pre></td></tr></table></figure>
+
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/37afb43ae34d9221fbcd4f6f4f0b615e.png" srcset="/img/loading.gif" lazyload></p>
+<p>先来一段实时视频，前面的例程抄过来</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/6f453fffc5e291dff18d8edb90418833.png" srcset="/img/loading.gif" lazyload></p>
+<p>之后运行即可</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/73de8aae5fd1caa8cdfefc1402da9781.png" srcset="/img/loading.gif" lazyload></p>
+<p>再来跑一段巡线（官例）</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs cobol">from maix import camera, image, display<br><br>while True:<br>    img = camera.capture()<br>    ma = img.find_line()<br>    if ma:<br>        img.draw_line(ma[&#x27;rect&#x27;][0], ma[&#x27;rect&#x27;][1], ma[&#x27;rect&#x27;][2], ma[&#x27;rect&#x27;][3], (255,255,225), 1)<br>        img.draw_line(ma[&quot;rect&quot;][2], ma[&quot;rect&quot;][3], ma[&quot;rect&quot;][4], ma[&quot;rect&quot;][5], (255,255,225), 1)<br>        img.draw_line(ma[&quot;rect&quot;][4], ma[&quot;rect&quot;][5], ma[&quot;rect&quot;][6], ma[&quot;rect&quot;][7], (255,255,225), 1)<br>        img.draw_line(ma[&quot;rect&quot;][6], ma[&quot;rect&quot;][7], ma[&quot;rect&quot;][0], ma[&quot;rect&quot;][1], (255,255,225), 1)<br>        img.draw_circle(ma[&quot;cx&quot;], ma[&quot;cy&quot;], 2, (255,255,225), 1)<br>    display.show(img)<br></code></pre></td></tr></table></figure>
+
+<p>效果如下</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a85e78d6bde7033645e0c332b10f0202.jpeg" srcset="/img/loading.gif" lazyload></p>
+<p>感觉还是很不错的！</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/python/" class="print-no-link">#python</a>
+      
+        <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/" class="print-no-link">#嵌入式硬件</a>
+      
+        <a href="/tags/linux/" class="print-no-link">#linux</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>R329上手体验记录</div>
+      <div>https://lx2035.github.io/2022/01/10/122324305_R329上手体验记录/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2022年1月10日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2022/01/12/122388051_python%E5%B8%B8%E7%94%A8%E5%B0%8F%E6%A8%A1%E5%9D%97%EF%BC%88%E6%8C%81%E7%BB%AD%E6%9B%B4%E6%96%B0%EF%BC%89/" title="python常用小模块（持续更新）">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">python常用小模块（持续更新）</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2022/01/09/122395533_%E6%A0%91%E8%8E%93%E6%B4%BE%E7%8E%A9%E6%9C%BA%E9%97%AE%E9%A2%98%E8%AE%B0%E5%BD%95%EF%BC%88%E6%8C%81%E7%BB%AD%E6%9B%B4%E6%96%B0%EF%BC%89/" title="树莓派玩机问题记录（持续更新）">
+                        <span class="hidden-mobile">树莓派玩机问题记录（持续更新）</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

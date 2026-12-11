@@ -1,0 +1,888 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="这个其实要算我当时实习的一项内容了，当时实习去了家老师开的小公司，工作压力相对轻松，很放开的感觉，觉得有什么需求就做什么，做完我之前的两个项目之后我就开始做这个了，做的图像传输，当然我这个到最后也只是浅尝辄止，没有做的太深了，这里也只是记录下这个过程，真正的应用到产品上还有很长的一段路要走，也希望如果有大佬看到这篇文章有更好的办法可以提出一些宝贵的意见！  1、UDP&#x2F;TCP图像是怎么">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TCP&#x2F;UDP记录-图像传输系统">
+<meta property="og:url" content="https://lx2035.github.io/2022/05/02/124514306_TCP_UDP%E8%AE%B0%E5%BD%95-%E5%9B%BE%E5%83%8F%E4%BC%A0%E8%BE%93%E7%B3%BB%E7%BB%9F/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="这个其实要算我当时实习的一项内容了，当时实习去了家老师开的小公司，工作压力相对轻松，很放开的感觉，觉得有什么需求就做什么，做完我之前的两个项目之后我就开始做这个了，做的图像传输，当然我这个到最后也只是浅尝辄止，没有做的太深了，这里也只是记录下这个过程，真正的应用到产品上还有很长的一段路要走，也希望如果有大佬看到这篇文章有更好的办法可以提出一些宝贵的意见！  1、UDP&#x2F;TCP图像是怎么">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/0efb1d7711ff4051ebb12eed796a3100.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3fa601d215cda4f0aa34b8f888639f41.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f9fedbaeefba691d09ede21335b62780.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8610bfae6ad034632fca81799956d439.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8a43752196f6aafca945d488035456cd.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/00ae4b9a406d87883ad432b4f189cdea.gif">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/54a7e9e7afb1bb6527d2d3fc7ab253f1.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c2f147cfcf5b9a23b18e857a29f3b681.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/56608350450918cc65fcb40634895d56.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/2ef58baab46c7401946160564891ce2a.gif">
+<meta property="article:published_time" content="2022-05-02T02:12:25.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.834Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="python">
+<meta property="article:tag" content="tcp&#x2F;ip">
+<meta property="article:tag" content="udp">
+<meta property="article:tag" content="嵌入式硬件">
+<meta property="article:tag" content="网络">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/0efb1d7711ff4051ebb12eed796a3100.png">
+  
+  
+  
+  <title>TCP/UDP记录-图像传输系统 - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="TCP/UDP记录-图像传输系统"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2022-05-02 10:12" pubdate>
+          2022年5月2日 上午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">TCP/UDP记录-图像传输系统</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <blockquote>
+<p>这个其实要算我当时实习的一项内容了，当时实习去了家老师开的小公司，工作压力相对轻松，很放开的感觉，觉得有什么需求就做什么，做完我之前的两个项目之后我就开始做这个了，做的图像传输，当然我这个到最后也只是浅尝辄止，没有做的太深了，这里也只是记录下这个过程，真正的应用到产品上还有很长的一段路要走，也希望如果有大佬看到这篇文章有更好的办法可以提出一些宝贵的意见！</p>
+</blockquote>
+<h1 id="1、UDP-TCP图像是怎么进行传输的"><a href="#1、UDP-TCP图像是怎么进行传输的" class="headerlink" title="1、UDP&#x2F;TCP图像是怎么进行传输的"></a>1、UDP&#x2F;TCP图像是怎么进行传输的</h1><blockquote>
+<p>前面几篇文章刚刚说了，TCP&#x2F;UDP传输的其实是通过套接字来进行传输的，貌似跟图像没什么关系，甚至我们都在想怎么把一张张图像这样给他传输过去，这也太麻烦了吧。</p>
+</blockquote>
+<p>不过根据之前opencv的学习可以知道其实一张图像，或者说一段视频（视频就是由一张张的图像来组成的对吧），那么图像是啥呢，其实也就是一个矩阵来组成的对吧，这里我们可以加载一张图片并进行显示，可以看到他是一个numpy的矩阵，然后是640<em>480</em>3的一张图片，一般情况下默认加载图像上RGB格式的，这里就是三个通道了，图像大小还是640*480的大小，这里的单位是像素<br><img src="https://i-blog.csdnimg.cn/blog_migrate/0efb1d7711ff4051ebb12eed796a3100.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>我们干脆就更爽快一点，也不用这些东西了，直接打印这个图片看看到底是什么情况，可以看到她其实也是一个个的数值，这里因为图像一般每个通道八位大小也就是（0-255）了，所以每个数值一般不会超过这个</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/3fa601d215cda4f0aa34b8f888639f41.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>那么传输这样的一张图像要传输多少数据呢，这里其实也就是在看看他有多大就是了，其实不打印也能知道，就是640<em>480</em>3了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/f9fedbaeefba691d09ede21335b62780.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>所以我们传输图像的本质其实就是在传输这里面的矩阵，因此这里有一点很明显的就是我们传输的图像尺寸越大，必然会导致我们这个传输的速率变慢，同样的我们传输320<em>240大小的图像和传输640</em>480大小的图像而言，速度上就要减慢四倍，更不要说1080*960这样尺寸的了，速度上也会大打折扣的，因此传输的时候需要提前考虑这个隐因素。</p>
+<blockquote>
+<p>那么知道了这些其实传输就简单了，大概流程就是：</p>
+</blockquote>
+<ul>
+<li>一端进行图像的获取和解码，然后通过socket将数据发送出去</li>
+<li>另一端接收socket回传的数据</li>
+<li>这边再重新转为图片，然后用opencv的方式显示出来</li>
+</ul>
+<h1 id="2、UDP传输"><a href="#2、UDP传输" class="headerlink" title="2、UDP传输"></a>2、UDP传输</h1><blockquote>
+<p>这里话不多说，先上代码：</p>
+</blockquote>
+<p><strong>服务器部分：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><code class="hljs bash">import cv2<br>from socket import *<br><br><span class="hljs-built_in">cap</span> = cv2.VideoCapture(0)<br><span class="hljs-comment"># 统一图像大小为640*480</span><br>cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)<br>cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)<br><br>Host = <span class="hljs-string">&#x27;192.168.0.100&#x27;</span><br>Port = 5555<br>sock = socket(AF_INET, SOCK_DGRAM) <span class="hljs-comment"># 创建UDP套接字</span><br><br><span class="hljs-keyword">while</span> True:<br>    ret, img = cap.read()<br><br>    ret, send_data = cv2.imencode(<span class="hljs-string">&#x27;.jpg&#x27;</span>, img, [cv2.IMWRITE_JPEG_QUALITY, 50])# 将图片转为byte<br>    sock.sendto(send_data, (Host,Port))<br><br>sock.close()<br>cv2.destroyAllWindows()<br></code></pre></td></tr></table></figure>
+
+<p>客户端部分</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><code class="hljs bash">import numpy as np<br>import cv2<br>from socket import *<br><br>sock = socket(AF_INET, SOCK_DGRAM) <span class="hljs-comment"># 创建UDP套接字</span><br>Host = <span class="hljs-string">&#x27;192.168.0.100&#x27;</span><br>Port = 5555<br>sock.bind((Host,Port))<br>sock.setblocking(0) <span class="hljs-comment"># 设置为非阻塞模式</span><br><span class="hljs-comment"># 非阻塞模式 当程序碰到耗时操作，分发给别的线程，主线程继续执行，这样可以提升程序的效率</span><br><br><span class="hljs-keyword">while</span> True:<br>    data = None<br>    try:<br>        data, address = sock.recvfrom(921600)<br>        receive_data = np.frombuffer(data, dtype=<span class="hljs-string">&#x27;uint8&#x27;</span>)<br>        img = cv2.imdecode(receive_data, 1)<br><br>        cv2.imshow(<span class="hljs-string">&#x27;server&#x27;</span>, img)<br>    except BlockingIOError as e: <span class="hljs-comment"># 这里UDP传输有错误是正常的，但是影响不大，所以下面直接pass掉</span><br>        pass<br>    <span class="hljs-keyword">if</span> cv2.waitKey(1) &amp; 0xFF == ord(<span class="hljs-string">&#x27;q&#x27;</span>):<br>        <span class="hljs-built_in">break</span><br>cv2.destroyAllWindows()<br></code></pre></td></tr></table></figure>
+
+<blockquote>
+<p>一些详情的介绍其实在代码注释里面我已经说明过了，这里就不进行赘述了，还是比较直白的，就直接截图看这个说明吧：</p>
+</blockquote>
+<p>首先是数据发送，也就是客服端这边</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/8610bfae6ad034632fca81799956d439.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面是接收图像并显示的部分，也就是接收端，这里有一个很重要的点就是接收的字节，可以看到每次接收的字节是921600，这个其实就是最开始的设定了，因为我们传输的是一张640<em>480</em>3的彩色图像，所以这张图像其实大小就是921600这个大小，所以我们这里不用去判断图像的大小然后进行解码了。</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/8a43752196f6aafca945d488035456cd.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里为了说明这个图像传输还不错我这里用树莓派来测试，效果如下，可以看出来其实这个效果在树莓派上也是很不错的，也是基本上没有什么大的延迟。<br><img src="https://i-blog.csdnimg.cn/blog_migrate/00ae4b9a406d87883ad432b4f189cdea.gif" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h1 id="3、TCP传输"><a href="#3、TCP传输" class="headerlink" title="3、TCP传输"></a>3、TCP传输</h1><blockquote>
+<p>还是一样，先上代码再说：</p>
+</blockquote>
+<p>客户端部分如下：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><code class="hljs bash">import cv2<br>import socket<br><br><span class="hljs-built_in">cap</span> = cv2.VideoCapture(0)<br>cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)<br>cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)<br><br>HOST = <span class="hljs-string">&#x27;192.168.218.133&#x27;</span><br>PORT = 12345<br>sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)<br>sock.connect((HOST,PORT))<br><br><span class="hljs-keyword">while</span> True:<br>    ref, img = cap.read()<br>    _,img_encode = cv2.imencode(<span class="hljs-string">&#x27;.jpg&#x27;</span>, img, [cv2.IMWRITE_JPEG_QUALITY, 50])<br>    bytedata = img_encode.tostring() <span class="hljs-comment"># 转换为字节流</span><br>    flag_data = (str(len(bytedata))).encode() + <span class="hljs-string">&quot;,&quot;</span>.encode() + <span class="hljs-string">&quot; &quot;</span>.encode() <span class="hljs-comment"># 将数据用，隔开</span><br>    sock.send(flag_data)<br><br>    data = sock.recv(1024)<br>    <span class="hljs-keyword">if</span>(<span class="hljs-string">&#x27;ok&#x27;</span> == data.decode()):<br>        sock.send(bytedata) <span class="hljs-comment"># 确认收到数据就开始发送图像</span><br><br>sock.close()<br>cv2.destroyAllWindows()<br></code></pre></td></tr></table></figure>
+
+<p>这里相比udp的部分就是多了一个判断，其他都没什么东西<br><img src="https://i-blog.csdnimg.cn/blog_migrate/54a7e9e7afb1bb6527d2d3fc7ab253f1.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>服务器部分如下：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><code class="hljs bash">import socket<br>import cv2<br>import numpy as np<br><br>HOST = <span class="hljs-string">&#x27;192.168.218.133&#x27;</span><br>PORT = 12345<br>sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)<br>sock.bind((HOST,PORT))<br>sock.listen(True)<br><br><span class="hljs-keyword">while</span> True:<br>    client_socket, client_address = sock.accept()<br>    try:<br>        <span class="hljs-keyword">while</span> True:<br>            data = client_socket.recv(1024) <span class="hljs-comment"># 接收客户端数据</span><br>            <span class="hljs-keyword">if</span> data: <span class="hljs-comment"># 如果收到客户端数据</span><br>                client_socket.send(b<span class="hljs-string">&#x27;ok&#x27;</span>)<br>                img_bytes = client_socket.recv(921600)<br><br>                img = np.asarray(bytearray(img_bytes), dtype=<span class="hljs-string">&quot;uint8&quot;</span>)<br>                img = cv2.imdecode(img, cv2.IMREAD_COLOR)<br>                cv2.imshow(<span class="hljs-string">&quot;img&quot;</span>, img)<br>                cv2.waitKey(1)<br>            <span class="hljs-keyword">else</span>:<br>                <span class="hljs-built_in">print</span>(<span class="hljs-string">&#x27;已断开&#x27;</span>)<br>    finally:<br>        sock.close()<br></code></pre></td></tr></table></figure>
+
+<p>这里还是一贯的采用我们之前的方法，就是提前计算好图像尺寸，不然就要在图像里面记录了，那样太蛮烦了，网上有很多其他方案都是用的先发送命令在计算图像大小，这样需要专门设计大小计算的函数，不太方便</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c2f147cfcf5b9a23b18e857a29f3b681.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里我用我的电脑来进行了测试，感觉效果还是不错的，也基本上看不到什么延迟，效果如下<br><img src="https://i-blog.csdnimg.cn/blog_migrate/56608350450918cc65fcb40634895d56.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h1 id="4、使用树莓派CSI摄像头传输"><a href="#4、使用树莓派CSI摄像头传输" class="headerlink" title="4、使用树莓派CSI摄像头传输"></a>4、使用树莓派CSI摄像头传输</h1><blockquote>
+<p>因为当时用的是树莓派的方案，不过最近树莓派涨价涨的太厉害了，因此这个方案可能有一定的局限性了，看看就行，这个效果其实还是不错的，可以参考下。</p>
+</blockquote>
+<p>将树莓派自身提供的picamera应该是使用硬件的方式进行的摄像头的读取的，这里我们就把这个当作读取视频的方式了，就不用opencv的方式来进行一帧帧的图像读取了，这里我参考了这个博客，感觉还是很不错的，有需要的可以看下原博客，链接如下：</p>
+<p><a target="_blank" rel="noopener" href="https://blog.csdn.net/m0_38106923/article/details/86562451?ops_request_misc=%257B%2522request%255Fid%2522%253A%2522165145519716782350976220%2522%252C%2522scm%2522%253A%252220140713.130102334.pc%255Fblog.%2522%257D&request_id=165145519716782350976220&biz_id=0&utm_medium=distribute.pc_search_result.none-task-blog-2~blog~first_rank_ecpm_v1~rank_v31_ecpm-1-86562451.nonecase&utm_term=%E6%A0%91%E8%8E%93%E6%B4%BE&spm=1018.2226.3001.4450">参考链接</a></p>
+<blockquote>
+<p>这里还是看源码吧</p>
+</blockquote>
+<p>客户端部分如下所示，这里相关参数都在注释中说明了</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br></pre></td><td class="code"><pre><code class="hljs bash">import <span class="hljs-keyword">time</span><br>import numpy as np<br>import cv2<br>import socket<br>import struct<br>import <span class="hljs-keyword">time</span><br><br>from picamera.array import PiRGBArray<br>from picamera import PiCamera<br><br>class Camera(object):<br>    def __init__(self):<br>        HOST = <span class="hljs-string">&#x27;192.168.218.133&#x27;</span>  <br>        PORT = 8000  <br>        self.server = socket.socket(socket.AF_INET,socket.SOCK_DGRAM)<br>        self.server.connect((HOST,PORT))<br>    <br>    def CameraInit(self):  <span class="hljs-comment"># 初始化PiCamera</span><br>        self.camera = PiCamera()<br>        self.camera.resolution = (640, 480)<br>        self.camera.vflip = True<br>        self.camera.hflip = True<br>        self.camera.framerate = 32<br>        rawCapture = PiRGBArray(self.camera, size=(640, 480))<br>        rawCapture.<span class="hljs-built_in">truncate</span>(0)<br>        time.sleep(2) <span class="hljs-comment"># wait for camera starting 相机需要时间预热</span><br>        <span class="hljs-built_in">return</span> self.camera, rawCapture<br><br>    def VideoTransmission(self, frame):  <span class="hljs-comment"># transmit video from Pi to PC</span><br>        result, imgencode = cv2.imencode(<span class="hljs-string">&#x27;.jpg&#x27;</span>, frame, [cv2.IMWRITE_JPEG_QUALITY, 50])  <span class="hljs-comment">#编码</span><br>        try:<br>            self.server.sendall(struct.pack(<span class="hljs-string">&#x27;i&#x27;</span>,imgencode.shape[0]))  <span class="hljs-comment"># 发送数据长度作为校验</span><br>            self.server.sendall(imgencode)<br>        except:<br>            <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;fail to send the frame&quot;</span>)<br><br>    def CameraCleanup(self):<br>        self.server.sendall(struct.pack(<span class="hljs-string">&#x27;c&#x27;</span>,1)) <span class="hljs-comment">#发送关闭消息</span><br>        self.server.close()<br>        self.camera.close()<br><br><span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&#x27;__main__&#x27;</span>:<br>    try:<br>        cam = Camera()<br>        camera, rawCapture = cam.CameraInit()<br>        <span class="hljs-keyword">for</span> raw_frame <span class="hljs-keyword">in</span> camera.capture_continuous(rawCapture, format=<span class="hljs-string">&quot;bgr&quot;</span>,use_video_port=True):<br>            frame = np.copy(raw_frame.array)<br>            car.VideoTransmission(frame) <br>            rawCapture.<span class="hljs-built_in">truncate</span>(0)<br><br>    except KeyboardInterrupt:<br>        car.CameraCleanup()<br></code></pre></td></tr></table></figure>
+
+<p>下面是服务器部分</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><code class="hljs bash">import cv2<br>import socket<br>import numpy as np<br><br>HOST=<span class="hljs-string">&#x27;192.168.218.133&#x27;</span><br>PORT= 8000<br>buffSize=65535<br><br><span class="hljs-keyword">if</span> __name__==<span class="hljs-string">&#x27;__main__&#x27;</span>:<br>    server=socket.socket(socket.AF_INET,socket.SOCK_DGRAM) <span class="hljs-comment">#创建socket对象</span><br>    server.bind((HOST,PORT))<br><br>    <span class="hljs-keyword">while</span> True:<br>        data,address=server.recvfrom(buffSize) <span class="hljs-comment">#先接收的是字节长度</span><br>        <span class="hljs-keyword">if</span> len(data)==1 and data[0]==1: <span class="hljs-comment">#如果收到关闭消息则停止程序</span><br>            server.close()<br>            cv2.destroyAllWindows()<br>            <span class="hljs-built_in">exit</span>()<br><br>        data,address=server.recvfrom(buffSize) <span class="hljs-comment">#接收编码图像数据</span><br>        image = cv2.imdecode(np.frombuffer(data, dtype=np.uint8), cv2.IMREAD_COLOR)<br>        cv2.imshow(<span class="hljs-string">&#x27;frames&#x27;</span>,image,) <span class="hljs-comment">#窗口显示</span><br>        key = cv2.waitKey(1)<br>        <span class="hljs-keyword">if</span> cv2.waitKey(1)==27: <span class="hljs-comment">#按下“ESC”退出</span><br>            <span class="hljs-built_in">break</span><br><br>    server.close()<br>    cv2.destroyAllWindows()<br></code></pre></td></tr></table></figure>
+
+<p>最终效果如下所示，这个延迟其实还是很不错的，我用的测试方式是热点，基本上也看不出来什么<br><img src="https://i-blog.csdnimg.cn/blog_migrate/2ef58baab46c7401946160564891ce2a.gif" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h1 id="5、降低延迟的一些思路"><a href="#5、降低延迟的一些思路" class="headerlink" title="5、降低延迟的一些思路"></a>5、降低延迟的一些思路</h1><blockquote>
+<p>综合上面的几种传输方式，可以总结其实影响延迟的因素无非就是传输的量的大小还有传输速度，因此个人觉得有这么几个是值得去尝试下的：</p>
+</blockquote>
+<ul>
+<li>能用硬件解码就不要用软件的方式，因为软件是用opencv的方式来进行的，这样把图像转成字节本来就要花费一定的时间</li>
+<li>尽量用小的图片格式，能不用大的就不用，大的图像造成传输的数据量急剧上升，其实一般情况也用不到那么大的图像</li>
+<li>传输的卡顿也有可能是硬件本身造成的，比如路由器这个中继，因为它取决了网络传输的速度，可能电脑这边已经处理完了，但是路由器那边还没有</li>
+<li>说到路由器那就可以想到一些硬件了，比如我们用一些其他的硬件例如树莓派等，这个时候影响速度的就有可能是这个设备本身了</li>
+</ul>
+<p>好了上面就是本文的全部内容了，后续还将继续把这个传输系统结合qt做成上位机，这也是我当时实习的一部分内容</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/python/" class="print-no-link">#python</a>
+      
+        <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/" class="print-no-link">#嵌入式硬件</a>
+      
+        <a href="/tags/%E7%BD%91%E7%BB%9C/" class="print-no-link">#网络</a>
+      
+        <a href="/tags/tcp-ip/" class="print-no-link">#tcp/ip</a>
+      
+        <a href="/tags/udp/" class="print-no-link">#udp</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>TCP/UDP记录-图像传输系统</div>
+      <div>https://lx2035.github.io/2022/05/02/124514306_TCP_UDP记录-图像传输系统/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2022年5月2日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2022/05/02/124537421_socket%E5%9B%BE%E4%BC%A0%E4%B8%8A%E4%BD%8D%E6%9C%BA%E8%AE%BE%E8%AE%A1%E8%AE%B0%E5%BD%95/" title="socket图传上位机设计记录">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">socket图传上位机设计记录</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2022/05/02/124514287_TCP_UDP%E8%AE%B0%E5%BD%95-%E8%81%8A%E5%A4%A9%E5%99%A8/" title="TCP/UDP记录-聊天器">
+                        <span class="hidden-mobile">TCP/UDP记录-聊天器</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

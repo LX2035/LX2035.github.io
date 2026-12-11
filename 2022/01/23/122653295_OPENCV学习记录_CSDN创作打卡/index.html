@@ -1,0 +1,1265 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="本文用到的参考（官方文档，中文说明，大佬的教程）：   https:&#x2F;&#x2F;docs.opencv.org&#x2F;4.0.0&#x2F;d7&#x2F;d1b&#x2F;group__imgproc__misc.html#ggaa9e58d2860d4afa658ef70a9b1115576a147222a96556ebc1d948b372bcd7ac59 https:&#x2F;&#x2F;opencv.apachecn.org&#x2F;#&#x2F;docs&#x2F;4.0.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="OPENCV学习记录">
+<meta property="og:url" content="https://lx2035.github.io/2022/01/23/122653295_OPENCV%E5%AD%A6%E4%B9%A0%E8%AE%B0%E5%BD%95_CSDN%E5%88%9B%E4%BD%9C%E6%89%93%E5%8D%A1/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="本文用到的参考（官方文档，中文说明，大佬的教程）：   https:&#x2F;&#x2F;docs.opencv.org&#x2F;4.0.0&#x2F;d7&#x2F;d1b&#x2F;group__imgproc__misc.html#ggaa9e58d2860d4afa658ef70a9b1115576a147222a96556ebc1d948b372bcd7ac59 https:&#x2F;&#x2F;opencv.apachecn.org&#x2F;#&#x2F;docs&#x2F;4.0.">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c03da11c565196d2c44d0ede9121ede2.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/afcbe55a5d610f4cc8a30d044de0a0ae.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c168401512fb09f75def07cab8b204cc.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/4f01fa9e3cc6f3ca0dd72505870cccc3.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/edccfa6116d81986d8b95e2340346351.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/2946766fb095852986e776d1d02436e6.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/62eceb5a63466a7fa81ff3790a4ebd81.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/12e4ef81220b923afa1237a1624d942a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d8b0686534e15ca282cbf3462c7b49bb.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/03cfd9956aceea7d0f5a2c36afd3d483.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/10789fb279372aeed568b08236d94109.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/6ef7ac4e3e9a0b3c5f3b3bacf466388c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c6e22d8dd11b0c58fc1f1ca4e30e63cc.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/00888e10451838d924dcad2e1ebb8acb.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/6163c9fb33377fc5474ccd573e93d5c9.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d668c46f68f7e1276cbf24a614201e7c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/5ba495c3b586cd64ecc442a5b6c910f3.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/1e7a576720f319a0fe0e9cbf5aa06ea7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/0494f2abb1123ba87cc62b1da899db3b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/cb1e51cf77fc8ee3d7666d2696124a3d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8eb4fbd0eb4b295b297ba9ffcc65c1fc.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f49045abd5a5416c0fd33038d0394f54.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/2658a62a230ade836ef8095f15dc5063.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a0397a2b7b02997a6aa9c72be25b9da3.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/9713538b473f45dc9510ce4902d0a7b6.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b2dd1182101a6a39f94ca1f8e5f65118.gif">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/2cb48839edd64bcf7922fdf85ca87ebe.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b5ced7c61b591f9dddfa96dd8eb39449.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/39dd42a7bcf40d5ccf67c81f0f51186e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/cb8fa9de882f4415c1ff7b0538c46724.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/70b4f5347e7b3071042dcb4b544aa23c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d78eaf00403ba1cb52e8607e811c89cd.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3f8ab040f1e41736be64dd4f1708afea.png">
+<meta property="article:published_time" content="2022-01-23T08:42:36.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.796Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="opencv">
+<meta property="article:tag" content="人工智能">
+<meta property="article:tag" content="计算机视觉">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/c03da11c565196d2c44d0ede9121ede2.png">
+  
+  
+  
+  <title>OPENCV学习记录 - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="OPENCV学习记录"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2022-01-23 16:42" pubdate>
+          2022年1月23日 下午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">OPENCV学习记录</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <blockquote>
+<p>本文用到的参考（官方文档，中文说明，大佬的教程）：</p>
+</blockquote>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://docs.opencv.org/4.0.0/d7/d1b/group__imgproc__misc.html#ggaa9e58d2860d4afa658ef70a9b1115576a147222a96556ebc1d948b372bcd7ac59">https://docs.opencv.org/4.0.0/d7/d1b/group__imgproc__misc.html#ggaa9e58d2860d4afa658ef70a9b1115576a147222a96556ebc1d948b372bcd7ac59</a></li>
+<li><a target="_blank" rel="noopener" href="https://opencv.apachecn.org/#/docs/4.0.0/4.3-tutorial_py_thresholding?id=%e7%ae%80%e5%8d%95%e9%98%88%e5%80%bc%e6%b3%95">https://opencv.apachecn.org/#/docs/4.0.0/4.3-tutorial_py_thresholding?id=%e7%ae%80%e5%8d%95%e9%98%88%e5%80%bc%e6%b3%95</a></li>
+<li><a target="_blank" rel="noopener" href="http://codec.wang/#/opencv/start/06-image-thresholding">http://codec.wang/#/opencv/start/06-image-thresholding</a></li>
+</ul>
+<h2 id="1、opencv的基本元素-图片"><a href="#1、opencv的基本元素-图片" class="headerlink" title="1、opencv的基本元素-图片"></a>1、opencv的基本元素-图片</h2><p><font color=#8A2BE2 >加载 显示 保存图片<br>OpenCV函数：cv2.imread(), cv2.imshow(), cv2.imwrite()</p>
+<blockquote>
+<p>电脑上的彩色图是以RGB(红-绿-蓝，Red-Green-Blue)颜色模式显示的，但OpenCV中彩色图是以B-G-R通道顺序存储的，灰度图只有一个通道。图像坐标的起始点是在左上角，所以行对应的是y，列对应的是x</p>
+</blockquote>
+<p><a target="_blank" rel="noopener" href="https://imgtu.com/i/7gCE2F"><img src="https://i-blog.csdnimg.cn/blog_migrate/c03da11c565196d2c44d0ede9121ede2.png" srcset="/img/loading.gif" lazyload alt="7gCE2F.png"></a></p>
+<p><strong>最基本读取</strong></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2<br>filepath = <span class="hljs-string">&#x27;../Resources/&#x27;</span><br><br>img = cv2.imread(filepath+<span class="hljs-string">&#x27;lean.png&#x27;</span>, <span class="hljs-number">0</span>)<br></code></pre></td></tr></table></figure>
+
+<ul>
+<li><strong>关注参数2：读入方式</strong><br>cv2.IMREAD_COLOR：彩色图，默认值(1)<br>cv2.IMREAD_GRAYSCALE：灰度图(0)<br>cv2.IMREAD_UNCHANGED：包含透明通道的彩色图(-1)</li>
+</ul>
+<p><strong>显示</strong></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2<br>filepath = <span class="hljs-string">&#x27;../Resources/&#x27;</span><br><br>img = cv2.imread(filepath+<span class="hljs-string">&#x27;lena.png&#x27;</span>, <span class="hljs-number">0</span>)<br><br>cv2.imshow(<span class="hljs-string">&#x27;lena&#x27;</span>, img)<br>cv2.waitKey(<span class="hljs-number">0</span>)<br></code></pre></td></tr></table></figure>
+
+<ul>
+<li>注意第一个窗口名，第二个是图像句柄</li>
+</ul>
+<blockquote>
+<p>或者使用</p>
+</blockquote>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs c"># 先定义窗口，后显示图片<br>cv2.namedWindow(<span class="hljs-string">&#x27;lena2&#x27;</span>, cv2.WINDOW_NORMAL)<br>cv2.imshow(<span class="hljs-string">&#x27;lena2&#x27;</span>, img)<br>cv2.waitKey(<span class="hljs-number">0</span>)<br></code></pre></td></tr></table></figure>
+
+<p>先创建一个窗口，之后在显示图片，第二个参数可选择，可以是窗口适应图片或者窗口可调整之类的</p>
+<p><strong>保存</strong></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">cv2.imwrite(<span class="hljs-string">&#x27;lena_gray.jpg&#x27;</span>, img)<br></code></pre></td></tr></table></figure>
+
+<h2 id="2、使用摄像头"><a href="#2、使用摄像头" class="headerlink" title="2、使用摄像头"></a>2、使用摄像头</h2><p>摄像头捕获照片、播放本地视频、录制视频</p>
+<p><strong>打开摄像头</strong></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2<br><br>capture = cv2.VideoCapture(<span class="hljs-number">0</span>)<br><br><span class="hljs-keyword">while</span>(True):<br>    # 获取一帧<br>    ret, frame = capture.read()<br>    # 将这帧转换为灰度图<br>    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)<br><br>    cv2.imshow(<span class="hljs-string">&#x27;frame&#x27;</span>, gray)<br>    <span class="hljs-keyword">if</span> cv2.waitKey(<span class="hljs-number">1</span>) == ord(<span class="hljs-string">&#x27;q&#x27;</span>):<br>        <span class="hljs-keyword">break</span><br></code></pre></td></tr></table></figure>
+
+<p>就是一帧帧的死循环展示图像，这样就是打开摄像头的意思了</p>
+<ul>
+<li><strong>关注一下里面提到的waitkey</strong><br>  是–是在一个给定的时间内(单位ms)等待用户按键触发，如果是0无限制等待<br>  单位是ms，这样就是1ms一帧图像了，当然要看主机是不是处理的过来<br>  然后是ord（），就是将q转换为ascll值<br>  然后是有的版本代码要写成cv2.waitKey(1) &amp; 0xFF &#x3D;&#x3D; ord（’q’），因为ascll值的范围是0-255，用这个运算保证这个值始终在0-255</li>
+</ul>
+<p><strong>然后还可以关注下这个函数</strong></p>
+<p>通过 <strong>cap.get(propId)</strong> 可以获取摄像头的一些属性，比如捕获的分辨率，亮度和对比度等。propId是从0~18的数字，代表不同的属性，一共是18个参数</p>
+<table>
+<thead>
+<tr>
+<th>cv2.VideoCapture.get(0)</th>
+<th align="center">视频文件的当前位置（播放）以毫秒为单位</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>cv2.VideoCapture.get(1)</td>
+<td align="center">基于以0开始的被捕获或解码的帧索引</td>
+</tr>
+<tr>
+<td>cv2.VideoCapture.get(2)</td>
+<td align="center">视频文件的相对位置（播放）：0&#x3D;电影开始，1&#x3D;影片的结尾。</td>
+</tr>
+<tr>
+<td>cv2.VideoCapture.get(3)</td>
+<td align="center">在视频流的帧的宽度</td>
+</tr>
+<tr>
+<td>cv2.VideoCapture.get(4)</td>
+<td align="center">在视频流的帧的高度</td>
+</tr>
+<tr>
+<td>cv2.VideoCapture.get(5)</td>
+<td align="center">帧速率</td>
+</tr>
+<tr>
+<td>cv2.VideoCapture.get(6)</td>
+<td align="center">编解码的4字-字符代码</td>
+</tr>
+<tr>
+<td>cv2.VideoCapture.get(7)</td>
+<td align="center">视频文件中的帧数</td>
+</tr>
+<tr>
+<td>cv2.VideoCapture.get(8)</td>
+<td align="center">返回对象的格式</td>
+</tr>
+<tr>
+<td>cv2.VideoCapture.get(9)</td>
+<td align="center">返回后端特定的值，该值指示当前捕获模式</td>
+</tr>
+<tr>
+<td>cv2.VideoCapture.get(10)</td>
+<td align="center">图像的亮度(仅适用于照相机)</td>
+</tr>
+<tr>
+<td>cv2.VideoCapture.get(11)</td>
+<td align="center">图像的对比度(仅适用于照相机)</td>
+</tr>
+<tr>
+<td>cv2.VideoCapture.get(12)</td>
+<td align="center">图像的饱和度(仅适用于照相机)</td>
+</tr>
+<tr>
+<td>cv2.VideoCapture.get(13)</td>
+<td align="center">色调图像(仅适用于照相机)</td>
+</tr>
+<tr>
+<td>cv2.VideoCapture.get(14)</td>
+<td align="center">图像增益(仅适用于照相机)（Gain在摄影中表示白平衡提升）</td>
+</tr>
+<tr>
+<td>cv2.VideoCapture.get(15)</td>
+<td align="center">曝光(仅适用于照相机)</td>
+</tr>
+<tr>
+<td>cv2.VideoCapture.get(16)</td>
+<td align="center">指示是否应将图像转换为RGB布尔标志</td>
+</tr>
+<tr>
+<td>cv2.VideoCapture.get(17)</td>
+<td align="center">× 暂时不支持</td>
+</tr>
+<tr>
+<td>cv2.VideoCapture.get(18)</td>
+<td align="center">立体摄像机的矫正标注（目前只有DC1394 v.2.x后端支持这个功能）</td>
+</tr>
+<tr>
+<td>上表摘自这个链接 <a target="_blank" rel="noopener" href="https://www.jianshu.com/p/676bef32e655">https://www.jianshu.com/p/676bef32e655</a></td>
+<td align="center"></td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>常用的就两个吧感觉</p>
+</blockquote>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs c">width, height = capture.get(<span class="hljs-number">3</span>), capture.get(<span class="hljs-number">4</span>)<br># 放大一倍<br>capture.<span class="hljs-built_in">set</span>(cv2.CAP_PROP_FRAME_WIDTH, width * <span class="hljs-number">2</span>)<br>capture.<span class="hljs-built_in">set</span>(cv2.CAP_PROP_FRAME_HEIGHT, height * <span class="hljs-number">2</span>)<br></code></pre></td></tr></table></figure>
+
+<blockquote>
+<p>图像高宽，这里我试了调整好像不太行啊，可能是摄像头支持还是咋地，不清楚</p>
+</blockquote>
+<p>没摄像头还可以用视频流</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs c"># 网络视频读取<br>video = <span class="hljs-string">&quot;http://admin:123456@192.168.0.100:8081/&quot;</span><br>cap = cv2.VideoCapture(video)<br><br><span class="hljs-keyword">while</span> True:<br>    success, img = cap.read()<br>    cv2.imshow(<span class="hljs-string">&quot;video&quot;</span>,img)<br>    <span class="hljs-keyword">if</span> cv2.waitKey(<span class="hljs-number">5</span>) &amp; <span class="hljs-number">0xFF</span> == ord(<span class="hljs-string">&#x27;q&#x27;</span>):<br>        <span class="hljs-keyword">break</span><br>cap.release()<br></code></pre></td></tr></table></figure>
+
+<p>需要手机下载一个ip摄像头的工具，就可以了<br><img src="https://i-blog.csdnimg.cn/blog_migrate/afcbe55a5d610f4cc8a30d044de0a0ae.png" srcset="/img/loading.gif" lazyload></p>
+<p>可以看到这里提供了这个ip，输入ip传入读取的函数就可以了，效果如下</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c168401512fb09f75def07cab8b204cc.png" srcset="/img/loading.gif" lazyload></p>
+<p><strong>播放本地视频</strong></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2<br><br>filepath = <span class="hljs-string">&#x27;../Resources/&#x27;</span><br>capture = cv2.VideoCapture(filepath+<span class="hljs-string">&#x27;test_video.mp4&#x27;</span>)<br><br><span class="hljs-keyword">while</span>(capture.isOpened()):<br>    ret, frame = capture.read()<br>    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)<br><br>    cv2.imshow(<span class="hljs-string">&#x27;frame&#x27;</span>, gray)<br>    <span class="hljs-keyword">if</span> cv2.waitKey(<span class="hljs-number">30</span>) == ord(<span class="hljs-string">&#x27;q&#x27;</span>):<br>        <span class="hljs-keyword">break</span><br></code></pre></td></tr></table></figure>
+
+<p>还是一眼的哦，这里视频25-30帧即可</p>
+<p><strong>录制视频</strong></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2<br>capture = cv2.VideoCapture(<span class="hljs-number">0</span>)<br><br># 定义编码方式并创建VideoWriter对象<br>fourcc = cv2.VideoWriter_fourcc(*<span class="hljs-string">&#x27;MJPG&#x27;</span>)<br>outfile = cv2.VideoWriter(<span class="hljs-string">&#x27;output.avi&#x27;</span>, fourcc, <span class="hljs-number">25.</span>, (<span class="hljs-number">640</span>, <span class="hljs-number">480</span>))<br><br><span class="hljs-keyword">while</span>(capture.isOpened()):<br>    ret, frame = capture.read()<br><br>    <span class="hljs-keyword">if</span> ret:<br>        outfile.write(frame)  # 写入文件<br>        cv2.imshow(<span class="hljs-string">&#x27;frame&#x27;</span>, frame)<br>        <span class="hljs-keyword">if</span> cv2.waitKey(<span class="hljs-number">1</span>) == ord(<span class="hljs-string">&#x27;q&#x27;</span>):<br>            <span class="hljs-keyword">break</span><br>    <span class="hljs-keyword">else</span>:<br>        <span class="hljs-keyword">break</span><br></code></pre></td></tr></table></figure>
+
+<ul>
+<li>录制视频的操作<br>  首先是准备好录制什么视频，文件名，编码方式，帧率，分辨率<br>  其次就是write写入文件这个操作了</li>
+</ul>
+<h2 id="３、图像基本操作"><a href="#３、图像基本操作" class="headerlink" title="３、图像基本操作"></a>３、图像基本操作</h2><p><strong>获取和修改像素点的值</strong></p>
+<figure class="highlight apache"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs apache"><span class="hljs-attribute">import</span> cv2<br><span class="hljs-attribute">filepath</span> = &#x27;../Resources/&#x27;<br><br><span class="hljs-attribute">img</span> = cv2.imread(filepath+&#x27;lena.png&#x27;, <span class="hljs-number">1</span>)<br><br><span class="hljs-attribute">px</span> = img[<span class="hljs-number">100</span>,<span class="hljs-number">90</span>]<br><span class="hljs-attribute">print</span>(px)<br><br><span class="hljs-comment"># 只获取蓝色blue通道的值</span><br><span class="hljs-attribute">px_blue</span> = img[<span class="hljs-number">100</span>, <span class="hljs-number">90</span>, <span class="hljs-number">0</span>] #这里是bgr，那么蓝绿红最大就是<span class="hljs-number">2</span><br><span class="hljs-attribute">print</span>(px_blue)<br></code></pre></td></tr></table></figure>
+
+<p>修改值</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2<br>filepath = <span class="hljs-string">&#x27;../Resources/&#x27;</span><br><br>img = cv2.imread(filepath+<span class="hljs-string">&#x27;lena.png&#x27;</span>, <span class="hljs-number">1</span>)<br><br>px = img[<span class="hljs-number">100</span>,<span class="hljs-number">90</span>]<br>print(px)<br>img[<span class="hljs-number">100</span>,<span class="hljs-number">90</span>]=[<span class="hljs-number">255</span>,<span class="hljs-number">255</span>,<span class="hljs-number">255</span>]<br>print(img[<span class="hljs-number">100</span>,<span class="hljs-number">90</span>])<br></code></pre></td></tr></table></figure>
+
+<p>打印出来可以看出像素点的值被修改</p>
+<p><strong>图片属性</strong></p>
+<p>这里我们用lena图来做测试，可以看出它是一张<strong>512-512-3</strong>的大小的图像</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2 as cv<br>import numpy as np<br><br><span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&#x27;__main__&#x27;</span>:<br>    img = cv.imread(<span class="hljs-string">&quot;../Resources/lena.png&quot;</span>)<br><br>    print(img.shape)<br>    height, width, channels = img.shape<br>    print(img.dtype) #返回数据类型<br>    print(img.size) #返回图像的总数据大小 就是<span class="hljs-number">512</span>*<span class="hljs-number">512</span>*<span class="hljs-number">3</span><br></code></pre></td></tr></table></figure>
+
+<p>返回图像数据的元祖，后面的数据类型一般是uint8，图像的总像素大小</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/4f01fa9e3cc6f3ca0dd72505870cccc3.png" srcset="/img/loading.gif" lazyload></p>
+<p><strong>ROI</strong></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2<br>import numpy as np<br><br><span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&#x27;__main__&#x27;</span>:<br>    img = cv2.imread(<span class="hljs-string">&quot;../Resources/lena.png&quot;</span>)<br><br>    # 截取脸部ROI<br>    face = img[<span class="hljs-number">204</span>:<span class="hljs-number">372</span>, <span class="hljs-number">179</span>:<span class="hljs-number">360</span>]<br>    cv2.imshow(<span class="hljs-string">&#x27;face&#x27;</span>, face)<br>    cv2.waitKey(<span class="hljs-number">0</span>)<br></code></pre></td></tr></table></figure>
+
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/edccfa6116d81986d8b95e2340346351.png" srcset="/img/loading.gif" lazyload></p>
+<p><strong>通道分离</strong></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2<br>import numpy as np<br><br><span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&#x27;__main__&#x27;</span>:<br>    img = cv2.imread(<span class="hljs-string">&quot;../Resources/OIP-C.jpg&quot;</span>)<br><br>    b, g, r = cv2.split(img)<br>    cv2.imshow(<span class="hljs-string">&quot;Blue&quot;</span>, r)<br>    cv2.imshow(<span class="hljs-string">&quot;Red&quot;</span>, g)<br>    cv2.imshow(<span class="hljs-string">&quot;Green&quot;</span>, b)<br>    cv2.waitKey(<span class="hljs-number">0</span>)<br>    cv2.destroyAllWindows()<br></code></pre></td></tr></table></figure>
+
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/2946766fb095852986e776d1d02436e6.png" srcset="/img/loading.gif" lazyload></p>
+<p>这个还不明显，换一张看看就明显了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/62eceb5a63466a7fa81ff3790a4ebd81.png" srcset="/img/loading.gif" lazyload></p>
+<p>但是据说这个用切分的方法速度慢，用numpy索引的方式比较快，下面我用索引的方式来试试</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2<br>import numpy as np<br><br><span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&#x27;__main__&#x27;</span>:<br>    img = cv2.imread(<span class="hljs-string">&quot;../Resources/OIP-C.jpg&quot;</span>)<br><br>    b = img[:, :, <span class="hljs-number">0</span>]<br>    g = img[:, :, <span class="hljs-number">1</span>]<br>    r = img[:, :, <span class="hljs-number">2</span>]<br>    cv2.imshow(<span class="hljs-string">&#x27;b&#x27;</span>, b)<br>    cv2.imshow(<span class="hljs-string">&#x27;g&#x27;</span>, g)<br>    cv2.imshow(<span class="hljs-string">&#x27;r&#x27;</span>, r)<br>    cv2.waitKey(<span class="hljs-number">0</span>)<br></code></pre></td></tr></table></figure>
+
+<p>效果是一样的，这里就不贴图了，具体参数的含义为：</p>
+<ul>
+<li>用img[:,:,0]分离出0通道或b通道，img[:,:,1]对应g通道，img[:,:,2]对应r通道，如果有img[:,:,3]则对应alpha通道。</li>
+</ul>
+<p>分离之后就可以合并了，官方函数是merge函数,用已有的多个通道图像构造成一个元组传递给merge()，实现图像的合并。</p>
+<blockquote>
+<p><strong>这里注意一定要是bgr这个顺序，不然会有很奇怪的图片出现</strong></p>
+</blockquote>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2<br>import numpy as np<br><br><span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&#x27;__main__&#x27;</span>:<br>    img = cv2.imread(<span class="hljs-string">&quot;../Resources/OIP-C.jpg&quot;</span>)<br><br>    b = img[:, :, <span class="hljs-number">0</span>]<br>    g = img[:, :, <span class="hljs-number">1</span>]<br>    r = img[:, :, <span class="hljs-number">2</span>]<br>    cv2.imshow(<span class="hljs-string">&#x27;b&#x27;</span>, b)<br>    cv2.imshow(<span class="hljs-string">&#x27;g&#x27;</span>, g)<br>    cv2.imshow(<span class="hljs-string">&#x27;r&#x27;</span>, r)<br>    img2 = cv2.merge((b, g, r))<br>    cv2.imshow(<span class="hljs-string">&#x27;hebing&#x27;</span>, img2)<br>    cv2.waitKey(<span class="hljs-number">0</span>)<br></code></pre></td></tr></table></figure>
+
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/12e4ef81220b923afa1237a1624d942a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="４、颜色空间转换"><a href="#４、颜色空间转换" class="headerlink" title="４、颜色空间转换"></a>４、颜色空间转换</h2><p><strong>灰度转换</strong></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2<br>import numpy as np<br><br><span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&#x27;__main__&#x27;</span>:<br>    img = cv2.imread(<span class="hljs-string">&quot;../Resources/OIP-C.jpg&quot;</span>)<br><br>    img_gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)<br><br>    cv2.imshow(<span class="hljs-string">&#x27;img&#x27;</span>, img)<br>    cv2.imshow(<span class="hljs-string">&#x27;gray&#x27;</span>, img_gray)<br>    cv2.waitKey(<span class="hljs-number">0</span>)<br></code></pre></td></tr></table></figure>
+
+<p>cv2.cvtColor()用来进行颜色模型转换，参数1是要转换的图片，参数2是转换模式， COLOR_BGR2GRAY表示BGR→Gray</p>
+<p><strong>根据颜色来追踪物体</strong></p>
+<p>这里说明一般用hsv的颜色模型，HSV的方式相比BGR更易区分颜色，转换模式用COLOR_BGR2HSV表示，关于HSV的说明我以看我之前的博客介绍</p>
+<p>代码如下</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2<br>import numpy as np<br><br>capture = cv2.VideoCapture(<span class="hljs-number">1</span>)<br>#颜色阈值范围<br>lower_blue = np.<span class="hljs-built_in">array</span>([<span class="hljs-number">100</span>, <span class="hljs-number">110</span>, <span class="hljs-number">110</span>])<br>upper_blue = np.<span class="hljs-built_in">array</span>([<span class="hljs-number">130</span>, <span class="hljs-number">255</span>, <span class="hljs-number">255</span>])<br><br><span class="hljs-keyword">while</span>(True):<br><br>    ret, frame = capture.read()<br>    hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV) #转为hsv的格式<br>    mask = cv2.inRange(hsv, lower_blue, upper_blue) #低于阈值变为<span class="hljs-number">0</span>，高于阈值变为<span class="hljs-number">0</span><br>    res = cv2.bitwise_and(frame, frame, mask=mask) #求交集<br><br>    cv2.imshow(<span class="hljs-string">&#x27;frame&#x27;</span>, frame)<br>    cv2.imshow(<span class="hljs-string">&#x27;mask&#x27;</span>, mask)<br>    cv2.imshow(<span class="hljs-string">&#x27;res&#x27;</span>, res)<br><br>    <span class="hljs-keyword">if</span> cv2.waitKey(<span class="hljs-number">1</span>) == ord(<span class="hljs-string">&#x27;q&#x27;</span>):<br>        <span class="hljs-keyword">break</span><br></code></pre></td></tr></table></figure>
+
+<p>效果如下<br><img src="https://i-blog.csdnimg.cn/blog_migrate/d8b0686534e15ca282cbf3462c7b49bb.png" srcset="/img/loading.gif" lazyload></p>
+<h2 id="5、阈值分割图像"><a href="#5、阈值分割图像" class="headerlink" title="5、阈值分割图像"></a>5、阈值分割图像</h2><ul>
+<li>固定阈值</li>
+<li>自适应阈值</li>
+<li>大津法（OSTU阈值法）</li>
+</ul>
+<p><strong>固定阈值分割</strong></p>
+<p>大于阈值变为一类，小于变为一类，这个在上面已经展示过了</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2<br><br># 灰度图读入<br>img = cv2.imread(<span class="hljs-string">&#x27;../Resources/lena.png&#x27;</span>, <span class="hljs-number">0</span>)<br><br># 阈值分割<br>ret, th = cv2.threshold(img, <span class="hljs-number">127</span>, <span class="hljs-number">255</span>, cv2.THRESH_BINARY)<br>cv2.imshow(<span class="hljs-string">&#x27;thresh&#x27;</span>, th)<br>cv2.waitKey(<span class="hljs-number">0</span>)<br></code></pre></td></tr></table></figure>
+
+<p>第一个参数就是传入的图像（需要灰度），第二个是阈值范围，第三个参数是 maxval，它表示像素值大于（有时小于）阈值时要给定的值。opencv 提供了不同类型的阈值，由函数的第四个参数决定。不同的类型有：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/03cfd9956aceea7d0f5a2c36afd3d483.png" srcset="/img/loading.gif" lazyload alt="1642922445930.png"></p>
+<p>上图为官方文档的图，后面的公式是说明，用代码对一张渐变的黑白图处理可以看到效果</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2 as cv<br>import numpy as np<br>from matplotlib import pyplot as plt<br>img = cv.imread(<span class="hljs-string">&#x27;../Resources/jianbian.jpg&#x27;</span>,<span class="hljs-number">0</span>)<br>ret,thresh1 = cv.threshold(img,<span class="hljs-number">127</span>,<span class="hljs-number">255</span>,cv.THRESH_BINARY)<br>ret,thresh2 = cv.threshold(img,<span class="hljs-number">127</span>,<span class="hljs-number">255</span>,cv.THRESH_BINARY_INV)<br>ret,thresh3 = cv.threshold(img,<span class="hljs-number">127</span>,<span class="hljs-number">255</span>,cv.THRESH_TRUNC)<br>ret,thresh4 = cv.threshold(img,<span class="hljs-number">127</span>,<span class="hljs-number">255</span>,cv.THRESH_TOZERO)<br>ret,thresh5 = cv.threshold(img,<span class="hljs-number">127</span>,<span class="hljs-number">255</span>,cv.THRESH_TOZERO_INV)<br>titles = [<span class="hljs-string">&#x27;Original Image&#x27;</span>,<span class="hljs-string">&#x27;BINARY&#x27;</span>,<span class="hljs-string">&#x27;BINARY_INV&#x27;</span>,<span class="hljs-string">&#x27;TRUNC&#x27;</span>,<span class="hljs-string">&#x27;TOZERO&#x27;</span>,<span class="hljs-string">&#x27;TOZERO_INV&#x27;</span>]<br>images = [img, thresh1, thresh2, thresh3, thresh4, thresh5]<br><span class="hljs-keyword">for</span> i in range(<span class="hljs-number">6</span>):<br>    plt.subplot(<span class="hljs-number">2</span>,<span class="hljs-number">3</span>,i+<span class="hljs-number">1</span>),plt.imshow(images[i],<span class="hljs-string">&#x27;gray&#x27;</span>)<br>    plt.title(titles[i])<br>    plt.xticks([]),plt.yticks([])<br>plt.show()<br></code></pre></td></tr></table></figure>
+
+<p>效果如下，详见上面函数参数后面的解释：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/10789fb279372aeed568b08236d94109.png" srcset="/img/loading.gif" lazyload alt="1642923000617.png"></p>
+<p><strong>自适应阈值分割</strong></p>
+<p>自适应阈值会每次取图片的一小部分计算阈值，固定阈值是每次对整张图片进行处理，这种对于图片明暗不均的其实效果不好，自适应可以解决这个问题</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2<br>from matplotlib import pyplot as plt<br><br># 自适应阈值对比固定阈值<br>img = cv2.imread(<span class="hljs-string">&#x27;../Resources/sudoku.jpg&#x27;</span>, <span class="hljs-number">0</span>)<br><br># 固定阈值<br>ret, th1 = cv2.threshold(img, <span class="hljs-number">127</span>, <span class="hljs-number">255</span>, cv2.THRESH_BINARY)<br># 自适应阈值<br>th2 = cv2.adaptiveThreshold(<br>    img, <span class="hljs-number">255</span>, cv2.ADAPTIVE_THRESH_MEAN_C, cv2.THRESH_BINARY, <span class="hljs-number">11</span>, <span class="hljs-number">4</span>)<br>th3 = cv2.adaptiveThreshold(<br>    img, <span class="hljs-number">255</span>, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY, <span class="hljs-number">17</span>, <span class="hljs-number">6</span>)<br><br>titles = [<span class="hljs-string">&#x27;Original&#x27;</span>, <span class="hljs-string">&#x27;Global(v = 127)&#x27;</span>, <span class="hljs-string">&#x27;Adaptive Mean&#x27;</span>, <span class="hljs-string">&#x27;Adaptive Gaussian&#x27;</span>]<br>images = [img, th1, th2, th3]<br><br><span class="hljs-keyword">for</span> i in range(<span class="hljs-number">4</span>):<br>    plt.subplot(<span class="hljs-number">2</span>, <span class="hljs-number">2</span>, i + <span class="hljs-number">1</span>), plt.imshow(images[i], <span class="hljs-string">&#x27;gray&#x27;</span>)<br>    plt.title(titles[i], fontsize=<span class="hljs-number">8</span>)<br>    plt.xticks([]), plt.yticks([])<br>plt.show()<br></code></pre></td></tr></table></figure>
+
+<p>效果如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/6ef7ac4e3e9a0b3c5f3b3bacf466388c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>可以看出，首先是使用 <strong>adaptiveThreshold</strong>函数，然后后面的阈值计算方式有两种：</p>
+<ul>
+<li>ADAPTIVE_THRESH_MEAN_C 小区域取均值，根据均值来判断</li>
+<li>ADAPTIVE_THRESH_GAUSSIAN_C 使用高斯核来加权求和</li>
+</ul>
+<p>然后阈值变黑还是变白这里只能使用<strong>THRESH_BINARY和THRESH_BINARY_INV</strong>，后面为小区域面积11就是11*11，最后一个参数是补充值，就是算出来的值减去这个值为最终值，利用这个最终值去比较</p>
+<p><strong>大津法（OSTU阈值法）</strong></p>
+<p>就是前面阈值都是127-255，但是不知道255是不是合适的，所以就直接输入0-255，然后传入<strong>cv.THRESH_OTSU</strong>这个参数去搜索，找到最合适的值，然后这个东西跟图像的直方图有关，这个我也不太清楚，官方的解释如下：</p>
+<ul>
+<li>一个双峰图像（简单来说，双峰图像是一个直方图有两个峰值的图像），Otsu 二值化可以近似地取这些峰值中间的一个值作为阈值。</li>
+<li>如果不是双峰图像呢，那二值化将不准确，就是效果会不好</li>
+</ul>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2 as cv<br>import numpy as np<br>from matplotlib import pyplot as plt<br>img = cv.imread(<span class="hljs-string">&#x27;../Resources/noisy.jpg&#x27;</span>,<span class="hljs-number">0</span>)<br># 全局阈值<br>ret1,th1 = cv.threshold(img,<span class="hljs-number">127</span>,<span class="hljs-number">255</span>,cv.THRESH_BINARY)<br># Otsu 阈值<br>ret2,th2 = cv.threshold(img,<span class="hljs-number">0</span>,<span class="hljs-number">255</span>,cv.THRESH_BINARY+cv.THRESH_OTSU)<br># 经过高斯滤波的 Otsu 阈值<br>blur = cv.GaussianBlur(img, (<span class="hljs-number">5</span>, <span class="hljs-number">5</span>), <span class="hljs-number">0</span>)<br>ret3,th3 = cv.threshold(blur,<span class="hljs-number">0</span>,<span class="hljs-number">255</span>,cv.THRESH_BINARY+cv.THRESH_OTSU)<br><br># 画出所有的图像和他们的直方图<br>images = [img, <span class="hljs-number">0</span>, th1,<br>          img, <span class="hljs-number">0</span>, th2,<br>          blur, <span class="hljs-number">0</span>, th3]<br>titles = [<span class="hljs-string">&#x27;Original Noisy Image&#x27;</span>,<span class="hljs-string">&#x27;Histogram&#x27;</span>,<span class="hljs-string">&#x27;Global Thresholding (v=127)&#x27;</span>,<br>          <span class="hljs-string">&#x27;Original Noisy Image&#x27;</span>,<span class="hljs-string">&#x27;Histogram&#x27;</span>,<span class="hljs-string">&quot;Otsu&#x27;s Thresholding&quot;</span>,<br>          <span class="hljs-string">&#x27;Gaussian filtered Image&#x27;</span>,<span class="hljs-string">&#x27;Histogram&#x27;</span>,<span class="hljs-string">&quot;Otsu&#x27;s Thresholding&quot;</span>]<br><span class="hljs-keyword">for</span> i in range(<span class="hljs-number">3</span>):<br>    plt.subplot(<span class="hljs-number">3</span>,<span class="hljs-number">3</span>,i*<span class="hljs-number">3</span>+<span class="hljs-number">1</span>),plt.imshow(images[i*<span class="hljs-number">3</span>],<span class="hljs-string">&#x27;gray&#x27;</span>)<br>    plt.title(titles[i*<span class="hljs-number">3</span>]), plt.xticks([]), plt.yticks([])<br>    plt.subplot(<span class="hljs-number">3</span>,<span class="hljs-number">3</span>,i*<span class="hljs-number">3</span>+<span class="hljs-number">2</span>),plt.hist(images[i*<span class="hljs-number">3</span>].ravel(),<span class="hljs-number">256</span>)<br>    plt.title(titles[i*<span class="hljs-number">3</span>+<span class="hljs-number">1</span>]), plt.xticks([]), plt.yticks([])<br>    plt.subplot(<span class="hljs-number">3</span>,<span class="hljs-number">3</span>,i*<span class="hljs-number">3</span>+<span class="hljs-number">3</span>),plt.imshow(images[i*<span class="hljs-number">3</span>+<span class="hljs-number">2</span>],<span class="hljs-string">&#x27;gray&#x27;</span>)<br>    plt.title(titles[i*<span class="hljs-number">3</span>+<span class="hljs-number">2</span>]), plt.xticks([]), plt.yticks([])<br>plt.show()<br></code></pre></td></tr></table></figure>
+
+<p>效果如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c6e22d8dd11b0c58fc1f1ca4e30e63cc.png" srcset="/img/loading.gif" lazyload></p>
+<h2 id="6、图像几何变换"><a href="#6、图像几何变换" class="headerlink" title="6、图像几何变换"></a>6、图像几何变换</h2><p><strong>缩放图片 cv2.resize</strong></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2<br><br>img = cv2.imread(<span class="hljs-string">&#x27;../Resources/lena.png&#x27;</span>)<br><br># 按照指定的宽度、高度缩放图片<br>res = cv2.resize(img, (<span class="hljs-number">216</span>, <span class="hljs-number">216</span>))<br># 按照比例缩放，如x,y轴均放大一倍<br>res2 = cv2.resize(img, None, fx=<span class="hljs-number">0.5</span>, fy=<span class="hljs-number">2</span>, interpolation=cv2.INTER_LINEAR)<br><br>cv2.imshow(<span class="hljs-string">&#x27;shrink&#x27;</span>, res), cv2.imshow(<span class="hljs-string">&#x27;zoom&#x27;</span>, res2)<br>cv2.waitKey(<span class="hljs-number">0</span>)<br></code></pre></td></tr></table></figure>
+
+<p><strong>翻转图片 cv2.flip</strong></p>
+<p>使用filp（）函数实现图像翻转</p>
+<table>
+<thead>
+<tr>
+<th>第二个参数</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>水平翻转</td>
+</tr>
+<tr>
+<td>0</td>
+<td>垂直翻转</td>
+</tr>
+<tr>
+<td>-1</td>
+<td>水平垂直翻转</td>
+</tr>
+</tbody></table>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2<br><br>img = cv2.imread(<span class="hljs-string">&#x27;../Resources/lena.png&#x27;</span>)<br><br>res = cv2.flip(img,<span class="hljs-number">1</span>)<br>res2 = cv2.flip(img,<span class="hljs-number">0</span>)<br>res3 = cv2.flip(img,<span class="hljs-number">-1</span>)<br><br>cv2.imshow(<span class="hljs-string">&#x27;shuiping&#x27;</span>, res), cv2.imshow(<span class="hljs-string">&#x27;chuizhi&#x27;</span>, res2),cv2.imshow(<span class="hljs-string">&#x27;shuipingchuizhi&#x27;</span>, res3)<br>cv2.waitKey(<span class="hljs-number">0</span>)<br></code></pre></td></tr></table></figure>
+
+<p>效果如下<br><img src="https://i-blog.csdnimg.cn/blog_migrate/00888e10451838d924dcad2e1ebb8acb.png" srcset="/img/loading.gif" lazyload></p>
+<p><strong>平移图片 cv2.warpAffine</strong></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2<br># 平移图片<br>import numpy as np<br><br>img = cv2.imread(<span class="hljs-string">&#x27;../Resources/lena.png&#x27;</span>)<br><br>rows, cols = img.shape[:<span class="hljs-number">2</span>]<br># 实现平移，x<span class="hljs-number">-100</span>，y50<br>M = np.float32([[<span class="hljs-number">1</span>, <span class="hljs-number">0</span>, <span class="hljs-number">-100</span>], [<span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">50</span>]])<br>#仿射变换实现平移<br>dst = cv2.warpAffine(img, M, (cols, rows))<br><br>cv2.imshow(<span class="hljs-string">&#x27;shift&#x27;</span>, dst)<br>cv2.waitKey(<span class="hljs-number">0</span>)<br></code></pre></td></tr></table></figure>
+
+<p><strong>旋转图片 cv2.getRotationMatrix2D()</strong></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2<br># 平移图片<br>import numpy as np<br><br>img = cv2.imread(<span class="hljs-string">&#x27;../Resources/lena.png&#x27;</span>)<br>rows, cols = img.shape[:<span class="hljs-number">2</span>]<br># 旋转中心 旋转角度，缩放比例<br>M = cv2.getRotationMatrix2D((cols / <span class="hljs-number">2</span>, rows / <span class="hljs-number">2</span>), <span class="hljs-number">45</span>, <span class="hljs-number">0.5</span>)<br>dst = cv2.warpAffine(img, M, (cols, rows))<br><br>cv2.imshow(<span class="hljs-string">&#x27;rotation&#x27;</span>, dst)<br>cv2.waitKey(<span class="hljs-number">0</span>)<br></code></pre></td></tr></table></figure>
+
+<p>效果如下：<br><img src="https://i-blog.csdnimg.cn/blog_migrate/6163c9fb33377fc5474ccd573e93d5c9.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="7、实现绘图功能"><a href="#7、实现绘图功能" class="headerlink" title="7、实现绘图功能"></a>7、实现绘图功能</h2><ul>
+<li>画线 cv2.line()</li>
+<li>画圆 cv2.circle()</li>
+<li>画矩形 cv2.rectangle()</li>
+<li>添加文字 cv2.putText()</li>
+</ul>
+<blockquote>
+<p>共同的参数：</p>
+<ul>
+<li>img 图像<br>颜色 color<br>线宽 默认是1 thickness</li>
+</ul>
+</blockquote>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2<br>import numpy as np<br>import matplotlib.pyplot as plt<br><br># 准备一张黑色图片<br>img = np.zeros((<span class="hljs-number">512</span>, <span class="hljs-number">512</span>, <span class="hljs-number">3</span>), np.uint8)<br># 起点，终点，颜色，线宽<br>cv2.line(img, (<span class="hljs-number">0</span>, <span class="hljs-number">0</span>), (<span class="hljs-number">512</span>, <span class="hljs-number">512</span>), (<span class="hljs-number">255</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>), <span class="hljs-number">5</span>)<br><br>cv2.imshow(<span class="hljs-string">&#x27;img&#x27;</span>,img)<br>cv2.waitKey(<span class="hljs-number">0</span>)<br></code></pre></td></tr></table></figure>
+
+<p><strong>注意：</strong> </p>
+<ul>
+<li>终点起点什么的不在图像内部没关系，看不到就是了，线宽为0的话实际大小还是1</li>
+<li>绘制多边形看起来比较像把点都连起来的样子（不闭合的情况），就相当于多cv2.line，但是他的速度比cv2.line快很多</li>
+<li>文字的左下角是文字的起始点，所以如果文字的y取得比较小就很容易被遮住</li>
+</ul>
+<p>示例如下：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2<br>import numpy as np<br>import matplotlib.pyplot as plt<br><br># 准备一张黑色图片<br>img = np.zeros((<span class="hljs-number">512</span>, <span class="hljs-number">512</span>, <span class="hljs-number">3</span>), np.uint8)<br># 起点，终点，颜色，线宽<br>cv2.line(img, (<span class="hljs-number">0</span>, <span class="hljs-number">0</span>), (<span class="hljs-number">512</span>, <span class="hljs-number">512</span>), (<span class="hljs-number">255</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>), <span class="hljs-number">5</span>)<br># 起点 终点 颜色 线宽<br>cv2.rectangle(img,(<span class="hljs-number">50</span>,<span class="hljs-number">50</span>),(<span class="hljs-number">100</span>,<span class="hljs-number">520</span>),(<span class="hljs-number">255</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>),<span class="hljs-number">0</span>)<br># 圆心，半径，颜色，线宽<br>cv2.circle(img,(<span class="hljs-number">256</span>,<span class="hljs-number">256</span>),<span class="hljs-number">50</span>,(<span class="hljs-number">0</span>,<span class="hljs-number">255</span>,<span class="hljs-number">0</span>),<span class="hljs-number">2</span>)<br># 椭圆 圆心 x,y轴的长度，旋转角度 起始角度，结束角度<br>cv2.ellipse(img,(<span class="hljs-number">255</span>,<span class="hljs-number">100</span>),(<span class="hljs-number">100</span>,<span class="hljs-number">60</span>),<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">360</span>,(<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">255</span>),<span class="hljs-number">2</span>)<br># 指定多边形的定顶点坐标，之后变成矩阵才可以绘制<br>pts = np.<span class="hljs-built_in">array</span>([[<span class="hljs-number">10</span>, <span class="hljs-number">5</span>],  [<span class="hljs-number">50</span>, <span class="hljs-number">10</span>], [<span class="hljs-number">70</span>, <span class="hljs-number">20</span>], [<span class="hljs-number">20</span>, <span class="hljs-number">30</span>]], np.int32)<br>pts = pts.reshape((<span class="hljs-number">-1</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>))<br>cv2.polylines(img,[pts],True,(<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">255</span>)) # 这里的参数<span class="hljs-literal">true</span>决定多边形是否闭合<br># 添加文本，起始坐标（左下角为起点） 字体 文字大小<br>font = cv2.FONT_HERSHEY_SIMPLEX<br>cv2.putText(img, <span class="hljs-string">&#x27;lx2035&#x27;</span>, (<span class="hljs-number">10</span>, <span class="hljs-number">100</span>), font, <span class="hljs-number">2</span>, (<span class="hljs-number">255</span>, <span class="hljs-number">255</span>, <span class="hljs-number">255</span>), <span class="hljs-number">2</span>, lineType=cv2.LINE_AA)<br><br>cv2.imshow(<span class="hljs-string">&#x27;img&#x27;</span>,img)<br>cv2.waitKey(<span class="hljs-number">0</span>)<br></code></pre></td></tr></table></figure>
+
+<p>效果如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/d668c46f68f7e1276cbf24a614201e7c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="8、图像混合"><a href="#8、图像混合" class="headerlink" title="8、图像混合"></a>8、图像混合</h2><blockquote>
+<p>本质是图像之间的混合运算</p>
+</blockquote>
+<p><strong>图像混合</strong></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2<br>import numpy as np<br>import matplotlib.pyplot as plt<br><br>img = cv2.imread(<span class="hljs-string">&#x27;../Resources/lena.png&#x27;</span>)<br>img1 = cv2.resize(img,(<span class="hljs-number">174</span>,<span class="hljs-number">174</span>))<br>img2 = cv2.imread(<span class="hljs-string">&#x27;../Resources/logo.png&#x27;</span>)<br><br>img3 = cv2.addWeighted(img1,<span class="hljs-number">0.6</span>,img2,<span class="hljs-number">0.4</span>,<span class="hljs-number">0</span>)<br><br>cv2.imshow(<span class="hljs-string">&#x27;add&#x27;</span>,img3)<br>cv2.waitKey(<span class="hljs-number">0</span>)<br></code></pre></td></tr></table></figure>
+
+<p><strong>注意</strong></p>
+<ul>
+<li>图像大小一定要相同</li>
+<li>两个参数都是1的时候就等效于图像相加，直接叠加</li>
+</ul>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/5ba495c3b586cd64ecc442a5b6c910f3.png" srcset="/img/loading.gif" lazyload alt="1642927933955.png"></p>
+<p><strong>按位操作（与或非）</strong></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2<br><br>img1 = cv2.imread(<span class="hljs-string">&#x27;../Resources/lena.png&#x27;</span>)<br>img2 = cv2.imread(<span class="hljs-string">&#x27;../Resources/logo.png&#x27;</span>)<br><br>rows, cols = img2.shape[:<span class="hljs-number">2</span>]<br>roi = img1[:rows, :cols]<br><br>img2gray = cv2.cvtColor(img2, cv2.COLOR_BGR2GRAY)<br>ret, mask = cv2.threshold(img2gray, <span class="hljs-number">10</span>, <span class="hljs-number">255</span>, cv2.THRESH_BINARY)<br>mask_inv = cv2.bitwise_not(mask)<br><br># 保留除logo外的背景<br>img1_bg = cv2.bitwise_and(roi, roi, mask=mask_inv)<br>dst = cv2.add(img1_bg, img2)  # 进行融合<br>img1[:rows, :cols] = dst  # 融合后放在原图上<br><br>cv2.imshow(<span class="hljs-string">&#x27;img&#x27;</span>,img1),cv2.imshow(<span class="hljs-string">&#x27;mask&#x27;</span>,mask_inv) #看看扣完的是啥图<br>cv2.waitKey(<span class="hljs-number">0</span>)<br></code></pre></td></tr></table></figure>
+
+<p>类似抠图，就是把不符合的去掉<br><img src="https://i-blog.csdnimg.cn/blog_migrate/1e7a576720f319a0fe0e9cbf5aa06ea7.png" srcset="/img/loading.gif" lazyload alt="1642928933773.png"></p>
+<h2 id="9、图像平滑"><a href="#9、图像平滑" class="headerlink" title="9、图像平滑"></a>9、图像平滑</h2><pre><code class="hljs">用于模糊/平滑图像，消除噪点
+</code></pre>
+<p>这里我没太懂，大概就是用卷积的办法，然后卷积啥意思可以看下这篇文章：<br><a target="_blank" rel="noopener" href="https://cloud.tencent.com/developer/article/1913657">https://cloud.tencent.com/developer/article/1913657</a></p>
+<p>这里简单记录下我的理解，详细的还是看原博客</p>
+<ul>
+<li>下面这个就是卷积了，可以看到就是把像素点这样依次叠加得到另一张图，计算公式在图的右上角，5怎么来的就是那个公式了。</li>
+<li>然后他这个是移位计算，不是按照3个平分，这样保证不管图像是咋样的都可以卷完</li>
+<li></li>
+</ul>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/0494f2abb1123ba87cc62b1da899db3b.png" srcset="/img/loading.gif" lazyload></p>
+<p><strong>然后滤波就是用了这么个卷积的方式，然后下面列一下常见的滤波方式</strong></p>
+<p><strong>均值滤波</strong></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2<br><br>img = cv2.imread(<span class="hljs-string">&#x27;../Resources/lena.png&#x27;</span>)<br>blur = cv2.blur(img, (<span class="hljs-number">3</span>, <span class="hljs-number">3</span>))  # 均值模糊<br><br>cv2.imshow(<span class="hljs-string">&#x27;img_orgin&#x27;</span>,img)<br>cv2.imshow(<span class="hljs-string">&#x27;img&#x27;</span>,blur)<br>cv2.waitKey(<span class="hljs-number">0</span>)<br></code></pre></td></tr></table></figure>
+
+<p>看的有点模糊了，一点点不太明显<br><img src="https://i-blog.csdnimg.cn/blog_migrate/cb1e51cf77fc8ee3d7666d2696124a3d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>之后我又在网上看到可以生成噪声图片，感谢这位博主提供生成两种噪声的代码 <a target="_blank" rel="noopener" href="https://blog.csdn.net/qq_45832961/article/details/122309422">https://blog.csdn.net/qq_45832961/article/details/122309422</a></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br></pre></td><td class="code"><pre><code class="hljs c">def <span class="hljs-title function_">sp_noise</span><span class="hljs-params">(image, prob)</span>:<br>    &quot;&quot;&quot;<br>    添加椒盐噪声<br>    prob:噪声比例<br>    &quot;&quot;&quot;<br>    output = np.zeros(image.shape,np.uint8)<br>    thres = <span class="hljs-number">1</span> - prob<br>    <span class="hljs-keyword">for</span> i in range(image.shape[<span class="hljs-number">0</span>]):<br>        <span class="hljs-keyword">for</span> j in range(image.shape[<span class="hljs-number">1</span>]):<br>            rdn = random.random()<br>            <span class="hljs-keyword">if</span> rdn &lt; prob:<br>                output[i][j] = <span class="hljs-number">0</span><br>            elif rdn &gt; thres:<br>                output[i][j] = <span class="hljs-number">255</span><br>            <span class="hljs-keyword">else</span>:<br>                output[i][j] = image[i][j]<br>    <span class="hljs-keyword">return</span> output<br><br>def gasuss_noise(image, mean=<span class="hljs-number">0</span>, var=<span class="hljs-number">0.001</span>):<br>    <span class="hljs-string">&quot;&quot;</span><span class="hljs-string">&quot;</span><br><span class="hljs-string">        添加高斯噪声</span><br><span class="hljs-string">        mean : 均值</span><br><span class="hljs-string">        var : 方差</span><br><span class="hljs-string">    &quot;</span><span class="hljs-string">&quot;&quot;</span><br>    image = np.<span class="hljs-built_in">array</span>(image/<span class="hljs-number">255</span>, dtype=<span class="hljs-type">float</span>)<br>    noise = np.random.normal(mean, var ** <span class="hljs-number">0.5</span>, image.shape)<br>    out = image + noise<br>    <span class="hljs-keyword">if</span> out.min() &lt; <span class="hljs-number">0</span>:<br>        low_clip = <span class="hljs-number">-1.</span><br>    <span class="hljs-keyword">else</span>:<br>        low_clip = <span class="hljs-number">0.</span><br>    out = np.clip(out, low_clip, <span class="hljs-number">1.0</span>)<br>    out = np.uint8(out*<span class="hljs-number">255</span>)<br>    <span class="hljs-keyword">return</span> out<br><br>import numpy as np<br>import cv2<br>import random<br><br>src = cv2.imread(<span class="hljs-string">&#x27;../Resources/lena.png&#x27;</span>)<br>img = src.copy()<br><br>img_sp = sp_noise(img, prob=<span class="hljs-number">0.02</span>)  #设置噪声比为<span class="hljs-number">0.02</span><br><br># 均值滤波<br>blur = cv2.blur(img_sp, (<span class="hljs-number">3</span>, <span class="hljs-number">3</span>))<br><br>cv2.imshow(<span class="hljs-string">&quot;sp&quot;</span>, img_sp)<br>cv2.imshow(<span class="hljs-string">&quot;blur&quot;</span>, blur)<br>cv2.waitKey(<span class="hljs-number">0</span>)<br></code></pre></td></tr></table></figure>
+
+<p>这次效果比较明显了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/8eb4fbd0eb4b295b297ba9ffcc65c1fc.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>还有方框滤波，高斯滤波，中值滤波，双边滤波这几种，就直接在上面代码添加吧</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br></pre></td><td class="code"><pre><code class="hljs c">def <span class="hljs-title function_">sp_noise</span><span class="hljs-params">(image, prob)</span>:<br>    &quot;&quot;&quot;<br>    添加椒盐噪声<br>    prob:噪声比例<br>    &quot;&quot;&quot;<br>    output = np.zeros(image.shape,np.uint8)<br>    thres = <span class="hljs-number">1</span> - prob<br>    <span class="hljs-keyword">for</span> i in range(image.shape[<span class="hljs-number">0</span>]):<br>        <span class="hljs-keyword">for</span> j in range(image.shape[<span class="hljs-number">1</span>]):<br>            rdn = random.random()<br>            <span class="hljs-keyword">if</span> rdn &lt; prob:<br>                output[i][j] = <span class="hljs-number">0</span><br>            elif rdn &gt; thres:<br>                output[i][j] = <span class="hljs-number">255</span><br>            <span class="hljs-keyword">else</span>:<br>                output[i][j] = image[i][j]<br>    <span class="hljs-keyword">return</span> output<br><br>def gasuss_noise(image, mean=<span class="hljs-number">0</span>, var=<span class="hljs-number">0.001</span>):<br>    <span class="hljs-string">&quot;&quot;</span><span class="hljs-string">&quot;</span><br><span class="hljs-string">        添加高斯噪声</span><br><span class="hljs-string">        mean : 均值</span><br><span class="hljs-string">        var : 方差</span><br><span class="hljs-string">    &quot;</span><span class="hljs-string">&quot;&quot;</span><br>    image = np.<span class="hljs-built_in">array</span>(image/<span class="hljs-number">255</span>, dtype=<span class="hljs-type">float</span>)<br>    noise = np.random.normal(mean, var ** <span class="hljs-number">0.5</span>, image.shape)<br>    out = image + noise<br>    <span class="hljs-keyword">if</span> out.min() &lt; <span class="hljs-number">0</span>:<br>        low_clip = <span class="hljs-number">-1.</span><br>    <span class="hljs-keyword">else</span>:<br>        low_clip = <span class="hljs-number">0.</span><br>    out = np.clip(out, low_clip, <span class="hljs-number">1.0</span>)<br>    out = np.uint8(out*<span class="hljs-number">255</span>)<br>    <span class="hljs-keyword">return</span> out<br><br>import numpy as np<br>import cv2<br>import random<br><br>src = cv2.imread(<span class="hljs-string">&#x27;../Resources/lena.png&#x27;</span>)<br>img = src.copy()<br><br>img_sp = sp_noise(img, prob=<span class="hljs-number">0.02</span>)  #设置噪声比为<span class="hljs-number">0.02</span><br><br># 均值滤波<br>blur = cv2.blur(img_sp, (<span class="hljs-number">3</span>, <span class="hljs-number">3</span>))<br># 方框滤波 normalize=True时候等效均值滤波，为<span class="hljs-literal">false</span>的时候，相当于求每个卷积区域像素和<br>blur1 = cv2.boxFilter(img_sp, <span class="hljs-number">-1</span>, (<span class="hljs-number">3</span>, <span class="hljs-number">3</span>), normalize=False)<br># 高斯滤波，高斯滤波卷积核中间权重大，有点像正态分布曲线<br>gaussian = cv2.GaussianBlur(img, (<span class="hljs-number">5</span>, <span class="hljs-number">5</span>), <span class="hljs-number">1</span>)<br># 中值滤波，所有数排序之后取中位数的值<br>median = cv2.medianBlur(img, <span class="hljs-number">5</span>)<br># 双边滤波，相比其他滤波优化了对边缘的处理<br>blur2 = cv2.bilateralFilter(img, <span class="hljs-number">9</span>, <span class="hljs-number">75</span>, <span class="hljs-number">75</span>)<br><br>cv2.imshow(<span class="hljs-string">&quot;sp&quot;</span>, img_sp)<br>cv2.imshow(<span class="hljs-string">&quot;blur&quot;</span>, blur)<br>cv2.imshow(<span class="hljs-string">&quot;blur1&quot;</span>, blur1)<br>cv2.imshow(<span class="hljs-string">&quot;gaussian&quot;</span>, gaussian)<br>cv2.imshow(<span class="hljs-string">&quot;median&quot;</span>, median)<br>cv2.imshow(<span class="hljs-string">&quot;blur2&quot;</span>, blur2)<br><br>cv2.waitKey(<span class="hljs-number">0</span>)<br></code></pre></td></tr></table></figure>
+
+<p>效果如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/f49045abd5a5416c0fd33038d0394f54.png" srcset="/img/loading.gif" lazyload></p>
+<h2 id="10、边缘检测"><a href="#10、边缘检测" class="headerlink" title="10、边缘检测"></a>10、边缘检测</h2><p><strong>canny算子</strong></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2<br>import numpy as np<br><br>img = cv2.imread(<span class="hljs-string">&#x27;../Resources/num2.jpg&#x27;</span>, <span class="hljs-number">0</span>)<br>edges = cv2.Canny(img, <span class="hljs-number">30</span>, <span class="hljs-number">70</span>)  阈值区间<br><br>cv2.imshow(<span class="hljs-string">&#x27;canny&#x27;</span>, np.hstack((img, edges))) # 叠加图像的另一种方式<br>cv2.waitKey(<span class="hljs-number">0</span>)<br></code></pre></td></tr></table></figure>
+
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/2658a62a230ade836ef8095f15dc5063.png" srcset="/img/loading.gif" lazyload></p>
+<p>但是当图像轮廓不清晰的时候效果不好，<strong>提升效果可以看我的另一篇文章，采用 cv.findContours() 对二值图像寻找轮廓，函数 cv2.drawContours() 绘制轮廓。</strong></p>
+<p>链接如下：<a target="_blank" rel="noopener" href="https://blog.csdn.net/m0_51220742/article/details/122610764?spm=1001.2014.3001.5501">https://blog.csdn.net/m0_51220742/article/details/122610764?spm=1001.2014.3001.5501</a></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a0397a2b7b02997a6aa9c72be25b9da3.png" srcset="/img/loading.gif" lazyload></p>
+<blockquote>
+<p>看下效果：</p>
+</blockquote>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/9713538b473f45dc9510ce4902d0a7b6.png" srcset="/img/loading.gif" lazyload></p>
+<p>可以看出效果得到了一定提升。</p>
+<p><strong>使用阈值来修改参数</strong><br>根据上面的canny算子可以知道，canny算子比较依赖这个区间，所以可以用opencv的滑块来调节这个滑块，代码如下：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2<br><br>img=cv2.imread(<span class="hljs-string">&#x27;../Resources/lena.png&#x27;</span>)<br>cv2.namedWindow(<span class="hljs-string">&#x27;Canny_set&#x27;</span>)<br><br># 滑动条的回调函数<br>def nothing(x):<br>    pass<br><br>cv2.createTrackbar(<span class="hljs-string">&#x27;threshold1&#x27;</span>,<span class="hljs-string">&#x27;Canny_set&#x27;</span>,<span class="hljs-number">100</span>,<span class="hljs-number">300</span>,nothing)<br>cv2.createTrackbar(<span class="hljs-string">&#x27;threshold2&#x27;</span>,<span class="hljs-string">&#x27;Canny_set&#x27;</span>,<span class="hljs-number">100</span>,<span class="hljs-number">300</span>,nothing)<br><br><span class="hljs-keyword">while</span>(<span class="hljs-number">1</span>):<br>    threshold1=cv2.getTrackbarPos(<span class="hljs-string">&#x27;threshold1&#x27;</span>,<span class="hljs-string">&#x27;Canny_set&#x27;</span>) #滑动条返回值<br>    threshold2=cv2.getTrackbarPos(<span class="hljs-string">&#x27;threshold2&#x27;</span>,<span class="hljs-string">&#x27;Canny_set&#x27;</span>)<br><br>    img_edges=cv2.Canny(img,threshold1,threshold2)<br><br>    cv2.imshow(<span class="hljs-string">&#x27;original&#x27;</span>,img)<br>    cv2.imshow(<span class="hljs-string">&#x27;Canny_set&#x27;</span>,img_edges)<br><br>    <span class="hljs-keyword">if</span> cv2.waitKey(<span class="hljs-number">1</span>)==ord(<span class="hljs-string">&#x27;q&#x27;</span>):<br>        <span class="hljs-keyword">break</span><br>cv2.destroyAllWindows()<br></code></pre></td></tr></table></figure>
+
+<p>效果如下：</p>
+<p><a target="_blank" rel="noopener" href="https://imgtu.com/i/7HHOfI"><img src="https://i-blog.csdnimg.cn/blog_migrate/b2dd1182101a6a39f94ca1f8e5f65118.gif" srcset="/img/loading.gif" lazyload alt="7HHOfI.gif"></a></p>
+<h2 id="11、腐蚀与膨胀"><a href="#11、腐蚀与膨胀" class="headerlink" title="11、腐蚀与膨胀"></a>11、腐蚀与膨胀</h2><p>这个在我之前的答题记录记录过了较详细的操作，详情可见<a target="_blank" rel="noopener" href="https://blog.csdn.net/m0_51220742/article/details/122610764?spm=1001.2014.3001.5502">opencv技能树答题记录</a></p>
+<blockquote>
+<p>先理解下,这是后面的基础，知道这个也好理解和记忆后面的内容</p>
+</blockquote>
+<ul>
+<li><strong>腐蚀就是变瘦</strong></li>
+<li><strong>膨胀就是变胖</strong></li>
+<li><strong>开运算就是先腐蚀再膨胀</strong></li>
+<li><strong>闭运算就是先膨胀再腐蚀</strong></li>
+</ul>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2<br>import numpy as np<br><br>img = cv2.imread(<span class="hljs-string">&#x27;../Resources/j.bmp&#x27;</span>)<br>kernel = np.ones((<span class="hljs-number">5</span>, <span class="hljs-number">5</span>), np.uint8)<br>kernel1 = cv2.getStructuringElement(cv2.MORPH_RECT, (<span class="hljs-number">5</span>, <span class="hljs-number">5</span>))<br><br>erosion = cv2.erode(img, kernel)  # 腐蚀<br>dilation = cv2.dilate(img, kernel)  # 膨胀<br>opening = cv2.morphologyEx(img, cv2.MORPH_OPEN, kernel1)  # 开运算<br>closing = cv2.morphologyEx(img, cv2.MORPH_CLOSE, kernel1)  # 闭运算<br><br>img_concat = np.concatenate(<br>    (img,erosion, dilation,opening,closing),<br>    axis=<span class="hljs-number">1</span><br>)<br>cv2.imwrite(<span class="hljs-string">&quot;bug_band.jpg&quot;</span>, img_concat)<br>cv2.imshow(<span class="hljs-string">&#x27;connect&#x27;</span>,img_concat)<br><br>cv2.waitKey(<span class="hljs-number">0</span>)<br>cv2.destroyAllWindows()<br></code></pre></td></tr></table></figure>
+
+<p>效果如下</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/2cb48839edd64bcf7922fdf85ca87ebe.png" srcset="/img/loading.gif" lazyload></p>
+<p>结合上图可以很好的明白这四个操作的用处，可以看出开闭运算好像对图像没有什么影响</p>
+<p><strong>现在我们换一张图</strong>，原图中内部有很多咋点，可以看出闭运算把内部杂点消除了，但是开运算却把杂点放大了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b5ced7c61b591f9dddfa96dd8eb39449.png" srcset="/img/loading.gif" lazyload><br><strong>再换一张图</strong>原图中外部有很多咋点，可以看出开运算把外部杂点消除了，但是必运算却把杂点放大了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/39dd42a7bcf40d5ccf67c81f0f51186e.png" srcset="/img/loading.gif" lazyload><br>上面的原因从步骤来考虑很快就能明白，这里不做赘述，代码如下：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2<br>import numpy as np<br><br>img = cv2.imread(<span class="hljs-string">&#x27;../Resources/j_noise_out.bmp&#x27;</span>)<br>kernel = np.ones((<span class="hljs-number">5</span>, <span class="hljs-number">5</span>), np.uint8)<br>kernel1 = cv2.getStructuringElement(cv2.MORPH_RECT, (<span class="hljs-number">5</span>, <span class="hljs-number">5</span>))<br><br>opening = cv2.morphologyEx(img, cv2.MORPH_OPEN, kernel1)  # 开运算<br>closing = cv2.morphologyEx(img, cv2.MORPH_CLOSE, kernel1)  # 闭运算<br><br>img_concat = np.concatenate(<br>    (img, opening,closing),<br>    axis=<span class="hljs-number">1</span><br>)<br>cv2.imwrite(<span class="hljs-string">&quot;bug_band.jpg&quot;</span>, img_concat)<br>cv2.imshow(<span class="hljs-string">&#x27;connect&#x27;</span>,img_concat)<br><br>cv2.waitKey(<span class="hljs-number">0</span>)<br>cv2.destroyAllWindows()<br></code></pre></td></tr></table></figure>
+
+<h2 id="12、轮廓特征"><a href="#12、轮廓特征" class="headerlink" title="12、轮廓特征"></a>12、轮廓特征</h2><p>轮廓的函数上面已经记录过了，主要是cv2.findContours这个函数在理解下：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">cv2.findContours(image, mode, method, contours=None, hierarchy=None, offset=None)<br></code></pre></td></tr></table></figure>
+
+<ul>
+<li>img: 必须是二值图片</li>
+<li>mode：轮廓检索模式<br>  <strong>cv2.findContours</strong> 只检测外轮廓<br>  <strong>cv2.RETR_LIST</strong> 检测到的轮廓没有等级关系<br>  <strong>cv2.RETR_CCOMP</strong> 建立两个等级的轮廓，上面的一层为外边界，里面的一层为内孔的边界信息<br>  <strong>cv2.RETR_TREE</strong> 建立一个等级树结构的轮廓</li>
+<li>method 轮廓的近似办法，常用的：<br>  <strong>cv2.CHAIN_APPROX_NONE</strong> 存储所有的轮廓点，相邻的两个点的像素位置差不超过1<br>  <strong>cv2.CHAIN_APPROX_SIMPLE</strong> 压缩水平方向，垂直方向，对角线方向的元素，只保留该方向的终点坐标</li>
+</ul>
+<p><strong>返回值信息：</strong></p>
+<ul>
+<li>contours 就是有几个轮廓</li>
+<li>hierarchy 就是每个轮廓每级轮廓的索引，就是每个轮廓好几级然后这个就是对应的所以，注意是二重索引，先是轮廓号，后面才是对应下的索引号</li>
+</ul>
+<p>下面主要记录下轮廓的特征 <strong>（面积、周长、最小外接矩形）</strong></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2<br>import numpy as np<br><br>img = cv2.imread(<span class="hljs-string">&#x27;../Resources/num3.jpg&#x27;</span>, <span class="hljs-number">0</span>)<br>_, thresh = cv2.threshold(img, <span class="hljs-number">0</span>, <span class="hljs-number">255</span>, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)<br>contours, hierarchy = cv2.findContours(thresh, <span class="hljs-number">3</span>, <span class="hljs-number">2</span>)<br><br>cnt =contours[<span class="hljs-number">0</span>]<br><br>img_color1 = cv2.cvtColor(img, cv2.COLOR_GRAY2BGR)<br>img_color2 = np.copy(img_color1)<br><br>cv2.drawContours(img_color1, [cnt], <span class="hljs-number">0</span>, (<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">255</span>), <span class="hljs-number">2</span>)<br><br>cv2.imshow(<span class="hljs-string">&#x27;canny&#x27;</span>, np.hstack((img_color1, img_color2)))<br>cv2.waitKey(<span class="hljs-number">0</span>)<br></code></pre></td></tr></table></figure>
+
+<p>找到外接轮廓</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/cb8fa9de882f4415c1ff7b0538c46724.png" srcset="/img/loading.gif" lazyload></p>
+<ul>
+<li><p>周长：<br>cv2.arcLength(cnt,True) true表示闭合</p>
+</li>
+<li><p>面积<br>cv2.contourArea(cnt)</p>
+</li>
+<li><p>图形矩<br>cv2.moments(cnt)</p>
+</li>
+</ul>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2<br>import numpy as np<br><br>img = cv2.imread(<span class="hljs-string">&#x27;../Resources/num3.jpg&#x27;</span>, <span class="hljs-number">0</span>)<br>_, thresh = cv2.threshold(img, <span class="hljs-number">0</span>, <span class="hljs-number">255</span>, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)<br>contours, hierarchy = cv2.findContours(thresh, <span class="hljs-number">3</span>, <span class="hljs-number">2</span>)<br><br>cnt =contours[<span class="hljs-number">0</span>]<br><br>img_color1 = cv2.cvtColor(img, cv2.COLOR_GRAY2BGR)<br>img_color2 = np.copy(img_color1)<br><br>cv2.drawContours(img_color1, [cnt], <span class="hljs-number">0</span>, (<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">255</span>), <span class="hljs-number">2</span>)<br>cv2.imshow(<span class="hljs-string">&#x27;canny&#x27;</span>, np.hstack((img_color1, img_color2)))<br>print(<span class="hljs-string">&#x27;周长：&#x27;</span>,cv2.arcLength(cnt,True),<span class="hljs-string">&#x27;面积&#x27;</span>,cv2.contourArea(cnt),<span class="hljs-string">&#x27;图像矩&#x27;</span>,cv2.moments(cnt))<br><br>cv2.waitKey(<span class="hljs-number">0</span>)<br></code></pre></td></tr></table></figure>
+
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/70b4f5347e7b3071042dcb4b544aa23c.png" srcset="/img/loading.gif" lazyload></p>
+<p><strong>这里关注下这个图形矩</strong></p>
+<p>官网api来源：<a target="_blank" rel="noopener" href="https://docs.opencv.org/4.0.0/db/dfc/modules_2core_2include_2opencv2_2core_2types_8hpp.html">https://docs.opencv.org/4.0.0/db/dfc/modules_2core_2include_2opencv2_2core_2types_8hpp.html</a></p>
+<p><strong>如下所示：</strong></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/d78eaf00403ba1cb52e8607e811c89cd.png" srcset="/img/loading.gif" lazyload></p>
+<p>下面只说几个比较重要的用法：</p>
+<ul>
+<li><p><strong>m00 就是面积</strong></p>
+</li>
+<li><p><strong>质心</strong>(平面图形，质心就是形心)：cx,cy &#x3D; M[‘m10’] &#x2F; M[‘m00’], M[‘m01’] &#x2F; M[‘m00’]</p>
+</li>
+<li><p>外接矩形<br>cv2.boundingRect(cnt)<br>cv2.minAreaRect(cnt) 最小外接矩形</p>
+</li>
+<li><p>最小外接圆<br>cv2.minEnclosingCircle(cnt)</p>
+</li>
+<li><p>拟合椭圆<br>cv2.fitEllipse(cnt)</p>
+</li>
+</ul>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2<br>import numpy as np<br><br>img = cv2.imread(<span class="hljs-string">&#x27;../Resources/num3.jpg&#x27;</span>, <span class="hljs-number">0</span>)<br>_, thresh = cv2.threshold(img, <span class="hljs-number">0</span>, <span class="hljs-number">255</span>, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)<br>contours, hierarchy = cv2.findContours(thresh, <span class="hljs-number">3</span>, <span class="hljs-number">2</span>)<br><br>cnt =contours[<span class="hljs-number">0</span>]<br><br>img_color1 = cv2.cvtColor(img, cv2.COLOR_GRAY2BGR)<br>img_color2 = np.copy(img_color1)<br><br># 外接矩形<br>x, y, w, h = cv2.boundingRect(cnt)<br>cv2.rectangle(img_color2, (x, y), (x + w, y + h), (<span class="hljs-number">255</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>), <span class="hljs-number">2</span>)<br>#最小外接矩形<br>rect = cv2.minAreaRect(cnt)<br>box = np.int0(cv2.boxPoints(rect)) # 取整函数<br>cv2.drawContours(img_color2, [box], <span class="hljs-number">0</span>, (<span class="hljs-number">0</span>, <span class="hljs-number">255</span>, <span class="hljs-number">0</span>), <span class="hljs-number">2</span>)<br># 最小外接圆<br>(x, y), radius = cv2.minEnclosingCircle(cnt)<br>(x, y, radius) = np.int0((x, y, radius))  # 取整函数<br>cv2.circle(img_color2, (x, y), radius, (<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">255</span>), <span class="hljs-number">2</span>)<br>#拟合椭圆<br>ellipse = cv2.fitEllipse(cnt)<br>cv2.ellipse(img_color2, ellipse, (<span class="hljs-number">0</span>, <span class="hljs-number">255</span>, <span class="hljs-number">255</span>), <span class="hljs-number">2</span>)<br><br>cv2.imshow(<span class="hljs-string">&#x27;canny&#x27;</span>, np.hstack((img_color1, img_color2)))<br><br>cv2.waitKey(<span class="hljs-number">0</span>)<br></code></pre></td></tr></table></figure>
+
+<p>效果如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/3f8ab040f1e41736be64dd4f1708afea.png" srcset="/img/loading.gif" lazyload></p>
+<ul>
+<li>形状匹配<br>cv2.matchShapes()，用于检测两个形状之间的相似度。根据返回值来判定，返回值越小，越相似。</li>
+</ul>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2<br><br>img = cv2.imread(<span class="hljs-string">&#x27;../Resources/2.jpg&#x27;</span>, <span class="hljs-number">0</span>)<br>_, thresh = cv2.threshold(img, <span class="hljs-number">0</span>, <span class="hljs-number">255</span>, cv2.THRESH_BINARY + cv2.THRESH_OTSU)<br>contours, hierarchy = cv2.findContours(thresh, <span class="hljs-number">2</span>, <span class="hljs-number">2</span>)<br><br>cnt_a, cnt_b = contours[<span class="hljs-number">0</span>], contours[<span class="hljs-number">1</span>]<br>print(cv2.matchShapes(cnt_a, cnt_b, <span class="hljs-number">1</span>, <span class="hljs-number">0.0</span>)) # 打印出两个轮廓的相似度<br></code></pre></td></tr></table></figure>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/opencv/" class="print-no-link">#opencv</a>
+      
+        <a href="/tags/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/" class="print-no-link">#人工智能</a>
+      
+        <a href="/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89/" class="print-no-link">#计算机视觉</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>OPENCV学习记录</div>
+      <div>https://lx2035.github.io/2022/01/23/122653295_OPENCV学习记录_CSDN创作打卡/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2022年1月23日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2022/01/23/122650762_pycharm%E9%85%8D%E7%BD%AEconda%E8%AE%B0%E5%BD%95/" title="pycharm配置conda记录">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">pycharm配置conda记录</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2022/01/21/122348389_%E7%9B%B4%E6%B5%81%E7%BC%96%E7%A0%81%E7%94%B5%E6%9C%BA%E5%8F%8C%E9%97%AD%E7%8E%AF%EF%BC%88%E9%80%9F%E5%BA%A6+%E8%A7%92%E5%BA%A6%EF%BC%89%E6%8E%A7%E5%88%B6/" title="直流编码电机双闭环（速度+角度）控制">
+                        <span class="hidden-mobile">直流编码电机双闭环（速度+角度）控制</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

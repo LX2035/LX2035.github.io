@@ -1,0 +1,888 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="作为一个成熟的项目，就必然不会只有一个方面的特点了，这里一般我们可能需要系统来进行调度，然后给一些可视化的UI，当然我前面有讲到HMI串口屏的使用，串口屏确实是非常不错的UI工具，但是一些比较小的项目就用不太到了，因此这里如果是一些低成本的DIY的项目，一般我们用OLED就足够了，足够mini，足够有感觉！  因此本文我决定记录下我在移植oled菜单的一些过程，同时也希望能帮助看到这篇文章的兄弟更">
+<meta property="og:type" content="article">
+<meta property="og:title" content="OLED多级菜单记录">
+<meta property="og:url" content="https://lx2035.github.io/2022/04/22/124237363_OLED%E5%A4%9A%E7%BA%A7%E8%8F%9C%E5%8D%95%E8%AE%B0%E5%BD%95/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="作为一个成熟的项目，就必然不会只有一个方面的特点了，这里一般我们可能需要系统来进行调度，然后给一些可视化的UI，当然我前面有讲到HMI串口屏的使用，串口屏确实是非常不错的UI工具，但是一些比较小的项目就用不太到了，因此这里如果是一些低成本的DIY的项目，一般我们用OLED就足够了，足够mini，足够有感觉！  因此本文我决定记录下我在移植oled菜单的一些过程，同时也希望能帮助看到这篇文章的兄弟更">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/7640a4a53be2fa5a36f8a38b0865d290.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/7ffceb77a73a48e28420a474c62509c6.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/22658522283a2b5dc676c3e63c9cca9c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/dbcfecffa3445d99aa7aa9228f66fb6d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d2111ebc907d334e82092c62badcf937.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/bc1c0909a70a472c0390ebf12c9c29c2.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a76a090e08022d00a33aba77d0cf3f62.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d7f02eec0e0ac4f433c2399af6a98119.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/5ffd7eb9d24d5e5769d2cea48408ebec.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/4a0adb6bf39744768cc31032798a48ff.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/48cb358297c4bc30752c9fff33bacfa2.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/52ef412581d0a2f6202d948e3b3b15ee.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/362f526d6a263a033ea589e1119b09f9.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/bc258ad00733af396c57f5608d8643e1.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/9dbcd0c900beff9795cc233b65c70bca.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/0240439bc7a439a4ffc969af77292805.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/12626eb654277899073f07587bb34628.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/1bfc687b32f53058029d88cc4bd6ddfc.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b3a8ff952b08314a9b15686b95f3acbe.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/40668a1864a25d547a1abe98bc72e7f7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b4311858ed3fdc970a24db4caf49e7e4.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d7b2cf333820ba7fc5a95945eff061bd.gif">
+<meta property="article:published_time" content="2022-04-22T07:57:02.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.829Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="arm">
+<meta property="article:tag" content="mcu">
+<meta property="article:tag" content="stm32">
+<meta property="article:tag" content="单片机">
+<meta property="article:tag" content="嵌入式硬件">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/7640a4a53be2fa5a36f8a38b0865d290.png">
+  
+  
+  
+  <title>OLED多级菜单记录 - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="OLED多级菜单记录"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2022-04-22 15:57" pubdate>
+          2022年4月22日 下午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">OLED多级菜单记录</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>作为一个成熟的项目，就必然不会只有一个方面的特点了，这里一般我们可能需要系统来进行调度，然后给一些可视化的UI，当然我前面有讲到HMI串口屏的使用，串口屏确实是非常不错的UI工具，但是一些比较小的项目就用不太到了，因此这里如果是一些低成本的DIY的项目，一般我们用OLED就足够了，足够mini，足够有感觉！</p>
+<blockquote>
+<p>因此本文我决定记录下我在移植oled菜单的一些过程，同时也希望能帮助看到这篇文章的兄弟更快的上手OLED菜单！</p>
+</blockquote>
+<h2 id="1、按键驱动"><a href="#1、按键驱动" class="headerlink" title="1、按键驱动"></a>1、按键驱动</h2><p>这里我之前的文章讲到过一款开源的按键工具，这里为了节省代码量，我发现了一个更方便的驱动方式，下面就来介绍下：</p>
+<h3 id="1、硬件连接"><a href="#1、硬件连接" class="headerlink" title="1、硬件连接"></a>1、硬件连接</h3><p>这里肯定是越简单越好，所以这里就直接接上即可，也不做什么滤波电路了，当然有一个滤波自然是更好的哈哈哈，原理图如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/7640a4a53be2fa5a36f8a38b0865d290.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面是我用手焊的简易版本测试用的</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/7ffceb77a73a48e28420a474c62509c6.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>可以看下背面就是按照原理图来进行的，如下所示</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/22658522283a2b5dc676c3e63c9cca9c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="2、引脚功能配置"><a href="#2、引脚功能配置" class="headerlink" title="2、引脚功能配置"></a>2、引脚功能配置</h3><p>下面就是配置引脚模式了，因为这里引脚的另一端默认是接地的，所以我们这里接上IO口的这边就需要提前将其设置为上拉的模式，这样才不会影响我们的按键读取，使得每次都能有效检测到引脚电平的变化。</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/dbcfecffa3445d99aa7aa9228f66fb6d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>按键的扫面需要我们配置一个周期性的扫描函数，这里我们就有很多可以选择的方案了：</p>
+<ul>
+<li>使用freertos建立扫描任务</li>
+<li>裸机使用while循环来实现</li>
+<li>使用定时器来实现周期性扫描</li>
+</ul>
+<p>这里考虑到本身只是个测试用的demo工程，就不搞系统了，直接裸机，为了移植上的方便性，我这里也就使用定时器来生成了，这里我们配置定时器6来实现功能，配置如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/d2111ebc907d334e82092c62badcf937.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="3、程序设置"><a href="#3、程序设置" class="headerlink" title="3、程序设置"></a>3、程序设置</h3><p>这里我们开始来配置程序，这里我对关键部门来做一下说明，说明如下：</p>
+<p>首先是对我们按键读取做一个宏，这样方便我们进行后续的操作</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/bc1c0909a70a472c0390ebf12c9c29c2.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>扫描函数说明如下，主要是使用改方案可以很好的实现按键检测</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a76a090e08022d00a33aba77d0cf3f62.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>在定时器中检查扫描函数</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/d7f02eec0e0ac4f433c2399af6a98119.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>综上我们就可以实现按键的检测工作了，实测效果还是不错的，可以自行验证。源码如下：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">void</span> <span class="hljs-title function_">KeyScan</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>    <span class="hljs-type">static</span> <span class="hljs-type">int</span> keyCount = <span class="hljs-number">0</span>;<br>    <span class="hljs-type">static</span> <span class="hljs-type">int</span> keyState = <span class="hljs-number">0</span>;<br>    <span class="hljs-keyword">if</span> (KEY_UP == <span class="hljs-number">0</span> &amp;&amp; keyState == <span class="hljs-number">0</span>) <br>    &#123;<br>        keyCount++;<br>        <span class="hljs-keyword">if</span> (keyCount &gt; <span class="hljs-number">2</span> &amp;&amp; KEY_UP == <span class="hljs-number">0</span> &amp;&amp; keyState == <span class="hljs-number">0</span>) <br>        &#123;<br>        	KeyUp();<br>            keyState = <span class="hljs-number">1</span>;<br>        &#125;<br>    &#125;<br>    <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (KEY_DOWN == <span class="hljs-number">0</span> &amp;&amp; keyState == <span class="hljs-number">0</span>)<br>    &#123;<br>        keyCount++;<br>        <span class="hljs-keyword">if</span> (keyCount &gt; <span class="hljs-number">2</span> &amp;&amp; KEY_DOWN == <span class="hljs-number">0</span> &amp;&amp; keyState == <span class="hljs-number">0</span>)<br>        &#123;<br>        	KeyDown();<br>            keyState = <span class="hljs-number">1</span>;<br>        &#125;<br>    &#125;<br>    <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (KEY_LEFT == <span class="hljs-number">0</span> &amp;&amp; keyState == <span class="hljs-number">0</span>)<br>    &#123;<br>        keyCount++;<br>        <span class="hljs-keyword">if</span> (keyCount &gt; <span class="hljs-number">2</span> &amp;&amp; KEY_LEFT == <span class="hljs-number">0</span> &amp;&amp; keyState == <span class="hljs-number">0</span>)<br>        &#123;<br>        	KeyLeft();<br>            keyState = <span class="hljs-number">1</span>;<br>        &#125;<br>    &#125;<br>    <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (KEY_RIGHT == <span class="hljs-number">0</span> &amp;&amp; keyState == <span class="hljs-number">0</span>)<br>    &#123;<br>        keyCount++;<br>        <span class="hljs-keyword">if</span> (keyCount &gt; <span class="hljs-number">2</span> &amp;&amp; KEY_RIGHT == <span class="hljs-number">0</span> &amp;&amp; keyState == <span class="hljs-number">0</span>)<br>        &#123;<br>        	KeyRight();<br>            keyState = <span class="hljs-number">1</span>;<br>        &#125;<br>    &#125;<br>    <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (KEY_ON == <span class="hljs-number">0</span> &amp;&amp; keyState == <span class="hljs-number">0</span>)<br>    &#123;<br>        keyCount++;<br>        <span class="hljs-keyword">if</span> (keyCount &gt; <span class="hljs-number">2</span> &amp;&amp; KEY_ON == <span class="hljs-number">0</span> &amp;&amp; keyState == <span class="hljs-number">0</span>)<br>        &#123;<br>        	KeyOk();<br>            keyState = <span class="hljs-number">1</span>;<br>        &#125;<br>    &#125;<br>    <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (KEY_OFF == <span class="hljs-number">0</span> &amp;&amp; keyState == <span class="hljs-number">0</span>)<br>    &#123;<br>        keyCount++;<br>        <span class="hljs-keyword">if</span> (keyCount &gt; <span class="hljs-number">2</span> &amp;&amp; KEY_OFF == <span class="hljs-number">0</span> &amp;&amp; keyState == <span class="hljs-number">0</span>)<br>        &#123;<br>            keyState = <span class="hljs-number">1</span>;<br>        &#125;<br>    &#125;<br>	<span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (KEY_UP == <span class="hljs-number">1</span> &amp;&amp; KEY_DOWN == <span class="hljs-number">1</span> &amp;&amp; KEY_LEFT == <span class="hljs-number">1</span> &amp;&amp; KEY_RIGHT == <span class="hljs-number">1</span> &amp;&amp; keyState == <span class="hljs-number">1</span>) <br>    &#123;<br>        keyCount = <span class="hljs-number">0</span>;<br>        keyState = <span class="hljs-number">0</span>;<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<h2 id="2、oled驱动"><a href="#2、oled驱动" class="headerlink" title="2、oled驱动"></a>2、oled驱动</h2><p>oled驱动可以见我之前的博客，这里不在进行介绍，之前有介绍过SPI还有IIC版本的，也都介绍了使用软件还有硬件的方式进行驱动，软件驱动的话就可以比较方便的进行其他型号单片机的移植了，下面是相关博客的链接，可以自行查阅：</p>
+<p><strong>SPI驱动</strong>：<a target="_blank" rel="noopener" href="https://blog.csdn.net/m0_51220742/article/details/123564015?ops_request_misc=%257B%2522request%255Fid%2522%253A%2522165061128116781685355910%2522%252C%2522scm%2522%253A%252220140713.130102334.pc%255Fblog.%2522%257D&request_id=165061128116781685355910&biz_id=0&utm_medium=distribute.pc_search_result.none-task-blog-2~blog~first_rank_ecpm_v1~rank_v31_ecpm-1-123564015.nonecase&utm_term=oled&spm=1018.2226.3001.4450">SPI写OLED（软硬件切换）</a></p>
+<p><strong>IIC驱动</strong>：<a target="_blank" rel="noopener" href="https://blog.csdn.net/m0_51220742/article/details/123054244?ops_request_misc=%257B%2522request%255Fid%2522%253A%2522165061128116781685355910%2522%252C%2522scm%2522%253A%252220140713.130102334.pc%255Fblog.%2522%257D&request_id=165061128116781685355910&biz_id=0&utm_medium=distribute.pc_search_result.none-task-blog-2~blog~first_rank_ecpm_v1~rank_v31_ecpm-2-123054244.nonecase&utm_term=oled&spm=1018.2226.3001.4450">stm32配置总结-iic的使用</a></p>
+<h2 id="3、菜单移植"><a href="#3、菜单移植" class="headerlink" title="3、菜单移植"></a>3、菜单移植</h2><h3 id="1、菜单的思路"><a href="#1、菜单的思路" class="headerlink" title="1、菜单的思路"></a>1、菜单的思路</h3><blockquote>
+<p>之前在网上也看到很多大佬讲过oled菜单，但是根绝实现起来都不太方便，最简单的肯定就是自己写好页面然后刷新，使用按键这样一个个的函数进行跳转，感觉这样就很麻烦了，不推荐使用这样的方式，如果菜单比较简单就还好，菜单一旦复杂就不行了，那也太难搞了！</p>
+</blockquote>
+<p>所以这里我移植了另一位大佬的方案，感觉还是很不错的，感谢这位大佬，源地址如下：<a target="_blank" rel="noopener" href="https://gitee.com/snqx-lqh/screen-design-using-gui/tree/master/2%E3%80%81STM32C8T6+IIC+OLED0.96GUI%E8%AE%BE%E8%AE%A1">https://gitee.com/snqx-lqh/screen-design-using-gui/tree/master/2%E3%80%81STM32C8T6+IIC+OLED0.96GUI%E8%AE%BE%E8%AE%A1</a></p>
+<p>首先我们看下菜单结构体，每个菜单结构体包含了菜单页的一些参数，说明如下：</p>
+<ul>
+<li>菜单个数</li>
+<li>滚动条长度（<strong>就是比如如果选用16的字体的话，一页最多显示四行，这样长度0，因为不需要滚动，如果需要显示大于4行，比如5行，这样菜单就需要滚动一下才能看到下面的一行，这样滚动条长度就是1了。</strong>）</li>
+<li>菜单的名称等</li>
+<li>菜单的功能函数</li>
+<li>父级菜单</li>
+<li>子菜单</li>
+</ul>
+<p>其实这里比较重要的就还是父级菜单和子菜单，使用他们我们就可以进行菜单之间的跳转了！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/5ffd7eb9d24d5e5769d2cea48408ebec.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="2、菜单程序设计"><a href="#2、菜单程序设计" class="headerlink" title="2、菜单程序设计"></a>2、菜单程序设计</h3><p>上面介绍了菜单的思路，下面就可以看看菜单是怎么生成的了，不过在这之前可以看下作者设计的封面，封面显示如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/4a0adb6bf39744768cc31032798a48ff.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>可以看下程序上的设置：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/48cb358297c4bc30752c9fff33bacfa2.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里时间上是使用了一个定时器来执行的，然后通过参数结构体进行更新，其中年月日的更新也在定时器中来执行，下面就可以看下菜单的定义了。主要是看子菜单和父级菜单的定义。</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/52ef412581d0a2f6202d948e3b3b15ee.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面看给菜单添加的内容描述，这里如果我们后续要使用中文的话后面的显示函数也需要做相应的修改，所以这里为了整个过程显得不繁琐，就还是英文字符吧</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/362f526d6a263a033ea589e1119b09f9.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面是我之前说的滑动窗口的定义了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/bc258ad00733af396c57f5608d8643e1.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面是箭头的刷新函数指示</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/9dbcd0c900beff9795cc233b65c70bca.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>效果如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/0240439bc7a439a4ffc969af77292805.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面是对于内部的定义的一些变量的刷新</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/12626eb654277899073f07587bb34628.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>子菜单的内部变量刷新效果如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/1bfc687b32f53058029d88cc4bd6ddfc.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后就是把刚才定义的内容加入进去了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b3a8ff952b08314a9b15686b95f3acbe.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>最后就是按键控制函数了，主要是一些逻辑上的选择，这里注意就是每次对索引值进行一次操作之后要刷新屏幕</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/40668a1864a25d547a1abe98bc72e7f7.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>在主函数中加入初始化还有刷新函数</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b4311858ed3fdc970a24db4caf49e7e4.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>最终效果如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/d7b2cf333820ba7fc5a95945eff061bd.gif" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/arm/" class="print-no-link">#arm</a>
+      
+        <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/" class="print-no-link">#嵌入式硬件</a>
+      
+        <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/" class="print-no-link">#单片机</a>
+      
+        <a href="/tags/stm32/" class="print-no-link">#stm32</a>
+      
+        <a href="/tags/mcu/" class="print-no-link">#mcu</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>OLED多级菜单记录</div>
+      <div>https://lx2035.github.io/2022/04/22/124237363_OLED多级菜单记录/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2022年4月22日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2022/04/22/124337228_%E7%BC%96%E7%A0%81%E7%94%B5%E6%9C%BAPID%E8%B0%83%E8%AF%95%EF%BC%88%E9%80%9F%E5%BA%A6%E7%8E%AF_%E4%BD%8D%E7%BD%AE%E7%8E%AF_%E8%B7%9F%E9%9A%8F%EF%BC%89/" title="编码电机PID调试（速度环|位置环|跟随）">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">编码电机PID调试（速度环|位置环|跟随）</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2022/04/20/123516462_stm32%E5%A4%96%E8%AE%BE%E7%AC%94%E8%AE%B0-freertos%E9%85%8D%E7%BD%AE%EF%BC%88%E4%B8%89%EF%BC%89/" title="stm32外设笔记-freertos配置（三）">
+                        <span class="hidden-mobile">stm32外设笔记-freertos配置（三）</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

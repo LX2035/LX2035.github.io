@@ -1,0 +1,999 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="最近有用rk的需求，顺便买了一块板子来玩一下，本文做一下记录，这个板子是立创做的，有教程，但是说实话，写的很不好，很多问题，不适合初学者。 1、板子资料https:&#x2F;&#x2F;wiki.lckfb.com&#x2F;zh-hans&#x2F;tspi-rk3566&#x2F;system-usage&#x2F;img-download.html 顺便看了一眼立创的其他板子，已经这么丰富了，立创这点还是很不错的，给力很多人学习的机会 板子的资料都">
+<meta property="og:type" content="article">
+<meta property="og:title" content="立创泰山派使用笔记">
+<meta property="og:url" content="https://lx2035.github.io/2025/03/15/146141187_%E7%AB%8B%E5%88%9B%E6%B3%B0%E5%B1%B1%E6%B4%BE%E4%BD%BF%E7%94%A8%E7%AC%94%E8%AE%B0/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="最近有用rk的需求，顺便买了一块板子来玩一下，本文做一下记录，这个板子是立创做的，有教程，但是说实话，写的很不好，很多问题，不适合初学者。 1、板子资料https:&#x2F;&#x2F;wiki.lckfb.com&#x2F;zh-hans&#x2F;tspi-rk3566&#x2F;system-usage&#x2F;img-download.html 顺便看了一眼立创的其他板子，已经这么丰富了，立创这点还是很不错的，给力很多人学习的机会 板子的资料都">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/a1689a22242141a4a92a69fbf5f7be94.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/bfe59107d0f8424c9cced15ce723a2df.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/32d55f471335421cb45d61cfce295381.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/4173a8772ab9460c88728dacc3be2454.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/9fd91b183e984164960c4cd446719bfe.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/84e94c4631b649c58053d7cdd5c6fd20.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/dd25d287789f498f94c0d469feedf342.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/a00c258802284c729c5c40ce0109c05d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/784fdc36cf0a4b12bda4d9d8b3cb1550.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/e9005dc7efb74a728ba74547e7e8945b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/348d996d6f4646f990875923d94be874.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/01d013294f5a4f458da66d94951515bd.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/64834799442a4e319d92015cbaa0a916.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/510037a3d55e470a88600ba9b6a7aea2.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/cc2646f51e38435c8effbe79d820266f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/f1ead865381146c0baf73f566469950c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/13eb9b560eec476f996778515bd713a6.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/1ff49abce51a4ac6987eedc6b93bc170.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/86ca0f277bc6422fafc96c644df8248b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/59442db0889449d4a70838e144659af2.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/574a183b678a4504a2d44dc9b5844668.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/e31d7eb880824f6694da129656872cf2.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/837551db06094a918ae582cab2eb57aa.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/aa8d34ac8f9f433c80a66fd481d26272.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/9423a33f7ff54735bdfb285fdd25077b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/10161044223b4265b2ec552b8fd837c5.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/28a5a823b54a4a4d9d5b7773d516f6ba.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/6fd39d37d0fd4dc1bdf28bda055a162d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/cabf1ba721154ce594b86dca835d41f9.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/8c1bac58d6b847bfaf1348d0a40adb15.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/a24c1e27a4af4a06af8e523473cb255c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/83a6783b68bd473786b79a9b0b720177.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/7363406763224b2fb097f894fd3e0cda.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/0e88ff0190c0470091a1cc09d534f84b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/156afb65e5964c0db8b68d15d8762144.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/666f6f076f70436aad5b7433e29645fe.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/34a9f5641ce341cd8542272389b42e61.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/1c61f4973427453eb20f4983a02c37c7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/cfa59a4e75464c408df7e9913d426fd8.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/a8f6413e567b4cbc834fdc72b2094e8c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/6340758d652a4374b2df455ee65589b1.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/6f5c80c67eba4dc0a9d61f728473739d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/a722a31b5640490fbf44686b82d3940f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/db95fc9e81e842bf8f2529ca5b48bb28.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/3d0d0586cb704ed1ae9be1831d74a989.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/2f06232641374a17bdb445d84770cb5e.png">
+<meta property="article:published_time" content="2025-03-15T05:59:13.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.872Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="笔记">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/direct/a1689a22242141a4a92a69fbf5f7be94.png">
+  
+  
+  
+  <title>立创泰山派使用笔记 - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="立创泰山派使用笔记"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2025-03-15 13:59" pubdate>
+          2025年3月15日 下午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">立创泰山派使用笔记</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>最近有用rk的需求，顺便买了一块板子来玩一下，本文做一下记录，这个板子是立创做的，有教程，但是说实话，写的很不好，很多问题，不适合初学者。</p>
+<h1 id="1、板子资料"><a href="#1、板子资料" class="headerlink" title="1、板子资料"></a>1、板子资料</h1><p><a target="_blank" rel="noopener" href="https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/img-download.html">https://wiki.lckfb.com/zh-hans/tspi-rk3566/system-usage/img-download.html</a></p>
+<p><img src="https://i-blog.csdnimg.cn/direct/a1689a22242141a4a92a69fbf5f7be94.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>顺便看了一眼立创的其他板子，已经这么丰富了，立创这点还是很不错的，给力很多人学习的机会</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/bfe59107d0f8424c9cced15ce723a2df.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>板子的资料都放在了百度网盘，需要的去网盘下载，说实话，<strong>网盘很大，建议整个vip，不然就挂一晚上吧，有几十个g</strong></p>
+<p><img src="https://i-blog.csdnimg.cn/direct/32d55f471335421cb45d61cfce295381.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>板子相关的信息的话直接看这个吧，下面是接口详情</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/4173a8772ab9460c88728dacc3be2454.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面是io口参数，这里居然提到了很多模块？难道板子也做驱动相关的教程吗？</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/9fd91b183e984164960c4cd446719bfe.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面是背面的接口</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/84e94c4631b649c58053d7cdd5c6fd20.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>板子的主控是rk3566，最基础的版本是1+0g，说实话不太能用，浪费了这颗芯片，建议2+16起步吧，有些焊接比较厉害的也能整出来8+256的。</p>
+<h1 id="2、系统编译和烧录"><a href="#2、系统编译和烧录" class="headerlink" title="2、系统编译和烧录"></a>2、系统编译和烧录</h1><p>系统部分官方提供了很多系统的教程，但是我感觉官方可能还是想主推安卓？他们有个训练营是安卓的</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/dd25d287789f498f94c0d469feedf342.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>我本人对安卓没什么了解，官方提供了ubuntu和buildroot这两种系统，哦还有debian三种比较原生的linux系统吧</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/a00c258802284c729c5c40ce0109c05d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里建议buildroot吧，当时看到buildroot的时候，感觉很奇怪，这不是一个构建linux系统的工具吗？这里居然是一种系统了？</p>
+<h2 id="2-1-虚拟机建议"><a href="#2-1-虚拟机建议" class="headerlink" title="2.1 虚拟机建议"></a>2.1 虚拟机建议</h2><p>这里官方建议的是VirtualBox，然后ubuntu的版本是ubuntu-18.04.6-desktop-amd64，这里我用的是vmware，这个用习惯了，没什么影响，唯一需要注意的是开虚拟机的时候把内存给大点，<strong>建议是200GB起步吧，编完固件就100多了</strong></p>
+<p><img src="https://i-blog.csdnimg.cn/direct/784fdc36cf0a4b12bda4d9d8b3cb1550.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>然后先把网盘里的sdk复制到虚拟机解压，大概就是这个文件</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/e9005dc7efb74a728ba74547e7e8945b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>解压完大概是这些文件</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/348d996d6f4646f990875923d94be874.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>编译环境需要的工具包</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs c">sudo apt-get install git ssh make gcc libssl-dev liblz4-tool expect \<br>g++ patchelf chrpath gawk texinfo chrpath diffstat binfmt-support \<br>qemu-user-<span class="hljs-type">static</span> live-build bison flex fakeroot cmake gcc-multilib \<br>g++-multilib unzip device-tree-compiler ncurses-dev<br></code></pre></td></tr></table></figure>
+
+<p>之后设置一下板级配置</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">./build.sh lunch<br></code></pre></td></tr></table></figure>
+
+<p>这里选择3即可</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/01d013294f5a4f458da66d94951515bd.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="2-2-编译buildroot"><a href="#2-2-编译buildroot" class="headerlink" title="2.2 编译buildroot"></a>2.2 编译buildroot</h2><p>这个比较好编译，直接输入</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">export RK_ROOTFS_SYSTEM=buildroot<br></code></pre></td></tr></table></figure>
+
+<p>之后输入下面的命令开始全编译</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">./build.sh all<br></code></pre></td></tr></table></figure>
+
+<p>如果是第一次编译会有一个电源的选项弹出，需要手动选择，大概是下面这样</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/64834799442a4e319d92015cbaa0a916.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>选择的时候记得第四个和第六个选1.8V，其他的都是3.3，这个很讨厌的电源选择还会在之后系统启动后持续出现，就向下面的打印：</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/510037a3d55e470a88600ba9b6a7aea2.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这个打印的关闭可以参考：</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/cc2646f51e38435c8effbe79d820266f.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>关闭这个脚本里面这个函数的调用</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/f1ead865381146c0baf73f566469950c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后编译系统，首次编译比较耗时，大概需要一个小时吧，一个小时后就编出固件了，之后完成固件打包</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs c">执行固件打包：<br>./mkfirmware.sh<br><br>如果要打包成update需要下面命令：<br>./build.sh updateimg<br></code></pre></td></tr></table></figure>
+
+<p>编译出来的固件位置大概在这里</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/13eb9b560eec476f996778515bd713a6.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>buildroot编译出来的固件大小大概是500mb左右，下面准备刷固件，刷固件采用的方式是rk官方的工具，目前没有看到什么升级的工具，等于每次都是重新刷写，需要准备这个工具（<strong>没装驱动的记得先装一下驱动</strong>）</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/1ff49abce51a4ac6987eedc6b93bc170.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>直接选的这个页面</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/86ca0f277bc6422fafc96c644df8248b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>关于进入刷写模式的说明：</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/59442db0889449d4a70838e144659af2.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>具体的操作说明：</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/574a183b678a4504a2d44dc9b5844668.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>刷完的系统是这样的</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/e31d7eb880824f6694da129656872cf2.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>上面的串口参数（<strong>不知道为什么要设置成这样的</strong>）</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/837551db06094a918ae582cab2eb57aa.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述">设备刷好了之后可以联网</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs c">root@RK356X:/<span class="hljs-meta">#  vi /data/cfg/wpa_supplicant.conf</span><br><br>ctrl_interface=/var/run/wpa_supplicant<br>ap_scan=<span class="hljs-number">1</span><br>update_config=<span class="hljs-number">1</span><br><br>network=&#123;<br>        ssid=<span class="hljs-string">&quot;wucaicheng&quot;</span>   # Wi-Fi名字<br>        psk=<span class="hljs-string">&quot;1234567890&quot;</span>  # Wi-Fi密码<br>        key_mgmt=WPA-PSK  # 加密配置，不加密则改为：key_mgmt=NONE<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>之后输入</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">wpa_supplicant -B -i wlan0 -c /data/cfg/wpa_supplicant.conf<br></code></pre></td></tr></table></figure>
+
+<p>其他功能跟正常linux差不多，这里不赘述</p>
+<h2 id="2-3-Debian系统"><a href="#2-3-Debian系统" class="headerlink" title="2.3 Debian系统"></a>2.3 Debian系统</h2><p>首先还是环境变量设置</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">export RK_ROOTFS_SYSTEM=debian<br></code></pre></td></tr></table></figure>
+
+<p>之后进入debian目录</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">cd debian<br></code></pre></td></tr></table></figure>
+
+<p>首先还是安装编译环境</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">sudo apt-get install binfmt-support qemu-user-<span class="hljs-type">static</span> live-build <br></code></pre></td></tr></table></figure>
+
+<p>之后输入</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">sudo dpkg -i ubuntu-build-service/packages<span class="hljs-comment">/*</span><br></code></pre></td></tr></table></figure>
+
+<p>上面的命令可能会报错</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">sudo apt-get install -f<br></code></pre></td></tr></table></figure>
+
+<p>之后回到上一级</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">./build.sh debian<br></code></pre></td></tr></table></figure>
+
+<p>大概也需要1小时编译完成，之后也是相同的命令完成系统打包，debian系统打包固件大概3个g</p>
+<h1 id="3、系统开发"><a href="#3、系统开发" class="headerlink" title="3、系统开发"></a>3、系统开发</h1><p>这里记录下我用buildroot系统的一些经过，首先需要激活一下环境：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">source buildroot/build/envsetup.sh<br></code></pre></td></tr></table></figure>
+
+<p>这里选择65，表示我们用的是3566</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/aa8d34ac8f9f433c80a66fd481d26272.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后进入buildroot目录下，就可以使用常规命令了</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">make menuconfig<br></code></pre></td></tr></table></figure>
+
+<p>可以看到相关的功能选项</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/9423a33f7ff54735bdfb285fdd25077b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>选完之后会在这个路径下看到config文件</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/10161044223b4265b2ec552b8fd837c5.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h1 id="4、yolo运行"><a href="#4、yolo运行" class="headerlink" title="4、yolo运行"></a>4、yolo运行</h1><p>这个功能主要是参考：<br><a target="_blank" rel="noopener" href="https://blog.csdn.net/weixin_62656772/article/details/139309244">https://blog.csdn.net/weixin_62656772/article/details/139309244</a></p>
+<h2 id="4-1-yolo训练（windows上完成）"><a href="#4-1-yolo训练（windows上完成）" class="headerlink" title="4.1 yolo训练（windows上完成）"></a>4.1 yolo训练（windows上完成）</h2><p>上面他这个教程主要是要跑自己的yolo，教你怎么替换，我觉得直接跑官方的例程其实也很快的，关于yolo环境搭建的部分可以参考我之前的文章：<br><a target="_blank" rel="noopener" href="https://blog.csdn.net/m0_51220742/article/details/124581990?ops_request_misc=%257B%2522request%255Fid%2522%253A%2522d4d1ae727c60db28c17239168461c0ad%2522%252C%2522scm%2522%253A%252220140713.130102334.pc%255Fblog.%2522%257D&request_id=d4d1ae727c60db28c17239168461c0ad&biz_id=0&utm_medium=distribute.pc_search_result.none-task-blog-2~blog~first_rank_ecpm_v1~rank_v31_ecpm-1-124581990-null-null.nonecase&utm_term=yolo&spm=1018.2226.3001.4450">yolov5环境搭建</a></p>
+<p><strong>我上面用的是yolov5-5.0，记住一定要下载6.0的，不然跑不通的</strong>。前半部分的目的就是训练出来自己的模型，之后转成onxx的模型</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/28a5a823b54a4a4d9d5b7773d516f6ba.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里他生成onxx模型用的命令是：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">python export.py --weights ./first/best.pt --img <span class="hljs-number">640</span> --batch <span class="hljs-number">1</span> --include onnx --opset <span class="hljs-number">12</span><br></code></pre></td></tr></table></figure>
+
+<p>会生成一个best.onnx文件，这个就是泰山派需要的模型文件。</p>
+<h2 id="4-2-交叉编译（ubuntu虚拟机中完成）"><a href="#4-2-交叉编译（ubuntu虚拟机中完成）" class="headerlink" title="4.2 交叉编译（ubuntu虚拟机中完成）"></a>4.2 交叉编译（ubuntu虚拟机中完成）</h2><p><strong>这里建议安装ubuntu20.04的虚拟机</strong>，因为需要python3.8的版本，不然你还还需要升级ubuntu，多麻烦呢。</p>
+<p>首先是创建环境（这里应该python的虚拟环境）</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs c">mkdir Val-Env &amp;&amp; cd Val-Env<br>python3 -m venv RK3566 python=<span class="hljs-number">3.8</span><br></code></pre></td></tr></table></figure>
+
+<p>之后进入环境</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">source RK3566/bin/activate<br></code></pre></td></tr></table></figure>
+
+<p>终端会显示当前处于创建的环境中</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/6fd39d37d0fd4dc1bdf28bda055a162d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后创建一个YOLO文件夹，把鲁班猫的代码拉下来（拉不下来就手动下载然后解压缩）</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs c">git clone https:<span class="hljs-comment">//gitee.com/LubanCat/lubancat_ai_manual_code.git</span><br>cd lubancat_ai_manual_code/dev_env/rknn_toolkit2<br></code></pre></td></tr></table></figure>
+
+<p>之后安装需要的依赖库，首先需要配置pip（<strong>这个pip我建议是可以不配置，因为配了有些东西下载不下来</strong>）</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">pip3 config <span class="hljs-built_in">set</span> global.index-url https:<span class="hljs-comment">//mirror.baidu.com/pypi/simple</span><br></code></pre></td></tr></table></figure>
+
+<p>之后开始安装需要的的库</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs c">pip3 install numpy<br>pip3 install -r doc/requirements_cp38<span class="hljs-number">-1.5</span>.<span class="hljs-number">0.</span>txt<br>pip3 install packages/rknn_toolkit2<span class="hljs-number">-1.5</span>.<span class="hljs-number">0</span>+<span class="hljs-number">1f</span>a95b5c-cp38-cp38-linux_x86_64.whl<br></code></pre></td></tr></table></figure>
+
+<p>之后查看环境是否配置成功，不报错就是配置成功了</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/cabf1ba721154ce594b86dca835d41f9.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后下载交叉编译器：</p>
+<blockquote>
+<p><a target="_blank" rel="noopener" href="https://releases.linaro.org/components/toolchain/binaries/6.3-2017.05/aarch64-linux-gnu/">https://releases.linaro.org/components/toolchain/binaries/6.3-2017.05/aarch64-linux-gnu/</a></p>
+</blockquote>
+<p>下载这个：</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/8c1bac58d6b847bfaf1348d0a40adb15.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>解压完成：</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/a24c1e27a4af4a06af8e523473cb255c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后下载rk官方例程：</p>
+<blockquote>
+<p><a target="_blank" rel="noopener" href="https://github.com/rockchip-linux/rknpu2">https://github.com/rockchip-linux/rknpu2</a></p>
+</blockquote>
+<p>下面先进入这个目录</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/83a6783b68bd473786b79a9b0b720177.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>执行</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">python3 test.py<br></code></pre></td></tr></table></figure>
+
+<p>这个跑的是默认的程序，如果想换成自己的模型，需要修改test.py，对着源码修改即可，跑完会出结果，可以验证一下效果。</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/7363406763224b2fb097f894fd3e0cda.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后进入下面目录修改数据集检测的类型数目</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/0e88ff0190c0470091a1cc09d534f84b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>在这里修改名称</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/156afb65e5964c0db8b68d15d8762144.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里放上一步生成的rknn文件（windows那步转出来的）</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/666f6f076f70436aad5b7433e29645fe.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>同样在这个目录下换成自己的图片</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/34a9f5641ce341cd8542272389b42e61.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后修改这个路径下的gcc路径，改为交叉编译器的</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/1c61f4973427453eb20f4983a02c37c7.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后会生成一个install目录，这个就是我们需要的产物了</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/cfa59a4e75464c408df7e9913d426fd8.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="4-3部署到泰山派"><a href="#4-3部署到泰山派" class="headerlink" title="4.3部署到泰山派"></a>4.3部署到泰山派</h2><p>这里我用的是build系统，为了把内容传到泰山派，这里我需要开一下ssh方便传文件，在串口输入</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">passwd root<br></code></pre></td></tr></table></figure>
+
+<p>会提示你创建密码</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/a8f6413e567b4cbc834fdc72b2094e8c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后创建ssh连接，并把install目录下的文件夹传入进去</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/6340758d652a4374b2df455ee65589b1.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后进入文件夹，输入：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">./rknn_yolov5_demo ./model/RK3566_RK3568/yolov5s<span class="hljs-number">-640</span><span class="hljs-number">-640.</span>rknn ./model/bus.jpg<br></code></pre></td></tr></table></figure>
+
+<p>效果如下</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/6f5c80c67eba4dc0a9d61f728473739d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>最终检测效果</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/a722a31b5640490fbf44686b82d3940f.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面测试一下视频，先把视频导入，注意需要h264的格式：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">./rknn_yolov5_video_demo ./model/RK3566_RK3568/yolov5s<span class="hljs-number">-640</span><span class="hljs-number">-640.</span>rknn ./input.h264 <span class="hljs-number">264</span><br></code></pre></td></tr></table></figure>
+
+<p>运行如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/db95fc9e81e842bf8f2529ca5b48bb28.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>输出结果：</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/3d0d0586cb704ed1ae9be1831d74a989.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>输出的文件是这个：</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/2f06232641374a17bdb445d84770cb5e.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>其他测试命令：<br>h264视频</p>
+<figure class="highlight nix"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs nix"><span class="hljs-symbol">./rknn_yolov5_video_demo</span> model<span class="hljs-operator">/</span><span class="hljs-symbol">&lt;TARGET_PLATFORM&gt;</span><span class="hljs-symbol">/yolov5s-640-640.rknn</span> xxx.h264 <span class="hljs-number">264</span><br></code></pre></td></tr></table></figure>
+
+<p>注意需要使用h264码流视频，可以使用如下命令转换得到：</p>
+<figure class="highlight stylus"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs stylus">ffmpeg -<span class="hljs-selector-tag">i</span> xxx<span class="hljs-selector-class">.mp4</span> -vcodec h264 out.h264<br></code></pre></td></tr></table></figure>
+
+<p>h265视频</p>
+<figure class="highlight nix"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs nix"><span class="hljs-symbol">./rknn_yolov5_video_demo</span> model<span class="hljs-operator">/</span><span class="hljs-symbol">&lt;TARGET_PLATFORM&gt;</span><span class="hljs-symbol">/yolov5s-640-640.rknn</span> xxx.hevc <span class="hljs-number">265</span><br></code></pre></td></tr></table></figure>
+
+<p>注意需要使用h265码流视频，可以使用如下命令转换得到：</p>
+<figure class="highlight stylus"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs stylus">ffmpeg -<span class="hljs-selector-tag">i</span> xxx<span class="hljs-selector-class">.mp4</span> -vcodec hevc out.hevc<br></code></pre></td></tr></table></figure>
+
+<p>rtsp视频流</p>
+<figure class="highlight nix"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs nix"><span class="hljs-symbol">./rknn_yolov5_video_demo</span> model<span class="hljs-operator">/</span><span class="hljs-symbol">&lt;TARGET_PLATFORM&gt;</span><span class="hljs-symbol">/yolov5s-640-640.rknn</span> <span class="hljs-symbol">&lt;RTSP_URL&gt;</span> <span class="hljs-number">265</span><br></code></pre></td></tr></table></figure>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E7%AC%94%E8%AE%B0/" class="print-no-link">#笔记</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>立创泰山派使用笔记</div>
+      <div>https://lx2035.github.io/2025/03/15/146141187_立创泰山派使用笔记/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2025年3月15日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2026/06/27/matter%E7%BC%96%E8%AF%91/" title="matter编译">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">matter编译</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2025/03/09/18760536_tls%E5%8A%A0%E5%AF%86%E9%80%9A%E4%BF%A1%E7%A4%BA%E4%BE%8B/" title="tls加密通信示例">
+                        <span class="hidden-mobile">tls加密通信示例</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

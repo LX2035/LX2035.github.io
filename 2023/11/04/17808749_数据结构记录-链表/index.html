@@ -1,0 +1,851 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="1、单链表1、单链表的组成最基本的单链表组成如下： 12345typedef struct Link&#123;    char elem; &#x2F;*数据域*&#x2F;    struct Link *next; &#x2F;*指针域*&#x2F;&#125;link;&#x2F;*节点名，每个阶段都是一个Link结构体*&#x2F;  为什么这样的就是链表呢，需要从这个结构体内部组成来看，struct Link next; 定义了一个指针变量 n">
+<meta property="og:type" content="article">
+<meta property="og:title" content="数据结构记录-链表">
+<meta property="og:url" content="https://lx2035.github.io/2023/11/04/17808749_%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E8%AE%B0%E5%BD%95-%E9%93%BE%E8%A1%A8/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="1、单链表1、单链表的组成最基本的单链表组成如下： 12345typedef struct Link&#123;    char elem; &#x2F;*数据域*&#x2F;    struct Link *next; &#x2F;*指针域*&#x2F;&#125;link;&#x2F;*节点名，每个阶段都是一个Link结构体*&#x2F;  为什么这样的就是链表呢，需要从这个结构体内部组成来看，struct Link next; 定义了一个指针变量 n">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231104091641236-286378645.png">
+<meta property="og:image" content="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231104131649623-801561902.png">
+<meta property="og:image" content="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231105090355773-1672513740.png">
+<meta property="og:image" content="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231105092954786-1209852787.png">
+<meta property="og:image" content="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231105093415459-1909456019.png">
+<meta property="og:image" content="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231105094551034-1893616196.png">
+<meta property="article:published_time" content="2023-11-04T05:21:00.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.877Z">
+<meta property="article:author" content="LX2035">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231104091641236-286378645.png">
+  
+  
+  
+  <title>数据结构记录-链表 - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="数据结构记录-链表"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2023-11-04 13:21" pubdate>
+          2023年11月4日 下午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          46 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">数据结构记录-链表</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h1 id="1、单链表"><a href="#1、单链表" class="headerlink" title="1、单链表"></a>1、单链表</h1><h2 id="1、单链表的组成"><a href="#1、单链表的组成" class="headerlink" title="1、单链表的组成"></a>1、单链表的组成</h2><p>最基本的单链表组成如下：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-keyword">typedef</span> <span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">Link</span></span><br><span class="hljs-class">&#123;</span><br>    <span class="hljs-type">char</span> elem; <span class="hljs-comment">/*数据域*/</span><br>    <span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">Link</span> *<span class="hljs-title">next</span>;</span> <span class="hljs-comment">/*指针域*/</span><br>&#125;link;<span class="hljs-comment">/*节点名，每个阶段都是一个Link结构体*/</span><br></code></pre></td></tr></table></figure>
+
+<p>为什么这样的就是链表呢，需要从这个结构体内部组成来看，<strong>struct Link <em>next; 定义了一个指针变量 next，它的类型是 struct Link</em>，即指向 struct Link 结构体的指针，所以它可以执行一个这样的结构体，所以可以指向下一个结构体，只要我们每次都指一下就会这样一直循环不断下去，这样就形成一个链表。</strong></p>
+<h2 id="2、单链表实现"><a href="#2、单链表实现" class="headerlink" title="2、单链表实现"></a>2、单链表实现</h2><p>创建一个最简单的单链表如下所示：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br></pre></td><td class="code"><pre><code class="hljs c">link *<span class="hljs-title function_">initLink</span><span class="hljs-params">()</span> <br>&#123;<br>    <span class="hljs-comment">/*创建无头结点*/</span><br>    <span class="hljs-comment">// link *p = NULL;</span><br>    <span class="hljs-comment">// link *temp = (link*)malloc(sizeof(link));</span><br><br>    <span class="hljs-comment">// temp-&gt;elem = 1;</span><br>    <span class="hljs-comment">// temp-&gt;next = NULL;</span><br><br>    <span class="hljs-comment">// p = temp;</span><br><br>    <span class="hljs-comment">// for(int i = 2; i&lt;5; i++)</span><br>    <span class="hljs-comment">// &#123;</span><br>    <span class="hljs-comment">//     link *a = (link*)malloc(sizeof(link));</span><br>    <span class="hljs-comment">//     a-&gt;elem = i;</span><br>    <span class="hljs-comment">//     a-&gt;next = NULL;</span><br><br>    <span class="hljs-comment">//     temp-&gt;next = a;</span><br>    <span class="hljs-comment">//     temp = temp-&gt;next; /*这样循环创建后驱*/</span><br>    <span class="hljs-comment">// &#125;</span><br><br>    <span class="hljs-comment">/*创建有头结点*/</span><br><br>    link *p = (link*)<span class="hljs-built_in">malloc</span>(<span class="hljs-keyword">sizeof</span>(link));<br>    link *temp = p; <span class="hljs-comment">/*声明一个指针指向头结点*/</span><br><br>    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i&lt;<span class="hljs-number">5</span>; i++)<br>    &#123;<br>        link *a = (link*)<span class="hljs-built_in">malloc</span>(<span class="hljs-keyword">sizeof</span>(link));<br>        a-&gt;elem = i;<br>        a-&gt;next = <span class="hljs-literal">NULL</span>;<br><br>        temp-&gt;next = a;<br>        temp = temp-&gt;next; <span class="hljs-comment">/*这样循环创建后驱*/</span><br>    &#125;<br><br>    <span class="hljs-keyword">return</span> p;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>最关键的代码在这：<br><strong>temp-&gt;next &#x3D; a;<br>temp &#x3D; temp-&gt;next；</strong><br>从循环来看，第一次循环，数据域赋值为1，temp的第一个next指向这个新申请的a，之后temp更新到a这里，之后继续创建数据域为2的，在执行相同操作，这样一直到4结束。</p>
+<p>但是这样链表的第一个元素，数据域是空的，因为没有地方给他赋值，图示上是这样的<br><img src="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231104091641236-286378645.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<h2 id="3、单链表的基本操作"><a href="#3、单链表的基本操作" class="headerlink" title="3、单链表的基本操作"></a>3、单链表的基本操作</h2><blockquote>
+<p>插入元素</p>
+</blockquote>
+<p>插入如下图所示，就是先移动到他前面一个节点，之后修改next指针的指向。<br><img src="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231104131649623-801561902.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-comment">/*</span><br><span class="hljs-comment">插入元素：</span><br><span class="hljs-comment">1、将新节点的next指针指向插入位置后的节点</span><br><span class="hljs-comment">2、将插入位置前节点的next指针指向插入节点</span><br><span class="hljs-comment"></span><br><span class="hljs-comment">[param] elem 新数据</span><br><span class="hljs-comment">[param] add 插入位置</span><br><span class="hljs-comment">*/</span><br>link *<span class="hljs-title function_">insertElem</span><span class="hljs-params">(link *p, <span class="hljs-type">int</span> elem, <span class="hljs-type">int</span> add)</span><br>&#123;<br>    link *temp = p;<br><br>    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i&lt;add; i++) <span class="hljs-comment">/*将temp指针指向要插入的前一个节点*/</span><br>    &#123;<br>        temp = temp-&gt;next;<br>        <span class="hljs-keyword">if</span>(temp == <span class="hljs-literal">NULL</span>)<br>        &#123;<br>            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;插入位置无效\n&quot;</span>);<br>            <span class="hljs-keyword">return</span> p;<br>        &#125;<br>    &#125;<br><br>    link *c = (link*)<span class="hljs-built_in">malloc</span>(<span class="hljs-keyword">sizeof</span>(link));<br>    c-&gt;elem = elem;<br>    c-&gt;next = temp-&gt;next; <span class="hljs-comment">/*创建一个新节点，将c的next指向temp的next，再把temp的next指向c*/</span><br>    temp-&gt;next = c;<br>    <span class="hljs-keyword">return</span> p;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<blockquote>
+<p>删除元素</p>
+</blockquote>
+<p>和插入类似，找到，之后指向下一个的下一个。</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-comment">/*</span><br><span class="hljs-comment">删除元素：</span><br><span class="hljs-comment">1、将节点从链表中摘除</span><br><span class="hljs-comment">2、手动释放节点</span><br><span class="hljs-comment"></span><br><span class="hljs-comment">[param] elem 要删除元素的值</span><br><span class="hljs-comment">*/</span><br>link *<span class="hljs-title function_">delElem</span><span class="hljs-params">(link *p, <span class="hljs-type">int</span> add)</span><br>&#123;<br>    link *temp = p;<br>    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;add;i++) <span class="hljs-comment">/*移动到要删除的上一个节点*/</span><br>    &#123;<br>        temp = temp-&gt;next;<br>        <span class="hljs-keyword">if</span>(temp-&gt;next == <span class="hljs-literal">NULL</span>)<br>        &#123;<br>            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;删除位置无效\n&quot;</span>);<br>            <span class="hljs-keyword">return</span> p;<br>        &#125;<br>    &#125;<br>    link *del = temp-&gt;next;<br>    temp-&gt;next = temp-&gt;next-&gt;next; <span class="hljs-comment">/*指向下一个节点是下一个的下一个*/</span><br>    <span class="hljs-built_in">free</span>(del);<br>    <span class="hljs-keyword">return</span> p;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<blockquote>
+<p>寻找元素</p>
+</blockquote>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">int</span> <span class="hljs-title function_">selectElem</span><span class="hljs-params">(link *p, <span class="hljs-type">int</span> elem)</span><br>&#123;<br>    link *t = p;<br><br>    <span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;<br>    <span class="hljs-keyword">while</span> (t-&gt;next)<br>    &#123;<br>        t=t-&gt;next;<br>        <span class="hljs-keyword">if</span>(t-&gt;elem == elem)<br>            <span class="hljs-keyword">return</span> i;<br>        i++;<br>    &#125;<br>    <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;<br>&#125;<br><br>link *<span class="hljs-title function_">amendElem</span><span class="hljs-params">(link *p, <span class="hljs-type">int</span> add, <span class="hljs-type">int</span> newElem)</span><br>&#123;<br>    link *temp = p;<br>    temp = temp-&gt;next;<br>    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>; i&lt;add;i++)<br>    &#123;<br>        temp = temp-&gt;next;<br>    &#125;<br>    temp-&gt;elem = newElem;<br>    <span class="hljs-keyword">return</span> p;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<blockquote>
+<p>修改元素</p>
+</blockquote>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs c">link *<span class="hljs-title function_">amendElem</span><span class="hljs-params">(link *p, <span class="hljs-type">int</span> add, <span class="hljs-type">int</span> newElem)</span><br>&#123;<br>    link *temp = p;<br>    temp = temp-&gt;next;<br>    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>; i&lt;add;i++)<br>    &#123;<br>        temp = temp-&gt;next;<br>    &#125;<br>    temp-&gt;elem = newElem;<br>    <span class="hljs-keyword">return</span> p;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<h1 id="2、顺序表和链表优缺点总结"><a href="#2、顺序表和链表优缺点总结" class="headerlink" title="2、顺序表和链表优缺点总结"></a>2、顺序表和链表优缺点总结</h1><p>之前总结了顺序表：<a target="_blank" rel="noopener" href="https://www.cnblogs.com/lx2035/p/17806731.html" title="线性表示例">顺序表示例</a></p>
+<p>这两种储存结构的差异在于顺序表申请的是一大块完整的空间，而链表申请的是不一定是完整的，是有什么时候需要就申请空间，因此从空间利用率来看，顺序表的空间利用率要比链表更高一点。</p>
+<p>从时间复杂度来看，从以下两类来看：</p>
+<ul>
+<li>1、<strong>涉及访问元素的操作，元素的插入、删除和移动操作极少</strong>，适合使用顺序表。这是因为，顺序表中存储的元素可以使用数组下标直接访问，无需遍历整个表，因此使用顺序表访问元素的时间复杂度为<code>O(1)</code>；而在链表中访问数据元素，需要从表头依次遍历，直到找到指定节点，花费的时间复杂度为<code>O(n)</code>;</li>
+<li>2、<strong>涉及元素的插入、删除和移动，访问元素的需求很少</strong>，适合使用链表。链表中数据元素之间的逻辑关系靠的是节点之间的指针，当需要在链表中某处插入或删除节点时，只需改变相应节点的指针指向即可，无需大量移动元素，因此链表中插入、删除或移动数据所耗费的时间复杂度为<code>O(1)</code>；而顺序表中，插入、删除和移动数据可能会牵涉到大量元素的整体移动， 因此时间复杂度至少为<code>O(n)</code>;</li>
+</ul>
+<h1 id="3、单链表反转"><a href="#3、单链表反转" class="headerlink" title="3、单链表反转"></a>3、单链表反转</h1><blockquote>
+<p>常用的实现方案有 4 种，这里分别将它们称为迭代反转法、递归反转法、就地逆置法和头插法。递归反转法更适用于反转不带头节点的链表；其它 3 种方法既能反转不带头节点的链表，也能反转带头节点的链表。</p>
+</blockquote>
+<h2 id="1、迭代反转"><a href="#1、迭代反转" class="headerlink" title="1、迭代反转"></a>1、迭代反转</h2><p>迭代反转链表的思路如下所示：<br><img src="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231105090355773-1672513740.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<p>代码如下：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><code class="hljs c">link *<span class="hljs-title function_">iteration_reverse</span><span class="hljs-params">(link *head)</span><br>&#123;<br>    <span class="hljs-keyword">if</span>(head == <span class="hljs-literal">NULL</span> || head-&gt;next == <span class="hljs-literal">NULL</span>)&#123;<br>        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;link error \n&quot;</span>);<br>        <span class="hljs-keyword">return</span> head;<br>    &#125;<br>    <span class="hljs-keyword">else</span>&#123;<br>        link *beg = <span class="hljs-literal">NULL</span>;<br>        link *mid = head;<br>        link *end = head-&gt;next;<br>        <br>        <span class="hljs-keyword">while</span>(<span class="hljs-number">1</span>)<br>        &#123;<br>            mid-&gt;next = beg;<br>            <span class="hljs-keyword">if</span>(end == <span class="hljs-literal">NULL</span>)<br>                <span class="hljs-keyword">break</span>;<br>            <br>            beg = mid;<br>            mid = end;<br>            end = end-&gt;next;<br>        &#125;<br><br>        <span class="hljs-comment">/*修改head头指针的指向*/</span><br>        head = mid;<br>        <span class="hljs-keyword">return</span> head;<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<h2 id="2、递归反转"><a href="#2、递归反转" class="headerlink" title="2、递归反转"></a>2、递归反转</h2><p>流程如下：（这个没怎么看懂，要debug看一下）<br><img src="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231105092954786-1209852787.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<p>源代码如下：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs c">link *<span class="hljs-title function_">recursive_reverse</span><span class="hljs-params">(link *head)</span><br>&#123;<br>    <span class="hljs-keyword">if</span>(head == <span class="hljs-literal">NULL</span> || head-&gt;next == <span class="hljs-literal">NULL</span>)<br>        <span class="hljs-keyword">return</span> head;<br>    <span class="hljs-keyword">else</span>&#123;<br>        link *new_head = recursive_reverse(head-&gt;next);<br><br>        head-&gt;next-&gt;next = head;<br>        head-&gt;next = <span class="hljs-literal">NULL</span>;<br>        <span class="hljs-keyword">return</span> new_head;<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<h2 id="3、头插法反转"><a href="#3、头插法反转" class="headerlink" title="3、头插法反转"></a>3、头插法反转</h2><p>原理图如下所示：<br><img src="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231105093415459-1909456019.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<p>代码如下：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><code class="hljs c">link *<span class="hljs-title function_">head_reverse</span><span class="hljs-params">(link *head)</span><br>&#123;<br>    link *new_head = <span class="hljs-literal">NULL</span>;<br>    link *temp = <span class="hljs-literal">NULL</span>;<br>    <span class="hljs-keyword">if</span>(head == <span class="hljs-literal">NULL</span> || head-&gt;next == <span class="hljs-literal">NULL</span>)<br>        <span class="hljs-keyword">return</span> head;<br>    <span class="hljs-keyword">while</span> (head != <span class="hljs-literal">NULL</span>)<br>    &#123;<br>        temp = head;<br>        head = head-&gt;next; <span class="hljs-comment">//将temp从head中摘除</span><br><br>        temp-&gt;next = new_head; <span class="hljs-comment">/*temp插入到new_head的头部*/</span><br>        new_head = temp;<br>    &#125;<br>    <span class="hljs-keyword">return</span> new_head;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<h2 id="4、就地逆置法反转"><a href="#4、就地逆置法反转" class="headerlink" title="4、就地逆置法反转"></a>4、就地逆置法反转</h2><p>原理如下图所示：<br><img src="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231105094551034-1893616196.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<p>代码如下</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><code class="hljs c">link *<span class="hljs-title function_">local_reverse</span><span class="hljs-params">(link *head)</span><br>&#123;<br>    link *beg = <span class="hljs-literal">NULL</span>;<br>    link *end = <span class="hljs-literal">NULL</span>;<br><br>    <span class="hljs-keyword">if</span>(head == <span class="hljs-literal">NULL</span> || head-&gt;next == <span class="hljs-literal">NULL</span>)<br>        <span class="hljs-keyword">return</span> head;<br>    <br>    beg = head;<br>    end = head-&gt;next; <span class="hljs-comment">/*暂存一下临时的节点*/</span><br>    <span class="hljs-keyword">while</span> (end != <span class="hljs-literal">NULL</span>)<br>    &#123;<br>        beg-&gt;next = end-&gt;next; <span class="hljs-comment">/*移除end*/</span><br><br>        <span class="hljs-comment">/*将end移动到表头*/</span><br>        end-&gt;next = end;<br>        head = end;<br>        <span class="hljs-comment">/*end指向beg的后一个节点*/</span><br>        end = beg-&gt;next;<br>    &#125;<br>    <span class="hljs-keyword">return</span> head;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>数据结构记录-链表</div>
+      <div>https://lx2035.github.io/2023/11/04/17808749_数据结构记录-链表/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2023年11月4日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2023/11/06/17814051_%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84-%E9%98%9F%E5%88%97%E5%92%8C%E6%A0%88/" title="数据结构-队列和栈">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">数据结构-队列和栈</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2023/11/03/17806731_%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E8%AE%B0%E5%BD%95/" title="数据结构记录">
+                        <span class="hidden-mobile">数据结构记录</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

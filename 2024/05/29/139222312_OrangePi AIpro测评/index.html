@@ -1,0 +1,955 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="首先非常感谢csdn以及香橙派能够提供这样一个平台，可以测试OrangePi AIpro这样一块开发板，这块板子给我的感觉还是非常不错的，非常适合用来作为嵌入式学习的板子，性能也达到了一定要求，可以跑一些深度学习的任务了。 下面的文章我将总结我使用这块板子做的一些事情。 1、外观部分先看官方宣传图吧，香橙派风格，但是一看就是高端的规格了，我之前也写过一些香橙派的应用文章，手上也有好几块不同的香橙派">
+<meta property="og:type" content="article">
+<meta property="og:title" content="OrangePi AIpro测评">
+<meta property="og:url" content="https://lx2035.github.io/2024/05/29/139222312_OrangePi%20AIpro%E6%B5%8B%E8%AF%84/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="首先非常感谢csdn以及香橙派能够提供这样一个平台，可以测试OrangePi AIpro这样一块开发板，这块板子给我的感觉还是非常不错的，非常适合用来作为嵌入式学习的板子，性能也达到了一定要求，可以跑一些深度学习的任务了。 下面的文章我将总结我使用这块板子做的一些事情。 1、外观部分先看官方宣传图吧，香橙派风格，但是一看就是高端的规格了，我之前也写过一些香橙派的应用文章，手上也有好几块不同的香橙派">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/717ad1540ba7c0786051f10bdf7d3066.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/cbc231599c46909b8815cd14b79b8677.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/7f7a9f391790bdff668f042438b1cb17.jpeg">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/4abb1485a8930dc20568f2b275a59ed1.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/0019f527f15390c5cd6ed458c4eb1c39.jpeg">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/483bba93cdde0c8b5dad77bab96e95e5.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c3365aed87818caa14c3b4155fc90219.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b4bf819fc115b41bef75487df27b8e6f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e1cca278792622994939d59505d0503c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/eee6406461e324ef29b0edb74200264a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/9cc7f84e7d6e81d81e6120b8a8433307.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/6131ae9fc1c85c356d91f6c69a89c300.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e502958694641c3892ae5e80ba711482.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/0fb663a91030801d72fdb63073b20b42.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/7b351d24a75521c80159bd3ffb374a83.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f408089f84b80072e3c5576d78cd7931.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/0305c243456f2d012428be3e1146ee83.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/382d25d2d32a06833671dee452eba841.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/921ce410928515050f45e455a47d1bb6.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a9a33f9b419d8961b28cc27f80c8b3c5.gif">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/6e805dc108b5231ea0042a11f5b2bc38.gif">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/edc6643d2544032ad60bf2952f4097da.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f3a48b0208c7dbfaa8f9de7524de8946.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e45fe74abb50f947e957048e70bd9381.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/128b270c647dcfface11a0f6495e6acd.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3508f3f0bfba6653213725d6ad7b6372.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8152ddf4b6ae3dae09769a040c6d1608.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c2f5f164ba963c288989ecbc6b292e98.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/dbc47e5e7b165480206500505ea43794.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ca552e93944813d66476b98734e03235.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/0898b876e379f6fc82fbd18e717879e3.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ce17b9fe0e3f9c344010d61aa0c57890.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/36de5f91fddce84c9871116bf1d40162.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b14858762c13a40faad487ce03adf746.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b09d73d1db64219799827c58c02155eb.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/359755f042e80f283318e7999178bd39.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b85cf3f6625ef95b2093925214a17a33.png">
+<meta property="article:published_time" content="2024-05-29T14:59:32.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.867Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="linux">
+<meta property="article:tag" content="人工智能">
+<meta property="article:tag" content="嵌入式硬件">
+<meta property="article:tag" content="目标检测">
+<meta property="article:tag" content="计算机视觉">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/717ad1540ba7c0786051f10bdf7d3066.png">
+  
+  
+  
+  <title>OrangePi AIpro测评 - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="OrangePi AIpro测评"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2024-05-29 22:59" pubdate>
+          2024年5月29日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">OrangePi AIpro测评</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>首先非常感谢csdn以及香橙派能够提供这样一个平台，可以测试OrangePi AIpro这样一块开发板，这块板子给我的感觉还是非常不错的，非常适合用来作为嵌入式学习的板子，性能也达到了一定要求，可以跑一些深度学习的任务了。</p>
+<p>下面的文章我将总结我使用这块板子做的一些事情。</p>
+<h2 id="1、外观部分"><a href="#1、外观部分" class="headerlink" title="1、外观部分"></a>1、外观部分</h2><p>先看官方宣传图吧，香橙派风格，但是一看就是高端的规格了，我之前也写过一些香橙派的应用文章，手上也有好几块不同的香橙派的板子，但一看到这个板子，感觉就是高端，用料明显好了很多，2个HDMI输出，然后usb口都是3.0，8T大算力芯片，wifi和蓝牙的芯片也还不错。整体上来看算是一款高端产品了。</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/717ad1540ba7c0786051f10bdf7d3066.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>板子到手是这样的</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/cbc231599c46909b8815cd14b79b8677.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>拆开风扇可以看到主芯片是华为的HI1910，非常的nice啊</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/7f7a9f391790bdff668f042438b1cb17.jpeg" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>官方送了一个5v3a的电源供电，默认里面是刷了一个官方系统，应该是魔改的ubuntu的系统，选好启动模式就可以上电体验了，启动模式的选择在官方手册中有说明，如下图所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/4abb1485a8930dc20568f2b275a59ed1.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>启动模式说明：</p>
+<table>
+<thead>
+<tr>
+<th>拨码开关 BOOT1</th>
+<th>拨码开关 BOOT2</th>
+<th>对应的启动设备</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>左</td>
+<td>左</td>
+<td>未使用</td>
+</tr>
+<tr>
+<td>右</td>
+<td>左</td>
+<td>SATA SSD 和 NVMe SSD</td>
+</tr>
+<tr>
+<td>左</td>
+<td>右</td>
+<td>eMMC</td>
+</tr>
+<tr>
+<td>右</td>
+<td>右</td>
+<td>TF 卡</td>
+</tr>
+</tbody></table>
+<p>这里官方给的是sd卡，因此这里将这两个boot都切换到右边即可</p>
+<p>之后接上hdmi就可以点亮了（<strong>tips：这里一定注意，接hdmi的接上远离供电的那个hdmi口才行</strong>），效果如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/0019f527f15390c5cd6ed458c4eb1c39.jpeg" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>至于用户名和密码，这个在官方手册也有说明，就是<code>Mind@123</code></p>
+<p>当然，总是套着个hdmi屏幕也很难受的，主要是房子太小，也没地方放这么多屏幕，这个板子也是延续了香橙派一贯的系统作风，给开了ssh的远程访问权限，接根网线到路由器上就行</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/483bba93cdde0c8b5dad77bab96e95e5.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后就是登陆了，登陆这里需要账号密码，这个查文档也可以知道了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c3365aed87818caa14c3b4155fc90219.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里我们用root进入</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b4bf819fc115b41bef75487df27b8e6f.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>登陆后就可以进入系统了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/e1cca278792622994939d59505d0503c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>当然这个板子还支持openeuler镜像，本次测评时间紧迫，这里就不尝试了，后面有机会再测试</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/eee6406461e324ef29b0edb74200264a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>上面提到的相关资料都可以在香橙派官网找到，下面是板子相关资料下载地址：<br><a target="_blank" rel="noopener" href="http://www.orangepi.cn/html/hardWare/computerAndMicrocontrollers/service-and-support/Orange-Pi-AIpro.html">http://www.orangepi.cn/html/hardWare/computerAndMicrocontrollers/service-and-support/Orange-Pi-AIpro.html</a></p>
+<h2 id="2、系统初探"><a href="#2、系统初探" class="headerlink" title="2、系统初探"></a>2、系统初探</h2><p>进入系统后就可以看一些信息了，首先是存储部分，因为我们是用sd卡启动的，所以显示的就是sd卡的分区，分区信息如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/9cc7f84e7d6e81d81e6120b8a8433307.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>内存情况如下，应该是8g的内存了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/6131ae9fc1c85c356d91f6c69a89c300.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>看一下CPU的信息，从这里读不出来CPU的型号</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/e502958694641c3892ae5e80ba711482.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>板子的信息就看到这里了，下面先把他当作一个常规的linux系统来看一下，一般我们安装好ubuntu之后第一步都是换源，然后更新对吧，这里我们也看一下，这里进去后可以看到已经是换好了的源了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/0fb663a91030801d72fdb63073b20b42.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后我们执行更新<code>sudo apt-get update</code>，<code>sudo apt-get upgrade</code></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/7b351d24a75521c80159bd3ffb374a83.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后可以使用ssh远程登陆，这样写代码就更方便了，这里关于ssh的远程访问，可以参考我之前的文章：</p>
+<p><a target="_blank" rel="noopener" href="https://blog.csdn.net/m0_51220742/article/details/126495504?ops_request_misc=%257B%2522request%255Fid%2522%253A%2522171673596716800227421795%2522%252C%2522scm%2522%253A%252220140713.130102334.pc%255Fblog.%2522%257D&request_id=171673596716800227421795&biz_id=0&utm_medium=distribute.pc_search_result.none-task-blog-2~blog~first_rank_ecpm_v1~rank_v31_ecpm-1-126495504-null-null.nonecase&utm_term=ssh&spm=1018.2226.3001.4450">vscode工具Remote-SSH使用记录</a></p>
+<p>效果如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/f408089f84b80072e3c5576d78cd7931.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>下面测试一下USB摄像头，做一下这个是因为我最近在搞图像传输相关的内容，正好拿来测试一下，介入USB摄像头，输入下面的指令：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">sudo</span> fswebcam -d /dev/video0 --no-banner -r 1280x720 -S 5 ./image.jpg<br></code></pre></td></tr></table></figure>
+
+<p>就可以捕捉到摄像头的画面了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/0305c243456f2d012428be3e1146ee83.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>当然也可以用Gstreamer来实现，输入下面的命令安装需要的库</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs c">sudo apt update<br>sudo apt install gstreamer1.<span class="hljs-number">0</span>-tools gstreamer1.<span class="hljs-number">0</span>-plugins-base gstreamer1.<span class="hljs-number">0</span>-plugins-good gstreamer1.<span class="hljs-number">0</span>-plugins-bad gstreamer1.<span class="hljs-number">0</span>-plugins-ugly gstreamer1.<span class="hljs-number">0</span>-libav<br>sudo apt install libgstrtspserver<span class="hljs-number">-1.0</span>-dev<br></code></pre></td></tr></table></figure>
+
+<p>查看一下本机的摄像头名称，我这里是video0</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/382d25d2d32a06833671dee452eba841.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>输入下面的命令测试摄像头是否可用，输入之后应该可以看到画面输出</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">gst-launch<span class="hljs-number">-1.0</span> v4l2src device=/dev/video0 ! videoconvert ! autovideosink<br></code></pre></td></tr></table></figure>
+
+<p>运行效果如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/921ce410928515050f45e455a47d1bb6.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>测试一下帧率还不错</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a9a33f9b419d8961b28cc27f80c8b3c5.gif" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后可以尝试来推流</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">gst-launch<span class="hljs-number">-1.0</span> -v v4l2src device=/dev/video0 ! <span class="hljs-string">&#x27;video/x-raw,width=640,height=480,framerate=30/1&#x27;</span> ! videoconvert ! x264enc tune=zerolatency bitrate=<span class="hljs-number">1000</span> speed-preset=superfast ! rtph264pay ! udpsink host=<span class="hljs-number">192.168</span>.<span class="hljs-number">2.163</span> port=<span class="hljs-number">5600</span><br></code></pre></td></tr></table></figure>
+
+<p>可以再电脑端在执行拉流，使用vlc拉流，效果如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/6e805dc108b5231ea0042a11f5b2bc38.gif" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>当然也可以用mjpeg来实现推拉流的功能，实现上如下所示，先安装需要的库：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs c">sudo apt-get update<br>sudo apt-get install subversion<br>sudo apt-get install libjpeg8-dev<br>sudo apt-get install imagemagick<br>sudo apt-get install libv4l-dev<br>sudo apt-get install cmake<br>sudo apt-get install git<br></code></pre></td></tr></table></figure>
+
+<p>之后下载开源程序</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs c">sudo git clone https:<span class="hljs-comment">//github.com/jacksonliam/mjpg-streamer.git</span><br>cd mjpg-streamer/mjpg-streamer-experimental<br>sudo make all<br>sudo make install<br></code></pre></td></tr></table></figure>
+
+<p>执行推流程序</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">./mjpg_streamer -i <span class="hljs-string">&quot;./input_uvc.so&quot;</span> -o <span class="hljs-string">&quot;./output_http.so -w ./www&quot;</span><br></code></pre></td></tr></table></figure>
+
+<p>这里效果和上面的几乎一样，就不演示了，从这个拉流的效果来看，其实性能还是很不错的，比树莓派好多了起码。</p>
+<h2 id="3、AI性能体验"><a href="#3、AI性能体验" class="headerlink" title="3、AI性能体验"></a>3、AI性能体验</h2><p>这里官方其实提供了样例，样例覆盖的很全面，我觉得这个的好处就是不用你自己一个个的去安装了环境了，这里真的是做的很棒了，路径在这里（<strong>这里需要关注就是我用的root用户进入的，这个样例放在了HwHiAiUser的用户路径下</strong>）</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">/home/HwHiAiUser/samples/notebooks<br></code></pre></td></tr></table></figure>
+
+<p>可以看到这些样例：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/edc6643d2544032ad60bf2952f4097da.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>输入这个命令可以进入jupyter notebook</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">bash start_notebook.sh <span class="hljs-number">192.168</span>.<span class="hljs-number">1.3</span><br></code></pre></td></tr></table></figure>
+
+<p>点击下面的链接就可以进去了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/f3a48b0208c7dbfaa8f9de7524de8946.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>进去就能看到这几个demo，写的都蛮详细的</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/e45fe74abb50f947e957048e70bd9381.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>以第一个为例，是一个yolov5的demo</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/128b270c647dcfface11a0f6495e6acd.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>默认是跑一张图片</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/3508f3f0bfba6653213725d6ad7b6372.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>修改这个参数可以跑视频</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/8152ddf4b6ae3dae09769a040c6d1608.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>修改这个函数，给摄像头实时检测加上帧率检测看看</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br></pre></td><td class="code"><pre><code class="hljs c">def <span class="hljs-title function_">infer_camera</span><span class="hljs-params">(model, labels_dict, cfg)</span>:<br>    &quot;&quot;&quot;外设摄像头实时推理&quot;&quot;&quot;<br>    def <span class="hljs-title function_">find_camera_index</span><span class="hljs-params">()</span>:<br>        max_index_to_check = <span class="hljs-number">10</span>  # Maximum index to check <span class="hljs-keyword">for</span> camera<br><br>        <span class="hljs-keyword">for</span> index in <span class="hljs-title function_">range</span><span class="hljs-params">(max_index_to_check)</span>:<br>            cap = cv2.VideoCapture(index)<br>            <span class="hljs-keyword">if</span> cap.read()[<span class="hljs-number">0</span>]:<br>                cap.release()<br>                <span class="hljs-keyword">return</span> index<br><br>        # If no camera is found<br>        raise ValueError(<span class="hljs-string">&quot;No camera found.&quot;</span>)<br><br>    # 获取摄像头<br>    camera_index = find_camera_index()<br>    cap = cv2.VideoCapture(camera_index)<br>    # 初始化可视化对象<br>    image_widget = widgets.Image(format=<span class="hljs-string">&#x27;jpeg&#x27;</span>, width=<span class="hljs-number">1280</span>, height=<span class="hljs-number">720</span>)<br>    fps_widget = widgets.Label()<br>    display(image_widget, fps_widget)<br>    <br>    <span class="hljs-keyword">while</span> True:<br>        start_time = time.time()<br>        # 对摄像头每一帧进行推理和可视化<br>        ret, img_frame = cap.read()<br>        <span class="hljs-keyword">if</span> not ret:<br>            <span class="hljs-keyword">break</span><br>        image_pred = infer_frame_with_vis(img_frame, model, labels_dict, cfg)<br>        image_widget.value = img2bytes(image_pred)<br><br>        # 计算帧率<br>        end_time = time.time()<br>        fps = <span class="hljs-number">1</span> / (end_time - start_time)<br>        fps_widget.value = f<span class="hljs-string">&quot;FPS: &#123;fps:.2f&#125;&quot;</span><br></code></pre></td></tr></table></figure>
+
+<p>加上帧率显示，大概是19帧左右的样子，说实话感觉慢了，不知道是不是因为用的python的原因。</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c2f5f164ba963c288989ecbc6b292e98.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>第二个例子是文本识别，跑一张图，然后识别里面的文字和位置</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/dbc47e5e7b165480206500505ea43794.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>我又跑了一张我自己的，对比看看，还是有点误识别，参数还有优化空间，后续我再改一下，效果如下</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/ca552e93944813d66476b98734e03235.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>第三个样例是一个图片分类的样例，实用的resnet的网络，这个网络也比较经典，这里就直接看样例吧，不赘述了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/0898b876e379f6fc82fbd18e717879e3.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>第四个样例是一个调节曝光参数的算法，这个算法我之前也没有了解过，但是感觉可能在家用监控摄像头上会有应用空间，针对阴天这种光线不足的场景是不是能提高视频图像画质呢？</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/ce17b9fe0e3f9c344010d61aa0c57890.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>第五个样例是一个风格化的样例，用的是gan网络，说实话体验到这里，我觉得这个板子的ai可玩性真的很高，这么多网络都能跑起来，而且效率也很高</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/36de5f91fddce84c9871116bf1d40162.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>第六个样例是一个分类的网络，这个也没接触过，他能实现的效果大概就是计算一些特征的占比</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b14858762c13a40faad487ce03adf746.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>第七个是一个分割网络，用的是很经典u-net网络，这个网络在医学数细胞这里很流行，其实这个网络在建筑结构检测也用的很多，针对裂缝这样的模型。</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b09d73d1db64219799827c58c02155eb.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>第八个也是一个分割网络，用的是protrainnet网络，主要是进行人像分割，然后换了一下背景，这个也没研究过</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/359755f042e80f283318e7999178bd39.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>最后一个是一个音频网络，语音转文字的，现在语音识别也很火，这个模型可以很准确的识别出来语音，但是这个领域我也没研究过，感觉还是很强</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b85cf3f6625ef95b2093925214a17a33.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="4、总结"><a href="#4、总结" class="headerlink" title="4、总结"></a>4、总结</h2><p>一开始我以为我应该用这个板子去测一些linux的三件套，编个ubbot，内核，文件系统啥的。真正用起来我被这个的ai性能惊艳到了，这种的板子更适合做应用层的开发，特别是这个系统刷完就配置好了环境，跑ai真的是太方便了。可以接触到这么多新的热门的ai模型，一个个的过一遍都能学到不少东西。总的来说，这块板子是一块很适合ai爱好者的开发板。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E7%9B%AE%E6%A0%87%E6%A3%80%E6%B5%8B/" class="print-no-link">#目标检测</a>
+      
+        <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/" class="print-no-link">#嵌入式硬件</a>
+      
+        <a href="/tags/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/" class="print-no-link">#人工智能</a>
+      
+        <a href="/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89/" class="print-no-link">#计算机视觉</a>
+      
+        <a href="/tags/linux/" class="print-no-link">#linux</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>OrangePi AIpro测评</div>
+      <div>https://lx2035.github.io/2024/05/29/139222312_OrangePi AIpro测评/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2024年5月29日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2024/06/02/139337377_%E7%B1%B3%E5%B0%94MYC-Y6ULX-V2%E5%BC%80%E5%8F%91%E6%9D%BF%E6%B5%8B%E8%AF%84%E8%AE%B0%E5%BD%95/" title="米尔MYC-Y6ULX-V2开发板测评记录">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">米尔MYC-Y6ULX-V2开发板测评记录</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2024/04/25/137980767_esp32%20idf%E8%AE%B0%E5%BD%95%EF%BC%88%E4%BA%8C%EF%BC%89/" title="esp32 idf记录（二）">
+                        <span class="hidden-mobile">esp32 idf记录（二）</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

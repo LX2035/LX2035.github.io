@@ -1,0 +1,973 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="板子介绍看到一个板子还挺酷的，就买了，后面的记录以这个板子为基础  以下链接仅供参考，不代表本人建议  https:&#x2F;&#x2F;item.taobao.com&#x2F;item.htm?_u&#x3D;83qifgevfef5&amp;id&#x3D;701035004759&amp;spm&#x3D;a1z09.2.0.0.425b2e8duB8l4o  1、板子电路部分芯片本身，这里主控室esp32s3，所有引脚都引出来了 触摸屏，这里用">
+<meta property="og:type" content="article">
+<meta property="og:title" content="esp32 lvgl记录">
+<meta property="og:url" content="https://lx2035.github.io/2024/12/09/137526837_esp32%20lvgl%E8%AE%B0%E5%BD%95/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="板子介绍看到一个板子还挺酷的，就买了，后面的记录以这个板子为基础  以下链接仅供参考，不代表本人建议  https:&#x2F;&#x2F;item.taobao.com&#x2F;item.htm?_u&#x3D;83qifgevfef5&amp;id&#x3D;701035004759&amp;spm&#x3D;a1z09.2.0.0.425b2e8duB8l4o  1、板子电路部分芯片本身，这里主控室esp32s3，所有引脚都引出来了 触摸屏，这里用">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/0436976fbc830aaeb160ff603322b286.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a8ceaeedb131d2912fbabf41381ef6d2.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/636df78cbca255216fd64656f1f2c9e7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/731978c8e50480ed30b78c0bcab066a6.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/cce178bba12d9cdaffe9dae30a92a977.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/7ae7143c219c506e26fc22283a760188.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/48a7aa470f2156987427271efe57b4d9.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8586cf9e44442f16fd288fd70061de39.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c247e533ce8d5846d83530322de2c428.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/a4518b341d86462cb3498d44b9f47236.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/2af16d0acc41ed9679dfb0b71813ce8d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8d33c039d4e021fdd65f430813699b94.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f843dddd49e3b387e67677a1cc8974d7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c09c8271909ba249890e9c7d9053be38.jpeg">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/e0fcbbcdbaf145fca02b82ccf8b6d734.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/1f962e3dd0e64ca7b21646c40f6a2677.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/824b2be9b0284feaa4b685ee69d26b9a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/5d0c6a37fb8a4e81b94b2f1930e7eecf.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/c2999c55624f49be8a0ddd10266e36ce.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/ba766bd4f8da4ca0911c8533dabecea6.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/f5ec0d388d1f4089adb5502d781c7f15.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/756675bcc54a4f19a216079e3ad8082c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/6e88eb2d30b54d92a5ed4b2e44e3c1d9.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/3021569ce2ac4267b76fb97d8176c24a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/7d019b7441414c0b9cc2a68053f7d790.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/5fd42b27a17e42588c803dee1b76f159.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/8d8ffa73a0df4bedb9d824a5632d2368.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/293c3182d7b8482097185f080171c611.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/b001235ff19040aeabfe1e70f69f26d6.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/1b77073b77a74e46b970e88be315ff2f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/4697eda52e4949e087a55cee2330bc95.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/cdf702dd392c493bb2c411cc59ab05cd.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/a028af70bd84498881a4d81140d9085b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/291660442ea74a22819cfd73820dd122.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/f413ccd67fd041df9483b02e4d365747.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/5251f468f91b4d9b9f5b22f2ccca307a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/f7393afbceb74e3a85ecbdc4e9567637.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/b703fb1f62204509881b2cad6609c5e0.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/e07efa5d35dd47319e459ca9cbb5d266.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/fbdb06af96dd44b59306aaf07bc4e14f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/e1e405068b2d4c1187806248f5a37452.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/6fa422b2bb3f4f7e85c21c51256e8770.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/2d217f1e5c324702ab37e11c711fd147.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/b0b99af6f64c40bba600419172028d61.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/7eed2c01ecef4d7cb6fe611cc8355a4f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/f05663dcadb243369e28644ca2b6f504.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/97490519d313493396e3419b156b455a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/c586fdfc43b74fdab1958968576a76c6.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/84e105c68dc64e779f14c08a555e786a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/748ac92dc8e544d983ce6afb134b5f92.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/b4013694ec324875955f1d5853fc2f5d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/b56f47cee48441fb86c17a61a47fd7df.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/57719a84a27347a988757da90ff5f1d0.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/7d2c35e3957848e9be97c6b2fd1842f5.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/ea45750403fd47c4a44f1d0f1ea021a2.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/f4e9d52b14f14094938a38da10dc673b.png">
+<meta property="article:published_time" content="2024-12-09T12:45:49.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.866Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="android">
+<meta property="article:tag" content="ui">
+<meta property="article:tag" content="单片机">
+<meta property="article:tag" content="嵌入式硬件">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/0436976fbc830aaeb160ff603322b286.png">
+  
+  
+  
+  <title>esp32 lvgl记录 - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="esp32 lvgl记录"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2024-12-09 20:45" pubdate>
+          2024年12月9日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">esp32 lvgl记录</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h2 id="板子介绍"><a href="#板子介绍" class="headerlink" title="板子介绍"></a>板子介绍</h2><p>看到一个板子还挺酷的，就买了，后面的记录以这个板子为基础</p>
+<blockquote>
+<p>以下链接仅供参考，不代表本人建议</p>
+</blockquote>
+<p><a target="_blank" rel="noopener" href="https://item.taobao.com/item.htm?_u=83qifgevfef5&id=701035004759&spm=a1z09.2.0.0.425b2e8duB8l4o">https://item.taobao.com/item.htm?_u=83qifgevfef5&amp;id=701035004759&amp;spm=a1z09.2.0.0.425b2e8duB8l4o</a></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/0436976fbc830aaeb160ff603322b286.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="1、板子电路部分"><a href="#1、板子电路部分" class="headerlink" title="1、板子电路部分"></a>1、板子电路部分</h2><p>芯片本身，这里主控室esp32s3，所有引脚都引出来了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a8ceaeedb131d2912fbabf41381ef6d2.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>触摸屏，这里用了一个驱动芯片，然后连到屏幕的接口，看样子是spi驱动的</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/636df78cbca255216fd64656f1f2c9e7.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>引出来一路USB一路串口</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/731978c8e50480ed30b78c0bcab066a6.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>引出来一路摄像头</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/cce178bba12d9cdaffe9dae30a92a977.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>tf卡引出</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/7ae7143c219c506e26fc22283a760188.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>按键，这两个都不可用作自定义的</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/48a7aa470f2156987427271efe57b4d9.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>led，高电平点亮</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/8586cf9e44442f16fd288fd70061de39.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>稳压芯片</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c247e533ce8d5846d83530322de2c428.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="2、初体验lvgl"><a href="#2、初体验lvgl" class="headerlink" title="2、初体验lvgl"></a>2、初体验lvgl</h2><p>这里用的是espidf的开发环境，搭建开发环境的教程我之前有发过，这里不再多说，用的是这个例程（应该是个显示字符串的）：</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/a4518b341d86462cb3498d44b9f47236.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>准备编译</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/2af16d0acc41ed9679dfb0b71813ce8d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>编译成功后如下所示</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/8d33c039d4e021fdd65f430813699b94.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>刷完固件</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/f843dddd49e3b387e67677a1cc8974d7.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>效果</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c09c8271909ba249890e9c7d9053be38.jpeg" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="3、模拟器推荐"><a href="#3、模拟器推荐" class="headerlink" title="3、模拟器推荐"></a>3、模拟器推荐</h2><p>学习lvgl有一些东西可以参考，比如如果没有设备，可以先用一些模拟器来实现就很方便，我主要是看了这个up主的视频，讲的这个模拟器还是很不错的，主要是可以直接用在实际的硬件上来</p>
+<blockquote>
+<p><a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1LG411D7YQ/?spm_id_from=333.1391.0.0&p=4&vd_source=f5fd730321bc0e9ca497d98869046942">https://www.bilibili.com/video/BV1LG411D7YQ/?spm_id_from=333.1391.0.0&amp;p=4&amp;vd_source=f5fd730321bc0e9ca497d98869046942</a></p>
+</blockquote>
+<p>可以参考这个文档</p>
+<blockquote>
+<p><a target="_blank" rel="noopener" href="https://www.yuque.com/icheima/vzsofu">https://www.yuque.com/icheima/vzsofu</a></p>
+</blockquote>
+<p>他是在windows上操作的，用的是MinGW（Minimalist GNU for Windows）和cmake来搭建的开发环境，这两个下好之后配置到环境变量即可。</p>
+<p>可以直接参考他的工程，在vscode里面先设置一下cmake的可见性</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/e0fcbbcdbaf145fca02b82ccf8b6d734.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后先把这两个编译产物删掉（因为编译器可能不会重新编译，这个时候编译就会因为路径错误导致编译不过）</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/1f962e3dd0e64ca7b21646c40f6a2677.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后重新编译</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/824b2be9b0284feaa4b685ee69d26b9a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>直接点击运行会失败，需要把这个dll文件拷贝到路径下才行</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/5d0c6a37fb8a4e81b94b2f1930e7eecf.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>拷贝到这里</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/c2999c55624f49be8a0ddd10266e36ce.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>运行成功</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/ba766bd4f8da4ca0911c8533dabecea6.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>可以修改代码跑个demo</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/f5ec0d388d1f4089adb5502d781c7f15.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>具体改动就是把<code>lv_conf.h</code>里面的这个宏变化一下就行</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/756675bcc54a4f19a216079e3ad8082c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>同时也可以知道他这个lvgl的版本是8.2.0，在文件的最开头可以看到</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/6e88eb2d30b54d92a5ed4b2e44e3c1d9.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>另外也可以跑个其他的例程，例如<code>LV_USE_DEMO_WIDGETS</code>，效果如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/3021569ce2ac4267b76fb97d8176c24a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="4、代码分析"><a href="#4、代码分析" class="headerlink" title="4、代码分析"></a>4、代码分析</h2><blockquote>
+<p>发现用esp32 idf来开发还是很方便的，他内部集成了很多东西，几乎可以直接使用</p>
+</blockquote>
+<p>这里有参考这篇文章（有一点出入，用这个不能完全跑起来）<br><a target="_blank" rel="noopener" href="https://blog.csdn.net/m0_55986987/article/details/132875484">https://blog.csdn.net/m0_55986987/article/details/132875484</a></p>
+<p>点击这里进入终端</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/7d019b7441414c0b9cc2a68053f7d790.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>输入<code>git init</code>，之后拉取代码，分别是驱动库和对应的lvgl的库，这里如果拉不下来，可以提前下载下来再用（部分资源我上传到我的资源，如果没有下载币的话可以留邮箱）</p>
+<p>先创建文件夹</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs c">mkdir components<br>cd components<br></code></pre></td></tr></table></figure>
+
+<p>之后在该文件夹下创建拉两个库</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs c">git submodule add -b release/v8.<span class="hljs-number">3</span> https:<span class="hljs-comment">//github.com/lvgl/lvgl.git lvgl</span><br>git submodule add https:<span class="hljs-comment">//github.com/lvgl/lvgl_esp32_drivers.git lvgl_esp32_drivers</span><br></code></pre></td></tr></table></figure>
+
+<p>下载好是这样的</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/5fd42b27a17e42588c803dee1b76f159.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>点击进入sdk的配置页面</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/8d8ffa73a0df4bedb9d824a5632d2368.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里如果进不去，按照下面步骤执行一下</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/293c3182d7b8482097185f080171c611.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>或者在这里设置</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/b001235ff19040aeabfe1e70f69f26d6.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后开始设置，这里先设置一下flash的大小</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/1b77073b77a74e46b970e88be315ff2f.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>接下来设置屏幕驱动</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/4697eda52e4949e087a55cee2330bc95.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>往下拉进入io口的设置</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/cdf702dd392c493bb2c411cc59ab05cd.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里设置按照屏幕的来即可</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/a028af70bd84498881a4d81140d9085b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>main.c直接抄过来用，下面我附上代码</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;esp_log.h&quot;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;esp_system.h&quot;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;freertos/FreeRTOS.h&quot;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;freertos/event_groups.h&quot;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;lvgl.h&quot;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;lvgl_helpers.h&quot;</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;demos/lv_demos.h&quot;</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> TAG <span class="hljs-string">&quot;main&quot;</span></span><br><br><span class="hljs-type">void</span> <span class="hljs-title function_">lv_tick_task</span><span class="hljs-params">(<span class="hljs-type">void</span> *arg)</span><br>&#123;<br>   lv_tick_inc(<span class="hljs-number">1</span>);<br>&#125;<br><br><span class="hljs-type">void</span> <span class="hljs-title function_">app_main</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br><br>   <span class="hljs-comment">/* Initialize SPI or I2C bus used by the drivers */</span><br>   lvgl_driver_init();<br><br>   lv_init();<br>   <span class="hljs-type">lv_color_t</span> *buf1 = heap_caps_malloc(DISP_BUF_SIZE * <span class="hljs-keyword">sizeof</span>(<span class="hljs-type">lv_color_t</span>), MALLOC_CAP_DMA);<br>   assert(buf1 != <span class="hljs-literal">NULL</span>);<br>   <span class="hljs-type">static</span> <span class="hljs-type">lv_color_t</span> *buf2 = <span class="hljs-literal">NULL</span>;<br><br>   <span class="hljs-type">static</span> <span class="hljs-type">lv_disp_draw_buf_t</span> disp_buf;<br><br>   <span class="hljs-type">uint32_t</span> size_in_px = DISP_BUF_SIZE;<br>   lv_disp_draw_buf_init(&amp;disp_buf, buf1, buf2, size_in_px);<br>   <span class="hljs-type">lv_disp_drv_t</span> disp_drv;<br>   lv_disp_drv_init(&amp;disp_drv);<br>   disp_drv.hor_res = <span class="hljs-number">320</span>;<br>   disp_drv.ver_res = <span class="hljs-number">240</span>;<br>   disp_drv.flush_cb = disp_driver_flush;<br>   disp_drv.draw_buf = &amp;disp_buf;<br>   lv_disp_drv_register(&amp;disp_drv);<br><br>   <span class="hljs-type">const</span> <span class="hljs-type">esp_timer_create_args_t</span> periodic_timer_args = &#123;<br>       .callback = &amp;lv_tick_task,<br>       .name = <span class="hljs-string">&quot;periodic_gui&quot;</span>&#125;;<br>   <span class="hljs-type">esp_timer_handle_t</span> periodic_timer;<br>   ESP_ERROR_CHECK(esp_timer_create(&amp;periodic_timer_args, &amp;periodic_timer));<br>   ESP_ERROR_CHECK(esp_timer_start_periodic(periodic_timer, <span class="hljs-number">1</span> * <span class="hljs-number">1000</span>));<br><br>   <span class="hljs-comment">// lvgl demo演示</span><br>   lv_demo_music();<br>   <span class="hljs-comment">// lv_demo_stress();</span><br><br>   <span class="hljs-keyword">while</span> (<span class="hljs-number">1</span>)<br>   &#123;<br>      <span class="hljs-comment">/* Delay 1 tick (assumes FreeRTOS tick is 10ms */</span><br>      vTaskDelay(pdMS_TO_TICKS(<span class="hljs-number">10</span>));<br>      lv_task_handler();<br>   &#125;<br>&#125;<br><br></code></pre></td></tr></table></figure>
+
+<p>直接烧录，下载</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/291660442ea74a22819cfd73820dd122.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>可以看到屏幕被成功驱动</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/f413ccd67fd041df9483b02e4d365747.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>前面尝试了跑模拟器，因此也可以试下在这里跑下模拟器，下面是前面模拟器跑的样子</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/5251f468f91b4d9b9f5b22f2ccca307a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>把模拟器的代码复制过来</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">void</span> <span class="hljs-title function_">demo_style</span><span class="hljs-params">()</span><br>&#123;<br>	<span class="hljs-comment">// 1. 得到当前活跃的屏幕</span><br>	<span class="hljs-type">lv_obj_t</span> *screen = lv_scr_act();<br><br>	<span class="hljs-comment">// 2. 在当前屏幕上显示一个对象</span><br>	<span class="hljs-type">lv_obj_t</span> *obj = lv_obj_create(screen);<br><br>	lv_obj_align(obj, LV_ALIGN_CENTER, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>);<br><br>	<span class="hljs-comment">// 3. 通过样式修改对象的样式</span><br>	<span class="hljs-type">static</span> <span class="hljs-type">lv_style_t</span> style;<br>	lv_style_init(&amp;style);<br><br>	lv_style_set_width(&amp;style, <span class="hljs-number">100</span>);<br>	lv_style_set_height(&amp;style, <span class="hljs-number">200</span>);<br><br>	<span class="hljs-comment">// lv_style_set_x(&amp;style,50);</span><br>	<span class="hljs-comment">// lv_style_set_y(&amp;style,50);</span><br><br>	lv_style_set_bg_color(&amp;style, lv_palette_main(LV_PALETTE_CYAN));<br><br>	lv_style_set_radius(&amp;style, <span class="hljs-number">25</span>);<br>	<span class="hljs-comment">// 将样式与obj关联起来</span><br>	lv_obj_add_style(obj, &amp;style, <span class="hljs-number">0</span>);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>注释掉demo的调用，加上模拟器的函数</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/f7393afbceb74e3a85ecbdc4e9567637.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>可以看到模拟器写的代码被成功跑到esp32上了</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/b703fb1f62204509881b2cad6609c5e0.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<blockquote>
+<p><strong>那么既然esp32的lvgl这么好用，是不是换个mcu也可以很方便的跑起来呢</strong></p>
+</blockquote>
+<p>显然！是的</p>
+<p>下面换一个esp32，不带s3的版本，换一块其他的屏幕试试，换上了这个mcu</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/e07efa5d35dd47319e459ca9cbb5d266.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>屏幕换成了一个大的，驱动也不再是st7789改为ILI9488了</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/fbdb06af96dd44b59306aaf07bc4e14f.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面开整：</p>
+<p>还是先设置一下flash大小</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/e1e405068b2d4c1187806248f5a37452.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>设置drivers</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/6fa422b2bb3f4f7e85c21c51256e8770.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>引脚设置（这里我没有设置背光，没勾选，直接vcc怼上就行了）</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/2d217f1e5c324702ab37e11c711fd147.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>lvgl这里，这次跑另外一个demo</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/b0b99af6f64c40bba600419172028d61.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>如果编译不过，记得开启对应的字体</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/7eed2c01ecef4d7cb6fe611cc8355a4f.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>尴尬，直接编译不过，这个需要的内存太大了</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/f05663dcadb243369e28644ca2b6f504.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>改回music重新编译，记得在main.c这里修改屏幕大小</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/97490519d313493396e3419b156b455a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>成功写入</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/c586fdfc43b74fdab1958968576a76c6.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>运行效果，可以看到是可以正常跑起来的</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/84e105c68dc64e779f14c08a555e786a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>因此就不用担心换屏幕，换mcu了。</p>
+<p>后面会继续分享一下使用其他MCU，例如GD32,STM32来完成LVGL的移植实现，也考虑一些linux系统的移植。</p>
+<h2 id="5、GUI设计工具"><a href="#5、GUI设计工具" class="headerlink" title="5、GUI设计工具"></a>5、GUI设计工具</h2><p>从模拟器的开发可以了解到，开发这个页面需要自己一个个设计控件，这个显然速度是很慢的，需要一步步的调试使用，那么有没有快速的方式呢？</p>
+<p>之前用QT的话，会有QT Disenger的说法，这个应该也有GUI设计工具的，查了一下还真有，这里我用GUI GUIder试试，页面大概是这样的</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/748ac92dc8e544d983ce6afb134b5f92.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>打开这里可以看到控件</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/b4013694ec324875955f1d5853fc2f5d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>展开大概是这样的</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/b56f47cee48441fb86c17a61a47fd7df.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>点击运行</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/57719a84a27347a988757da90ff5f1d0.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<blockquote>
+<p>下面开始准备移植到我们的代码里面：</p>
+</blockquote>
+<p>打开GUI界面的项目文件夹</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/7d2c35e3957848e9be97c6b2fd1842f5.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>移植到我们的这个路径下面</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/ea45750403fd47c4a44f1d0f1ea021a2.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>main.c改为</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;esp_log.h&quot;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;nvs_flash.h&quot;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;esp_system.h&quot;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;freertos/FreeRTOS.h&quot;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;freertos/task.h&quot;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;freertos/event_groups.h&quot;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;lvgl.h&quot;</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;lvgl_helpers.h&quot;</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;gui_guider.h&quot;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;custom.h&quot;</span></span><br><br>lv_ui guider_ui;<br><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;demos/lv_demos.h&quot;</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> LVGL_TICK_MS 1</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> TAG <span class="hljs-string">&quot;main&quot;</span></span><br><br><span class="hljs-type">void</span> <span class="hljs-title function_">lv_tick_task</span><span class="hljs-params">(<span class="hljs-type">void</span> *arg)</span><br>&#123;<br>    lv_tick_inc(LVGL_TICK_MS);<br>&#125;<br><br><span class="hljs-type">void</span> <span class="hljs-title function_">app_main</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br><br>    <span class="hljs-type">esp_err_t</span> ret = nvs_flash_init();<br>    <span class="hljs-keyword">if</span> (ret == ESP_ERR_NVS_NO_FREE_PAGES || ret == ESP_ERR_NVS_NEW_VERSION_FOUND)<br>    &#123;<br>        ESP_ERROR_CHECK(nvs_flash_erase());<br>        ret = nvs_flash_init();<br>    &#125;<br><br>    <span class="hljs-comment">/* Initialize SPI or I2C bus used by the drivers */</span><br>    lvgl_driver_init();<br><br>    lv_init();<br><br>    <span class="hljs-type">lv_color_t</span> *buf1 = heap_caps_malloc(DISP_BUF_SIZE * <span class="hljs-keyword">sizeof</span>(<span class="hljs-type">lv_color_t</span>), MALLOC_CAP_DMA);<br>    assert(buf1 != <span class="hljs-literal">NULL</span>);<br>    <span class="hljs-type">static</span> <span class="hljs-type">lv_color_t</span> *buf2 = <span class="hljs-literal">NULL</span>;<br><br>    <span class="hljs-type">static</span> <span class="hljs-type">lv_disp_draw_buf_t</span> disp_buf;<br><br>    <span class="hljs-type">uint32_t</span> size_in_px = DISP_BUF_SIZE;<br>    lv_disp_draw_buf_init(&amp;disp_buf, buf1, buf2, size_in_px);<br>    <span class="hljs-type">lv_disp_drv_t</span> disp_drv;<br>    lv_disp_drv_init(&amp;disp_drv);<br>    disp_drv.hor_res = <span class="hljs-number">480</span>;<br>    disp_drv.ver_res = <span class="hljs-number">320</span>;<br>    disp_drv.flush_cb = disp_driver_flush;<br>    disp_drv.draw_buf = &amp;disp_buf;<br>    lv_disp_drv_register(&amp;disp_drv);<br><br>    <span class="hljs-type">const</span> <span class="hljs-type">esp_timer_create_args_t</span> periodic_timer_args = &#123;<br>        .callback = &amp;lv_tick_task,<br>        .name = <span class="hljs-string">&quot;periodic_gui&quot;</span>&#125;;<br>    <span class="hljs-type">esp_timer_handle_t</span> periodic_timer;<br>    ESP_ERROR_CHECK(esp_timer_create(&amp;periodic_timer_args, &amp;periodic_timer));<br>    ESP_ERROR_CHECK(esp_timer_start_periodic(periodic_timer, <span class="hljs-number">1</span> * <span class="hljs-number">1000</span>));<br><br>    <span class="hljs-comment">// lvgl demo演示</span><br>    <span class="hljs-comment">// lv_demo_music();</span><br>    <span class="hljs-comment">// lv_demo_stress();</span><br><br>    setup_ui(&amp;guider_ui);<br><br>    <span class="hljs-keyword">while</span> (<span class="hljs-number">1</span>)<br>    &#123;<br>        <span class="hljs-comment">/* Delay 1 tick (assumes FreeRTOS tick is 10ms */</span><br>        vTaskDelay(pdMS_TO_TICKS(<span class="hljs-number">10</span>));<br>        lv_task_handler();<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>修改main文件夹下的makefile，确保我们的添加进来的文件被修改</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><code class="hljs c"># idf_component_register(SRCS <span class="hljs-string">&quot;main.c&quot;</span><br>#                     INCLUDE_DIRS <span class="hljs-string">&quot;.&quot;</span>)<br><br>file(GLOB_RECURSE srcs *.c<br>                    ui/custom<span class="hljs-comment">/*.c</span><br><span class="hljs-comment">                    ui/generated/*.c</span><br><span class="hljs-comment">                    ui/generated/guider_customer_fonts/*.c</span><br><span class="hljs-comment">                    ui/generated/guider_fonts/*.c</span><br><span class="hljs-comment">                    ui/generated/images/*.c</span><br><span class="hljs-comment">                    )</span><br><span class="hljs-comment"> </span><br><span class="hljs-comment">set(include_dirs </span><br><span class="hljs-comment">    . </span><br><span class="hljs-comment">    ui/custom </span><br><span class="hljs-comment">    ui/generated </span><br><span class="hljs-comment">    ui/generated/guider_customer_fonts</span><br><span class="hljs-comment">    ui/generated/guider_fonts</span><br><span class="hljs-comment">    ui/generated/images</span><br><span class="hljs-comment">    )</span><br><span class="hljs-comment"> </span><br><span class="hljs-comment">idf_component_register(</span><br><span class="hljs-comment">    SRCS $&#123;srcs&#125;</span><br><span class="hljs-comment">    INCLUDE_DIRS $&#123;include_dirs&#125;</span><br><span class="hljs-comment">    )</span><br><span class="hljs-comment"> </span><br></code></pre></td></tr></table></figure>
+
+<p>之后电机编译烧录，运行结果如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/f4e9d52b14f14094938a38da10dc673b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>LVGL可以用的东西还是很多的，后续会探索在linux上的一些用法</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/" class="print-no-link">#嵌入式硬件</a>
+      
+        <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/" class="print-no-link">#单片机</a>
+      
+        <a href="/tags/ui/" class="print-no-link">#ui</a>
+      
+        <a href="/tags/android/" class="print-no-link">#android</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>esp32 lvgl记录</div>
+      <div>https://lx2035.github.io/2024/12/09/137526837_esp32 lvgl记录/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2024年12月9日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2025/01/19/144856123_%E6%9E%81%E6%B5%B7G32A1465%E6%B5%8B%E8%AF%84%E8%AE%B0%E5%BD%95/" title="极海G32A1465测评记录">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">极海G32A1465测评记录</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2024/12/07/140893099_orange%20pi%20openwrt%E8%AE%B0%E5%BD%95/" title="orange pi openwrt记录">
+                        <span class="hidden-mobile">orange pi openwrt记录</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

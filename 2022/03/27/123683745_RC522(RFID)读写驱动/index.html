@@ -1,0 +1,870 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="1、RC522驱动原理我们常见的RC522大概如下所示，PCB部分是主机，然后白色的和绿色的都是IC卡，IC卡可以存储信息，通过靠近PCB主机部分就可以被感应到从而触发主机做出相应的动作，比如读取IC卡信息，写入数据等操作。 主机模块板载的芯片为MF_RC522，是应用于 13.56MHz 非接触式通信中高集成度读写卡系列芯片中的一员。是 NXP 公司针对“三表”应用推出的一款低 电压、低成本、体">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RC522(RFID)读写驱动">
+<meta property="og:url" content="https://lx2035.github.io/2022/03/27/123683745_RC522(RFID)%E8%AF%BB%E5%86%99%E9%A9%B1%E5%8A%A8/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="1、RC522驱动原理我们常见的RC522大概如下所示，PCB部分是主机，然后白色的和绿色的都是IC卡，IC卡可以存储信息，通过靠近PCB主机部分就可以被感应到从而触发主机做出相应的动作，比如读取IC卡信息，写入数据等操作。 主机模块板载的芯片为MF_RC522，是应用于 13.56MHz 非接触式通信中高集成度读写卡系列芯片中的一员。是 NXP 公司针对“三表”应用推出的一款低 电压、低成本、体">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d076bf73554b212a0ab1aa6dfa7093a8.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a71234401d0c344845e8dc5f40d66607.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/cbea5e88055e62ee8824a41b4c2b4236.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/cacd877517153b00204a5d9487e284e4.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/6e5650016b625978e3bae88468cd04f2.jpeg">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/36c179ad775c0dc7b23b1abb4fbfabbb.jpeg">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/23421c125bd02003a1a82e7da306707c.jpeg">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ed291dc3686e0c05822dc91a198d3937.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/250f3a9c478fb81e0a64dd180273662d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c985b176a9de1df4d8c69929edd86b86.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f9cde9351608391f99698f6bffd0a44c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f424b5a5733f74e64abd2260108800c4.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3cdb829600bfbc5c4331a1f457e7e88c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/84c57958d1c8ce02bbd707f92d487257.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b3684d42d460b53d9f55fed05997869b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a7dca2cabf59b1acca1e469363b7b0a9.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a82c8215ff8ca749385368fa343d257e.png">
+<meta property="article:published_time" content="2022-03-27T09:07:25.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.818Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="git">
+<meta property="article:tag" content="github">
+<meta property="article:tag" content="ide">
+<meta property="article:tag" content="stm32">
+<meta property="article:tag" content="单片机">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/d076bf73554b212a0ab1aa6dfa7093a8.png">
+  
+  
+  
+  <title>RC522(RFID)读写驱动 - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="RC522(RFID)读写驱动"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2022-03-27 17:07" pubdate>
+          2022年3月27日 下午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">RC522(RFID)读写驱动</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h2 id="1、RC522驱动原理"><a href="#1、RC522驱动原理" class="headerlink" title="1、RC522驱动原理"></a>1、RC522驱动原理</h2><p>我们常见的RC522大概如下所示，PCB部分是主机，然后白色的和绿色的都是IC卡，IC卡可以存储信息，通过靠近PCB主机部分就可以被感应到从而触发主机做出相应的动作，比如读取IC卡信息，写入数据等操作。</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/d076bf73554b212a0ab1aa6dfa7093a8.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br><strong>主机模块板载的芯片为MF_RC522</strong>，是应用于 13.56MHz 非接触式通信中高集成度读写卡系列芯片中的一员。是 NXP 公司针对“三表”应用推出的一款低 电压、低成本、体积小的非接触式读写卡芯片，是智能仪表和便携 式手持设备研发的较好选择，芯片引脚图如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a71234401d0c344845e8dc5f40d66607.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>关于他的读写，官方也提供了API函数，可以查询API手册，这里不做具体介绍，网上找到的资料我看大部分都是已经移植好的，而且基本也是同一套的模版。</p>
+<blockquote>
+<p>下面我来介绍下IC卡的原理</p>
+</blockquote>
+<p>首先是工作原理：卡片的电气部分只由一个天线和ASIC组成。&#x3D;&#x3D;天线：卡片的天线是只有几组绕线的线圈，很适于封装到I卡片中。ASIC：卡片的ASIC由一个高速（106KB波特率）的RF接口，一个控制单元和一个8K位EEPROM组成。&#x3D;&#x3D;</p>
+<p><strong>那么这个卡他不带电，他是怎么工作的呢？工作原理如下</strong></p>
+<p>读写器向M1卡发一组固定频率的电磁波，卡片内有一个LC串联谐振电路，其频率与读写器发射的频率相同，在电磁波的激励下，LC谐振电路产生共振，从而使电容内有了电荷，在这个电容的另一端，接有一个单向导通的电子泵，将电容内的电荷送到另一个电容内储存，当所积累的电荷达到2V时，此电容可做为电源为其它电路提供工作电压，将卡内数据发射出去或接取读写器的数据。</p>
+<blockquote>
+<p><strong>下面再来说下卡片的内部储存信息</strong></p>
+</blockquote>
+<p>卡片容量为&#x3D;&#x3D;8K位EEPROM，分为16个扇区，每个扇区为4块，每块16个字节&#x3D;&#x3D;，以块为存取单位每个扇区有独立的一组密码及访问控制每张卡有唯一序列号，为32位，<strong>我们也将16个扇区的64个块按绝对地址编号为063，存贮结构如下图所示</strong>：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/cbea5e88055e62ee8824a41b4c2b4236.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里注意：&#x3D;&#x3D;第0扇区的块0（即绝对地址0块），它用于存放厂商代码，已经固化，不可更改&#x3D;&#x3D;。每个扇区的块0、块1、块2为数据块，可用于存贮数据。</p>
+<p>根据官方手册的推荐，一般我们对卡的操作流程如下，这也将在程序中体现出来：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/cacd877517153b00204a5d9487e284e4.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="2、手机APP查看卡信息"><a href="#2、手机APP查看卡信息" class="headerlink" title="2、手机APP查看卡信息"></a>2、手机APP查看卡信息</h2><blockquote>
+<p>这里我参考的这篇博主的文章，讲的还是蛮详细的：<a target="_blank" rel="noopener" href="https://blog.csdn.net/Ikaros_521/article/details/115958888">https://blog.csdn.net/Ikaros_521/article/details/115958888</a></p>
+</blockquote>
+<p>使用的APP如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/6e5650016b625978e3bae88468cd04f2.jpeg" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>可以按照软件操作读取一个卡的信息如下所示，可以看到他是16个扇区，每个扇区有四个块，所以就一共是64块，储存的信息数量是1024byte，计算方式为16<em>4</em>16&#x3D;1024。</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/36c179ad775c0dc7b23b1abb4fbfabbb.jpeg" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面的几页信息如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/23421c125bd02003a1a82e7da306707c.jpeg" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>因此我们通过这些方法就可以查看卡的数据了，下面的部分我们也将用这个APP来查看我们对卡的操作，包括卡片ID的选择，然后写入的信息等等！</p>
+<h2 id="3、驱动移植"><a href="#3、驱动移植" class="headerlink" title="3、驱动移植"></a>3、驱动移植</h2><p>先在这里配置我们的SPI的外设，这里除了速率，其他基本上默认即可，这里有的博主说不要设置的太快，这里我实测应该是没有影响的，感觉还是可以正常使用的！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/ed291dc3686e0c05822dc91a198d3937.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面配置下其他的一些引脚，主要是片选信号还有复位引脚</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/250f3a9c478fb81e0a64dd180273662d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<blockquote>
+<p>之后就可以生成代码了，这里我们代码部分以移植为主，&#x3D;&#x3D;主要就是这个读写数据的函数，这里我卡了很久，一直都没有实现成功&#x3D;&#x3D;，如果有看到这篇文章并且实现了的兄弟可以跟我交流下。</p>
+</blockquote>
+<p>这里最终采用的读写函数如下所示，如果是仅仅读写一个位的话，就可以吧senddatanum去掉即可，当然这样写我们主要把senddatanum这个参数设置为1就是读写一个了，这样兼容性更好！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c985b176a9de1df4d8c69929edd86b86.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后就可以编写读写函数了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/f9cde9351608391f99698f6bffd0a44c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>除此之外的其他部分代码都还是兼容的，只要直接复制就行了，我看目前网上大多采用的也是这一套的代码，比较方便，这里可以关注下复位的这个流程，这里我将杜威的过程写成了函数，用起来方便点。</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/f424b5a5733f74e64abd2260108800c4.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="4、读写卡"><a href="#4、读写卡" class="headerlink" title="4、读写卡"></a>4、读写卡</h2><p>这里我们首先读取卡的ID试试</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/3cdb829600bfbc5c4331a1f457e7e88c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>将程序下载到开发板，可以看到成功读取</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/84c57958d1c8ce02bbd707f92d487257.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面我们来进行写卡的操作，大概流程是选中卡片，然后在指定区块写入数据，然后在指定区块读取数据，最后当我们执行完所有操作就可以退出选中，让卡片进入休眠了！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b3684d42d460b53d9f55fed05997869b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>将程序下载到开发板，可以看到打印的程执行结果是符合我们预期的，效果也是正常的！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a7dca2cabf59b1acca1e469363b7b0a9.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>再次用手机读卡，可以看到我们写入的数据如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a82c8215ff8ca749385368fa343d257e.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="5、源码"><a href="#5、源码" class="headerlink" title="5、源码"></a>5、源码</h2><p>RC522.c</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br><span class="line">141</span><br><span class="line">142</span><br><span class="line">143</span><br><span class="line">144</span><br><span class="line">145</span><br><span class="line">146</span><br><span class="line">147</span><br><span class="line">148</span><br><span class="line">149</span><br><span class="line">150</span><br><span class="line">151</span><br><span class="line">152</span><br><span class="line">153</span><br><span class="line">154</span><br><span class="line">155</span><br><span class="line">156</span><br><span class="line">157</span><br><span class="line">158</span><br><span class="line">159</span><br><span class="line">160</span><br><span class="line">161</span><br><span class="line">162</span><br><span class="line">163</span><br><span class="line">164</span><br><span class="line">165</span><br><span class="line">166</span><br><span class="line">167</span><br><span class="line">168</span><br><span class="line">169</span><br><span class="line">170</span><br><span class="line">171</span><br><span class="line">172</span><br><span class="line">173</span><br><span class="line">174</span><br><span class="line">175</span><br><span class="line">176</span><br><span class="line">177</span><br><span class="line">178</span><br><span class="line">179</span><br><span class="line">180</span><br><span class="line">181</span><br><span class="line">182</span><br><span class="line">183</span><br><span class="line">184</span><br><span class="line">185</span><br><span class="line">186</span><br><span class="line">187</span><br><span class="line">188</span><br><span class="line">189</span><br><span class="line">190</span><br><span class="line">191</span><br><span class="line">192</span><br><span class="line">193</span><br><span class="line">194</span><br><span class="line">195</span><br><span class="line">196</span><br><span class="line">197</span><br><span class="line">198</span><br><span class="line">199</span><br><span class="line">200</span><br><span class="line">201</span><br><span class="line">202</span><br><span class="line">203</span><br><span class="line">204</span><br><span class="line">205</span><br><span class="line">206</span><br><span class="line">207</span><br><span class="line">208</span><br><span class="line">209</span><br><span class="line">210</span><br><span class="line">211</span><br><span class="line">212</span><br><span class="line">213</span><br><span class="line">214</span><br><span class="line">215</span><br><span class="line">216</span><br><span class="line">217</span><br><span class="line">218</span><br><span class="line">219</span><br><span class="line">220</span><br><span class="line">221</span><br><span class="line">222</span><br><span class="line">223</span><br><span class="line">224</span><br><span class="line">225</span><br><span class="line">226</span><br><span class="line">227</span><br><span class="line">228</span><br><span class="line">229</span><br><span class="line">230</span><br><span class="line">231</span><br><span class="line">232</span><br><span class="line">233</span><br><span class="line">234</span><br><span class="line">235</span><br><span class="line">236</span><br><span class="line">237</span><br><span class="line">238</span><br><span class="line">239</span><br><span class="line">240</span><br><span class="line">241</span><br><span class="line">242</span><br><span class="line">243</span><br><span class="line">244</span><br><span class="line">245</span><br><span class="line">246</span><br><span class="line">247</span><br><span class="line">248</span><br><span class="line">249</span><br><span class="line">250</span><br><span class="line">251</span><br><span class="line">252</span><br><span class="line">253</span><br><span class="line">254</span><br><span class="line">255</span><br><span class="line">256</span><br><span class="line">257</span><br><span class="line">258</span><br><span class="line">259</span><br><span class="line">260</span><br><span class="line">261</span><br><span class="line">262</span><br><span class="line">263</span><br><span class="line">264</span><br><span class="line">265</span><br><span class="line">266</span><br><span class="line">267</span><br><span class="line">268</span><br><span class="line">269</span><br><span class="line">270</span><br><span class="line">271</span><br><span class="line">272</span><br><span class="line">273</span><br><span class="line">274</span><br><span class="line">275</span><br><span class="line">276</span><br><span class="line">277</span><br><span class="line">278</span><br><span class="line">279</span><br><span class="line">280</span><br><span class="line">281</span><br><span class="line">282</span><br><span class="line">283</span><br><span class="line">284</span><br><span class="line">285</span><br><span class="line">286</span><br><span class="line">287</span><br><span class="line">288</span><br><span class="line">289</span><br><span class="line">290</span><br><span class="line">291</span><br><span class="line">292</span><br><span class="line">293</span><br><span class="line">294</span><br><span class="line">295</span><br><span class="line">296</span><br><span class="line">297</span><br><span class="line">298</span><br><span class="line">299</span><br><span class="line">300</span><br><span class="line">301</span><br><span class="line">302</span><br><span class="line">303</span><br><span class="line">304</span><br><span class="line">305</span><br><span class="line">306</span><br><span class="line">307</span><br><span class="line">308</span><br><span class="line">309</span><br><span class="line">310</span><br><span class="line">311</span><br><span class="line">312</span><br><span class="line">313</span><br><span class="line">314</span><br><span class="line">315</span><br><span class="line">316</span><br><span class="line">317</span><br><span class="line">318</span><br><span class="line">319</span><br><span class="line">320</span><br><span class="line">321</span><br><span class="line">322</span><br><span class="line">323</span><br><span class="line">324</span><br><span class="line">325</span><br><span class="line">326</span><br><span class="line">327</span><br><span class="line">328</span><br><span class="line">329</span><br><span class="line">330</span><br><span class="line">331</span><br><span class="line">332</span><br><span class="line">333</span><br><span class="line">334</span><br><span class="line">335</span><br><span class="line">336</span><br><span class="line">337</span><br><span class="line">338</span><br><span class="line">339</span><br><span class="line">340</span><br><span class="line">341</span><br><span class="line">342</span><br><span class="line">343</span><br><span class="line">344</span><br><span class="line">345</span><br><span class="line">346</span><br><span class="line">347</span><br><span class="line">348</span><br><span class="line">349</span><br><span class="line">350</span><br><span class="line">351</span><br><span class="line">352</span><br><span class="line">353</span><br><span class="line">354</span><br><span class="line">355</span><br><span class="line">356</span><br><span class="line">357</span><br><span class="line">358</span><br><span class="line">359</span><br><span class="line">360</span><br><span class="line">361</span><br><span class="line">362</span><br><span class="line">363</span><br><span class="line">364</span><br><span class="line">365</span><br><span class="line">366</span><br><span class="line">367</span><br><span class="line">368</span><br><span class="line">369</span><br><span class="line">370</span><br><span class="line">371</span><br><span class="line">372</span><br><span class="line">373</span><br><span class="line">374</span><br><span class="line">375</span><br><span class="line">376</span><br><span class="line">377</span><br><span class="line">378</span><br><span class="line">379</span><br><span class="line">380</span><br><span class="line">381</span><br><span class="line">382</span><br><span class="line">383</span><br><span class="line">384</span><br><span class="line">385</span><br><span class="line">386</span><br><span class="line">387</span><br><span class="line">388</span><br><span class="line">389</span><br><span class="line">390</span><br><span class="line">391</span><br><span class="line">392</span><br><span class="line">393</span><br><span class="line">394</span><br><span class="line">395</span><br><span class="line">396</span><br><span class="line">397</span><br><span class="line">398</span><br><span class="line">399</span><br><span class="line">400</span><br><span class="line">401</span><br><span class="line">402</span><br><span class="line">403</span><br><span class="line">404</span><br><span class="line">405</span><br><span class="line">406</span><br><span class="line">407</span><br><span class="line">408</span><br><span class="line">409</span><br><span class="line">410</span><br><span class="line">411</span><br><span class="line">412</span><br><span class="line">413</span><br><span class="line">414</span><br><span class="line">415</span><br><span class="line">416</span><br><span class="line">417</span><br><span class="line">418</span><br><span class="line">419</span><br><span class="line">420</span><br><span class="line">421</span><br><span class="line">422</span><br><span class="line">423</span><br><span class="line">424</span><br><span class="line">425</span><br><span class="line">426</span><br><span class="line">427</span><br><span class="line">428</span><br><span class="line">429</span><br><span class="line">430</span><br><span class="line">431</span><br><span class="line">432</span><br><span class="line">433</span><br><span class="line">434</span><br><span class="line">435</span><br><span class="line">436</span><br><span class="line">437</span><br><span class="line">438</span><br><span class="line">439</span><br><span class="line">440</span><br><span class="line">441</span><br><span class="line">442</span><br><span class="line">443</span><br><span class="line">444</span><br><span class="line">445</span><br><span class="line">446</span><br><span class="line">447</span><br><span class="line">448</span><br><span class="line">449</span><br><span class="line">450</span><br><span class="line">451</span><br><span class="line">452</span><br><span class="line">453</span><br><span class="line">454</span><br><span class="line">455</span><br><span class="line">456</span><br><span class="line">457</span><br><span class="line">458</span><br><span class="line">459</span><br><span class="line">460</span><br><span class="line">461</span><br><span class="line">462</span><br><span class="line">463</span><br><span class="line">464</span><br><span class="line">465</span><br><span class="line">466</span><br><span class="line">467</span><br><span class="line">468</span><br><span class="line">469</span><br><span class="line">470</span><br><span class="line">471</span><br><span class="line">472</span><br><span class="line">473</span><br><span class="line">474</span><br><span class="line">475</span><br><span class="line">476</span><br><span class="line">477</span><br><span class="line">478</span><br><span class="line">479</span><br><span class="line">480</span><br><span class="line">481</span><br><span class="line">482</span><br><span class="line">483</span><br><span class="line">484</span><br><span class="line">485</span><br><span class="line">486</span><br><span class="line">487</span><br><span class="line">488</span><br><span class="line">489</span><br><span class="line">490</span><br><span class="line">491</span><br><span class="line">492</span><br><span class="line">493</span><br><span class="line">494</span><br><span class="line">495</span><br><span class="line">496</span><br><span class="line">497</span><br><span class="line">498</span><br><span class="line">499</span><br><span class="line">500</span><br><span class="line">501</span><br><span class="line">502</span><br><span class="line">503</span><br><span class="line">504</span><br><span class="line">505</span><br><span class="line">506</span><br><span class="line">507</span><br><span class="line">508</span><br><span class="line">509</span><br><span class="line">510</span><br><span class="line">511</span><br><span class="line">512</span><br><span class="line">513</span><br><span class="line">514</span><br><span class="line">515</span><br><span class="line">516</span><br><span class="line">517</span><br><span class="line">518</span><br><span class="line">519</span><br><span class="line">520</span><br><span class="line">521</span><br><span class="line">522</span><br><span class="line">523</span><br><span class="line">524</span><br><span class="line">525</span><br><span class="line">526</span><br><span class="line">527</span><br><span class="line">528</span><br><span class="line">529</span><br><span class="line">530</span><br><span class="line">531</span><br><span class="line">532</span><br><span class="line">533</span><br><span class="line">534</span><br><span class="line">535</span><br><span class="line">536</span><br><span class="line">537</span><br><span class="line">538</span><br><span class="line">539</span><br><span class="line">540</span><br><span class="line">541</span><br><span class="line">542</span><br><span class="line">543</span><br><span class="line">544</span><br><span class="line">545</span><br><span class="line">546</span><br><span class="line">547</span><br><span class="line">548</span><br><span class="line">549</span><br><span class="line">550</span><br><span class="line">551</span><br><span class="line">552</span><br><span class="line">553</span><br><span class="line">554</span><br><span class="line">555</span><br><span class="line">556</span><br><span class="line">557</span><br><span class="line">558</span><br><span class="line">559</span><br><span class="line">560</span><br><span class="line">561</span><br><span class="line">562</span><br><span class="line">563</span><br><span class="line">564</span><br><span class="line">565</span><br><span class="line">566</span><br><span class="line">567</span><br><span class="line">568</span><br><span class="line">569</span><br><span class="line">570</span><br><span class="line">571</span><br><span class="line">572</span><br><span class="line">573</span><br><span class="line">574</span><br><span class="line">575</span><br><span class="line">576</span><br><span class="line">577</span><br><span class="line">578</span><br><span class="line">579</span><br><span class="line">580</span><br><span class="line">581</span><br><span class="line">582</span><br><span class="line">583</span><br><span class="line">584</span><br><span class="line">585</span><br><span class="line">586</span><br><span class="line">587</span><br><span class="line">588</span><br><span class="line">589</span><br><span class="line">590</span><br><span class="line">591</span><br><span class="line">592</span><br><span class="line">593</span><br><span class="line">594</span><br><span class="line">595</span><br><span class="line">596</span><br><span class="line">597</span><br><span class="line">598</span><br><span class="line">599</span><br><span class="line">600</span><br><span class="line">601</span><br><span class="line">602</span><br><span class="line">603</span><br><span class="line">604</span><br><span class="line">605</span><br><span class="line">606</span><br><span class="line">607</span><br><span class="line">608</span><br><span class="line">609</span><br><span class="line">610</span><br><span class="line">611</span><br><span class="line">612</span><br><span class="line">613</span><br><span class="line">614</span><br><span class="line">615</span><br><span class="line">616</span><br><span class="line">617</span><br><span class="line">618</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-comment">/*</span><br><span class="hljs-comment"> * RC522.c</span><br><span class="hljs-comment"> *</span><br><span class="hljs-comment"> *  Created on: Mar 23, 2022</span><br><span class="hljs-comment"> *      Author: LX</span><br><span class="hljs-comment"> */</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;RC522.h&quot;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;stdio.h&quot;</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> RC522_RST_HIGH HAL_GPIO_WritePin(RC522_RST_GPIO_Port, RC522_RST_Pin, GPIO_PIN_SET);</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> RC522_RST_LOW HAL_GPIO_WritePin(RC522_RST_GPIO_Port, RC522_RST_Pin, GPIO_PIN_RESET);</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> RC522_ENABLE HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, GPIO_PIN_RESET);</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> RC522_DISABLE HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, GPIO_PIN_SET);</span><br><br><span class="hljs-keyword">extern</span> SPI_HandleTypeDef hspi1;<br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> fac_us 72   <span class="hljs-comment">//时钟频率，单位MHZ</span></span><br><br><span class="hljs-comment">/*微秒级延时函数*/</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">delay_us</span><span class="hljs-params">(<span class="hljs-type">uint32_t</span> nus)</span><br>&#123;<br>	<span class="hljs-type">uint32_t</span> ticks;<br>	<span class="hljs-type">uint32_t</span> told,tnow,tcnt=<span class="hljs-number">0</span>;<br>	<span class="hljs-type">uint32_t</span> reload=SysTick-&gt;LOAD;			<span class="hljs-comment">//LOAD的值</span><br>	ticks=nus*fac_us; 						<span class="hljs-comment">//需要的节拍数</span><br>	told=SysTick-&gt;VAL;        				<span class="hljs-comment">//刚进入时的计数器值</span><br>	<span class="hljs-keyword">while</span>(<span class="hljs-number">1</span>)<br>	&#123;<br>		tnow=SysTick-&gt;VAL;<br>		<span class="hljs-keyword">if</span>(tnow!=told)<br>		&#123;<br>			<span class="hljs-keyword">if</span>(tnow&lt;told)tcnt+=told-tnow;	<span class="hljs-comment">//这里注意一下SYSTICK是一个递减的计数器就可以了.</span><br>			<span class="hljs-keyword">else</span> tcnt+=reload-tnow+told;<br>			told=tnow;<br>			<span class="hljs-keyword">if</span>(tcnt&gt;=ticks)<span class="hljs-keyword">break</span>;			<span class="hljs-comment">//时间超过/等于要延迟的时间,则退出.</span><br>		&#125;<br>	&#125;<br>&#125;<br><span class="hljs-type">int32_t</span> <span class="hljs-title function_">SPI_WriteNBytes</span><span class="hljs-params">(SPI_TypeDef* SPIx, <span class="hljs-type">uint8_t</span> *p_TxData,<span class="hljs-type">uint32_t</span> sendDataNum)</span><br>&#123;<br>	<span class="hljs-type">uint8_t</span> retry=<span class="hljs-number">0</span>;<br>	<span class="hljs-keyword">while</span>(sendDataNum--)&#123;<br>		<span class="hljs-keyword">while</span>((SPIx-&gt;SR&amp;SPI_FLAG_TXE)==<span class="hljs-number">0</span>)<span class="hljs-comment">//等待发送区空</span><br>		&#123;<br>			retry++;<br>			<span class="hljs-keyword">if</span>(retry&gt;<span class="hljs-number">20000</span>)<span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;<br>		&#125;<br>		SPIx-&gt;DR=*p_TxData++;<span class="hljs-comment">//发送一个byte</span><br>		retry=<span class="hljs-number">0</span>;<br>		<span class="hljs-keyword">while</span>((SPIx-&gt;SR&amp;SPI_FLAG_RXNE)==<span class="hljs-number">0</span>)<span class="hljs-comment">//等待接收完一个byte</span><br>		&#123;<br>			SPIx-&gt;SR = SPIx-&gt;SR;<br>			retry++;<br>			<span class="hljs-keyword">if</span>(retry&gt;<span class="hljs-number">20000</span>)<span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;<br>		&#125;<br>		SPIx-&gt;DR;<br>	&#125;<br>	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br><span class="hljs-type">int32_t</span> <span class="hljs-title function_">SPI_ReadNBytes</span><span class="hljs-params">(SPI_TypeDef* SPIx, <span class="hljs-type">uint8_t</span> *p_RxData,<span class="hljs-type">uint32_t</span> readDataNum)</span><br>&#123;<br>	<span class="hljs-type">uint8_t</span> retry=<span class="hljs-number">0</span>;<br>	<span class="hljs-keyword">while</span>(readDataNum--)&#123;<br>		SPIx-&gt;DR = <span class="hljs-number">0xFF</span>;<br>		<span class="hljs-keyword">while</span>(!(SPIx-&gt;SR&amp;SPI_FLAG_TXE))&#123;<br>			retry++;<br>			<span class="hljs-keyword">if</span>(retry&gt;<span class="hljs-number">20000</span>)<span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;<br>		&#125;<br>		retry = <span class="hljs-number">0</span>;<br>		<span class="hljs-keyword">while</span>(!(SPIx-&gt;SR&amp;SPI_FLAG_RXNE))&#123;<br>			retry++;<br>			<span class="hljs-keyword">if</span>(retry&gt;<span class="hljs-number">20000</span>)<span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;<br>		&#125;<br>		*p_RxData++ = SPIx-&gt;DR;<br>	&#125;<br>	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br><span class="hljs-type">void</span> <span class="hljs-title function_">RC522_Init</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>	RC522_ENABLE;<br>	HAL_SPI_Transmit(&amp;hspi1, (<span class="hljs-type">uint8_t</span> *)<span class="hljs-number">0xaa</span>, <span class="hljs-keyword">sizeof</span>((<span class="hljs-type">uint8_t</span> *)<span class="hljs-number">0xaa</span>), <span class="hljs-number">0xFF</span>);<span class="hljs-comment">//启动传输</span><br>	RC522_DISABLE;<br><br>    HAL_Delay(<span class="hljs-number">50</span>);<br>	PcdReset();<span class="hljs-comment">//复位RC522读卡器</span><br>	HAL_Delay(<span class="hljs-number">10</span>);<br>	PcdReset();<span class="hljs-comment">//复位RC522读卡器</span><br>	HAL_Delay(<span class="hljs-number">10</span>);<br>	PcdAntennaOff();<span class="hljs-comment">//关闭天线发射</span><br>	HAL_Delay(<span class="hljs-number">10</span>);<br>    PcdAntennaOn();<span class="hljs-comment">//开启天线发射</span><br><br>	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;RFID-MFRC522 初始化完成\r\nFindCard Starting ...\r\n&quot;</span>);  <span class="hljs-comment">//测试引脚初始化完成</span><br>&#125;<br><br><span class="hljs-comment">//功    能：寻卡</span><br><span class="hljs-comment">//参数说明: req_code[IN]:寻卡方式</span><br><span class="hljs-comment">//                0x52 = 寻感应区内所有符合14443A标准的卡</span><br><span class="hljs-comment">//                0x26 = 寻未进入休眠状态的卡</span><br><span class="hljs-comment">//          pTagType[OUT]：卡片类型代码</span><br><span class="hljs-comment">//                0x4400 = Mifare_UltraLight</span><br><span class="hljs-comment">//                0x0400 = Mifare_One(S50)</span><br><span class="hljs-comment">//                0x0200 = Mifare_One(S70)</span><br><span class="hljs-comment">//                0x0800 = Mifare_Pro(X)</span><br><span class="hljs-comment">//                0x4403 = Mifare_DESFire</span><br><span class="hljs-comment">//返    回: 成功返回MI_OK</span><br><span class="hljs-type">char</span> <span class="hljs-title function_">PcdRequest</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> req_code, <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> *pTagType)</span><br>&#123;<br>    <span class="hljs-type">char</span> status;<br>    <span class="hljs-type">unsigned</span> <span class="hljs-type">int</span> unLen;<br>    <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> ucComMF522Buf[MAXRLEN];<br><br>    ClearBitMask(Status2Reg, <span class="hljs-number">0x08</span>);  <span class="hljs-comment">//清RC522寄存位</span><br>    WriteRawRC(BitFramingReg, <span class="hljs-number">0x07</span>); <span class="hljs-comment">//写RC623寄存器</span><br>    SetBitMask(TxControlReg, <span class="hljs-number">0x03</span>);  <span class="hljs-comment">//置RC522寄存位</span><br><br>    ucComMF522Buf[<span class="hljs-number">0</span>] = req_code;<br><br>    status = PcdComMF522(PCD_TRANSCEIVE, ucComMF522Buf, <span class="hljs-number">1</span>, ucComMF522Buf, &amp;unLen);<br>    <span class="hljs-keyword">if</span> ((status == MI_OK) &amp;&amp; (unLen == <span class="hljs-number">0x10</span>))<br>    &#123;<br>        *pTagType = ucComMF522Buf[<span class="hljs-number">0</span>];<br>        *(pTagType + <span class="hljs-number">1</span>) = ucComMF522Buf[<span class="hljs-number">1</span>];<br>    &#125;<br>    <span class="hljs-keyword">else</span><br>    &#123;<br>        status = MI_ERR;<br>    &#125;<br>    <span class="hljs-keyword">return</span> status;<br>&#125;<br><span class="hljs-comment">//功    能：防冲撞</span><br><span class="hljs-comment">//参数说明: pSnr[OUT]:卡片序列号，4字节</span><br><span class="hljs-comment">//返    回: 成功返回MI_OK</span><br><span class="hljs-type">char</span> <span class="hljs-title function_">PcdAnticoll</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> *pSnr)</span><br>&#123;<br>    <span class="hljs-type">char</span> status;<br>    <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> i, snr_check = <span class="hljs-number">0</span>;<br>    <span class="hljs-type">unsigned</span> <span class="hljs-type">int</span> unLen;<br>    <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> ucComMF522Buf[MAXRLEN];<br>    ClearBitMask(Status2Reg, <span class="hljs-number">0x08</span>);<br>    WriteRawRC(BitFramingReg, <span class="hljs-number">0x00</span>);<br>    ClearBitMask(CollReg, <span class="hljs-number">0x80</span>);<br>    ucComMF522Buf[<span class="hljs-number">0</span>] = PICC_ANTICOLL1;<br>    ucComMF522Buf[<span class="hljs-number">1</span>] = <span class="hljs-number">0x20</span>;<br><br>    status = PcdComMF522(PCD_TRANSCEIVE, ucComMF522Buf, <span class="hljs-number">2</span>, ucComMF522Buf, &amp;unLen);<br>    <span class="hljs-keyword">if</span> (status == MI_OK)<br>    &#123;<br>        <span class="hljs-keyword">for</span> (i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">4</span>; i++)<br>        &#123;<br>            *(pSnr + i) = ucComMF522Buf[i];<br>            snr_check ^= ucComMF522Buf[i];<br>        &#125;<br>        <span class="hljs-keyword">if</span> (snr_check != ucComMF522Buf[i])<br>        &#123;<br>            status = MI_ERR;<br>        &#125;<br>    &#125;<br>    SetBitMask(CollReg, <span class="hljs-number">0x80</span>);<br>    <span class="hljs-keyword">return</span> status;<br>&#125;<br><span class="hljs-comment">//功    能：选定卡片</span><br><span class="hljs-comment">//参数说明: pSnr[IN]:卡片序列号，4字节</span><br><span class="hljs-comment">//返    回: 成功返回MI_OK</span><br><span class="hljs-type">char</span> <span class="hljs-title function_">PcdSelect</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> *pSnr)</span><br>&#123;<br>    <span class="hljs-type">char</span> status;<br>    <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> i;<br>    <span class="hljs-type">unsigned</span> <span class="hljs-type">int</span> unLen;<br>    <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> ucComMF522Buf[MAXRLEN];<br>    ucComMF522Buf[<span class="hljs-number">0</span>] = PICC_ANTICOLL1;<br>    ucComMF522Buf[<span class="hljs-number">1</span>] = <span class="hljs-number">0x70</span>;<br>    ucComMF522Buf[<span class="hljs-number">6</span>] = <span class="hljs-number">0</span>;<br>    <span class="hljs-keyword">for</span> (i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">4</span>; i++)<br>    &#123;<br>        ucComMF522Buf[i + <span class="hljs-number">2</span>] = *(pSnr + i);<br>        ucComMF522Buf[<span class="hljs-number">6</span>] ^= *(pSnr + i);<br>    &#125;<br>    CalulateCRC(ucComMF522Buf, <span class="hljs-number">7</span>, &amp;ucComMF522Buf[<span class="hljs-number">7</span>]);<br>    ClearBitMask(Status2Reg, <span class="hljs-number">0x08</span>);<br>    status = PcdComMF522(PCD_TRANSCEIVE, ucComMF522Buf, <span class="hljs-number">9</span>, ucComMF522Buf, &amp;unLen);<br>    <span class="hljs-keyword">if</span> ((status == MI_OK) &amp;&amp; (unLen == <span class="hljs-number">0x18</span>))<br>    &#123;<br>        status = MI_OK;<br>    &#125;<br>    <span class="hljs-keyword">else</span><br>    &#123;<br>        status = MI_ERR;<br>    &#125;<br>    <span class="hljs-keyword">return</span> status;<br>&#125;<br><span class="hljs-comment">//功    能：验证卡片密码</span><br><span class="hljs-comment">//参数说明: auth_mode[IN]: 密码验证模式</span><br><span class="hljs-comment">//                 0x60 = 验证A密钥</span><br><span class="hljs-comment">//                 0x61 = 验证B密钥</span><br><span class="hljs-comment">//          addr[IN]：块地址</span><br><span class="hljs-comment">//          pKey[IN]：密码</span><br><span class="hljs-comment">//          pSnr[IN]：卡片序列号，4字节</span><br><span class="hljs-comment">//返    回: 成功返回MI_OK</span><br><span class="hljs-type">char</span> <span class="hljs-title function_">PcdAuthState</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> auth_mode, <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> addr, <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> *pKey, <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> *pSnr)</span><br>&#123;<br>    <span class="hljs-type">char</span> status;<br>    <span class="hljs-type">unsigned</span> <span class="hljs-type">int</span> unLen;<br>    <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> i, ucComMF522Buf[MAXRLEN];<br>    ucComMF522Buf[<span class="hljs-number">0</span>] = auth_mode;<br>    ucComMF522Buf[<span class="hljs-number">1</span>] = addr;<br>    <span class="hljs-keyword">for</span> (i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">6</span>; i++)<br>    &#123;<br>        ucComMF522Buf[i + <span class="hljs-number">2</span>] = *(pKey + i);<br>    &#125;<br>    <span class="hljs-keyword">for</span> (i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">6</span>; i++)<br>    &#123;<br>        ucComMF522Buf[i + <span class="hljs-number">8</span>] = *(pSnr + i);<br>    &#125;<br>    status = PcdComMF522(PCD_AUTHENT, ucComMF522Buf, <span class="hljs-number">12</span>, ucComMF522Buf, &amp;unLen);<br>    <span class="hljs-keyword">if</span> ((status != MI_OK) || (!(ReadRawRC(Status2Reg) &amp; <span class="hljs-number">0x08</span>)))<br>    &#123;<br>        status = MI_ERR;<br>    &#125;<br>    <span class="hljs-keyword">return</span> status;<br>&#125;<br><span class="hljs-comment">//功    能：读取M1卡一块数据</span><br><span class="hljs-comment">//参数说明: addr[IN]：块地址</span><br><span class="hljs-comment">//          p [OUT]：读出的数据，16字节</span><br><span class="hljs-comment">//返    回: 成功返回MI_OK</span><br><span class="hljs-type">char</span> <span class="hljs-title function_">PcdRead</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> addr, <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> *pData)</span><br>&#123;<br>    <span class="hljs-type">char</span> status;<br>    <span class="hljs-type">unsigned</span> <span class="hljs-type">int</span> unLen;<br>    <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> i, ucComMF522Buf[MAXRLEN];<br>    ucComMF522Buf[<span class="hljs-number">0</span>] = PICC_READ;<br>    ucComMF522Buf[<span class="hljs-number">1</span>] = addr;<br>    CalulateCRC(ucComMF522Buf, <span class="hljs-number">2</span>, &amp;ucComMF522Buf[<span class="hljs-number">2</span>]);<br><br>    status = PcdComMF522(PCD_TRANSCEIVE, ucComMF522Buf, <span class="hljs-number">4</span>, ucComMF522Buf, &amp;unLen);<br>    <span class="hljs-keyword">if</span> ((status == MI_OK) &amp;&amp; (unLen == <span class="hljs-number">0x90</span>))<br>    &#123;<br>        <span class="hljs-keyword">for</span> (i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">16</span>; i++)<br>        &#123;<br>            *(pData + i) = ucComMF522Buf[i];<br>        &#125;<br>    &#125;<br>    <span class="hljs-keyword">else</span><br>    &#123;<br>        status = MI_ERR;<br>    &#125;<br>    <span class="hljs-keyword">return</span> status;<br>&#125;<br><span class="hljs-comment">//功    能：写数据到M1卡一块</span><br><span class="hljs-comment">//参数说明: addr[IN]：块地址</span><br><span class="hljs-comment">//          p [IN]：写入的数据，16字节</span><br><span class="hljs-comment">//返    回: 成功返回MI_OK</span><br><span class="hljs-type">char</span> <span class="hljs-title function_">PcdWrite</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> addr, <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> *pData)</span><br>&#123;<br>    <span class="hljs-type">char</span> status;<br>    <span class="hljs-type">unsigned</span> <span class="hljs-type">int</span> unLen;<br>    <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> i, ucComMF522Buf[MAXRLEN];<br>    ucComMF522Buf[<span class="hljs-number">0</span>] = PICC_WRITE;<br>    ucComMF522Buf[<span class="hljs-number">1</span>] = addr;<br>    CalulateCRC(ucComMF522Buf, <span class="hljs-number">2</span>, &amp;ucComMF522Buf[<span class="hljs-number">2</span>]);<br>    status = PcdComMF522(PCD_TRANSCEIVE, ucComMF522Buf, <span class="hljs-number">4</span>, ucComMF522Buf, &amp;unLen);<br>    <span class="hljs-keyword">if</span> ((status != MI_OK) || (unLen != <span class="hljs-number">4</span>) || ((ucComMF522Buf[<span class="hljs-number">0</span>] &amp; <span class="hljs-number">0x0F</span>) != <span class="hljs-number">0x0A</span>))<br>    &#123;<br>        status = MI_ERR;<br>    &#125;<br>    <span class="hljs-keyword">if</span> (status == MI_OK)<br>    &#123;<br>        <span class="hljs-keyword">for</span> (i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">16</span>; i++)<br>        &#123;<br>            ucComMF522Buf[i] = *(pData + i);<br>        &#125;<br>        CalulateCRC(ucComMF522Buf, <span class="hljs-number">16</span>, &amp;ucComMF522Buf[<span class="hljs-number">16</span>]);<br><br>        status = PcdComMF522(PCD_TRANSCEIVE, ucComMF522Buf, <span class="hljs-number">18</span>, ucComMF522Buf, &amp;unLen);<br>        <span class="hljs-keyword">if</span> ((status != MI_OK) || (unLen != <span class="hljs-number">4</span>) || ((ucComMF522Buf[<span class="hljs-number">0</span>] &amp; <span class="hljs-number">0x0F</span>) != <span class="hljs-number">0x0A</span>))<br>        &#123;<br>            status = MI_ERR;<br>        &#125;<br>    &#125;<br>    <span class="hljs-keyword">return</span> status;<br>&#125;<br><span class="hljs-comment">//功    能：扣款和充值</span><br><span class="hljs-comment">//参数说明: dd_mode[IN]：命令字</span><br><span class="hljs-comment">//               0xC0 = 扣款</span><br><span class="hljs-comment">//               0xC1 = 充值</span><br><span class="hljs-comment">//          addr[IN]：钱包地址</span><br><span class="hljs-comment">//          pValue[IN]：4字节增(减)值，低位在前</span><br><span class="hljs-comment">//返    回: 成功返回MI_OK</span><br><span class="hljs-type">char</span> <span class="hljs-title function_">PcdValue</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> dd_mode, <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> addr, <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> *pValue)</span><br>&#123;<br>    <span class="hljs-type">char</span> status;<br>    <span class="hljs-type">unsigned</span> <span class="hljs-type">int</span> unLen;<br>    <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> i, ucComMF522Buf[MAXRLEN];<br>    ucComMF522Buf[<span class="hljs-number">0</span>] = dd_mode;<br>    ucComMF522Buf[<span class="hljs-number">1</span>] = addr;<br>    CalulateCRC(ucComMF522Buf, <span class="hljs-number">2</span>, &amp;ucComMF522Buf[<span class="hljs-number">2</span>]);<br>    status = PcdComMF522(PCD_TRANSCEIVE, ucComMF522Buf, <span class="hljs-number">4</span>, ucComMF522Buf, &amp;unLen);<br><br>    <span class="hljs-keyword">if</span> ((status != MI_OK) || (unLen != <span class="hljs-number">4</span>) || ((ucComMF522Buf[<span class="hljs-number">0</span>] &amp; <span class="hljs-number">0x0F</span>) != <span class="hljs-number">0x0A</span>))<br>    &#123;<br>        status = MI_ERR;<br>    &#125;<br>    <span class="hljs-keyword">if</span> (status == MI_OK)<br>    &#123;<br>        <span class="hljs-keyword">for</span> (i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">16</span>; i++)<br>        &#123;<br>            ucComMF522Buf[i] = *(pValue + i);<br>        &#125;<br>        CalulateCRC(ucComMF522Buf, <span class="hljs-number">4</span>, &amp;ucComMF522Buf[<span class="hljs-number">4</span>]);<br>        unLen = <span class="hljs-number">0</span>;<br>        status = PcdComMF522(PCD_TRANSCEIVE, ucComMF522Buf, <span class="hljs-number">6</span>, ucComMF522Buf, &amp;unLen);<br>        <span class="hljs-keyword">if</span> (status != MI_ERR)<br>        &#123;<br>            status = MI_OK;<br>        &#125;<br>    &#125;<br>    <span class="hljs-keyword">if</span> (status == MI_OK)<br>    &#123;<br>        ucComMF522Buf[<span class="hljs-number">0</span>] = PICC_TRANSFER;<br>        ucComMF522Buf[<span class="hljs-number">1</span>] = addr;<br>        CalulateCRC(ucComMF522Buf, <span class="hljs-number">2</span>, &amp;ucComMF522Buf[<span class="hljs-number">2</span>]);<br><br>        status = PcdComMF522(PCD_TRANSCEIVE, ucComMF522Buf, <span class="hljs-number">4</span>, ucComMF522Buf, &amp;unLen);<br><br>        <span class="hljs-keyword">if</span> ((status != MI_OK) || (unLen != <span class="hljs-number">4</span>) || ((ucComMF522Buf[<span class="hljs-number">0</span>] &amp; <span class="hljs-number">0x0F</span>) != <span class="hljs-number">0x0A</span>))<br>        &#123;<br>            status = MI_ERR;<br>        &#125;<br>    &#125;<br>    <span class="hljs-keyword">return</span> status;<br>&#125;<br><span class="hljs-comment">//功    能：备份钱包</span><br><span class="hljs-comment">//参数说明: sourceaddr[IN]：源地址</span><br><span class="hljs-comment">//          goaladdr[IN]：目标地址</span><br><span class="hljs-comment">//返    回: 成功返回MI_OK</span><br><span class="hljs-type">char</span> <span class="hljs-title function_">PcdBakValue</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> sourceaddr, <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> goaladdr)</span><br>&#123;<br>    <span class="hljs-type">char</span> status;<br>    <span class="hljs-type">unsigned</span> <span class="hljs-type">int</span> unLen;<br>    <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> ucComMF522Buf[MAXRLEN];<br>    ucComMF522Buf[<span class="hljs-number">0</span>] = PICC_RESTORE;<br>    ucComMF522Buf[<span class="hljs-number">1</span>] = sourceaddr;<br>    CalulateCRC(ucComMF522Buf, <span class="hljs-number">2</span>, &amp;ucComMF522Buf[<span class="hljs-number">2</span>]);<br>    status = PcdComMF522(PCD_TRANSCEIVE, ucComMF522Buf, <span class="hljs-number">4</span>, ucComMF522Buf, &amp;unLen);<br>    <span class="hljs-keyword">if</span> ((status != MI_OK) || (unLen != <span class="hljs-number">4</span>) || ((ucComMF522Buf[<span class="hljs-number">0</span>] &amp; <span class="hljs-number">0x0F</span>) != <span class="hljs-number">0x0A</span>))<br>    &#123;<br>        status = MI_ERR;<br>    &#125;<br>    <span class="hljs-keyword">if</span> (status == MI_OK)<br>    &#123;<br>        ucComMF522Buf[<span class="hljs-number">0</span>] = <span class="hljs-number">0</span>;<br>        ucComMF522Buf[<span class="hljs-number">1</span>] = <span class="hljs-number">0</span>;<br>        ucComMF522Buf[<span class="hljs-number">2</span>] = <span class="hljs-number">0</span>;<br>        ucComMF522Buf[<span class="hljs-number">3</span>] = <span class="hljs-number">0</span>;<br>        CalulateCRC(ucComMF522Buf, <span class="hljs-number">4</span>, &amp;ucComMF522Buf[<span class="hljs-number">4</span>]);<br>        status = PcdComMF522(PCD_TRANSCEIVE, ucComMF522Buf, <span class="hljs-number">6</span>, ucComMF522Buf, &amp;unLen);<br>        <span class="hljs-keyword">if</span> (status != MI_ERR)<br>        &#123;<br>            status = MI_OK;<br>        &#125;<br>    &#125;<br>    <span class="hljs-keyword">if</span> (status != MI_OK)<br>    &#123;<br>        <span class="hljs-keyword">return</span> MI_ERR;<br>    &#125;<br>    ucComMF522Buf[<span class="hljs-number">0</span>] = PICC_TRANSFER;<br>    ucComMF522Buf[<span class="hljs-number">1</span>] = goaladdr;<br>    CalulateCRC(ucComMF522Buf, <span class="hljs-number">2</span>, &amp;ucComMF522Buf[<span class="hljs-number">2</span>]);<br>    status = PcdComMF522(PCD_TRANSCEIVE, ucComMF522Buf, <span class="hljs-number">4</span>, ucComMF522Buf, &amp;unLen);<br>    <span class="hljs-keyword">if</span> ((status != MI_OK) || (unLen != <span class="hljs-number">4</span>) || ((ucComMF522Buf[<span class="hljs-number">0</span>] &amp; <span class="hljs-number">0x0F</span>) != <span class="hljs-number">0x0A</span>))<br>    &#123;<br>        status = MI_ERR;<br>    &#125;<br>    <span class="hljs-keyword">return</span> status;<br>&#125;<br><span class="hljs-comment">//功    能：命令卡片进入休眠状态</span><br><span class="hljs-comment">//返    回: 成功返回MI_OK</span><br><span class="hljs-type">char</span> <span class="hljs-title function_">PcdHalt</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>    <span class="hljs-comment">// char status;</span><br>    <span class="hljs-type">unsigned</span> <span class="hljs-type">int</span> unLen;<br>    <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> ucComMF522Buf[MAXRLEN];<br><br>    ucComMF522Buf[<span class="hljs-number">0</span>] = PICC_HALT;<br>    ucComMF522Buf[<span class="hljs-number">1</span>] = <span class="hljs-number">0</span>;<br>    CalulateCRC(ucComMF522Buf, <span class="hljs-number">2</span>, &amp;ucComMF522Buf[<span class="hljs-number">2</span>]);<br><br>    PcdComMF522(PCD_TRANSCEIVE, ucComMF522Buf, <span class="hljs-number">4</span>, ucComMF522Buf, &amp;unLen);<br><br>    <span class="hljs-keyword">return</span> MI_OK;<br>&#125;<br><span class="hljs-comment">//用MF522计算CRC16函数</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">CalulateCRC</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> *pIndata, <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> len, <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> *pOutData)</span><br>&#123;<br>    <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> i, n;<br>    ClearBitMask(DivIrqReg, <span class="hljs-number">0x04</span>);<br>    WriteRawRC(CommandReg, PCD_IDLE);<br>    SetBitMask(FIFOLevelReg, <span class="hljs-number">0x80</span>);<br>    <span class="hljs-keyword">for</span> (i = <span class="hljs-number">0</span>; i &lt; len; i++)<br>    &#123;<br>        WriteRawRC(FIFODataReg, *(pIndata + i));<br>    &#125;<br>    WriteRawRC(CommandReg, PCD_CALCCRC);<br>    i = <span class="hljs-number">0xFF</span>;<br>    <span class="hljs-keyword">do</span><br>    &#123;<br>        n = ReadRawRC(DivIrqReg);<br>        i--;<br>    &#125; <span class="hljs-keyword">while</span> ((i != <span class="hljs-number">0</span>) &amp;&amp; !(n &amp; <span class="hljs-number">0x04</span>));<br>    pOutData[<span class="hljs-number">0</span>] = ReadRawRC(CRCResultRegL);<br>    pOutData[<span class="hljs-number">1</span>] = ReadRawRC(CRCResultRegM);<br>&#125;<br><span class="hljs-comment">//功    能：复位RC522</span><br><span class="hljs-comment">//返    回: 成功返回MI_OK</span><br><span class="hljs-type">char</span> <span class="hljs-title function_">PcdReset</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>	RC522_RST_HIGH;<br>    delay_us(<span class="hljs-number">10</span>);<br>    RC522_RST_LOW;<br>    HAL_Delay(<span class="hljs-number">60</span>);<br>    RC522_RST_HIGH;<br>    delay_us(<span class="hljs-number">500</span>);<br>    WriteRawRC(CommandReg, PCD_RESETPHASE);<br>    HAL_Delay(<span class="hljs-number">2</span>);<br><br>    WriteRawRC(ModeReg, <span class="hljs-number">0x3D</span>);<br>    WriteRawRC(TReloadRegL, <span class="hljs-number">30</span>);<br>    WriteRawRC(TReloadRegH, <span class="hljs-number">0</span>);<br>    WriteRawRC(TModeReg, <span class="hljs-number">0x8D</span>);<br>    WriteRawRC(TPrescalerReg, <span class="hljs-number">0x3E</span>);<br>    WriteRawRC(TxAutoReg, <span class="hljs-number">0x40</span>);<br><br>    ClearBitMask(TestPinEnReg, <span class="hljs-number">0x80</span>);<br>    WriteRawRC(TxAutoReg, <span class="hljs-number">0x40</span>);<br><br>    <span class="hljs-keyword">return</span> MI_OK;<br>&#125;<br><span class="hljs-comment">//功    能：读RC632寄存器</span><br><span class="hljs-comment">//参数说明：Address[IN]:寄存器地址</span><br><span class="hljs-comment">//返    回：读出的值</span><br><span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> <span class="hljs-title function_">ReadRawRC</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> Address)</span><br>&#123;<br>    <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> ucAddr;<br>    <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> ucResult = <span class="hljs-number">0</span>;<br>    ucAddr = ((Address &lt;&lt; <span class="hljs-number">1</span>) &amp; <span class="hljs-number">0x7E</span>) | <span class="hljs-number">0x80</span>;<br>    HAL_Delay(<span class="hljs-number">1</span>);<br>    RC522_ENABLE;<br>    SPI_WriteNBytes(SPI1, &amp;ucAddr, <span class="hljs-number">1</span>);  <span class="hljs-comment">//向总线写多个数据</span><br>    SPI_ReadNBytes(SPI1, &amp;ucResult, <span class="hljs-number">1</span>); <span class="hljs-comment">//向总线读多个数据</span><br><span class="hljs-comment">//    HAL_SPI_Transmit(&amp;hspi1,&amp;ucAddr,1,0xff);</span><br><span class="hljs-comment">//    HAL_SPI_Receive(&amp;hspi1,&amp;ucResult,1,0xff);</span><br><span class="hljs-comment">//    while(HAL_SPI_Transmit(&amp;hspi1,&amp;ucAddr,1,0xff) == HAL_OK);</span><br><span class="hljs-comment">//    while(HAL_SPI_Receive(&amp;hspi1,&amp;ucResult,1,0xff) == HAL_OK);</span><br>    RC522_DISABLE;<br>    <span class="hljs-keyword">return</span> ucResult;<br>&#125;<br><span class="hljs-comment">//功    能：写RC632寄存器</span><br><span class="hljs-comment">//参数说明：Address[IN]:寄存器地址</span><br><span class="hljs-comment">//          value[IN]:写入的值</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">WriteRawRC</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> Address, <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> value)</span><br>&#123;<br>    <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> ucAddr;<br>    <span class="hljs-type">uint8_t</span> write_buffer[<span class="hljs-number">2</span>] = &#123;<span class="hljs-number">0</span>&#125;;<br>    ucAddr = ((Address &lt;&lt; <span class="hljs-number">1</span>) &amp; <span class="hljs-number">0x7E</span>);<br>    write_buffer[<span class="hljs-number">0</span>] = ucAddr;<br>    write_buffer[<span class="hljs-number">1</span>] = value;<br>    HAL_Delay(<span class="hljs-number">1</span>);<br>    RC522_ENABLE;<br>    SPI_WriteNBytes(SPI1, write_buffer, <span class="hljs-number">2</span>);<br><span class="hljs-comment">//    HAL_SPI_Transmit(&amp;hspi1,write_buffer,2,0xff);</span><br><span class="hljs-comment">//    while(HAL_SPI_Transmit(&amp;hspi1,write_buffer,2,0xff) == HAL_OK);</span><br>    RC522_DISABLE;<br>&#125;<br><span class="hljs-comment">//功    能：置RC522寄存器位</span><br><span class="hljs-comment">//参数说明：reg[IN]:寄存器地址</span><br><span class="hljs-comment">//          mask[IN]:置位值</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">SetBitMask</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> reg, <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> mask)</span><br>&#123;<br>    <span class="hljs-type">char</span> tmp = <span class="hljs-number">0x0</span>;<br>    tmp = ReadRawRC(reg);        <span class="hljs-comment">//读RC632寄存器</span><br>    WriteRawRC(reg, tmp | mask); <span class="hljs-comment">// set bit mask</span><br>&#125;<br><span class="hljs-comment">//功    能：清RC522寄存器位</span><br><span class="hljs-comment">//参数说明：reg[IN]:寄存器地址</span><br><span class="hljs-comment">//          mask[IN]:清位值</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">ClearBitMask</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> reg, <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> mask)</span><br>&#123;<br>    <span class="hljs-type">char</span> tmp = <span class="hljs-number">0x0</span>;<br>    tmp = ReadRawRC(reg);<br>    WriteRawRC(reg, tmp &amp; ~mask); <span class="hljs-comment">// clear bit mask</span><br>&#125;<br><span class="hljs-comment">//功    能：通过RC522和ISO14443卡通讯</span><br><span class="hljs-comment">//参数说明：Command[IN]:RC522命令字</span><br><span class="hljs-comment">//          pIn [IN]:通过RC522发送到卡片的数据</span><br><span class="hljs-comment">//          InLenByte[IN]:发送数据的字节长度</span><br><span class="hljs-comment">//          pOut [OUT]:接收到的卡片返回数据</span><br><span class="hljs-comment">//          *pOutLenBit[OUT]:返回数据的位长度</span><br><span class="hljs-type">char</span> <span class="hljs-title function_">PcdComMF522</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> Command,</span><br><span class="hljs-params">                 <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> *pInData,</span><br><span class="hljs-params">                 <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> InLenByte,</span><br><span class="hljs-params">                 <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> *pOutData,</span><br><span class="hljs-params">                 <span class="hljs-type">unsigned</span> <span class="hljs-type">int</span> *pOutLenBit)</span><br>&#123;<br>    <span class="hljs-type">char</span> status = MI_ERR;<br>    <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> irqEn = <span class="hljs-number">0x00</span>;<br>    <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> waitFor = <span class="hljs-number">0x00</span>;<br>    <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> lastBits;<br>    <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> n;<br>    <span class="hljs-type">unsigned</span> <span class="hljs-type">int</span> i;<br>    <span class="hljs-keyword">switch</span> (Command)<br>    &#123;<br>    <span class="hljs-keyword">case</span> PCD_AUTHENT:<br>        irqEn = <span class="hljs-number">0x12</span>;<br>        waitFor = <span class="hljs-number">0x10</span>;<br>        <span class="hljs-keyword">break</span>;<br>    <span class="hljs-keyword">case</span> PCD_TRANSCEIVE:<br>        irqEn = <span class="hljs-number">0x77</span>;<br>        waitFor = <span class="hljs-number">0x30</span>;<br>        <span class="hljs-keyword">break</span>;<br>    <span class="hljs-keyword">default</span>:<br>        <span class="hljs-keyword">break</span>;<br>    &#125;<br>    WriteRawRC(ComIEnReg, irqEn | <span class="hljs-number">0x80</span>);<br>    ClearBitMask(ComIrqReg, <span class="hljs-number">0x80</span>);<br>    WriteRawRC(CommandReg, PCD_IDLE);<br>    SetBitMask(FIFOLevelReg, <span class="hljs-number">0x80</span>);<br>    <span class="hljs-keyword">for</span> (i = <span class="hljs-number">0</span>; i &lt; InLenByte; i++)<br>    &#123;<br>        WriteRawRC(FIFODataReg, pInData[i]);<br>    &#125;<br>    WriteRawRC(CommandReg, Command);<br>    <span class="hljs-keyword">if</span> (Command == PCD_TRANSCEIVE)<br>    &#123;<br>        SetBitMask(BitFramingReg, <span class="hljs-number">0x80</span>);<br>    &#125;<br>    i = <span class="hljs-number">800</span>;<br>    <span class="hljs-keyword">do</span><br>    &#123;<br>        n = ReadRawRC(ComIrqReg);<br>        i--;<br>    &#125; <span class="hljs-keyword">while</span> ((i != <span class="hljs-number">0</span>) &amp;&amp; !(n &amp; <span class="hljs-number">0x01</span>) &amp;&amp; !(n &amp; waitFor));<br>    ClearBitMask(BitFramingReg, <span class="hljs-number">0x80</span>);<br>    <span class="hljs-keyword">if</span> (i != <span class="hljs-number">0</span>)<br>    &#123;<br>        <span class="hljs-keyword">if</span> (!(ReadRawRC(ErrorReg) &amp; <span class="hljs-number">0x1B</span>))<br>        &#123;<br>            status = MI_OK;<br>            <span class="hljs-keyword">if</span> (n &amp; irqEn &amp; <span class="hljs-number">0x01</span>)<br>            &#123;<br>                status = MI_NOTAGERR;<br>            &#125;<br>            <span class="hljs-keyword">if</span> (Command == PCD_TRANSCEIVE)<br>            &#123;<br>                n = ReadRawRC(FIFOLevelReg);<br>                lastBits = ReadRawRC(ControlReg) &amp; <span class="hljs-number">0x07</span>;<br>                <span class="hljs-keyword">if</span> (lastBits)<br>                &#123;<br>                    *pOutLenBit = (n - <span class="hljs-number">1</span>) * <span class="hljs-number">8</span> + lastBits;<br>                &#125;<br>                <span class="hljs-keyword">else</span><br>                &#123;<br>                    *pOutLenBit = n * <span class="hljs-number">8</span>;<br>                &#125;<br>                <span class="hljs-keyword">if</span> (n == <span class="hljs-number">0</span>)<br>                &#123;<br>                    n = <span class="hljs-number">1</span>;<br>                &#125;<br>                <span class="hljs-keyword">if</span> (n &gt; MAXRLEN)<br>                &#123;<br>                    n = MAXRLEN;<br>                &#125;<br>                <span class="hljs-keyword">for</span> (i = <span class="hljs-number">0</span>; i &lt; n; i++)<br>                &#123;<br>                    pOutData[i] = ReadRawRC(FIFODataReg);<br>                &#125;<br>            &#125;<br>        &#125;<br>        <span class="hljs-keyword">else</span><br>        &#123;<br>            status = MI_ERR;<br>        &#125;<br>    &#125;<br>    SetBitMask(ControlReg, <span class="hljs-number">0x80</span>); <span class="hljs-comment">// stop timer now</span><br>    WriteRawRC(CommandReg, PCD_IDLE);<br>    <span class="hljs-keyword">return</span> status;<br>&#125;<br><span class="hljs-comment">//开启天线</span><br><span class="hljs-comment">//每次启动或关闭天险发射之间应至少有1ms的间隔</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">PcdAntennaOn</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>    <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> i;<br>    i = ReadRawRC(TxControlReg);<br>    <span class="hljs-keyword">if</span> (!(i &amp; <span class="hljs-number">0x03</span>))<br>    &#123;<br>        SetBitMask(TxControlReg, <span class="hljs-number">0x03</span>);<br>    &#125;<br>&#125;<br><span class="hljs-comment">//关闭天线</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">PcdAntennaOff</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>    ClearBitMask(TxControlReg, <span class="hljs-number">0x03</span>);<br>&#125;<br><br><span class="hljs-type">void</span> <span class="hljs-title function_">RC522_Config</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> Card_Type)</span><br>&#123;<br>    ClearBitMask(Status2Reg, <span class="hljs-number">0x08</span>);<br>    WriteRawRC(ModeReg, <span class="hljs-number">0x3D</span>);<br>    WriteRawRC(RxSelReg, <span class="hljs-number">0x86</span>);<br>    WriteRawRC(RFCfgReg, <span class="hljs-number">0x7F</span>);<br>    WriteRawRC(TReloadRegL, <span class="hljs-number">30</span>);<br>    WriteRawRC(TReloadRegH, <span class="hljs-number">0</span>);<br>    WriteRawRC(TModeReg, <span class="hljs-number">0x8D</span>);<br>    WriteRawRC(TPrescalerReg, <span class="hljs-number">0x3E</span>);<br>    HAL_Delay(<span class="hljs-number">5</span>);<br>    PcdAntennaOn();<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>RC522.h</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-comment">/*</span><br><span class="hljs-comment"> * RC522.h</span><br><span class="hljs-comment"> *</span><br><span class="hljs-comment"> *  Created on: Mar 23, 2022</span><br><span class="hljs-comment"> *      Author: LX</span><br><span class="hljs-comment"> */</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">ifndef</span> RC522_H_</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> RC522_H_</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;main.h&quot;</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> PCD_IDLE              0x00               <span class="hljs-comment">//取消当前命令</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> PCD_AUTHENT           0x0E               <span class="hljs-comment">//验证密钥</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> PCD_RECEIVE           0x08               <span class="hljs-comment">//接收数据</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> PCD_TRANSMIT          0x04               <span class="hljs-comment">//发送数据</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> PCD_TRANSCEIVE        0x0C               <span class="hljs-comment">//发送并接收数据</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> PCD_RESETPHASE        0x0F               <span class="hljs-comment">//复位</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> PCD_CALCCRC           0x03               <span class="hljs-comment">//CRC计算</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> PICC_REQIDL           0x26               <span class="hljs-comment">//寻天线区内未进入休眠状态</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> PICC_REQALL           0x52               <span class="hljs-comment">//寻天线区内全部卡</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> PICC_ANTICOLL1        0x93               <span class="hljs-comment">//防冲撞</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> PICC_ANTICOLL2        0x95               <span class="hljs-comment">//防冲撞</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> PICC_AUTHENT1A        0x60               <span class="hljs-comment">//验证A密钥</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> PICC_AUTHENT1B        0x61               <span class="hljs-comment">//验证B密钥</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> PICC_READ             0x30               <span class="hljs-comment">//读块</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> PICC_WRITE            0xA0               <span class="hljs-comment">//写块</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> PICC_DECREMENT        0xC0               <span class="hljs-comment">//扣款</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> PICC_INCREMENT        0xC1               <span class="hljs-comment">//充值</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> PICC_RESTORE          0xC2               <span class="hljs-comment">//调块数据到缓冲区</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> PICC_TRANSFER         0xB0               <span class="hljs-comment">//保存缓冲区中数据</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> PICC_HALT             0x50               <span class="hljs-comment">//休眠</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> DEF_FIFO_LENGTH       64                 <span class="hljs-comment">//FIFO size=64byte</span></span><br><br><span class="hljs-comment">// PAGE 0</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     RFU00                 0x00</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     CommandReg            0x01</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     ComIEnReg             0x02</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     DivlEnReg             0x03</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     ComIrqReg             0x04</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     DivIrqReg             0x05</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     ErrorReg              0x06</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     Status1Reg            0x07</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     Status2Reg            0x08</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     FIFODataReg           0x09</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     FIFOLevelReg          0x0A</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     WaterLevelReg         0x0B</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     ControlReg            0x0C</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     BitFramingReg         0x0D</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     CollReg               0x0E</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     RFU0F                 0x0F</span><br><span class="hljs-comment">// PAGE 1</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     RFU10                 0x10</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     ModeReg               0x11</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     TxModeReg             0x12</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     RxModeReg             0x13</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     TxControlReg          0x14</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     TxAutoReg             0x15</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     TxSelReg              0x16</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     RxSelReg              0x17</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     RxThresholdReg        0x18</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     DemodReg              0x19</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     RFU1A                 0x1A</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     RFU1B                 0x1B</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     MifareReg             0x1C</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     RFU1D                 0x1D</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     RFU1E                 0x1E</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     SerialSpeedReg        0x1F</span><br><span class="hljs-comment">// PAGE 2</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     RFU20                 0x20</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     CRCResultRegM         0x21</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     CRCResultRegL         0x22</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     RFU23                 0x23</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     ModWidthReg           0x24</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     RFU25                 0x25</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     RFCfgReg              0x26</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     GsNReg                0x27</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     CWGsCfgReg            0x28</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     ModGsCfgReg           0x29</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     TModeReg              0x2A</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     TPrescalerReg         0x2B</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     TReloadRegH           0x2C</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     TReloadRegL           0x2D</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     TCounterValueRegH     0x2E</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     TCounterValueRegL     0x2F</span><br><span class="hljs-comment">// PAGE 3</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     RFU30                 0x30</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     TestSel1Reg           0x31</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     TestSel2Reg           0x32</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     TestPinEnReg          0x33</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     TestPinValueReg       0x34</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     TestBusReg            0x35</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     AutoTestReg           0x36</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     VersionReg            0x37</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     AnalogTestReg         0x38</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     TestDAC1Reg           0x39</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     TestDAC2Reg           0x3A</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     TestADCReg            0x3B</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     RFU3C                 0x3C</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     RFU3D                 0x3D</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     RFU3E                 0x3E</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     RFU3F		  0x3F</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MI_OK                          0</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MI_NOTAGERR                    1 <span class="hljs-comment">//(-1)</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MI_ERR                         2 <span class="hljs-comment">//(-2)</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MAXRLEN                       18</span><br><br><span class="hljs-type">void</span> <span class="hljs-title function_">RC522_Init</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>;<br><span class="hljs-type">char</span> <span class="hljs-title function_">PcdRequest</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> req_code,<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> *pTagType)</span>;<br><span class="hljs-type">char</span> <span class="hljs-title function_">PcdAnticoll</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> *pSnr)</span>;<br><span class="hljs-type">char</span> <span class="hljs-title function_">PcdSelect</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> *pSnr)</span>;<br><span class="hljs-type">char</span> <span class="hljs-title function_">PcdAuthState</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> auth_mode,<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> addr,<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> *pKey,<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> *pSnr)</span>;<br><span class="hljs-type">char</span> <span class="hljs-title function_">PcdRead</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> addr,<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> *pData)</span>;<br><span class="hljs-type">char</span> <span class="hljs-title function_">PcdWrite</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> addr,<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> *pData)</span>;<br><span class="hljs-type">char</span> <span class="hljs-title function_">PcdValue</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> dd_mode,<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> addr,<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> *pValue)</span>;<br><span class="hljs-type">char</span> <span class="hljs-title function_">PcdBakValue</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> sourceaddr, <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> goaladdr)</span>;<br><span class="hljs-type">char</span> <span class="hljs-title function_">PcdHalt</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>;<br><span class="hljs-type">void</span> <span class="hljs-title function_">CalulateCRC</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> *pIndata,<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> len,<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> *pOutData)</span>;<br><span class="hljs-type">char</span> <span class="hljs-title function_">PcdReset</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>;<br><span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> <span class="hljs-title function_">ReadRawRC</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> Address)</span>;<br><span class="hljs-type">void</span> <span class="hljs-title function_">WriteRawRC</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> Address, <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> value)</span>;<br><span class="hljs-type">void</span> <span class="hljs-title function_">SetBitMask</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> reg,<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> mask)</span>;<br><span class="hljs-type">void</span> <span class="hljs-title function_">ClearBitMask</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> reg,<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> mask)</span>;<br><span class="hljs-type">char</span> <span class="hljs-title function_">PcdComMF522</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> Command,</span><br><span class="hljs-params">                 <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> *pInData,</span><br><span class="hljs-params">                 <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> InLenByte,</span><br><span class="hljs-params">                 <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> *pOutData,</span><br><span class="hljs-params">                 <span class="hljs-type">unsigned</span> <span class="hljs-type">int</span>  *pOutLenBit)</span>;<br><span class="hljs-type">void</span> <span class="hljs-title function_">PcdAntennaOn</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>;<br><span class="hljs-type">void</span> <span class="hljs-title function_">PcdAntennaOff</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>;<br><span class="hljs-type">void</span> <span class="hljs-title function_">RC522_Config</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> Card_Type)</span>;<br><br><span class="hljs-meta">#<span class="hljs-keyword">endif</span> <span class="hljs-comment">/* RC522_H_ */</span></span><br><br></code></pre></td></tr></table></figure>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/" class="print-no-link">#单片机</a>
+      
+        <a href="/tags/ide/" class="print-no-link">#ide</a>
+      
+        <a href="/tags/stm32/" class="print-no-link">#stm32</a>
+      
+        <a href="/tags/git/" class="print-no-link">#git</a>
+      
+        <a href="/tags/github/" class="print-no-link">#github</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>RC522(RFID)读写驱动</div>
+      <div>https://lx2035.github.io/2022/03/27/123683745_RC522(RFID)读写驱动/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2022年3月27日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2022/03/28/123804068_%E4%BD%BF%E7%94%A8IIC%E9%A9%B1%E5%8A%A8MPU6050%E8%8E%B7%E5%8F%96%E5%85%AD%E8%BD%B4%E6%95%B0%E6%8D%AE/" title="使用IIC驱动MPU6050获取六轴数据">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">使用IIC驱动MPU6050获取六轴数据</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2022/03/26/123677007_HAL%E5%BA%93%E9%A9%B1%E5%8A%A8NRF24L01%E5%AE%9E%E7%8E%B0%E6%95%B0%E6%8D%AE%E4%BC%A0%E8%BE%93/" title="HAL库驱动NRF24L01实现数据传输">
+                        <span class="hidden-mobile">HAL库驱动NRF24L01实现数据传输</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

@@ -1,0 +1,896 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="本文是我b站上看的一个大佬讲的视频，讲的还是很通俗的，后面又自己查了点资料，加上了自己的一点理解而来的，仅代表本菜鸡理解，大佬勿喷！  b站原连接如下：https:&#x2F;&#x2F;www.bilibili.com&#x2F;video&#x2F;BV16g4y1z7Qu?spm_id_from&#x3D;333.880.my_history.page.click  1、mnist介绍1、可视化首先可以看下这个网站，他是比较形象的表述了这个">
+<meta property="og:type" content="article">
+<meta property="og:title" content="mnist手写数字识别记录-使用keras分类">
+<meta property="og:url" content="https://lx2035.github.io/2022/04/11/123999563_mnist%E6%89%8B%E5%86%99%E6%95%B0%E5%AD%97%E8%AF%86%E5%88%AB%E8%AE%B0%E5%BD%95-%E4%BD%BF%E7%94%A8keras%E5%88%86%E7%B1%BB/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="本文是我b站上看的一个大佬讲的视频，讲的还是很通俗的，后面又自己查了点资料，加上了自己的一点理解而来的，仅代表本菜鸡理解，大佬勿喷！  b站原连接如下：https:&#x2F;&#x2F;www.bilibili.com&#x2F;video&#x2F;BV16g4y1z7Qu?spm_id_from&#x3D;333.880.my_history.page.click  1、mnist介绍1、可视化首先可以看下这个网站，他是比较形象的表述了这个">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/cd95f2d66d78a014d58f396fc9bbfcab.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/26833a19b0b0e3020be9042948719fbf.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/05777dc36ff9d0d04b92af3191abb02c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/76f8116d55adda5762abfd8feed21e0e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a56f4b88e827b81808467d3acbd4ca39.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e8a52e7df3bd769931a04b26be51c42c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c81f02f93de8225b3073d63cf5bade44.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d5486183d862b1c790d823538059cb3a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/00e1d187e8aced6b10d5722dbeeeb75a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/2ad11164423fbc6d65a29ca85692127d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/02ef0d58db0e7564f21130b62120e3e1.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/2edcfec4d95f1191c6a0bffb93cc7fff.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ce2d3fef0a7c82ac5a9f60d63b58fdb9.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/5d2eef50c7a2a4f8deb2bb79f4f6c221.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e373a07630c06d57b40049332037afc8.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/7a70c458250a6cd0725b7881aaf43a80.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/808c366594f11d921e9a28b14ba29353.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/61de75309a87fca3fcc561913d7e173f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/4f6cabaf518a3bf73e0719cf20f892dc.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/5aeddec92e8685cd3a2e90ae61821105.png">
+<meta property="article:published_time" content="2022-04-11T15:45:00.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.828Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="opencv">
+<meta property="article:tag" content="机器学习">
+<meta property="article:tag" content="深度学习">
+<meta property="article:tag" content="神经网络">
+<meta property="article:tag" content="计算机视觉">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/cd95f2d66d78a014d58f396fc9bbfcab.png">
+  
+  
+  
+  <title>mnist手写数字识别记录-使用keras分类 - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="mnist手写数字识别记录-使用keras分类"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2022-04-11 23:45" pubdate>
+          2022年4月11日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">mnist手写数字识别记录-使用keras分类</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>本文是我b站上看的一个大佬讲的视频，讲的还是很通俗的，后面又自己查了点资料，加上了自己的一点理解而来的，仅代表本菜鸡理解，大佬勿喷！</p>
+<blockquote>
+<p>b站原连接如下：<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV16g4y1z7Qu?spm_id_from=333.880.my_history.page.click">https://www.bilibili.com/video/BV16g4y1z7Qu?spm_id_from=333.880.my_history.page.click</a></p>
+</blockquote>
+<h2 id="1、mnist介绍"><a href="#1、mnist介绍" class="headerlink" title="1、mnist介绍"></a>1、mnist介绍</h2><h3 id="1、可视化"><a href="#1、可视化" class="headerlink" title="1、可视化"></a>1、可视化</h3><p>首先可以看下这个网站，他是比较形象的表述了这个神经网络的这样的一个流程：<a target="_blank" rel="noopener" href="https://www.cs.ryerson.ca/~aharley/vis/conv/">https://www.cs.ryerson.ca/~aharley/vis/conv/</a></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/cd95f2d66d78a014d58f396fc9bbfcab.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面就可以写入数字然后查看这个各个层的显示效果了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/26833a19b0b0e3020be9042948719fbf.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>点击这个层的每一个点，可以看到它由下面的层计算而来的关系</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/05777dc36ff9d0d04b92af3191abb02c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="2、各层介绍"><a href="#2、各层介绍" class="headerlink" title="2、各层介绍"></a>2、各层介绍</h3><blockquote>
+<p>由上可见神经网络的训练就是各层之间形变化，最终收敛成一个分类的问题，这里以数字为例，就是最终判断是数字0-9的这样一个区间了</p>
+</blockquote>
+<ul>
+<li><strong>首先还是卷积层</strong></li>
+</ul>
+<p>可以参考这个大佬写的文章图像卷积与滤波，在文中他很好的表示出了图像卷积带来的各种怪效应，另外还补充了很多新的知识点： <a target="_blank" rel="noopener" href="https://blog.csdn.net/zouxy09/article/details/49080029">https://blog.csdn.net/zouxy09/article/details/49080029</a></p>
+<p>我在之前的opencv学习中也介绍过图像卷积相关的内容，简单的来说卷积就是把附近的一些像素点进行一些重新运算，得到新的像素矩阵，当然这里注意下面展示的是二维图，但是图像一般是多维的，可以理解就是我们前面讲的多个通道，比如RGB像素就是三个通道。</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/76f8116d55adda5762abfd8feed21e0e.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<ul>
+<li><strong>池化（下采样层）</strong></li>
+</ul>
+<p>下采样层与卷积层比较类似，不过就是下采样层只取卷积核的最大或者平均值来计算，这就是他们的区别了，这个最大值和平均值称为最大值池化和平均值池化两个名称</p>
+<p>一般我看网上的理解就是采用池化层可以提升神经网络的学习速度，防止过拟合等现象，所以如果能加的话还是加一加吧！</p>
+<ul>
+<li><strong>全连接层</strong></li>
+</ul>
+<p>全连接层就是对前面找到的所有图像特征进行统一处理，因此这样的层一般最接近最终输出的一个层了，同时我们要知道就是当图像比较简单，但是特征比较单一，这个时候就直接使用全连接层就可以了，比如手写数字识别的这个实验，我们也可以就是看下面的图，全连接层包含了上一层的所有图像特征</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a56f4b88e827b81808467d3acbd4ca39.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>常见的全连接层如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/e8a52e7df3bd769931a04b26be51c42c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>然后是损失函数什么的，因为神经网络训练的过程肯定是一个不断收敛的过程，所以就要用损失函数了，这里损失函数可以理解为就是你的老师，比如我们做错了事情，老师会告诉我们怎么去做，就是指明一个方向，损失函数也就是指明这个方向的作用了！</p>
+<p><strong>在神经网络中，损失函数就是让我们自动去修改各层的权重，使得训练的准确度得到提高了，一般常见的好像是RELU，根据我查资料目前用的比较多的是这种的，有很多有点，缺点就在于这个函数比较容易造成一些0的输出，就是进行比较多的无效计算，就需要准备使用该函数作为损失函数的提前设置好一些参数！</strong></p>
+<h2 id="2、训练过程"><a href="#2、训练过程" class="headerlink" title="2、训练过程"></a>2、训练过程</h2><h3 id="1、获取图像信息"><a href="#1、获取图像信息" class="headerlink" title="1、获取图像信息"></a>1、获取图像信息</h3><p>这里我们用的是tensorflow+keras的方法进行的训练和测试，所以第一步还是安装环境，&#x3D;&#x3D;需要注意的就是这两个东西有个版本之间的对应，这里我找了一个对照表&#x3D;&#x3D;，我们要根据这个对照表来才行，不然装了也用不了，该表是我从一个大佬的博客上找到的，需要的对着这个来配置即可，这里的python版本不用注意，只要版本大于等于即可！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c81f02f93de8225b3073d63cf5bade44.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>运行程序会有这个报错，这个报错是因为我没有配置对应的cuda还有cudnn的版本，没有配置就不能用GPU来训练了，这个不用在意，因为测试这个也就是几分钟的事情！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/d5486183d862b1c790d823538059cb3a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面就可以开始查看训练集和测试集了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/00e1d187e8aced6b10d5722dbeeeb75a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>使用plt绘制出的图像效果如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/2ad11164423fbc6d65a29ca85692127d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>我也把他打印出来的图像数据重新整理了下，结果如下，可以看看是不是有种似曾相识的感觉：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/02ef0d58db0e7564f21130b62120e3e1.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>当然就是尾巴这里还带了个标签</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/2edcfec4d95f1191c6a0bffb93cc7fff.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="2-具体训练"><a href="#2-具体训练" class="headerlink" title="2.具体训练"></a>2.具体训练</h3><blockquote>
+<p><strong>具体训练的流程我将一条条的进行解释：</strong></p>
+</blockquote>
+<ul>
+<li>这里准备好配置我们需要训练的模型</li>
+</ul>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/ce2d3fef0a7c82ac5a9f60d63b58fdb9.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<ul>
+<li>这个首先是采用keras中的一种模型，下面这个&#x3D;&#x3D;Sequential是他里面的一种顺序模型&#x3D;&#x3D;，Sequential模型可以构建非常复杂的神经网络，包括&#x3D;&#x3D;全连接神经网络、卷积神经网络(CNN)、循环神经网络(RNN)、等等&#x3D;&#x3D;。<strong>这里的Sequential可以理解为堆叠，通过堆叠许多层，构建出深度神经网络。</strong></li>
+</ul>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/5d2eef50c7a2a4f8deb2bb79f4f6c221.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<ul>
+<li>下面就是我们对这个Sequential进行的堆叠了，<strong>units表示神经元数目，activation是激活函数，就是前面提到的损失函数</strong>。</li>
+</ul>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/e373a07630c06d57b40049332037afc8.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<ul>
+<li>配置用于训练的模型，<strong>optimizer - 用来配置模型的优化器，loss - 用来配置模型的损失函数，metrics - 用来配置模型评价的方法，如accuracy、mse等。</strong></li>
+</ul>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/7a70c458250a6cd0725b7881aaf43a80.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<ul>
+<li>这里开始正式训练网络，使用fit方法，<strong>可以显示损失loss还有精度acc，epochs是训练次数，表示训练20轮，batch_size是每次训练的数量大小，verbose是训练时输出的信息，2表示每个eoch输出一次信息。</strong></li>
+</ul>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/808c366594f11d921e9a28b14ba29353.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p><strong>完整代码如下所示：</strong></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><code class="hljs c">from keras.utils import to_categorical<br>from keras import models, layers, regularizers<br>from keras.optimizers import RMSprop<br>from keras.datasets import mnist<br>import matplotlib.pyplot as plt<br>from PIL import Image<br>import numpy as <span class="hljs-title function_">np</span><br><br><span class="hljs-params">(train_images, train_labels)</span>, <span class="hljs-params">(test_images, test_labels)</span> = mnist.load_data()<br><br>train_images = train_images.reshape((<span class="hljs-number">60000</span>, <span class="hljs-number">28</span>*<span class="hljs-number">28</span>)).astype(<span class="hljs-string">&#x27;float&#x27;</span>)<br>test_images = test_images.reshape((<span class="hljs-number">10000</span>, <span class="hljs-number">28</span>*<span class="hljs-number">28</span>)).astype(<span class="hljs-string">&#x27;float&#x27;</span>)<br>train_labels = to_categorical(train_labels)<br>test_labels = to_categorical(test_labels)<br>network = models.Sequential()<br>network.add(layers.Dense(units=<span class="hljs-number">15</span>, activation=<span class="hljs-string">&#x27;relu&#x27;</span>, input_shape=(<span class="hljs-number">28</span>*<span class="hljs-number">28</span>, ),))<br>network.add(layers.Dense(units=<span class="hljs-number">10</span>, activation=<span class="hljs-string">&#x27;softmax&#x27;</span>))<br><br>network.compile(optimizer=RMSprop(lr=<span class="hljs-number">0.001</span>), loss=<span class="hljs-string">&#x27;categorical_crossentropy&#x27;</span>, metrics=[<span class="hljs-string">&#x27;accuracy&#x27;</span>])<br><br>network.fit(train_images, train_labels, epochs=<span class="hljs-number">20</span>, batch_size=<span class="hljs-number">128</span>, verbose=<span class="hljs-number">2</span>)<br><br>y_pre = network.predict(test_images[:<span class="hljs-number">5</span>])<br>print(y_pre, test_labels[:<span class="hljs-number">5</span>])<br>test_loss, test_accuracy = network.evaluate(test_images, test_labels)<br>print(<span class="hljs-string">&quot;test_loss:&quot;</span>, test_loss, <span class="hljs-string">&quot;    test_accuracy:&quot;</span>, test_accuracy)<br></code></pre></td></tr></table></figure>
+
+<h2 id="3、测试及反馈"><a href="#3、测试及反馈" class="headerlink" title="3、测试及反馈"></a>3、测试及反馈</h2><p>最后我们也可以就是用测试集来测试模型的效果</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/61de75309a87fca3fcc561913d7e173f.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>根据上面提到的，会显示每轮训练时候的loss还有精度：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/4f6cabaf518a3bf73e0719cf20f892dc.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>最终会打印这个模型的结果如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/5aeddec92e8685cd3a2e90ae61821105.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>那么我们要优化这个模型，那不就是不断改变前面的那个堆叠的神经网络了！</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/" class="print-no-link">#深度学习</a>
+      
+        <a href="/tags/opencv/" class="print-no-link">#opencv</a>
+      
+        <a href="/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89/" class="print-no-link">#计算机视觉</a>
+      
+        <a href="/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/" class="print-no-link">#机器学习</a>
+      
+        <a href="/tags/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/" class="print-no-link">#神经网络</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>mnist手写数字识别记录-使用keras分类</div>
+      <div>https://lx2035.github.io/2022/04/11/123999563_mnist手写数字识别记录-使用keras分类/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2022年4月11日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2022/04/12/123955312_%E6%B0%B4%E6%AF%94%E8%B5%9B%E7%B3%BB%E5%88%97-HMI%E4%B8%B2%E5%8F%A3%E5%B1%8F%E7%9A%84%E4%BD%BF%E7%94%A8/" title="水比赛系列-HMI串口屏的使用">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">水比赛系列-HMI串口屏的使用</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2022/04/11/124096123_vscode%E5%92%8Cmatlab%E8%81%94%E5%8A%A8-%E6%8F%90%E9%AB%98%E5%BC%80%E5%8F%91%E6%95%88%E7%8E%87/" title="vscode和matlab联动-提高开发效率">
+                        <span class="hidden-mobile">vscode和matlab联动-提高开发效率</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

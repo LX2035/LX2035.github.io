@@ -1,0 +1,897 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="1、foc控制技术现在无刷电机越来越多的进入人们的视野，因为他的控制精度更高，相对直流电机而言可以更稳定的工作等特点，被越来越多的应用于机器人行业，而无刷电机的控制离不开FOC控制。 FOC（field-oriented control）为磁场导向控制，又称为矢量控制（vector control），是一种利用变频器（VFD）控制三相电机的技术，利用调整变频器的输出频率、输出电压的大小及角度，来控">
+<meta property="og:type" content="article">
+<meta property="og:title" content="FOC学习笔记-基于灯哥FOC">
+<meta property="og:url" content="https://lx2035.github.io/2023/11/10/17823161_FOC%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0-%E5%9F%BA%E4%BA%8E%E7%81%AF%E5%93%A5FOC/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="1、foc控制技术现在无刷电机越来越多的进入人们的视野，因为他的控制精度更高，相对直流电机而言可以更稳定的工作等特点，被越来越多的应用于机器人行业，而无刷电机的控制离不开FOC控制。 FOC（field-oriented control）为磁场导向控制，又称为矢量控制（vector control），是一种利用变频器（VFD）控制三相电机的技术，利用调整变频器的输出频率、输出电压的大小及角度，来控">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231110223008709-1401369253.png">
+<meta property="og:image" content="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231110223122708-1679798387.png">
+<meta property="og:image" content="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231110223735826-176218539.png">
+<meta property="og:image" content="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231110224038651-731673906.png">
+<meta property="og:image" content="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231110224102152-1984483922.png">
+<meta property="og:image" content="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231110224136291-1804595774.png">
+<meta property="og:image" content="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231110224301352-1367296187.png">
+<meta property="og:image" content="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231110224948374-904725568.png">
+<meta property="og:image" content="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231110225034041-2030503957.png">
+<meta property="og:image" content="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231110225118693-834990514.png">
+<meta property="og:image" content="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231110225440929-1863738857.png">
+<meta property="og:image" content="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231110225604862-204743271.png">
+<meta property="og:image" content="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231110225929747-2057860195.png">
+<meta property="og:image" content="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231110230219220-1168330234.png">
+<meta property="og:image" content="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231110230357195-1284824314.png">
+<meta property="og:image" content="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231110230546689-1603573606.png">
+<meta property="og:image" content="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231110231942702-1979715282.png">
+<meta property="og:image" content="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231109220402785-235588214.png">
+<meta property="og:image" content="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231109233716558-419681017.png">
+<meta property="og:image" content="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231109233744672-478375998.png">
+<meta property="og:image" content="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231109233850574-1093125495.png">
+<meta property="og:image" content="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231109232800470-1738158110.png">
+<meta property="og:image" content="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231109233615953-789826765.png">
+<meta property="og:image" content="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231119213821218-1358103895.png">
+<meta property="og:image" content="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231119214856010-1720506745.png">
+<meta property="og:image" content="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231119214632718-1110963099.png">
+<meta property="og:image" content="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231119220236345-1624858538.png">
+<meta property="og:image" content="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231119220305006-149612955.png">
+<meta property="og:image" content="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231119220441416-1715259200.jpg">
+<meta property="article:published_time" content="2023-11-10T15:25:00.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.879Z">
+<meta property="article:author" content="LX2035">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231110223008709-1401369253.png">
+  
+  
+  
+  <title>FOC学习笔记-基于灯哥FOC - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="FOC学习笔记-基于灯哥FOC"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2023-11-10 23:25" pubdate>
+          2023年11月10日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          46 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">FOC学习笔记-基于灯哥FOC</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h1 id="1、foc控制技术"><a href="#1、foc控制技术" class="headerlink" title="1、foc控制技术"></a>1、foc控制技术</h1><p>现在无刷电机越来越多的进入人们的视野，因为他的控制精度更高，相对直流电机而言可以更稳定的工作等特点，被越来越多的应用于机器人行业，而无刷电机的控制离不开FOC控制。</p>
+<p><code>FOC（field-oriented control）</code>为磁场导向控制，又称为矢量控制<code>（vector control）</code>，是一种利用变频器（VFD）控制三相电机的技术，利用调整变频器的输出频率、输出电压的大小及角度，来控制电机的输出。由于处理时会将三相输出电流及电压以矢量来表示，因此称为矢量控制。</p>
+<blockquote>
+<p>下面简单罗列一下一些我获取的资料：</p>
+</blockquote>
+<ul>
+<li><strong>simplefoc官网</strong></li>
+</ul>
+<p><a target="_blank" rel="noopener" href="https://simplefoc.com/">https://simplefoc.com/</a></p>
+<ul>
+<li><strong>灯哥foc</strong></li>
+</ul>
+<p>淘宝店：<a target="_blank" rel="noopener" href="https://shop564514875.taobao.com/shop/view_shop.htm?spm=a21n57.1.0.0.7c37523cWUkHFt&appUid=RAzN8HWZxuHa5F6nZKN779yUPMY6uady85j3WX1kKLCQcHCKv6H" title="灯哥foc淘宝店">灯哥foc淘宝店</a><br>灯哥foc文档：<a target="_blank" rel="noopener" href="http://dengfoc.com/#/">http://dengfoc.com/#/</a><br>灯哥foc v3 plus的使用指南：<a target="_blank" rel="noopener" href="http://dengfoc.com/#/dengfoc/DengFOCV3P%E7%A1%AC%E4%BB%B6%E6%96%87%E6%A1%A3/2%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97">http://dengfoc.com/#/dengfoc/DengFOCV3P硬件文档/2使用指南</a></p>
+<ul>
+<li><strong>csdn博主专栏</strong></li>
+</ul>
+<p><a target="_blank" rel="noopener" href="https://blog.csdn.net/loop222?type=blog">https://blog.csdn.net/loop222?type=blog</a><br>这个博主讲了很多关于foc的使用示例，整体来说很丰富。</p>
+<ul>
+<li><strong>轮腿机器人研究</strong></li>
+</ul>
+<p>轮腿机器人现在也很火，这里有一篇文章总结的很不错，这里记录一下：<br><a target="_blank" rel="noopener" href="https://blog.csdn.net/pvmsmfchcs/article/details/133901732?ops_request_misc=&request_id=&biz_id=102&utm_term=%E8%BD%AE%E8%B6%B3%E6%9C%BA%E5%99%A8%E4%BA%BA&utm_medium=distribute.pc_search_result.none-task-blog-2~all~sobaiduweb~default-2-133901732.142%5Ev96%5Epc_search_result_base5&spm=1018.2226.3001.4187" title="三款经典的轮式&#x2F;轮足机器人讲解，以及学习EG2133产生A&#x2F;B&#x2F;C驱动电机。个人机器人学习和开发路线（推荐）">三款经典的轮式&#x2F;轮足机器人讲解，以及学习EG2133产生A&#x2F;B&#x2F;C驱动电机。个人机器人学习和开发路线（推荐）</a></p>
+<p>另外，在开源社区最常用的FOC项目有：<code>simpleFOC</code>，<code>ODrive</code>，<code>VESC</code>这三种。其中<code>simpleFOC</code>因其简单易用，支持多种硬件平台，很适合新手入门。因此这里我首选simple foc作为入门记录一下。</p>
+<ul>
+<li><strong>foc原理说明</strong></li>
+</ul>
+<p>这个我觉得灯哥的视频讲的还行，后期专门补一篇文章把他的视频文字化一下<br><a target="_blank" rel="noopener" href="https://space.bilibili.com/493192058/channel/collectiondetail?sid=1104775" title="灯哥手把手教你写FOC算法 系列课程">灯哥手把手教你写FOC算法 系列课程</a></p>
+<h1 id="2、foc原理"><a href="#2、foc原理" class="headerlink" title="2、foc原理"></a>2、foc原理</h1><p><strong>FOC的本质是输入需求的电机力矩，之后吧需求的电机力矩转换为三相线的电力输出。</strong></p>
+<h2 id="1、无刷电机工作原理"><a href="#1、无刷电机工作原理" class="headerlink" title="1、无刷电机工作原理"></a>1、无刷电机工作原理</h2><p>这里主要参考上面说的那个视频，首先最基础的一个原理就是电机的转动，我们知道，电机的转动是因为磁场的变化产生的，在这一点上有刷电机和无刷电机是一样的，有刷电机主要是靠磁场产生力之后利用惯性让电机转到位置之后通过换向片改变磁场方向实现的。而无刷电机也基本相同，目前见得比较多的无刷电机都是外转子的，无刷电机有三根线，可以根据这三根线来改变磁场方向，具体如下：<br><img src="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231110223008709-1401369253.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<h2 id="2、克拉克变换和克拉克逆变换"><a href="#2、克拉克变换和克拉克逆变换" class="headerlink" title="2、克拉克变换和克拉克逆变换"></a>2、克拉克变换和克拉克逆变换</h2><p>先总的例举一张foc的算法流程图，foc在计算过程中主要有下面几个流程，这节先说一下卡拉克变换是什么<br><img src="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231110223122708-1679798387.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<p>根据上面的推倒，电机的转动需要三相输出相位差为120°的正弦波，我们把这三相称为ABC三相，<strong>但是如果我们直接去控制mos管生成这样一个正弦波不太方便，因为mos管一打开，至少开两个，就是说他们之间是耦合的，因此需要使用其他策略来实现。</strong></p>
+<p>克拉克变化就是把这个多变量的耦合降维到单一变量的控制上去，下面是一个降维流程图，先把三个波形降维到三个矢量（<strong>波形的变化就变成这三个矢量长短的变化</strong>），之后转到一个二维坐标系上去（<strong>就是这三个矢量往xy轴上做投影</strong>）。</p>
+<p><img src="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231110223735826-176218539.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<p>将ia，ib，ic转到α和β坐标系上：<br><img src="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231110224038651-731673906.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<p>之后得出一个几个变量之间的关系：<br><img src="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231110224102152-1984483922.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<p>转到矩阵表示：<br><img src="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231110224136291-1804595774.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<p>另外，克拉克变换实际上还有个等幅值的形式：<br><img src="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231110224301352-1367296187.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<p>这个等幅值形式可以用下面一个例子来验证，做下面一个电流的假设<br><img src="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231110224948374-904725568.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<p>这样计算出α和β<br><img src="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231110225034041-2030503957.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<p>这样尽管两个轴重合，但是数值确不一样，这样就是做了一下化简<br><img src="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231110225118693-834990514.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<p>另外根据基尔霍夫定律，可以省去一个变量，最后得到这样一个表达式：<br><img src="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231110225440929-1863738857.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<p>之后根据上面的式子做一下逆变换<br><img src="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231110225604862-204743271.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<h2 id="3、帕克变化"><a href="#3、帕克变化" class="headerlink" title="3、帕克变化"></a>3、帕克变化</h2><blockquote>
+<p>经过上面的变化，我们已经把控制ia，ib，ic转到了控制α和β这两个变量上来了，而<strong>帕克变换就是将电机旋转的物理状态转化到α和β的一种变换。</strong></p>
+</blockquote>
+<p>帕克变换首先在定子线圈上加上了一个αβ坐标系，之后再αβ上叠加了一个转子，这样αβ坐标系会跟着转子一起转动。如下图所示：<br><img src="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231110225929747-2057860195.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<p>帕克变换又在原来的坐标系上加了一个QD坐标系，让这个坐标系跟着电机一起转动，他和电机的转子固连<br><img src="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231110230219220-1168330234.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<p>这样得到一些新概念，首先是电角度，电角度是这两个坐标系因为转动产生的差角，这样的话如果我们已知电角度的值，就可以在这两个坐标系之间互相转换。（这个值可以由编码器测出来）<br><img src="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231110230357195-1284824314.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<p>转换推导如下：<br><img src="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231110230546689-1603573606.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<p>帕克逆变换，这式子中，电角度由编码器测出，这样，在已知iq和id的情况下，就可以知道α和β，进而获取到abc三相的参数。<br><img src="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231110231942702-1979715282.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<p><strong>而iq和id是固定值，通常一般只控制iq的大小，id设置为0，因为iq是垂直于磁场方向，这个时候是最省力，最能发挥出来控制效果的。</strong></p>
+<h1 id="3、foc硬件说明"><a href="#3、foc硬件说明" class="headerlink" title="3、foc硬件说明"></a>3、foc硬件说明</h1><h2 id="1、外观"><a href="#1、外观" class="headerlink" title="1、外观"></a>1、外观</h2><p>这里我用的是灯哥foc的硬件，大概是下图所示，他是由两个模块组成，这样虽然板子看起来不太好看，但是我觉得这样可以以后换其他芯片驱动（比如stm32来驱动），这样就能更多的了解simplefoc。</p>
+<p><img src="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231109220402785-235588214.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<h2 id="2、硬件设计"><a href="#2、硬件设计" class="headerlink" title="2、硬件设计"></a>2、硬件设计</h2><p>foc驱动部分，使用了eg2133+mos管的方案<br><img src="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231109233716558-419681017.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<p>使用ina240做电流检测<br><img src="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231109233744672-478375998.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<p>dc-dc这里用的是tps54331来稳压到5v，之后给单片机供电用的ams117-3.3芯片<br><img src="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231109233850574-1093125495.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<h1 id="4、基本程序示例"><a href="#4、基本程序示例" class="headerlink" title="4、基本程序示例"></a>4、基本程序示例</h1><h2 id="4、1程序来源说明"><a href="#4、1程序来源说明" class="headerlink" title="4、1程序来源说明"></a>4、1程序来源说明</h2><p>主要参考灯哥例程和官网说明来看，例程如下：</p>
+<p><img src="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231109232800470-1738158110.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<p>提一下官方文档的位置：<a target="_blank" rel="noopener" href="https://docs.simplefoc.com/example_from_scratch">https://docs.simplefoc.com/example_from_scratch</a></p>
+<p>看的话从这里开始看：<br><img src="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231109233615953-789826765.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<h2 id="4、2读取编码器的值"><a href="#4、2读取编码器的值" class="headerlink" title="4、2读取编码器的值"></a>4、2读取编码器的值</h2><p>这里只有as5600，因此就只测试了灯哥的as5600的代码，这个编码器大概这样：<br><img src="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231119213821218-1358103895.png" srcset="/img/loading.gif" lazyload alt="image"><br>关于这个模块的引脚说明如下：<br><img src="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231119214856010-1720506745.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<p>这里需要注意一点就是使用的径向磁铁距离这个模块的距离需要在1mm以内，下图摘自官方说明书：<br><img src="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231119214632718-1110963099.png" srcset="/img/loading.gif" lazyload alt="image"><br>下面是这个模块的测试例程</p>
+<figure class="highlight arduino"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><code class="hljs arduino"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;SimpleFOC.h&gt;</span></span><br><br>MagneticSensorI2C sensor0 = <span class="hljs-built_in">MagneticSensorI2C</span>(AS5600_I2C);<br>MagneticSensorI2C sensor1 = <span class="hljs-built_in">MagneticSensorI2C</span>(AS5600_I2C);<br>TwoWire I2Cone = <span class="hljs-built_in">TwoWire</span>(<span class="hljs-number">0</span>);<br>TwoWire I2Ctwo = <span class="hljs-built_in">TwoWire</span>(<span class="hljs-number">1</span>);<br><br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">setup</span><span class="hljs-params">()</span> </span>&#123;<br><br>  <br>  <span class="hljs-built_in">Serial</span>.<span class="hljs-built_in">begin</span>(<span class="hljs-number">115200</span>);<br>  _delay(<span class="hljs-number">750</span>);<br><span class="hljs-comment">//</span><br>  I2Cone.<span class="hljs-built_in">begin</span>(<span class="hljs-number">19</span>,<span class="hljs-number">18</span>, <span class="hljs-number">400000UL</span>);   <span class="hljs-comment">//SDA0,SCL0</span><br>  I2Ctwo.<span class="hljs-built_in">begin</span>(<span class="hljs-number">23</span>,<span class="hljs-number">5</span>, <span class="hljs-number">400000UL</span>);<br>  sensor<span class="hljs-number">0.</span><span class="hljs-built_in">init</span>(&amp;I2Cone);<br>  sensor<span class="hljs-number">1.</span><span class="hljs-built_in">init</span>(&amp;I2Ctwo);<br>&#125;<br><br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">loop</span><span class="hljs-params">()</span> </span>&#123;<br>   sensor<span class="hljs-number">0.</span><span class="hljs-built_in">update</span>(); <span class="hljs-comment">// 如果simplefoc库版本为2.20及以上，取消这两行的注释</span><br>   sensor<span class="hljs-number">1.</span><span class="hljs-built_in">update</span>();<br><span class="hljs-comment">//  _delay(200);</span><br>  <span class="hljs-built_in">Serial</span>.<span class="hljs-built_in">print</span>(sensor<span class="hljs-number">0.</span><span class="hljs-built_in">getAngle</span>()); <br>  <span class="hljs-built_in">Serial</span>.<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot; - &quot;</span>); <br>  <span class="hljs-built_in">Serial</span>.<span class="hljs-built_in">println</span>(sensor<span class="hljs-number">1.</span><span class="hljs-built_in">getAngle</span>());<br>  <span class="hljs-built_in">Serial</span>.<span class="hljs-built_in">println</span>();<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>需要注意，用这个库读出来的是弧度制的角度</p>
+<h2 id="4、3双电机开环速度控制"><a href="#4、3双电机开环速度控制" class="headerlink" title="4、3双电机开环速度控制"></a>4、3双电机开环速度控制</h2><p>直接贴代码</p>
+<figure class="highlight arduino"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br></pre></td><td class="code"><pre><code class="hljs arduino"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;SimpleFOC.h&gt;</span></span><br><br>BLDCMotor motor = <span class="hljs-built_in">BLDCMotor</span>(<span class="hljs-number">5</span>); <span class="hljs-comment">/*实例化电机*/</span><br>BLDCDriver3PWM driver = <span class="hljs-built_in">BLDCDriver3PWM</span>(<span class="hljs-number">32</span>, <span class="hljs-number">33</span>, <span class="hljs-number">25</span>); <span class="hljs-comment">/*实例化一个驱动器*/</span><br><br><span class="hljs-comment">/*实例化一个串口，这里motor.target 就是要赋值的值*/</span><br>Commander command = <span class="hljs-built_in">Commander</span>(<span class="hljs-built_in">Serial</span>);<br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">doTarget</span><span class="hljs-params">(<span class="hljs-type">char</span> *cmd)</span> </span>&#123; command.<span class="hljs-built_in">scalar</span>(&amp;motor.target, cmd); &#125; <br><br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">setup</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>  <span class="hljs-comment">/*配置驱动器，主要是电源电压和初始化*/</span><br>  driver.voltage_power_supply = <span class="hljs-number">12</span>;<br>  driver.<span class="hljs-built_in">init</span>();<br>  motor.<span class="hljs-built_in">linkDriver</span>(&amp;driver);<span class="hljs-comment">/*绑定motor和驱动器*/</span><br><br>  motor.voltage_limit = <span class="hljs-number">1</span>; <span class="hljs-comment">/*每一项的电压，跟相电阻连起来就能知道电流的限制大小，这尽量小*/</span><br>  motor.velocity_limit = <span class="hljs-number">30</span>; <span class="hljs-comment">/*转速限制*/</span><br><br>  motor.controller = MotionControlType::velocity_openloop; <span class="hljs-comment">/*配置为开环控制*/</span><br><br>  motor.<span class="hljs-built_in">init</span>(); <span class="hljs-comment">/*初始化电机*/</span><br><br>  command.<span class="hljs-built_in">add</span>(<span class="hljs-string">&#x27;T&#x27;</span>, doTarget, <span class="hljs-string">&quot;target velocity&quot;</span>);<br><br>  <span class="hljs-built_in">Serial</span>.<span class="hljs-built_in">begin</span>(<span class="hljs-number">115200</span>);<br>  <span class="hljs-built_in">Serial</span>.<span class="hljs-built_in">println</span>(<span class="hljs-string">&quot;Motor ready!&quot;</span>);<br>  <span class="hljs-built_in">Serial</span>.<span class="hljs-built_in">println</span>(<span class="hljs-string">&quot;Set target velocity [rad/s]&quot;</span>);<br>  motor.target = <span class="hljs-number">6.28</span>;<br>  _delay(<span class="hljs-number">1000</span>); <span class="hljs-comment">/*设置串口信息*/</span><br>&#125;<br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">loop</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>  motor.<span class="hljs-built_in">move</span>(); <span class="hljs-comment">/*电机转动*/</span><br>  <span class="hljs-comment">// command.run();</span><br>&#125;<br><br></code></pre></td></tr></table></figure>
+
+<p>这是开环控制，所以硬件上只需要电机即可，无需编码器，也不需要电流检测，接线比较简单，基本上换程序只需要换一下极对数和电压即可。（另外实测在没有负载的情况下效果也是很不错的）</p>
+<h2 id="4、4双电机开环位置控制"><a href="#4、4双电机开环位置控制" class="headerlink" title="4、4双电机开环位置控制"></a>4、4双电机开环位置控制</h2><p>直接放代码：</p>
+<figure class="highlight arduino"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br></pre></td><td class="code"><pre><code class="hljs arduino"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;SimpleFOC.h&gt;</span></span><br><br>BLDCMotor motor = <span class="hljs-built_in">BLDCMotor</span>(<span class="hljs-number">5</span>);<br>BLDCDriver3PWM driver = <span class="hljs-built_in">BLDCDriver3PWM</span>(<span class="hljs-number">32</span>, <span class="hljs-number">33</span>, <span class="hljs-number">25</span>, <span class="hljs-number">22</span>);<br><br>BLDCMotor motor1 = <span class="hljs-built_in">BLDCMotor</span>(<span class="hljs-number">5</span>);<br>BLDCDriver3PWM driver1 = <span class="hljs-built_in">BLDCDriver3PWM</span>(<span class="hljs-number">26</span>, <span class="hljs-number">27</span>, <span class="hljs-number">14</span>, <span class="hljs-number">12</span>);<br><br><span class="hljs-comment">//目标变量</span><br><span class="hljs-type">float</span> target_velocity = <span class="hljs-number">5</span>;<br><br><span class="hljs-comment">//串口指令设置</span><br>Commander command = <span class="hljs-built_in">Commander</span>(<span class="hljs-built_in">Serial</span>);<br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">doTarget</span><span class="hljs-params">(<span class="hljs-type">char</span>* cmd)</span> </span>&#123; command.<span class="hljs-built_in">scalar</span>(&amp;target_velocity, cmd); &#125;<br><br><span class="hljs-comment">//pwm初始化</span><br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">PWM_init</span><span class="hljs-params">()</span></span>;<br><br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">setup</span><span class="hljs-params">()</span> </span>&#123;<br>  <span class="hljs-built_in">PWM_init</span>();<br>  driver.voltage_power_supply = <span class="hljs-number">7.4</span>;<br>  driver.<span class="hljs-built_in">init</span>();<br>  motor.<span class="hljs-built_in">linkDriver</span>(&amp;driver);<br>  motor.voltage_limit = <span class="hljs-number">1</span>;   <span class="hljs-comment">// [V] ！！！！！！！！！！请尽量避免修改此数值，过大的电压电流可能会导致驱动板被烧坏，返修会产生一定费用！！！！！！！！！！</span><br>  motor.velocity_limit = <span class="hljs-number">15</span>; <span class="hljs-comment">// [rad/s]</span><br>  <br>  driver<span class="hljs-number">1.</span>voltage_power_supply = <span class="hljs-number">7.4</span>;<br>  driver<span class="hljs-number">1.</span><span class="hljs-built_in">init</span>();<br>  motor<span class="hljs-number">1.l</span>inkDriver(&amp;driver1);<br>  motor<span class="hljs-number">1.</span>voltage_limit = <span class="hljs-number">1</span>;   <span class="hljs-comment">// [V] ！！！！！！！！！！请尽量避免修改此数值，过大的电压电流可能会导致驱动板被烧坏，返修会产生一定费用！！！！！！！！！！</span><br>  motor<span class="hljs-number">1.</span>velocity_limit = <span class="hljs-number">15</span>; <span class="hljs-comment">// [rad/s]</span><br><br> <br>  <span class="hljs-comment">//开环控制模式设置</span><br>  motor.controller = MotionControlType::angle_openloop;<br>  motor<span class="hljs-number">1.</span>controller = MotionControlType::angle_openloop;<br><br>  <span class="hljs-comment">//初始化硬件</span><br>  motor.<span class="hljs-built_in">init</span>();<br>  motor<span class="hljs-number">1.</span><span class="hljs-built_in">init</span>();<br><br>  <span class="hljs-comment">//增加 T 指令</span><br>  command.<span class="hljs-built_in">add</span>(<span class="hljs-string">&#x27;T&#x27;</span>, doTarget, <span class="hljs-string">&quot;target velocity&quot;</span>);<br><br>  <span class="hljs-built_in">Serial</span>.<span class="hljs-built_in">begin</span>(<span class="hljs-number">115200</span>);<br>  <span class="hljs-built_in">Serial</span>.<span class="hljs-built_in">println</span>(<span class="hljs-string">&quot;Motor ready!&quot;</span>);<br>  <span class="hljs-built_in">Serial</span>.<span class="hljs-built_in">println</span>(<span class="hljs-string">&quot;Set target velocity [rad/s]&quot;</span>);<br>  _delay(<span class="hljs-number">1000</span>);<br>&#125;<br><br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">loop</span><span class="hljs-params">()</span> </span>&#123;<br>  motor.<span class="hljs-built_in">move</span>(target_velocity);<br>  motor<span class="hljs-number">1.</span><span class="hljs-built_in">move</span>(target_velocity);<br><br>  <span class="hljs-comment">//用户通讯</span><br>  command.<span class="hljs-built_in">run</span>();<br>&#125;<br><br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">PWM_init</span><span class="hljs-params">()</span></span>&#123;<br>   <span class="hljs-built_in">pinMode</span>(<span class="hljs-number">32</span>, <span class="hljs-literal">INPUT_PULLUP</span>);<br>  <span class="hljs-built_in">pinMode</span>(<span class="hljs-number">33</span>, <span class="hljs-literal">INPUT_PULLUP</span>);<br>  <span class="hljs-built_in">pinMode</span>(<span class="hljs-number">25</span>, <span class="hljs-literal">INPUT_PULLUP</span>);<br>  <span class="hljs-built_in">pinMode</span>(<span class="hljs-number">26</span>, <span class="hljs-literal">INPUT_PULLUP</span>);<br>  <span class="hljs-built_in">pinMode</span>(<span class="hljs-number">27</span>, <span class="hljs-literal">INPUT_PULLUP</span>);<br>  <span class="hljs-built_in">pinMode</span>(<span class="hljs-number">14</span>, <span class="hljs-literal">INPUT_PULLUP</span>);<br>&#125;<br><br></code></pre></td></tr></table></figure>
+
+<p>这个开环位置控制和前面说的基本上也差不多，不需要什么其他硬件就可以实现了。</p>
+<h2 id="4、4双电机闭环速度控制"><a href="#4、4双电机闭环速度控制" class="headerlink" title="4、4双电机闭环速度控制"></a>4、4双电机闭环速度控制</h2><figure class="highlight arduino"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br></pre></td><td class="code"><pre><code class="hljs arduino"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;SimpleFOC.h&gt;</span></span><br><br>MagneticSensorI2C sensor = <span class="hljs-built_in">MagneticSensorI2C</span>(AS5600_I2C);<br>MagneticSensorI2C sensor1 = <span class="hljs-built_in">MagneticSensorI2C</span>(AS5600_I2C);<br>TwoWire I2Cone = <span class="hljs-built_in">TwoWire</span>(<span class="hljs-number">0</span>);<br>TwoWire I2Ctwo = <span class="hljs-built_in">TwoWire</span>(<span class="hljs-number">1</span>);<br><br><span class="hljs-comment">//电机参数</span><br>BLDCMotor motor = <span class="hljs-built_in">BLDCMotor</span>(<span class="hljs-number">7</span>);<br>BLDCDriver3PWM driver = <span class="hljs-built_in">BLDCDriver3PWM</span>(<span class="hljs-number">32</span>, <span class="hljs-number">33</span>, <span class="hljs-number">25</span>, <span class="hljs-number">22</span>);<br><br>BLDCMotor motor1 = <span class="hljs-built_in">BLDCMotor</span>(<span class="hljs-number">7</span>);<br>BLDCDriver3PWM driver1 = <span class="hljs-built_in">BLDCDriver3PWM</span>(<span class="hljs-number">26</span>, <span class="hljs-number">27</span>, <span class="hljs-number">14</span>, <span class="hljs-number">12</span>);<br><br><span class="hljs-comment">//命令设置</span><br><span class="hljs-type">float</span> target_velocity = <span class="hljs-number">0</span>;<br><span class="hljs-type">float</span> M1_KP = <span class="hljs-number">0</span>;<br><span class="hljs-type">float</span> M1_KI = <span class="hljs-number">0</span>;<br><span class="hljs-type">float</span> M2_KP = <span class="hljs-number">0</span>;<br><span class="hljs-type">float</span> M2_KI = <span class="hljs-number">0</span>;<br><br>Commander command = <span class="hljs-built_in">Commander</span>(<span class="hljs-built_in">Serial</span>);<br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">doTarget</span><span class="hljs-params">(<span class="hljs-type">char</span>* cmd)</span> </span>&#123; command.<span class="hljs-built_in">scalar</span>(&amp;target_velocity, cmd); &#125;<br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">set_m1Kp</span><span class="hljs-params">(<span class="hljs-type">char</span>* cmd)</span> </span>&#123; command.<span class="hljs-built_in">scalar</span>(&amp;M1_KP, cmd); &#125;<br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">set_m1Ki</span><span class="hljs-params">(<span class="hljs-type">char</span>* cmd)</span> </span>&#123; command.<span class="hljs-built_in">scalar</span>(&amp;M1_KI, cmd); &#125;<br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">set_m2Kp</span><span class="hljs-params">(<span class="hljs-type">char</span>* cmd)</span> </span>&#123; command.<span class="hljs-built_in">scalar</span>(&amp;M2_KP, cmd); &#125;<br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">set_m2Ki</span><span class="hljs-params">(<span class="hljs-type">char</span>* cmd)</span> </span>&#123; command.<span class="hljs-built_in">scalar</span>(&amp;M2_KI, cmd); &#125;<br><br><span class="hljs-comment">//I2C初始化</span><br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">I2C_init</span><span class="hljs-params">()</span></span>;<br><br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">setup</span><span class="hljs-params">()</span> </span>&#123;<br>  <span class="hljs-built_in">I2C_init</span>();<br>  <br>  <span class="hljs-comment">//供电电压设置 [V]</span><br>  driver.voltage_power_supply = <span class="hljs-number">12</span>;<br>  driver.<span class="hljs-built_in">init</span>();<br><br>  driver<span class="hljs-number">1.</span>voltage_power_supply = <span class="hljs-number">12</span>;<br>  driver<span class="hljs-number">1.</span><span class="hljs-built_in">init</span>();<br>  <span class="hljs-comment">//连接电机和driver对象</span><br>  motor.<span class="hljs-built_in">linkDriver</span>(&amp;driver);<br>  motor<span class="hljs-number">1.l</span>inkDriver(&amp;driver1);<br>  <br>  <span class="hljs-comment">//FOC模型选择</span><br>  motor.foc_modulation = FOCModulationType::SpaceVectorPWM;<br>  motor<span class="hljs-number">1.f</span>oc_modulation = FOCModulationType::SpaceVectorPWM;<br>  <span class="hljs-comment">//运动控制模式设置</span><br>  motor.controller = MotionControlType::velocity;<br>  motor<span class="hljs-number">1.</span>controller = MotionControlType::velocity;<br><br>  <span class="hljs-comment">//速度PI环设置</span><br>  motor.PID_velocity.P = <span class="hljs-number">0.021</span>;<br>  motor<span class="hljs-number">1.</span>PID_velocity.P = <span class="hljs-number">0.021</span>;<br>  motor.PID_velocity.I = <span class="hljs-number">0.12</span>;<br>  motor<span class="hljs-number">1.</span>PID_velocity.I = <span class="hljs-number">0.12</span>;<br>  <span class="hljs-comment">//最大电机限制电压</span><br>  motor.voltage_limit = <span class="hljs-number">12</span>;<span class="hljs-comment">//</span><br>  motor<span class="hljs-number">1.</span>voltage_limit = <span class="hljs-number">12</span>;<span class="hljs-comment">//</span><br>  <br>  <span class="hljs-comment">//速度低通滤波时间常数</span><br>  motor.LPF_velocity.Tf = <span class="hljs-number">0.01</span>;<br>  motor<span class="hljs-number">1.L</span>PF_velocity.Tf = <span class="hljs-number">0.01</span>;<br><br>  <span class="hljs-comment">//设置最大速度限制</span><br>  motor.velocity_limit = <span class="hljs-number">40</span>;<br>  motor<span class="hljs-number">1.</span>velocity_limit = <span class="hljs-number">40</span>;<br><br>  <span class="hljs-built_in">Serial</span>.<span class="hljs-built_in">begin</span>(<span class="hljs-number">115200</span>);<br>  motor.<span class="hljs-built_in">useMonitoring</span>(<span class="hljs-built_in">Serial</span>);<br>  motor<span class="hljs-number">1.</span><span class="hljs-built_in">useMonitoring</span>(<span class="hljs-built_in">Serial</span>);<br>  <br>  <span class="hljs-comment">//初始化电机</span><br>  motor.<span class="hljs-built_in">init</span>();<br>  motor<span class="hljs-number">1.</span><span class="hljs-built_in">init</span>();<br>  <span class="hljs-comment">//初始化 FOC</span><br>  motor.<span class="hljs-built_in">initFOC</span>();<br>  motor<span class="hljs-number">1.</span><span class="hljs-built_in">initFOC</span>();<br>  command.<span class="hljs-built_in">add</span>(<span class="hljs-string">&#x27;T&#x27;</span>, doTarget, <span class="hljs-string">&quot;target velocity&quot;</span>);<br>  command.<span class="hljs-built_in">add</span>(<span class="hljs-string">&#x27;A&#x27;</span>, set_m1Kp, <span class="hljs-string">&quot;target velocity&quot;</span>);<br>  command.<span class="hljs-built_in">add</span>(<span class="hljs-string">&#x27;B&#x27;</span>, set_m1Ki, <span class="hljs-string">&quot;target velocity&quot;</span>);<br>  command.<span class="hljs-built_in">add</span>(<span class="hljs-string">&#x27;C&#x27;</span>, set_m2Kp, <span class="hljs-string">&quot;target velocity&quot;</span>);<br>  command.<span class="hljs-built_in">add</span>(<span class="hljs-string">&#x27;D&#x27;</span>, set_m2Ki, <span class="hljs-string">&quot;target velocity&quot;</span>);<br><br>  <span class="hljs-built_in">Serial</span>.<span class="hljs-built_in">println</span>(<span class="hljs-built_in">F</span>(<span class="hljs-string">&quot;Motor ready.&quot;</span>));<br>  <span class="hljs-built_in">Serial</span>.<span class="hljs-built_in">println</span>(<span class="hljs-built_in">F</span>(<span class="hljs-string">&quot;Set the target velocity using serial terminal:&quot;</span>));<br>  <br>&#125;<br><br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">loop</span><span class="hljs-params">()</span> </span>&#123;<br><br>  motor.PID_velocity.P = M1_KP;<br>  motor<span class="hljs-number">1.</span>PID_velocity.P = M2_KP;<br>  motor.PID_velocity.I = M1_KI;<br>  motor<span class="hljs-number">1.</span>PID_velocity.I = M2_KI;<br>  motor.<span class="hljs-built_in">loopFOC</span>();<br>  motor<span class="hljs-number">1.l</span>oopFOC();<br><br>  motor.<span class="hljs-built_in">move</span>(target_velocity);<br>  motor<span class="hljs-number">1.</span><span class="hljs-built_in">move</span>(target_velocity);<br><br>  command.<span class="hljs-built_in">run</span>();<br>&#125;<br><br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">I2C_init</span><span class="hljs-params">()</span></span>&#123;<br>  <span class="hljs-built_in">pinMode</span>(<span class="hljs-number">32</span>, <span class="hljs-literal">INPUT_PULLUP</span>);<br>  <span class="hljs-built_in">pinMode</span>(<span class="hljs-number">33</span>, <span class="hljs-literal">INPUT_PULLUP</span>);<br>  <span class="hljs-built_in">pinMode</span>(<span class="hljs-number">25</span>, <span class="hljs-literal">INPUT_PULLUP</span>);<br>  <span class="hljs-built_in">pinMode</span>(<span class="hljs-number">26</span>, <span class="hljs-literal">INPUT_PULLUP</span>);<br>  <span class="hljs-built_in">pinMode</span>(<span class="hljs-number">27</span>, <span class="hljs-literal">INPUT_PULLUP</span>);<br>  <span class="hljs-built_in">pinMode</span>(<span class="hljs-number">14</span>, <span class="hljs-literal">INPUT_PULLUP</span>);<br><br>  I2Cone.<span class="hljs-built_in">begin</span>(<span class="hljs-number">19</span>,<span class="hljs-number">18</span>, <span class="hljs-number">400000UL</span>); <br>  I2Ctwo.<span class="hljs-built_in">begin</span>(<span class="hljs-number">23</span>,<span class="hljs-number">5</span>, <span class="hljs-number">400000UL</span>);<br>  sensor.<span class="hljs-built_in">init</span>(&amp;I2Cone);<br>  sensor<span class="hljs-number">1.</span><span class="hljs-built_in">init</span>(&amp;I2Ctwo);<br>  <span class="hljs-comment">//连接motor对象与传感器对象</span><br>  motor.<span class="hljs-built_in">linkSensor</span>(&amp;sensor);<br>  motor<span class="hljs-number">1.l</span>inkSensor(&amp;sensor1);<br>&#125;<br><br></code></pre></td></tr></table></figure>
+
+<p>这里我把他的pid拿出来了，单独用串口来控制，这样方便调节pid</p>
+<h2 id="4、5双电机闭环角度控制"><a href="#4、5双电机闭环角度控制" class="headerlink" title="4、5双电机闭环角度控制"></a>4、5双电机闭环角度控制</h2><p>直接贴代码</p>
+<figure class="highlight arduino"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br></pre></td><td class="code"><pre><code class="hljs arduino"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;SimpleFOC.h&gt;</span></span><br><br>MagneticSensorI2C sensor = <span class="hljs-built_in">MagneticSensorI2C</span>(AS5600_I2C);<br>MagneticSensorI2C sensor1 = <span class="hljs-built_in">MagneticSensorI2C</span>(AS5600_I2C);<br>TwoWire I2Cone = <span class="hljs-built_in">TwoWire</span>(<span class="hljs-number">0</span>);<br>TwoWire I2Ctwo = <span class="hljs-built_in">TwoWire</span>(<span class="hljs-number">1</span>);<br><br><span class="hljs-comment">// 电机参数</span><br>BLDCMotor motor = <span class="hljs-built_in">BLDCMotor</span>(<span class="hljs-number">7</span>);<br>BLDCDriver3PWM driver = <span class="hljs-built_in">BLDCDriver3PWM</span>(<span class="hljs-number">32</span>, <span class="hljs-number">33</span>, <span class="hljs-number">25</span>, <span class="hljs-number">22</span>);<br><br>BLDCMotor motor1 = <span class="hljs-built_in">BLDCMotor</span>(<span class="hljs-number">7</span>);<br>BLDCDriver3PWM driver1 = <span class="hljs-built_in">BLDCDriver3PWM</span>(<span class="hljs-number">26</span>, <span class="hljs-number">27</span>, <span class="hljs-number">14</span>, <span class="hljs-number">12</span>);<br><br><span class="hljs-comment">// 命令设置</span><br><span class="hljs-type">float</span> target_velocity = <span class="hljs-number">0</span>;<br><span class="hljs-type">float</span> M1_KP = <span class="hljs-number">0</span>;<br><span class="hljs-type">float</span> M1_KI = <span class="hljs-number">0</span>;<br><span class="hljs-type">float</span> M2_KP = <span class="hljs-number">0</span>;<br><span class="hljs-type">float</span> M2_KI = <span class="hljs-number">0</span>;<br><span class="hljs-type">float</span> ap = <span class="hljs-number">0</span>;<br><span class="hljs-type">float</span> ai = <span class="hljs-number">0</span>;<br><br>Commander command = <span class="hljs-built_in">Commander</span>(<span class="hljs-built_in">Serial</span>);<br><br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">doTarget</span><span class="hljs-params">(<span class="hljs-type">char</span> *cmd)</span> </span>&#123; command.<span class="hljs-built_in">scalar</span>(&amp;target_velocity, cmd); &#125;<br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">set_m1Kp</span><span class="hljs-params">(<span class="hljs-type">char</span> *cmd)</span> </span>&#123; command.<span class="hljs-built_in">scalar</span>(&amp;M1_KP, cmd); &#125;<br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">set_m1Ki</span><span class="hljs-params">(<span class="hljs-type">char</span> *cmd)</span> </span>&#123; command.<span class="hljs-built_in">scalar</span>(&amp;M1_KI, cmd); &#125;<br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">set_m2Kp</span><span class="hljs-params">(<span class="hljs-type">char</span> *cmd)</span> </span>&#123; command.<span class="hljs-built_in">scalar</span>(&amp;M2_KP, cmd); &#125;<br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">set_m2Ki</span><span class="hljs-params">(<span class="hljs-type">char</span> *cmd)</span> </span>&#123; command.<span class="hljs-built_in">scalar</span>(&amp;M2_KI, cmd); &#125;<br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">set_ap</span><span class="hljs-params">(<span class="hljs-type">char</span> *cmd)</span> </span>&#123; command.<span class="hljs-built_in">scalar</span>(&amp;ap, cmd); &#125;<br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">set_ai</span><span class="hljs-params">(<span class="hljs-type">char</span> *cmd)</span> </span>&#123; command.<span class="hljs-built_in">scalar</span>(&amp;ai, cmd); &#125;<br><br><span class="hljs-comment">// I2C初始化</span><br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">I2C_init</span><span class="hljs-params">()</span></span>;<br><br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">setup</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>  <span class="hljs-built_in">I2C_init</span>();<br><br>  <span class="hljs-comment">// 供电电压设置 [V]</span><br>  driver.voltage_power_supply = <span class="hljs-number">12</span>;<br>  driver.<span class="hljs-built_in">init</span>();<br><br>  driver<span class="hljs-number">1.</span>voltage_power_supply = <span class="hljs-number">12</span>;<br>  driver<span class="hljs-number">1.</span><span class="hljs-built_in">init</span>();<br>  <span class="hljs-comment">// 连接电机和driver对象</span><br>  motor.<span class="hljs-built_in">linkDriver</span>(&amp;driver);<br>  motor<span class="hljs-number">1.l</span>inkDriver(&amp;driver1);<br><br>  <span class="hljs-comment">// FOC模型选择</span><br>  motor.foc_modulation = FOCModulationType::SpaceVectorPWM;<br>  motor<span class="hljs-number">1.f</span>oc_modulation = FOCModulationType::SpaceVectorPWM;<br>  <span class="hljs-comment">// 运动控制模式设置</span><br>  motor.controller = MotionControlType::angle;<br>  motor<span class="hljs-number">1.</span>controller = MotionControlType::angle;<br><br>  <span class="hljs-comment">// 速度PI环设置</span><br>  motor.PID_velocity.P = <span class="hljs-number">0.021</span>;<br>  motor<span class="hljs-number">1.</span>PID_velocity.P = <span class="hljs-number">0.021</span>;<br>  motor.PID_velocity.I = <span class="hljs-number">0.12</span>;<br>  motor<span class="hljs-number">1.</span>PID_velocity.I = <span class="hljs-number">0.12</span>;<br>  <span class="hljs-comment">// 角度P环设置</span><br>  motor.P_angle.P = <span class="hljs-number">20</span>;<br>  motor.P_angle.D = <span class="hljs-number">0</span>;<br>  motor<span class="hljs-number">1.</span>P_angle.P = <span class="hljs-number">20</span>;<br>  <span class="hljs-comment">// 最大电机限制电机</span><br>  motor.voltage_limit = <span class="hljs-number">12</span>;  <span class="hljs-comment">//</span><br>  motor<span class="hljs-number">1.</span>voltage_limit = <span class="hljs-number">12</span>; <span class="hljs-comment">//</span><br><br>  <span class="hljs-comment">// 速度低通滤波时间常数</span><br>  motor.LPF_velocity.Tf = <span class="hljs-number">0.01</span>;<br>  motor<span class="hljs-number">1.L</span>PF_velocity.Tf = <span class="hljs-number">0.01</span>;<br><br>  <span class="hljs-comment">// 设置最大速度限制</span><br>  motor.velocity_limit = <span class="hljs-number">20</span>;<br>  motor<span class="hljs-number">1.</span>velocity_limit = <span class="hljs-number">20</span>;<br><br>  <span class="hljs-built_in">Serial</span>.<span class="hljs-built_in">begin</span>(<span class="hljs-number">115200</span>);<br>  motor.<span class="hljs-built_in">useMonitoring</span>(<span class="hljs-built_in">Serial</span>);<br>  motor<span class="hljs-number">1.</span><span class="hljs-built_in">useMonitoring</span>(<span class="hljs-built_in">Serial</span>);<br><br>  <span class="hljs-comment">// 初始化电机</span><br>  motor.<span class="hljs-built_in">init</span>();<br>  motor<span class="hljs-number">1.</span><span class="hljs-built_in">init</span>();<br>  <span class="hljs-comment">// 初始化 FOC</span><br>  motor.<span class="hljs-built_in">initFOC</span>();<br>  motor<span class="hljs-number">1.</span><span class="hljs-built_in">initFOC</span>();<br>  command.<span class="hljs-built_in">add</span>(<span class="hljs-string">&#x27;T&#x27;</span>, doTarget, <span class="hljs-string">&quot;target velocity&quot;</span>);<br>  command.<span class="hljs-built_in">add</span>(<span class="hljs-string">&#x27;A&#x27;</span>, set_m1Kp, <span class="hljs-string">&quot;target velocity&quot;</span>);<br>  command.<span class="hljs-built_in">add</span>(<span class="hljs-string">&#x27;B&#x27;</span>, set_m1Ki, <span class="hljs-string">&quot;target velocity&quot;</span>);<br>  command.<span class="hljs-built_in">add</span>(<span class="hljs-string">&#x27;C&#x27;</span>, set_m2Kp, <span class="hljs-string">&quot;target velocity&quot;</span>);<br>  command.<span class="hljs-built_in">add</span>(<span class="hljs-string">&#x27;D&#x27;</span>, set_m2Ki, <span class="hljs-string">&quot;target velocity&quot;</span>);<br>  command.<span class="hljs-built_in">add</span>(<span class="hljs-string">&#x27;E&#x27;</span>, set_ap, <span class="hljs-string">&quot;target velocity&quot;</span>);<br>  command.<span class="hljs-built_in">add</span>(<span class="hljs-string">&#x27;F&#x27;</span>, set_ai, <span class="hljs-string">&quot;target velocity&quot;</span>);<br><br>  <span class="hljs-built_in">Serial</span>.<span class="hljs-built_in">println</span>(<span class="hljs-built_in">F</span>(<span class="hljs-string">&quot;Motor ready.&quot;</span>));<br>  <span class="hljs-built_in">Serial</span>.<span class="hljs-built_in">println</span>(<span class="hljs-built_in">F</span>(<span class="hljs-string">&quot;Set the target velocity using serial terminal:&quot;</span>));<br>&#125;<br><br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">loop</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>  motor.PID_velocity.P = M1_KP;<br>  motor<span class="hljs-number">1.</span>PID_velocity.P = M2_KP;<br>  motor.PID_velocity.I = M1_KI;<br>  motor<span class="hljs-number">1.</span>PID_velocity.I = M2_KI;<br>  motor.P_angle.P = ap;<br>  motor.P_angle.D = ai;<br><br>  <span class="hljs-comment">// Serial.print(sensor.getAngle());</span><br>  <span class="hljs-comment">// Serial.print(&quot; - &quot;);</span><br>  <span class="hljs-comment">// Serial.print(sensor1.getAngle());</span><br>  <span class="hljs-comment">// Serial.println();</span><br>  motor.<span class="hljs-built_in">loopFOC</span>();<br>  motor<span class="hljs-number">1.l</span>oopFOC();<br><br>  motor.<span class="hljs-built_in">move</span>(target_velocity);<br>  motor<span class="hljs-number">1.</span><span class="hljs-built_in">move</span>(target_velocity);<br><br>  command.<span class="hljs-built_in">run</span>();<br>&#125;<br><br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">I2C_init</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>  <span class="hljs-built_in">pinMode</span>(<span class="hljs-number">32</span>, <span class="hljs-literal">INPUT_PULLUP</span>);<br>  <span class="hljs-built_in">pinMode</span>(<span class="hljs-number">33</span>, <span class="hljs-literal">INPUT_PULLUP</span>);<br>  <span class="hljs-built_in">pinMode</span>(<span class="hljs-number">25</span>, <span class="hljs-literal">INPUT_PULLUP</span>);<br>  <span class="hljs-built_in">pinMode</span>(<span class="hljs-number">26</span>, <span class="hljs-literal">INPUT_PULLUP</span>);<br>  <span class="hljs-built_in">pinMode</span>(<span class="hljs-number">27</span>, <span class="hljs-literal">INPUT_PULLUP</span>);<br>  <span class="hljs-built_in">pinMode</span>(<span class="hljs-number">14</span>, <span class="hljs-literal">INPUT_PULLUP</span>);<br><br>  I2Cone.<span class="hljs-built_in">begin</span>(<span class="hljs-number">19</span>, <span class="hljs-number">18</span>, <span class="hljs-number">400000UL</span>);<br>  I2Ctwo.<span class="hljs-built_in">begin</span>(<span class="hljs-number">23</span>, <span class="hljs-number">5</span>, <span class="hljs-number">400000UL</span>);<br>  sensor.<span class="hljs-built_in">init</span>(&amp;I2Cone);<br>  sensor<span class="hljs-number">1.</span><span class="hljs-built_in">init</span>(&amp;I2Ctwo);<br>  <span class="hljs-comment">// 连接motor对象与传感器对象</span><br>  motor.<span class="hljs-built_in">linkSensor</span>(&amp;sensor);<br>  motor<span class="hljs-number">1.l</span>inkSensor(&amp;sensor1);<br>&#125;<br><br></code></pre></td></tr></table></figure>
+
+<h1 id="5、simplefoc-studio小工具"><a href="#5、simplefoc-studio小工具" class="headerlink" title="5、simplefoc studio小工具"></a>5、simplefoc studio小工具</h1><p>这个是一个simple foc的调参工具吧，需要给控制器下载特定的程序才能使用，如果是用的灯哥的板子可以直接下载示例程序来实现，这里我用的是这个<br><img src="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231119220236345-1624858538.png" srcset="/img/loading.gif" lazyload alt="image"><br>打开是这样的<br><img src="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231119220305006-149612955.png" srcset="/img/loading.gif" lazyload alt="image"><br>这个工具我也没玩熟，主要是不知道这些控制模式组合起来是啥意思，这样组合起来有好几种形式，还需要继续学习一下，准备下篇笔记总结。<br><img src="https://img2023.cnblogs.com/blog/1970175/202311/1970175-20231119220441416-1715259200.jpg" srcset="/img/loading.gif" lazyload alt="image"></p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>FOC学习笔记-基于灯哥FOC</div>
+      <div>https://lx2035.github.io/2023/11/10/17823161_FOC学习笔记-基于灯哥FOC/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2023年11月10日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2023/11/11/17826097_%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%86%85%E5%AD%98%E7%AC%94%E8%AE%B0/" title="计算机内存笔记">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">计算机内存笔记</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2023/11/06/17814044_%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84-%E9%93%BE%E8%A1%A82/" title="数据结构-链表2">
+                        <span class="hidden-mobile">数据结构-链表2</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

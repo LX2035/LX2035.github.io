@@ -1,0 +1,904 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta property="og:type" content="website">
+<meta property="og:title" content="LX2035 Blog">
+<meta property="og:url" content="https://lx2035.github.io/page/16/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="LX2035">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 100vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="lx2035的个人博客"></span>
+          
+        </div>
+
+        
+      </div>
+
+      
+        <div class="scroll-down-bar">
+          <i class="iconfont icon-arrowdown"></i>
+        </div>
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      <div class="container nopadding-x-md">
+        <div id="board"
+          style="margin-top: 0">
+          
+          <div class="container">
+            <div class="row">
+              <div class="col-12 col-md-10 m-auto">
+                
+
+<h1 style="display: none">LX2035 Blog</h1>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
+        <a href="/2022/03/11/123391978_stm32%E5%A4%96%E8%AE%BE%E7%AC%94%E8%AE%B0-%E6%8C%89%E9%94%AE%E7%8A%B6%E6%80%81%E6%9C%BA/" target="_self">
+          stm32外设笔记-按键状态机
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/2022/03/11/123391978_stm32%E5%A4%96%E8%AE%BE%E7%AC%94%E8%AE%B0-%E6%8C%89%E9%94%AE%E7%8A%B6%E6%80%81%E6%9C%BA/" target="_self">
+        <div>
+          本文用到的实验平台：  野火MINI-stm32开发板 STM32CUBE-IDE开发工具  平时写一些程序的时候如果涉及到一些选择的话，经常需要用到按键什么的，不同的方法写的按键又不一样，有时候需要实现长按短按什么的也不太方便，因此我最近就从github上找了些例程，用起来还是很不错的，下面我对按键的使用进行一些总结，这里要特别感谢开源贡献者。 1、配置io口实现按键功能野火MINIstm32开
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2022-03-11 23:45" pubdate>
+              2022-03-11
+            </time>
+          </div>
+        
+        
+        
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            
+              <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/">#单片机</a>
+            
+              <a href="/tags/stm32/">#stm32</a>
+            
+              <a href="/tags/%E7%89%A9%E8%81%94%E7%BD%91/">#物联网</a>
+            
+          </div>
+        
+      </div>
+    </article>
+  </div>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
+        <a href="/2022/03/11/122908190_stm32%E4%BD%BF%E7%94%A8%E6%95%B0%E5%AD%A6%E5%BA%93-%E5%9F%BA%E4%BA%8Estm32cubeide/" target="_self">
+          stm32使用数学库-基于stm32cubeide
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/2022/03/11/122908190_stm32%E4%BD%BF%E7%94%A8%E6%95%B0%E5%AD%A6%E5%BA%93-%E5%9F%BA%E4%BA%8Estm32cubeide/" target="_self">
+        <div>
+          dsp的库位置，以F1为例： 打开如下所示 使用如下几个文件  复制到项目文件夹 右击项目点击属性进行编辑，按照如下步骤添加路径和库 这里注意这里是M3的核，所以选ARM+MATH_CM3 这里库的名字编写规则为删去前面的lib还有后缀 效果如下：   需要使用串口，在cubemx中使能串口，然后添加串口重定向 12345678910111213#include &quot;stdio.h&quo
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2022-03-11 02:45" pubdate>
+              2022-03-11
+            </time>
+          </div>
+        
+        
+        
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            
+              <a href="/tags/c%E8%AF%AD%E8%A8%80/">#c语言</a>
+            
+              <a href="/tags/stm32/">#stm32</a>
+            
+              <a href="/tags/arm%E5%BC%80%E5%8F%91/">#arm开发</a>
+            
+          </div>
+        
+      </div>
+    </article>
+  </div>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
+        <a href="/2022/03/09/123054244_stm32%E9%85%8D%E7%BD%AE%E6%80%BB%E7%BB%93-iic%E7%9A%84%E4%BD%BF%E7%94%A8/" target="_self">
+          stm32配置总结-iic的使用
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/2022/03/09/123054244_stm32%E9%85%8D%E7%BD%AE%E6%80%BB%E7%BB%93-iic%E7%9A%84%E4%BD%BF%E7%94%A8/" target="_self">
+        <div>
+          本文用到的实验平台：  野火MINI-stm32开发板 STM32CUBE-IDE开发工具  1、iic及时序 关于iic的读法，一般说是I²C，就是i to c的意思，意思就是低速设备到高速设备的通信方法，iic一般用于设备与设备之间的低速短距离通信，相比其他总线设备而言就是占用资源少，只需要两根线即可完成数据通信。  一般我们用一个总线通过物理层和协议层来解读，物理层就是这个总线上的设备连接情
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2022-03-09 23:30" pubdate>
+              2022-03-09
+            </time>
+          </div>
+        
+        
+        
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            
+              <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/">#单片机</a>
+            
+              <a href="/tags/stm32/">#stm32</a>
+            
+              <a href="/tags/%E7%89%A9%E8%81%94%E7%BD%91/">#物联网</a>
+            
+          </div>
+        
+      </div>
+    </article>
+  </div>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
+        <a href="/2022/03/08/122982267_Systick%E5%AE%9A%E6%97%B6%E5%99%A8%E4%BD%BF%E7%94%A8%E4%BB%A5%E5%8F%8A%E4%B8%80%E4%BA%9B%E9%97%AE%E9%A2%98%E8%AE%B0%E5%BD%95/" target="_self">
+          Systick定时器使用以及一些问题记录
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/2022/03/08/122982267_Systick%E5%AE%9A%E6%97%B6%E5%99%A8%E4%BD%BF%E7%94%A8%E4%BB%A5%E5%8F%8A%E4%B8%80%E4%BA%9B%E9%97%AE%E9%A2%98%E8%AE%B0%E5%BD%95/" target="_self">
+        <div>
+          系统嘀嗒定时器是存在于所有m3内核中的一个外设，但是m3内核的其他定时器数量却不一，因此一般使用系统嘀嗒定时器作为系统时基，这样也方便在不同芯片中RTOS的移植。  1、配置嘀嗒定时器在cubemx的图形页面可以很方便的找到滴答定时器的入口，并进行配置，直接选择嘀嗒定时器即可。 同时滴答定时器是一个向下递减的计数器，每计数一次的时间为1&#x2F;时钟，对于stm32f1而言，就是 时钟可以根据
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2022-03-08 23:30" pubdate>
+              2022-03-08
+            </time>
+          </div>
+        
+        
+        
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            
+              <a href="/tags/arm/">#arm</a>
+            
+              <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/">#单片机</a>
+            
+              <a href="/tags/stm32/">#stm32</a>
+            
+          </div>
+        
+      </div>
+    </article>
+  </div>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
+        <a href="/2022/03/07/122869300_stm32%E5%A4%96%E8%AE%BE%E4%B9%8BADC_DAC%E6%80%BB%E7%BB%93/" target="_self">
+          stm32外设之ADC|DAC总结
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/2022/03/07/122869300_stm32%E5%A4%96%E8%AE%BE%E4%B9%8BADC_DAC%E6%80%BB%E7%BB%93/" target="_self">
+        <div>
+          最近看了一张图觉得很有意思，可以看看我们目前的阶段hhh    adc是很重要的外部设备，使用adc可以进行很多方面的测量等，但是基本的教程如正点原子，野火等这方面都讲的比较单一，只是知道怎么用就够了，而没有让我们更好的去了解这样的一个设备，因此这里我来将我的理解做一个总结。  其实at官方也有一本很好的资料讲了这些东西，概述了st的adc的一些功能，如下所示： 我上传到gitee了，链接：ST
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2022-03-07 19:21" pubdate>
+              2022-03-07
+            </time>
+          </div>
+        
+        
+        
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            
+              <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/">#嵌入式硬件</a>
+            
+              <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/">#单片机</a>
+            
+              <a href="/tags/stm32/">#stm32</a>
+            
+          </div>
+        
+      </div>
+    </article>
+  </div>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
+        <a href="/2022/02/15/122869177_STM32%E4%BD%BF%E7%94%A8esp01s%E4%B8%8A%E4%BA%91%EF%BC%8CMQTT.fx%E8%B0%83%E8%AF%95/" target="_self">
+          STM32使用esp01s上云，MQTT.fx调试
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/2022/02/15/122869177_STM32%E4%BD%BF%E7%94%A8esp01s%E4%B8%8A%E4%BA%91%EF%BC%8CMQTT.fx%E8%B0%83%E8%AF%95/" target="_self">
+        <div>
+          去年做过一点上云的实践，现在把它记录下，协议这块懂得不是很多，也不是学网络的，仅作为一个记录  1、mqtt协议基本概念 MQTT协议基于发布&#x2F;订阅（publish&#x2F;subscribe）模式的”轻量级”通讯协议，是构建构建于TCP&#x2F;IP协议上，最大优点在于，可以以极少的代码和有限的带宽，为连接远程设备提供实时可靠的消息服务。作为一种低开销、低带宽占用的即时通讯协议，
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2022-02-15 23:55" pubdate>
+              2022-02-15
+            </time>
+          </div>
+        
+        
+        
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            
+              <a href="/tags/stm32/">#stm32</a>
+            
+              <a href="/tags/%E7%89%A9%E8%81%94%E7%BD%91/">#物联网</a>
+            
+              <a href="/tags/onenet/">#onenet</a>
+            
+              <a href="/tags/%E9%98%BF%E9%87%8C%E4%BA%91/">#阿里云</a>
+            
+              <a href="/tags/%E8%85%BE%E8%AE%AF%E4%BA%91/">#腾讯云</a>
+            
+          </div>
+        
+      </div>
+    </article>
+  </div>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
+        <a href="/2022/02/11/122869124_RT-Thread%E8%AE%B0%E5%BD%95/" target="_self">
+          RT-Thread记录
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/2022/02/11/122869124_RT-Thread%E8%AE%B0%E5%BD%95/" target="_self">
+        <div>
+          之前写过一篇使用cubeide搭建rt-thread的记录，那个时候只是用这个系统，但是rt-thread其实比较强大的是有很多的组件包，就像arduino一样，有庞大的库可以用来开发。  Cubeide新建RT-thread（3.1.5）工程记录 下面记录我使用rt-thread的一些过程：  使用工具如下   RT-Thread Studio 2.1.5 cubiide 1.8 野火MINI
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2022-02-11 00:45" pubdate>
+              2022-02-11
+            </time>
+          </div>
+        
+        
+        
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            
+              <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/">#嵌入式硬件</a>
+            
+              <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/">#单片机</a>
+            
+              <a href="/tags/stm32/">#stm32</a>
+            
+          </div>
+        
+      </div>
+    </article>
+  </div>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
+        <a href="/2022/02/09/122828451_%E5%90%88%E5%AE%99air105%E4%B8%8A%E6%89%8B%E8%AE%B0%E5%BD%95/" target="_self">
+          合宙air105上手记录
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/2022/02/09/122828451_%E5%90%88%E5%AE%99air105%E4%B8%8A%E6%89%8B%E8%AE%B0%E5%BD%95/" target="_self">
+        <div>
+          官方介绍：新品上市 | 更大，更强——Air105芯片&amp;开发板重磅来袭 - 知乎 (zhihu.com) 资料：Air105 资料汇总(软硬件资料,固件下载,技术支持) (openluat.com) 上手：开发上手 - LuatOS 文档  说明，这个跟Openmv，K210那种感觉，使用别人写好的固件然后用脚本语言开发，目前还不清楚如何使用c来开发，有的话我会及时记录下来，这里采用的是l
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2022-02-09 19:00" pubdate>
+              2022-02-09
+            </time>
+          </div>
+        
+        
+        
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            
+              <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/">#嵌入式硬件</a>
+            
+              <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/">#单片机</a>
+            
+              <a href="/tags/lua/">#lua</a>
+            
+          </div>
+        
+      </div>
+    </article>
+  </div>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
+        <a href="/2022/02/08/122826097_PYQT%E5%9F%BA%E6%9C%AC%E9%85%8D%E7%BD%AE%E8%AE%B0%E5%BD%95(%E5%9B%9B)_CSDN%E5%88%9B%E4%BD%9C%E6%89%93%E5%8D%A1/" target="_self">
+          PYQT基本配置记录(四)
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/2022/02/08/122826097_PYQT%E5%9F%BA%E6%9C%AC%E9%85%8D%E7%BD%AE%E8%AE%B0%E5%BD%95(%E5%9B%9B)_CSDN%E5%88%9B%E4%BD%9C%E6%89%93%E5%8D%A1/" target="_self">
+        <div>
+          本文使用PYQT进行视频播放器设计，实现进度条跳转，播放，音量调节，截屏等工作，整个过程踩了一些坑，现将这些东西记录下来，非常感谢各位博主在学习过程中提供的资料参考 ，我也和之前一样将所有设计文件放出来供所有学习者参考。  先把前面的坑踩了，关于前面总是在一些槽函数前面加上@pyqtSlot()的原因，例如使用一个按钮  是因为这个是              装饰器 **
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2022-02-08 17:00" pubdate>
+              2022-02-08
+            </time>
+          </div>
+        
+        
+        
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            
+              <a href="/tags/python/">#python</a>
+            
+              <a href="/tags/qt/">#qt</a>
+            
+              <a href="/tags/ui/">#ui</a>
+            
+          </div>
+        
+      </div>
+    </article>
+  </div>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
+        <a href="/2022/02/07/122804688_PYQT%E5%9F%BA%E6%9C%AC%E9%85%8D%E7%BD%AE%E8%AE%B0%E5%BD%95%EF%BC%88%E4%B8%89%EF%BC%89_CSDN%E5%88%9B%E4%BD%9C%E6%89%93%E5%8D%A1/" target="_self">
+          PYQT基本配置记录（三）
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/2022/02/07/122804688_PYQT%E5%9F%BA%E6%9C%AC%E9%85%8D%E7%BD%AE%E8%AE%B0%E5%BD%95%EF%BC%88%E4%B8%89%EF%BC%89_CSDN%E5%88%9B%E4%BD%9C%E6%89%93%E5%8D%A1/" target="_self">
+        <div>
+          本次基于之前的配置，来写一个串口助手，主要是涉及到排版，串口函数编写，其中页面设计与控件函数编写多有参考，集百家方法，非常感谢那些提供参考的博主！！！  整体最终页面如下：  其中布局采用groupBox的方法来编写,采用了四个基本框，其他两个采用水平和垂直的布局的方式，如下所示  关于布局方面可以使用坐标的方法，但是控件太多，使用坐标就很麻烦，所以建议还是用布局的工具，这个里面我一开始准备用弹
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2022-02-07 19:42" pubdate>
+              2022-02-07
+            </time>
+          </div>
+        
+        
+        
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            
+              <a href="/tags/python/">#python</a>
+            
+              <a href="/tags/%E5%BC%80%E5%8F%91%E8%AF%AD%E8%A8%80/">#开发语言</a>
+            
+              <a href="/tags/qt/">#qt</a>
+            
+              <a href="/tags/ui/">#ui</a>
+            
+              <a href="/tags/%E5%90%8E%E7%AB%AF/">#后端</a>
+            
+          </div>
+        
+      </div>
+    </article>
+  </div>
+
+
+
+  <nav aria-label="navigation">
+    <span class="pagination" id="pagination">
+      <a class="extend prev" rel="prev" href="/page/15/#board"><i class="iconfont icon-arrowleft"></i></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/14/#board">14</a><a class="page-number" href="/page/15/#board">15</a><span class="page-number current">16</span><a class="page-number" href="/page/17/#board">17</a><a class="page-number" href="/page/18/#board">18</a><span class="space">&hellip;</span><a class="page-number" href="/page/20/#board">20</a><a class="extend next" rel="next" href="/page/17/#board"><i class="iconfont icon-arrowright"></i></a>
+    </span>
+  </nav>
+
+
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

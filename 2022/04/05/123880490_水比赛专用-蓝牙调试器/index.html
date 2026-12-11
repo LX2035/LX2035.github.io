@@ -1,0 +1,873 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="&#x3D;&#x3D;做比赛的时候免不了要做一些页面方面的展示，亦或者一些遥控什么的方面的远程启动&#x3D;&#x3D;，常见的无线通信方式如蓝牙，wifi等是很多大学生竞赛中的常客，因此这里我就把我之前用的很熟的一款蓝牙调试器给分享下，同时也算是做个记录吧！  该调试器是某大佬做的，我只是应用，这里特别感谢这位大佬，提供了这么好用的工具，yyds!，原文链接如下：https:&#x2F;&#x2F;www.ji">
+<meta property="og:type" content="article">
+<meta property="og:title" content="水比赛专用-蓝牙调试器">
+<meta property="og:url" content="https://lx2035.github.io/2022/04/05/123880490_%E6%B0%B4%E6%AF%94%E8%B5%9B%E4%B8%93%E7%94%A8-%E8%93%9D%E7%89%99%E8%B0%83%E8%AF%95%E5%99%A8/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="&#x3D;&#x3D;做比赛的时候免不了要做一些页面方面的展示，亦或者一些遥控什么的方面的远程启动&#x3D;&#x3D;，常见的无线通信方式如蓝牙，wifi等是很多大学生竞赛中的常客，因此这里我就把我之前用的很熟的一款蓝牙调试器给分享下，同时也算是做个记录吧！  该调试器是某大佬做的，我只是应用，这里特别感谢这位大佬，提供了这么好用的工具，yyds!，原文链接如下：https:&#x2F;&#x2F;www.ji">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a893db364731fec7d7af2c57f8345f7e.jpeg">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/42a93d4c9a9f9fd9d12be073fd762342.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/58f450784cc1a8de4f07df5716e661cd.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d8613dc9a2c2d57e16350c9097d3ea0f.jpeg">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/007c0c069184b6cf1c05b54d841aef2a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/2a86c470a6b550a85193b253a6959edc.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/7d9a67d905610bacc7d563a72a3972af.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/48b4f1fa6ddc5101e7f8707712aab632.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a594b91953fd8186194a7efbac32f376.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d836d8e7a896721cd08063dd41e800b7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/520754b28f5f172b3ae5ec3e9f4d58a3.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/03653375a51b7d7d3937696de905d2b8.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/2bad8a1c1809945159ccd0a4290d4263.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/fe55982d311405cc8144e317bbe2c725.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f84b72fb7a5010c29e21595d87569a6a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/0dabce473d7e5ea41ae2d504944a173f.png">
+<meta property="article:published_time" content="2022-04-05T11:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.825Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="c语言">
+<meta property="article:tag" content="mcu">
+<meta property="article:tag" content="stm32">
+<meta property="article:tag" content="单片机">
+<meta property="article:tag" content="嵌入式硬件">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/a893db364731fec7d7af2c57f8345f7e.jpeg">
+  
+  
+  
+  <title>水比赛专用-蓝牙调试器 - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="水比赛专用-蓝牙调试器"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2022-04-05 19:00" pubdate>
+          2022年4月5日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">水比赛专用-蓝牙调试器</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>&#x3D;&#x3D;做比赛的时候免不了要做一些页面方面的展示，亦或者一些遥控什么的方面的远程启动&#x3D;&#x3D;，常见的无线通信方式如蓝牙，wifi等是很多大学生竞赛中的常客，因此这里我就把我之前用的很熟的一款蓝牙调试器给分享下，同时也算是做个记录吧！</p>
+<blockquote>
+<p>该调试器是某大佬做的，我只是应用，这里特别感谢这位大佬，提供了这么好用的工具，yyds!，原文链接如下：<a target="_blank" rel="noopener" href="https://www.jianshu.com/p/1a8262492619">https://www.jianshu.com/p/1a8262492619</a></p>
+</blockquote>
+<h2 id="1、蓝牙调试器介绍"><a href="#1、蓝牙调试器介绍" class="headerlink" title="1、蓝牙调试器介绍"></a>1、蓝牙调试器介绍</h2><p>此蓝牙调试器为上面提到的大佬一个月开发的，其基于安卓设备，通过安卓设备的蓝牙通信功能实现单片机的无线调试。编写这款软件的目的主要是为了盈利， 嗯，当然是为了广大的单片机开发爱好者，拯救他们于繁琐的调试步骤之中，&#x3D;&#x3D;常用的logo如下：&#x3D;&#x3D;</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a893db364731fec7d7af2c57f8345f7e.jpeg" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<blockquote>
+<p>这个我们要用的时候直接去应用市场下载即可，经过我个人总结，该调试器支持的功能如下所示：</p>
+</blockquote>
+<ul>
+<li>1、普通的串口收发显示</li>
+<li>2、类似普通蓝牙调试器的按钮收发</li>
+<li>3、支持自定义功能的界面开发，界面支持摇杆，按钮，开关等常见的设备</li>
+<li>4、支持对话框等页面</li>
+</ul>
+<p>基本就是有的东西都有了，可以当成一些遥控来用了，这里再次感谢作者！</p>
+<h2 id="2、功能体验"><a href="#2、功能体验" class="headerlink" title="2、功能体验"></a>2、功能体验</h2><p>首先是这个蓝牙连接这里，这里有个老大的bug，这是我对这个软件唯一不满的地方了，&#x3D;&#x3D;这里要打开定位才能用&#x3D;&#x3D;，对于我一个平时不怎么开定位的人来说，真是太难受了！，这里一定要注意，不然不太能搜到设备！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/42a93d4c9a9f9fd9d12be073fd762342.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>下面来看下一个基本的蓝牙调试器应该有的页面普通按钮页面，这里也就是比较常规</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/58f450784cc1a8de4f07df5716e661cd.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>然后是对话框，对话框也是很基本的功能了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/d8613dc9a2c2d57e16350c9097d3ea0f.jpeg" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>好，下面就是重点这个可以自己编辑的页面了，下面是我之前做的一个项目的页面，基本就是托快快来实现这个页面的编辑，然后就是一些绑定数据了，所以在进行这个页面的编辑之前最重要的还是先设置我们的数据</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/007c0c069184b6cf1c05b54d841aef2a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里作者将数据按照类型来分类，因为他们所占的字节不一样，作者这样设置就可以方便的处理数据了，其中数据包的构成作者在这个下图的数据包结构设置一栏中已经进行了说明，是可以很清楚的看到的。</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/2a86c470a6b550a85193b253a6959edc.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>当然就是接收数据包也是需要编辑的，接收数据包也是跟发送数据包一样的布局设置</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/7d9a67d905610bacc7d563a72a3972af.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>然后这里作者还指出了蓝牙收发一个特点就是这里讲到的延时，蓝牙数据量确实是比较小的，所以发送大量数据自然就会产生一定的延时，这里作者已经提到了，所以这个系统不太适合就是需要迅速反馈的系统的！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/48b4f1fa6ddc5101e7f8707712aab632.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>同时作者还提供了一些例程代码，主要是包含轮询，中断还有DMA三种方式进行的收发，源码在我上面贴的作者的链接中可以找到这里不再进行赘述，下面我将用HAL库的方式对他进行移植，以方便我们后续的开发设计！</p>
+<h2 id="3、程序移植"><a href="#3、程序移植" class="headerlink" title="3、程序移植"></a>3、程序移植</h2><p>首先我们需要定义好用到的串口，串口参数这里保持默认即可！<br><strong>这里注意：</strong></p>
+<ul>
+<li>蓝牙是用AT指令开发的，默认的波特率是9600，可以先用串口助手对波特率进行相应的修改</li>
+<li>蓝牙的AT指令类似esp8266的，基本上去淘宝店的资料页都能找到怎么用AT指令进行设置</li>
+<li>HC-05,HC-06这种的都有一个按键，设置AT指令的时候别忘了按下那个按键</li>
+</ul>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a594b91953fd8186194a7efbac32f376.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后是开启DMA，前面已经说过了，要移植肯定是移植DMA的，移植常规轮询方法和中断方法的都没什么意思，所以这里首选DMA，这才是最高效的方案！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/d836d8e7a896721cd08063dd41e800b7.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面我嫩来认识下.h文件，这个文件其实就是每次修改工程要改的东西了，其实挺重要的就是，这里作者提供了宏参数供我们修改，这里的<strong>宏参数要和设置的一样，这样才能确保我们通信的正常，因为这个决定了我们每次数据包的大小！</strong></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/520754b28f5f172b3ae5ec3e9f4d58a3.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面就是数据接收函数了，数据接收函数就是要注意这个接收函数的这里计算数据长度的这个变量！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/03653375a51b7d7d3937696de905d2b8.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>数据发送函数，直接使用官方的库函数即可，不用这么啰嗦，因为CUBEMX都帮我们配置好了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/2bad8a1c1809945159ccd0a4290d4263.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后就可以在主函数中调用来实现效果了！</p>
+<h2 id="4、实现效果"><a href="#4、实现效果" class="headerlink" title="4、实现效果"></a>4、实现效果</h2><p>在初始化中我们需要开启DMA接收这个参数，这样才可以接受DMA的数据，因为DMA开的是循环，所以我们后面就可以不用关注他了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/fe55982d311405cc8144e317bbe2c725.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里我们要读取数据，需要定义数据结构体，并周期性的读取数据，&#x3D;&#x3D;官方给的要求是每秒不低于十次&#x3D;&#x3D;，这里可以根据自己的需要进行设置！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/f84b72fb7a5010c29e21595d87569a6a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>将程序下载到开发板，并根据我们之前在手机上位机中设置的摇杆，开关灯，移动摇杆开关等，就可以看到数据变化了！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/0dabce473d7e5ea41ae2d504944a173f.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="5、源码"><a href="#5、源码" class="headerlink" title="5、源码"></a>5、源码</h2><blockquote>
+<p>注意本源码适用于串口2，需要修改为其他串口请根据我前面提到的方法去修改！</p>
+</blockquote>
+<p>valuepack.h</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br><span class="line">141</span><br><span class="line">142</span><br><span class="line">143</span><br><span class="line">144</span><br><span class="line">145</span><br><span class="line">146</span><br><span class="line">147</span><br><span class="line">148</span><br><span class="line">149</span><br><span class="line">150</span><br><span class="line">151</span><br><span class="line">152</span><br><span class="line">153</span><br><span class="line">154</span><br><span class="line">155</span><br><span class="line">156</span><br><span class="line">157</span><br><span class="line">158</span><br><span class="line">159</span><br><span class="line">160</span><br><span class="line">161</span><br><span class="line">162</span><br><span class="line">163</span><br><span class="line">164</span><br><span class="line">165</span><br><span class="line">166</span><br><span class="line">167</span><br><span class="line">168</span><br><span class="line">169</span><br><span class="line">170</span><br><span class="line">171</span><br><span class="line">172</span><br><span class="line">173</span><br><span class="line">174</span><br><span class="line">175</span><br><span class="line">176</span><br><span class="line">177</span><br><span class="line">178</span><br><span class="line">179</span><br><span class="line">180</span><br><span class="line">181</span><br><span class="line">182</span><br><span class="line">183</span><br><span class="line">184</span><br><span class="line">185</span><br><span class="line">186</span><br><span class="line">187</span><br><span class="line">188</span><br><span class="line">189</span><br><span class="line">190</span><br><span class="line">191</span><br><span class="line">192</span><br><span class="line">193</span><br><span class="line">194</span><br><span class="line">195</span><br><span class="line">196</span><br><span class="line">197</span><br><span class="line">198</span><br><span class="line">199</span><br><span class="line">200</span><br><span class="line">201</span><br><span class="line">202</span><br><span class="line">203</span><br><span class="line">204</span><br><span class="line">205</span><br><span class="line">206</span><br><span class="line">207</span><br><span class="line">208</span><br><span class="line">209</span><br><span class="line">210</span><br><span class="line">211</span><br><span class="line">212</span><br><span class="line">213</span><br><span class="line">214</span><br><span class="line">215</span><br><span class="line">216</span><br><span class="line">217</span><br><span class="line">218</span><br><span class="line">219</span><br><span class="line">220</span><br><span class="line">221</span><br><span class="line">222</span><br><span class="line">223</span><br><span class="line">224</span><br><span class="line">225</span><br><span class="line">226</span><br><span class="line">227</span><br><span class="line">228</span><br><span class="line">229</span><br><span class="line">230</span><br><span class="line">231</span><br><span class="line">232</span><br><span class="line">233</span><br><span class="line">234</span><br><span class="line">235</span><br><span class="line">236</span><br><span class="line">237</span><br><span class="line">238</span><br><span class="line">239</span><br><span class="line">240</span><br><span class="line">241</span><br><span class="line">242</span><br><span class="line">243</span><br><span class="line">244</span><br><span class="line">245</span><br><span class="line">246</span><br><span class="line">247</span><br><span class="line">248</span><br><span class="line">249</span><br><span class="line">250</span><br><span class="line">251</span><br><span class="line">252</span><br><span class="line">253</span><br><span class="line">254</span><br><span class="line">255</span><br><span class="line">256</span><br><span class="line">257</span><br><span class="line">258</span><br><span class="line">259</span><br><span class="line">260</span><br><span class="line">261</span><br><span class="line">262</span><br><span class="line">263</span><br><span class="line">264</span><br><span class="line">265</span><br><span class="line">266</span><br><span class="line">267</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-comment">/*</span><br><span class="hljs-comment"> * valuepack.c</span><br><span class="hljs-comment"> *</span><br><span class="hljs-comment"> *  Created on: Mar 31, 2022</span><br><span class="hljs-comment"> *      Author: LX</span><br><span class="hljs-comment"> */</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;valuepack.h&quot;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;dma.h&quot;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;usart.h&quot;</span></span><br><br><span class="hljs-comment">//DMA下进行的数据传输</span><br><br><span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> bits[] = &#123;<span class="hljs-number">0x01</span>, <span class="hljs-number">0x02</span>, <span class="hljs-number">0x04</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x10</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x80</span>&#125;;<br><br><span class="hljs-type">const</span> <span class="hljs-type">unsigned</span> <span class="hljs-type">int</span> VALUEPACK_INDEX_RANGE = VALUEPACK_BUFFER_SIZE &lt;&lt; <span class="hljs-number">3</span>;<br><span class="hljs-comment">//const unsigned short TXPACK_BYTE_SIZE = ((TX_BOOL_NUM + 7) &gt;&gt; 3) + TX_BYTE_NUM + (TX_SHORT_NUM &lt;&lt; 1) + (TX_INT_NUM &lt;&lt; 2) + (TX_FLOAT_NUM &lt;&lt; 2);</span><br><span class="hljs-comment">//const unsigned short RXPACK_BYTE_SIZE = ((RX_BOOL_NUM + 7) &gt;&gt; 3) + RX_BYTE_NUM + (RX_SHORT_NUM &lt;&lt; 1) + (RX_INT_NUM &lt;&lt; 2) + (RX_FLOAT_NUM &lt;&lt; 2);</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> TXPACK_BYTE_SIZE ((TX_BOOL_NUM + 7) &gt;&gt; 3) + TX_BYTE_NUM + (TX_SHORT_NUM &lt;&lt; 1) + (TX_INT_NUM &lt;&lt; 2) + (TX_FLOAT_NUM &lt;&lt; 2)</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> RXPACK_BYTE_SIZE ((RX_BOOL_NUM + 7) &gt;&gt; 3) + RX_BYTE_NUM + (RX_SHORT_NUM &lt;&lt; 1) + (RX_INT_NUM &lt;&lt; 2) + (RX_FLOAT_NUM &lt;&lt; 2)</span><br><br><span class="hljs-type">unsigned</span> <span class="hljs-type">short</span> rx_pack_length = RXPACK_BYTE_SIZE + <span class="hljs-number">3</span>;<br><br><span class="hljs-type">long</span> rxIndex = <span class="hljs-number">0</span>;<br><span class="hljs-type">long</span> rdIndex = <span class="hljs-number">0</span>;<br><span class="hljs-comment">//发送和接收缓冲区</span><br><span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> vp_rxbuff[VALUEPACK_BUFFER_SIZE];<br><span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> vp_txbuff[TXPACK_BYTE_SIZE + <span class="hljs-number">3</span>];<br><br><span class="hljs-comment">//extern UART_HandleTypeDef huart2;</span><br><span class="hljs-comment">//extern DMA_HandleTypeDef hdma_usart2_rx;</span><br><span class="hljs-comment">//extern DMA_HandleTypeDef hdma_usart2_tx;</span><br><br><span class="hljs-comment">//变量标志</span><br><span class="hljs-type">unsigned</span> <span class="hljs-type">short</span> this_index = <span class="hljs-number">0</span>;<br><span class="hljs-type">unsigned</span> <span class="hljs-type">short</span> last_index = <span class="hljs-number">0</span>;<br><span class="hljs-type">unsigned</span> <span class="hljs-type">short</span> rdi, rdii, idl, idi;<br><span class="hljs-type">uint32_t</span> idc;<br><span class="hljs-type">unsigned</span> <span class="hljs-type">int</span> err = <span class="hljs-number">0</span>;<br><span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> sum = <span class="hljs-number">0</span>;<br><span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> isok;<br><br><span class="hljs-comment">//接收数据包解析</span><br><span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> <span class="hljs-title function_">readValuePack</span><span class="hljs-params">(RxPack *rx_pack_ptr)</span><br>&#123;<br>	isok = <span class="hljs-number">0</span>;<br>	this_index = VALUEPACK_BUFFER_SIZE - DMA1_Channel6-&gt;CNDTR;<br>	<span class="hljs-keyword">if</span> (this_index &lt; last_index)<br>		rxIndex += VALUEPACK_BUFFER_SIZE + this_index - last_index;<br>	<span class="hljs-keyword">else</span><br>		rxIndex += this_index - last_index;<br>	<span class="hljs-keyword">while</span> (rdIndex &lt; (rxIndex - ((rx_pack_length))))<br>		rdIndex += rx_pack_length;<br>	<span class="hljs-keyword">while</span> (rdIndex &lt;= (rxIndex - rx_pack_length))<br>	&#123;<br><br>		rdi = rdIndex % VALUEPACK_BUFFER_SIZE;<br>		rdii = rdi + <span class="hljs-number">1</span>;<br>		<span class="hljs-keyword">if</span> (vp_rxbuff[rdi] == PACK_HEAD)<br>		&#123;<br>			<span class="hljs-keyword">if</span> (vp_rxbuff[(rdi + RXPACK_BYTE_SIZE + <span class="hljs-number">2</span>) % VALUEPACK_BUFFER_SIZE] == PACK_TAIL)<br>			&#123;<br>				<span class="hljs-comment">//  计算校验和</span><br>				sum = <span class="hljs-number">0</span>;<br>				<span class="hljs-keyword">for</span> (<span class="hljs-type">short</span> s = <span class="hljs-number">0</span>; s &lt; RXPACK_BYTE_SIZE; s++)<br>				&#123;<br>					rdi++;<br>					<span class="hljs-keyword">if</span> (rdi &gt;= VALUEPACK_BUFFER_SIZE)<br>						rdi -= VALUEPACK_BUFFER_SIZE;<br>					sum += vp_rxbuff[rdi];<br>				&#125;<br>				rdi++;<br>				<span class="hljs-keyword">if</span> (rdi &gt;= VALUEPACK_BUFFER_SIZE)<br>					rdi -= VALUEPACK_BUFFER_SIZE;<br>				<span class="hljs-keyword">if</span> (sum == vp_rxbuff[rdi])<br>				&#123;<br><span class="hljs-comment">//  提取数据包数据 一共有五步， bool byte short int float</span><br><span class="hljs-comment">// 1. bool</span><br><span class="hljs-meta">#<span class="hljs-keyword">if</span> RX_BOOL_NUM &gt; 0</span><br><br>					idc = (<span class="hljs-type">uint32_t</span>)rx_pack_ptr-&gt;bools;<br>					idl = (RX_BOOL_NUM + <span class="hljs-number">7</span>) &gt;&gt; <span class="hljs-number">3</span>;<br>					<span class="hljs-keyword">for</span> (idi = <span class="hljs-number">0</span>; idi &lt; idl; idi++)<br>					&#123;<br>						<span class="hljs-keyword">if</span> (rdii &gt;= VALUEPACK_BUFFER_SIZE)<br>							rdii -= VALUEPACK_BUFFER_SIZE;<br>						(*((<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> *)idc)) = vp_rxbuff[rdii];<br>						rdii++;<br>						idc++;<br>					&#125;<br><span class="hljs-meta">#<span class="hljs-keyword">endif</span></span><br><span class="hljs-comment">// 2.byte</span><br><span class="hljs-meta">#<span class="hljs-keyword">if</span> RX_BYTE_NUM &gt; 0</span><br>					idc = (<span class="hljs-type">uint32_t</span>)(rx_pack_ptr-&gt;bytes);<br>					idl = RX_BYTE_NUM;<br>					<span class="hljs-keyword">for</span> (idi = <span class="hljs-number">0</span>; idi &lt; idl; idi++)<br>					&#123;<br>						<span class="hljs-keyword">if</span> (rdii &gt;= VALUEPACK_BUFFER_SIZE)<br>							rdii -= VALUEPACK_BUFFER_SIZE;<br>						(*((<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> *)idc)) = vp_rxbuff[rdii];<br>						rdii++;<br>						idc++;<br>					&#125;<br><span class="hljs-meta">#<span class="hljs-keyword">endif</span></span><br><span class="hljs-comment">// 3.short</span><br><span class="hljs-meta">#<span class="hljs-keyword">if</span> RX_SHORT_NUM &gt; 0</span><br>					idc = (<span class="hljs-type">uint32_t</span>)(rx_pack_ptr-&gt;shorts);<br>					idl = RX_SHORT_NUM &lt;&lt; <span class="hljs-number">1</span>;<br>					<span class="hljs-keyword">for</span> (idi = <span class="hljs-number">0</span>; idi &lt; idl; idi++)<br>					&#123;<br>						<span class="hljs-keyword">if</span> (rdii &gt;= VALUEPACK_BUFFER_SIZE)<br>							rdii -= VALUEPACK_BUFFER_SIZE;<br>						(*((<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> *)idc)) = vp_rxbuff[rdii];<br>						rdii++;<br>						idc++;<br>					&#125;<br><span class="hljs-meta">#<span class="hljs-keyword">endif</span></span><br><span class="hljs-comment">// 4.int</span><br><span class="hljs-meta">#<span class="hljs-keyword">if</span> RX_INT_NUM &gt; 0</span><br>					idc = (<span class="hljs-type">uint32_t</span>)(&amp;(rx_pack_ptr-&gt;integers[<span class="hljs-number">0</span>]));<br>					idl = RX_INT_NUM &lt;&lt; <span class="hljs-number">2</span>;<br>					<span class="hljs-keyword">for</span> (idi = <span class="hljs-number">0</span>; idi &lt; idl; idi++)<br>					&#123;<br>						<span class="hljs-keyword">if</span> (rdii &gt;= VALUEPACK_BUFFER_SIZE)<br>							rdii -= VALUEPACK_BUFFER_SIZE;<br>						(*((<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> *)idc)) = vp_rxbuff[rdii];<br>						rdii++;<br>						idc++;<br>					&#125;<br><span class="hljs-meta">#<span class="hljs-keyword">endif</span></span><br><span class="hljs-comment">// 5.float</span><br><span class="hljs-meta">#<span class="hljs-keyword">if</span> RX_FLOAT_NUM &gt; 0</span><br>					idc = (<span class="hljs-type">uint32_t</span>)(&amp;(rx_pack_ptr-&gt;floats[<span class="hljs-number">0</span>]));<br>					idl = RX_FLOAT_NUM &lt;&lt; <span class="hljs-number">2</span>;<br>					<span class="hljs-keyword">for</span> (idi = <span class="hljs-number">0</span>; idi &lt; idl; idi++)<br>					&#123;<br>						<span class="hljs-keyword">if</span> (rdii &gt;= VALUEPACK_BUFFER_SIZE)<br>							rdii -= VALUEPACK_BUFFER_SIZE;<br>						(*((<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> *)idc)) = vp_rxbuff[rdii];<br>						rdii++;<br>						idc++;<br>					&#125;<br><span class="hljs-meta">#<span class="hljs-keyword">endif</span></span><br>					err = rdii;<br>					rdIndex += rx_pack_length;<br>					isok = <span class="hljs-number">1</span>;<br>				&#125;<br>				<span class="hljs-keyword">else</span><br>				&#123;<br>					rdIndex++;<br>					err++;<br>				&#125;<br>			&#125;<br>			<span class="hljs-keyword">else</span><br>			&#123;<br>				rdIndex++;<br>				err++;<br>			&#125;<br>		&#125;<br>		<span class="hljs-keyword">else</span><br>		&#123;<br>			rdIndex++;<br>			err++;<br>		&#125;<br>	&#125;<br>	last_index = this_index;<br>	<span class="hljs-keyword">return</span> isok;<br>&#125;<br><br><span class="hljs-type">void</span> <span class="hljs-title function_">sendBuffer</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> *p, <span class="hljs-type">unsigned</span> <span class="hljs-type">short</span> length)</span><br>&#123;<br><span class="hljs-comment">//	DMA_DeInit(DMA1_Channel4);</span><br><span class="hljs-comment">//	dma.DMA_DIR = DMA_DIR_PeripheralDST;</span><br><span class="hljs-comment">//	dma.DMA_M2M = DMA_M2M_Disable;</span><br><span class="hljs-comment">//	dma.DMA_PeripheralInc = DMA_PeripheralInc_Disable;</span><br><span class="hljs-comment">//	dma.DMA_PeripheralBaseAddr = (uint32_t) &amp; (USART1-&gt;DR);</span><br><span class="hljs-comment">//	dma.DMA_Priority = DMA_Priority_High;</span><br><span class="hljs-comment">//	dma.DMA_BufferSize = length;</span><br><span class="hljs-comment">//	dma.DMA_MemoryBaseAddr = (uint32_t)p;</span><br><span class="hljs-comment">//	dma.DMA_MemoryDataSize = DMA_MemoryDataSize_Byte;</span><br><span class="hljs-comment">//	dma.DMA_PeripheralDataSize = DMA_PeripheralDataSize_Byte;</span><br><span class="hljs-comment">//	dma.DMA_MemoryInc = DMA_MemoryInc_Enable;</span><br><span class="hljs-comment">//	dma.DMA_Mode = DMA_Mode_Normal;</span><br><span class="hljs-comment">//	DMA_Init(DMA1_Channel4, &amp;dma);</span><br><span class="hljs-comment">//	DMA_Cmd(DMA1_Channel4, ENABLE);</span><br><br>	HAL_UART_Transmit_DMA(&amp;huart2,p,length);<br>&#125;<br><span class="hljs-type">unsigned</span> <span class="hljs-type">short</span> loop;<br><span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> valuepack_tx_bit_index;<br><span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> valuepack_tx_index;<br><span class="hljs-type">void</span> <span class="hljs-title function_">sendValuePack</span><span class="hljs-params">(TxPack *tx_pack_ptr)</span><br>&#123;<br>	<span class="hljs-type">int</span> i;<br>	vp_txbuff[<span class="hljs-number">0</span>] = <span class="hljs-number">0xa5</span>;<br>	sum = <span class="hljs-number">0</span>;<br>	<span class="hljs-comment">//  由于结构体中不同类型的变量在内存空间的排布不是严格对齐的，中间嵌有无效字节，因此需要特殊处理</span><br>	valuepack_tx_bit_index = <span class="hljs-number">0</span>;<br>	valuepack_tx_index = <span class="hljs-number">1</span>;<br><span class="hljs-meta">#<span class="hljs-keyword">if</span> TX_BOOL_NUM &gt; 0</span><br>	<span class="hljs-keyword">for</span> (loop = <span class="hljs-number">0</span>; loop &lt; TX_BOOL_NUM; loop++)<br>	&#123;<br>		<span class="hljs-keyword">if</span> (tx_pack_ptr-&gt;bools[loop])<br>			vp_txbuff[valuepack_tx_index] |= <span class="hljs-number">0x01</span> &lt;&lt; valuepack_tx_bit_index;<br>		<span class="hljs-keyword">else</span><br>			vp_txbuff[valuepack_tx_index] &amp;= ~(<span class="hljs-number">0x01</span> &lt;&lt; valuepack_tx_bit_index);<br><br>		valuepack_tx_bit_index++;<br>		<span class="hljs-keyword">if</span> (valuepack_tx_bit_index &gt;= <span class="hljs-number">8</span>)<br>		&#123;<br>			valuepack_tx_bit_index = <span class="hljs-number">0</span>;<br>			valuepack_tx_index++;<br>		&#125;<br>	&#125;<br>	<span class="hljs-keyword">if</span> (valuepack_tx_bit_index != <span class="hljs-number">0</span>)<br>		valuepack_tx_index++;<br><span class="hljs-meta">#<span class="hljs-keyword">endif</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">if</span> TX_BYTE_NUM &gt; 0</span><br><br>	<span class="hljs-keyword">for</span> (loop = <span class="hljs-number">0</span>; loop &lt; TX_BYTE_NUM; loop++)<br>	&#123;<br>		vp_txbuff[valuepack_tx_index] = tx_pack_ptr-&gt;bytes[loop];<br>		valuepack_tx_index++;<br>	&#125;<br><br><span class="hljs-meta">#<span class="hljs-keyword">endif</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">if</span> TX_SHORT_NUM &gt; 0</span><br>	<span class="hljs-keyword">for</span> (loop = <span class="hljs-number">0</span>; loop &lt; TX_SHORT_NUM; loop++)<br>	&#123;<br>		vp_txbuff[valuepack_tx_index] = tx_pack_ptr-&gt;shorts[loop] &amp; <span class="hljs-number">0xff</span>;<br>		vp_txbuff[valuepack_tx_index + <span class="hljs-number">1</span>] = tx_pack_ptr-&gt;shorts[loop] &gt;&gt; <span class="hljs-number">8</span>;<br>		valuepack_tx_index += <span class="hljs-number">2</span>;<br>	&#125;<br><span class="hljs-meta">#<span class="hljs-keyword">endif</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">if</span> TX_INT_NUM &gt; 0</span><br>	<span class="hljs-keyword">for</span> (loop = <span class="hljs-number">0</span>; loop &lt; TX_INT_NUM; loop++)<br>	&#123;<br>		i = tx_pack_ptr-&gt;integers[loop];<br><br>		vp_txbuff[valuepack_tx_index] = i &amp; <span class="hljs-number">0xff</span>;<br>		vp_txbuff[valuepack_tx_index + <span class="hljs-number">1</span>] = (i &gt;&gt; <span class="hljs-number">8</span>) &amp; <span class="hljs-number">0xff</span>;<br>		vp_txbuff[valuepack_tx_index + <span class="hljs-number">2</span>] = (i &gt;&gt; <span class="hljs-number">16</span>) &amp; <span class="hljs-number">0xff</span>;<br>		vp_txbuff[valuepack_tx_index + <span class="hljs-number">3</span>] = (i &gt;&gt; <span class="hljs-number">24</span>) &amp; <span class="hljs-number">0xff</span>;<br><br>		valuepack_tx_index += <span class="hljs-number">4</span>;<br>	&#125;<br><span class="hljs-meta">#<span class="hljs-keyword">endif</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">if</span> TX_FLOAT_NUM &gt; 0</span><br>	<span class="hljs-keyword">for</span> (loop = <span class="hljs-number">0</span>; loop &lt; TX_FLOAT_NUM; loop++)<br>	&#123;<br>		i = *(<span class="hljs-type">int</span> *)(&amp;(tx_pack_ptr-&gt;floats[loop]));<br><br>		vp_txbuff[valuepack_tx_index] = i &amp; <span class="hljs-number">0xff</span>;<br>		vp_txbuff[valuepack_tx_index + <span class="hljs-number">1</span>] = (i &gt;&gt; <span class="hljs-number">8</span>) &amp; <span class="hljs-number">0xff</span>;<br>		vp_txbuff[valuepack_tx_index + <span class="hljs-number">2</span>] = (i &gt;&gt; <span class="hljs-number">16</span>) &amp; <span class="hljs-number">0xff</span>;<br>		vp_txbuff[valuepack_tx_index + <span class="hljs-number">3</span>] = (i &gt;&gt; <span class="hljs-number">24</span>) &amp; <span class="hljs-number">0xff</span>;<br><br>		valuepack_tx_index += <span class="hljs-number">4</span>;<br>	&#125;<br><span class="hljs-meta">#<span class="hljs-keyword">endif</span></span><br>	<span class="hljs-keyword">for</span> (<span class="hljs-type">unsigned</span> <span class="hljs-type">short</span> d = <span class="hljs-number">1</span>; d &lt;= TXPACK_BYTE_SIZE; d++)<br>		sum += vp_txbuff[d];<br>	vp_txbuff[TXPACK_BYTE_SIZE + <span class="hljs-number">1</span>] = sum;<br>	vp_txbuff[TXPACK_BYTE_SIZE + <span class="hljs-number">2</span>] = <span class="hljs-number">0x5a</span>;<br>	sendBuffer(vp_txbuff, TXPACK_BYTE_SIZE + <span class="hljs-number">3</span>);<br>&#125;<br><br></code></pre></td></tr></table></figure>
+
+<p>valuepack.h</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-comment">/*</span><br><span class="hljs-comment"> * valuepack.h</span><br><span class="hljs-comment"> *</span><br><span class="hljs-comment"> *  Created on: Mar 31, 2022</span><br><span class="hljs-comment"> *      Author: LX</span><br><span class="hljs-comment"> */</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">ifndef</span> VALUEPACK_H_</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> VALUEPACK_H_</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;main.h&quot;</span></span><br><br><span class="hljs-comment">// 本程序通过DMA和USART 进行数据包的接收和发送</span><br><span class="hljs-comment">// 接收的数据自动写入到buffer中，通过定时调用readValuePack()函数来解析，定时间隔建议在10ms以内。</span><br><span class="hljs-comment">// 数据发送也采用DMA</span><br><br><span class="hljs-comment">// 1.指定接收缓冲区的大小 --------------------------------------------------------------------------------</span><br><span class="hljs-comment">// 一般需要512字节以上，需要根据实际接收数据的速度和proc函数的频率考虑。</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> VALUEPACK_BUFFER_SIZE 1024</span><br><br><span class="hljs-comment">// 2.指定发送到手机的数据包的结构----------在发送时会自动额外在前后加上包头，包尾和校验和数据，因此会多出3个字节</span><br><span class="hljs-comment">// 根据实际需要的变量，定义数据包中 bool byte short int float 五种类型的数目</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> TX_BOOL_NUM 0</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> TX_BYTE_NUM 0</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> TX_SHORT_NUM 3</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> TX_INT_NUM 0</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> TX_FLOAT_NUM 1</span><br><br><span class="hljs-comment">// 3.指定接收数据包的结构-----------------------------------------------------------------------------------</span><br><span class="hljs-comment">// 根据实际需要的变量，定义数据包中 bool byte short int float 五种类型的数目</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> RX_BOOL_NUM 0</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> RX_BYTE_NUM 4</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> RX_SHORT_NUM 3</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> RX_INT_NUM 0</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> RX_FLOAT_NUM 0</span><br><br><span class="hljs-keyword">typedef</span> <span class="hljs-class"><span class="hljs-keyword">struct</span></span><br><span class="hljs-class">&#123;</span><br><span class="hljs-meta">#<span class="hljs-keyword">if</span> TX_BOOL_NUM &gt; 0</span><br>	<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> bools[TX_BOOL_NUM];<br><span class="hljs-meta">#<span class="hljs-keyword">endif</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">if</span> TX_BYTE_NUM &gt; 0</span><br>	<span class="hljs-type">char</span> bytes[TX_BYTE_NUM];<br><span class="hljs-meta">#<span class="hljs-keyword">endif</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">if</span> TX_SHORT_NUM &gt; 0</span><br>	<span class="hljs-type">short</span> shorts[TX_SHORT_NUM];<br><span class="hljs-meta">#<span class="hljs-keyword">endif</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">if</span> TX_INT_NUM &gt; 0</span><br>	<span class="hljs-type">int</span> integers[TX_INT_NUM];<br><span class="hljs-meta">#<span class="hljs-keyword">endif</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">if</span> TX_FLOAT_NUM &gt; 0</span><br>	<span class="hljs-type">float</span> floats[TX_FLOAT_NUM];<br><span class="hljs-meta">#<span class="hljs-keyword">endif</span></span><br>	<span class="hljs-type">char</span> space; <span class="hljs-comment">// 无意义，只为了不让结构体为空，结构体为空会报错。</span><br>&#125; TxPack;<br><span class="hljs-keyword">typedef</span> <span class="hljs-class"><span class="hljs-keyword">struct</span></span><br><span class="hljs-class">&#123;</span><br><span class="hljs-meta">#<span class="hljs-keyword">if</span> RX_BOOL_NUM &gt; 0</span><br>	<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> bools[RX_BOOL_NUM];<br><span class="hljs-meta">#<span class="hljs-keyword">endif</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">if</span> RX_BYTE_NUM &gt; 0</span><br>	<span class="hljs-type">char</span> bytes[RX_BYTE_NUM];<br><span class="hljs-meta">#<span class="hljs-keyword">endif</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">if</span> RX_SHORT_NUM &gt; 0</span><br>	<span class="hljs-type">short</span> shorts[RX_SHORT_NUM];<br><span class="hljs-meta">#<span class="hljs-keyword">endif</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">if</span> RX_INT_NUM &gt; 0</span><br>	<span class="hljs-type">int</span> integers[RX_INT_NUM];<br><span class="hljs-meta">#<span class="hljs-keyword">endif</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">if</span> RX_FLOAT_NUM &gt; 0</span><br>	<span class="hljs-type">float</span> floats[RX_FLOAT_NUM];<br><span class="hljs-meta">#<span class="hljs-keyword">endif</span></span><br>	<span class="hljs-type">char</span> space; <span class="hljs-comment">// 无意义，只为了不让结构体为空，结构体为空会报错。</span><br>&#125; RxPack;<br><span class="hljs-comment">// 初始化 valuepack 包括一些必要的硬件外设配置</span><br><br><span class="hljs-comment">//void initValuePack(int baudrate);</span><br><br><span class="hljs-comment">// 需要保证至少每秒执行10次该函数</span><br><span class="hljs-comment">// 该函数的主要过程是先解析接收的缓冲区，如果接收到完整的RX数据包，则解析RX数据包中的数据，然后开始串口发送TX数据包 。</span><br><span class="hljs-comment">// 接收到数据包时 返回 1 ，否则返回 0</span><br><span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> <span class="hljs-title function_">readValuePack</span><span class="hljs-params">(RxPack *rx_pack_ptr)</span>;<br><span class="hljs-comment">// 发送数据包</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">sendValuePack</span><span class="hljs-params">(TxPack *tx_pack_ptr)</span>;<br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> PACK_HEAD 0xa5</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> PACK_TAIL 0x5a</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">endif</span> <span class="hljs-comment">/* VALUEPACK_H_ */</span></span><br><br></code></pre></td></tr></table></figure>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/c%E8%AF%AD%E8%A8%80/" class="print-no-link">#c语言</a>
+      
+        <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/" class="print-no-link">#嵌入式硬件</a>
+      
+        <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/" class="print-no-link">#单片机</a>
+      
+        <a href="/tags/stm32/" class="print-no-link">#stm32</a>
+      
+        <a href="/tags/mcu/" class="print-no-link">#mcu</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>水比赛专用-蓝牙调试器</div>
+      <div>https://lx2035.github.io/2022/04/05/123880490_水比赛专用-蓝牙调试器/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2022年4月5日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2022/04/06/123913161_c%E8%AF%AD%E8%A8%80%E9%9B%B6%E6%95%A3%E8%AE%B0%E5%BD%95/" title="c语言零散记录">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">c语言零散记录</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2022/04/04/123734247_%E8%A7%A3%E6%9E%90GPS%E6%95%B0%E6%8D%AE%EF%BC%88%E9%95%BF%E5%AD%97%E7%AC%A6%E4%B8%B2%E8%A7%A3%E6%9E%90%E7%A4%BA%E4%BE%8B%EF%BC%89/" title="解析GPS数据（长字符串解析示例）">
+                        <span class="hidden-mobile">解析GPS数据（长字符串解析示例）</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

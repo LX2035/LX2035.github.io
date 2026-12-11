@@ -1,0 +1,878 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="最近需要用到多线程相关的内容，因此这里记录下  1、多线程的意义及理解 我们一般而言肯定是不希望我们强大的电脑一段时间只做一件事情的，这样未免太浪费资源了，正如我们在使用单片机的时候，如果单片机需要处理的事情比较多的时候我们都会给他建立操作系统（例如FreeRtos，RT-thread）这样的来执行，这样可以方便我们同时处理多件事情，效率也提高了！  因此这里多线程就比较重要了，这里我们先来看下">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Python多线程记录">
+<meta property="og:url" content="https://lx2035.github.io/2022/05/01/124514258_Python%E5%A4%9A%E7%BA%BF%E7%A8%8B%E8%AE%B0%E5%BD%95/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="最近需要用到多线程相关的内容，因此这里记录下  1、多线程的意义及理解 我们一般而言肯定是不希望我们强大的电脑一段时间只做一件事情的，这样未免太浪费资源了，正如我们在使用单片机的时候，如果单片机需要处理的事情比较多的时候我们都会给他建立操作系统（例如FreeRtos，RT-thread）这样的来执行，这样可以方便我们同时处理多件事情，效率也提高了！  因此这里多线程就比较重要了，这里我们先来看下">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/29f0cb069e6f19b81ce61b81b105cdf9.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/35a9ad09163468ce9555db979db2e8a7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/756c964242e3530a2a2773f24c9074cc.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/92b5822c80ce948e194d4295a368c296.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/6940bdc689e5139bb67407a235919a37.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/773441f36cf55a06ed055b58bc1800d2.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/17fc817a5b6de591a352f60f3d68ff57.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d1c57a3942e1fd3b28c32ef679b39972.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e39500befdf2575081bb4fd2630c3103.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/88d2a2cba9ee8ab7be722e12ed7b9cbe.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/26c0fa3d7c3533e5b98370f6b2222bb6.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/4f55ca97c35152d428dba33113491a59.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b41be50e60a1a59a2428d42c0a9064a0.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/2c5aa836cc74e60977358d62d3f7b119.png">
+<meta property="article:published_time" content="2022-05-01T15:45:00.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.833Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="python">
+<meta property="article:tag" content="开发语言">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/29f0cb069e6f19b81ce61b81b105cdf9.png">
+  
+  
+  
+  <title>Python多线程记录 - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="Python多线程记录"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2022-05-01 23:45" pubdate>
+          2022年5月1日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">Python多线程记录</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <blockquote>
+<p>最近需要用到多线程相关的内容，因此这里记录下</p>
+</blockquote>
+<h1 id="1、多线程的意义及理解"><a href="#1、多线程的意义及理解" class="headerlink" title="1、多线程的意义及理解"></a>1、多线程的意义及理解</h1><blockquote>
+<p>我们一般而言肯定是不希望我们强大的电脑一段时间只做一件事情的，这样未免太浪费资源了，正如我们在使用单片机的时候，如果单片机需要处理的事情比较多的时候我们都会给他建立操作系统（例如FreeRtos，RT-thread）这样的来执行，这样可以方便我们同时处理多件事情，效率也提高了！</p>
+</blockquote>
+<p>因此这里多线程就比较重要了，这里我们先来看下我们直观的去看怎么去实现，比如我们需要两个任务，我们把任务放到while里面，比较直白的：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/29f0cb069e6f19b81ce61b81b105cdf9.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>我们运行下，运行结果如下，他先结果并没有按照我们想的那样执行程序，任务执行有问题，这是先把一个任务执行完了，在执行另外的一个任务，当然这个原因只要仔细看看代码就能知道，但这显然不是我们想要看到的对吧；</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/35a9ad09163468ce9555db979db2e8a7.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>因此我们其实就需要一个多任务（这里和多线程是一个意思）的东西来使它符合我们想要的了，不过我们电脑再强它其实也只有一个CPU，所以实际上的多任务本事上还是一个任务，其实是系统在做完这个任务的一部分后立马跳到一个任务，至于具体跳到哪个任务，任务执行多久，那就是系统的事情了，系统来执行任务调度。不过这里切换任务的速度非常快，所以基本上看不出来任务是一个个执行的。</p>
+<h1 id="2、python使用多线程"><a href="#2、python使用多线程" class="headerlink" title="2、python使用多线程"></a>2、python使用多线程</h1><blockquote>
+<p>python的thread模块是比较底层的模块，python的threading模块是对thread做了一些包装的，可以更加方便的被使用</p>
+</blockquote>
+<p><strong>下面我们先来执行一个单一的线程试试看：</strong></p>
+<p>这里使用time的延时函数就可以实现延时执行了：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/756c964242e3530a2a2773f24c9074cc.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>运行程序可以看到打印了五次结果：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/92b5822c80ce948e194d4295a368c296.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br><strong>下面可以开始进行一个多线程的测试来看看：</strong></p>
+<p>这里引入threading模块来创建线程，用的还是我们一开始的例子，创建了两个任务</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/6940bdc689e5139bb67407a235919a37.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>运行后可以看到效果</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/773441f36cf55a06ed055b58bc1800d2.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面我们来看下线程是如何运行的，我们在创建线程之后加上一段代码，如下所示</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/17fc817a5b6de591a352f60f3d68ff57.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>运行之后的结果如下所示，这样我们其实就可以知道，创建后运行一下就会执行一次后面的内容，不过马上又进入线程，直到线程都运行结束为止。</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/d1c57a3942e1fd3b28c32ef679b39972.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>当然也提供了线程查询函数，用法如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/e39500befdf2575081bb4fd2630c3103.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>运行效果如下所示</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/88d2a2cba9ee8ab7be722e12ed7b9cbe.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h1 id="3、多线程使用过程中的全局变量共享问题"><a href="#3、多线程使用过程中的全局变量共享问题" class="headerlink" title="3、多线程使用过程中的全局变量共享问题"></a>3、多线程使用过程中的全局变量共享问题</h1><h2 id="1、全局变量使用及问题"><a href="#1、全局变量使用及问题" class="headerlink" title="1、全局变量使用及问题"></a>1、全局变量使用及问题</h2><p>我们知道，python中有全局变量的概念，在函数中对全局变量进行修改，会影响全局变量的最终结果，下面看下在不同线程中使用全局变量的效果：</p>
+<p>这里我们创建两个任务来进行测试看看</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/26c0fa3d7c3533e5b98370f6b2222bb6.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>打印全局变量效果</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/4f55ca97c35152d428dba33113491a59.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<blockquote>
+<p>因此在一个全局变量进行全局变量可以：</p>
+</blockquote>
+<ul>
+<li>在一个进程内的所有线程共享全局变量，很方便在多个线程间共享数据</li>
+<li>线程是对全局变量随意遂改可能造成多线程之间对全局变量的混乱（即线程非安全）</li>
+</ul>
+<blockquote>
+<p>那么使用多线程会对我们这个这系统造成什么影响呢，主要还是多线程造成的混用问题吧：</p>
+</blockquote>
+<p>这里我贴出程序吧，这样方便进行测试：</p>
+<figure class="highlight py"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><code class="hljs py"><span class="hljs-keyword">import</span> threading<br><br>g_num = <span class="hljs-number">0</span><br><br><span class="hljs-keyword">def</span> <span class="hljs-title function_">work1</span>(<span class="hljs-params">num</span>):<br>    <span class="hljs-keyword">global</span> g_num<br>    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(num):<br>        g_num += <span class="hljs-number">1</span><br>    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;----in work1, g_num is %d---&quot;</span>%g_num)<br><br><span class="hljs-keyword">def</span> <span class="hljs-title function_">work2</span>(<span class="hljs-params">num</span>):<br>    <span class="hljs-keyword">global</span> g_num<br>    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(num):<br>        g_num += <span class="hljs-number">1</span><br>    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;----in work2, g_num is %d---&quot;</span>%g_num)<br><br><span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;---线程创建之前g_num is %d---&quot;</span>%g_num)<br><br>t1 = threading.Thread(target=work1, args=(<span class="hljs-number">100</span>,))<br>t1.start()<br>t2 = threading.Thread(target=work2, args=(<span class="hljs-number">100</span>,))<br>t2.start()<br><br><span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;2个线程对同一个全局变量操作之后的最终结果是:%s&quot;</span> % g_num)<br></code></pre></td></tr></table></figure>
+
+<p>运行结果如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b41be50e60a1a59a2428d42c0a9064a0.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里两个任务用的都是一个全局变量，都是加了100次，但是最后只有线程2的数值是200，任务1只有100，这里我们来看下这个过程是怎么实现的：</p>
+<ul>
+<li>在g_num&#x3D;0时，t1取得g_num&#x3D;0。此时系统把t1调度为”sleeping”状态，把t2转换为”running”状态，t2也获得g_num&#x3D;0</li>
+<li>t2对得到的值进行加1并赋给g_num，使得g_num&#x3D;1</li>
+<li>系统又把t2调度为”sleeping”，把t1转为”running”。线程t1又把它之前得到的0加1后赋值给g_num。</li>
+<li>这样导致虽然t1和t2都对g_num加1，但结果仍然是g_num&#x3D;1</li>
+</ul>
+<p>所以从这里就可一看出，其实在使用全局变量的时候任务之间会进行相互的竞争，然后导致全局变量的数值不准确。</p>
+<h2 id="2、使用同步的方法来解决问题"><a href="#2、使用同步的方法来解决问题" class="headerlink" title="2、使用同步的方法来解决问题"></a>2、使用同步的方法来解决问题</h2><blockquote>
+<p>同步就是协同步调，按预定的先后次序进行运行</p>
+</blockquote>
+<p>在线程的体现就比如：线程A和B一块配合，A执行到一定程度时要依靠B的某个结果，于是停下来，示意B运行;B执行，再将结果给A;A再继续操作，这个思路对于上面的问题解决方案如下：</p>
+<ul>
+<li>系统调用t1，然后获取到g_num的值为0，此时上一把锁，即不允许其他线程操作g_num</li>
+<li>t1对g_num的值进行+1</li>
+<li>t1解锁，此时g_num的值为1，其他的线程就可以使用g_num了，而且是g_num的值不是0而是1</li>
+<li>同理其他线程在对g_num进行修改时，都要先上锁，处理完后再解锁，在上锁的整个过程中不允许其他线程访问，就保证了数据的正确性</li>
+</ul>
+<p>代码如下：</p>
+<figure class="highlight py"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br></pre></td><td class="code"><pre><code class="hljs py"><span class="hljs-keyword">import</span> threading<br><span class="hljs-keyword">import</span> time<br><br>g_num = <span class="hljs-number">0</span><br><br><span class="hljs-keyword">def</span> <span class="hljs-title function_">test1</span>(<span class="hljs-params">num</span>):<br>    <span class="hljs-keyword">global</span> g_num<br>    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(num):<br>        mutex.acquire()  <span class="hljs-comment"># 上锁</span><br>        g_num += <span class="hljs-number">1</span><br>        time.sleep(<span class="hljs-number">0.05</span>)<br>        mutex.release()  <span class="hljs-comment"># 解锁</span><br>    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;---test1---g_num=%d&quot;</span>%g_num)<br><br><span class="hljs-keyword">def</span> <span class="hljs-title function_">test2</span>(<span class="hljs-params">num</span>):<br>    <span class="hljs-keyword">global</span> g_num<br>    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(num):<br>        mutex.acquire()  <span class="hljs-comment"># 上锁</span><br>        g_num += <span class="hljs-number">1</span><br>        time.sleep(<span class="hljs-number">0.05</span>)<br>        mutex.release()  <span class="hljs-comment"># 解锁</span><br>    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;---test2---g_num=%d&quot;</span>%g_num)<br><br>mutex = threading.Lock()<br>p1 = threading.Thread(target=test1, args=(<span class="hljs-number">10</span>,))<br>p1.start()<br>p2 = threading.Thread(target=test2, args=(<span class="hljs-number">10</span>,))<br>p2.start()<br><br><span class="hljs-keyword">while</span> <span class="hljs-built_in">len</span>(threading.<span class="hljs-built_in">enumerate</span>()) != <span class="hljs-number">1</span>:<br>    time.sleep(<span class="hljs-number">1</span>)<br><span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;2个线程对同一个全局变量操作之后的最终结果是:%s&quot;</span> % g_num)<br></code></pre></td></tr></table></figure>
+
+<p>运行程序，可以看到已经改善很多了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/2c5aa836cc74e60977358d62d3f7b119.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/python/" class="print-no-link">#python</a>
+      
+        <a href="/tags/%E5%BC%80%E5%8F%91%E8%AF%AD%E8%A8%80/" class="print-no-link">#开发语言</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>Python多线程记录</div>
+      <div>https://lx2035.github.io/2022/05/01/124514258_Python多线程记录/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2022年5月1日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2022/05/02/124514287_TCP_UDP%E8%AE%B0%E5%BD%95-%E8%81%8A%E5%A4%A9%E5%99%A8/" title="TCP/UDP记录-聊天器">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">TCP/UDP记录-聊天器</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2022/04/30/124237377_TCP%E9%80%9A%E4%BF%A1%E4%B8%8EUDP%E9%80%9A%E4%BF%A1%E8%AE%B0%E5%BD%95/" title="TCP通信与UDP通信记录">
+                        <span class="hidden-mobile">TCP通信与UDP通信记录</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

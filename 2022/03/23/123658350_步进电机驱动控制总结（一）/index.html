@@ -1,0 +1,1060 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="本文驱动的步进电机为较基础的28BYJ-48步进电机，属于入门级水平，比较好驱动，价格也是相对便宜的，因而步进电机驱动开篇就讲他了！  1、步进电机驱动原理之前在网上看到一张动态图是很详细的描述了步进电机的驱动过程，没有了解专业知识的同学也可以看下，比较通俗易懂！ 下面我们回到我们本文用到的步进电机，常见的电机还有驱动如下所示，当然ULN2003驱动模块也有贴片式的，不过都差不多，是没有很大区别">
+<meta property="og:type" content="article">
+<meta property="og:title" content="步进电机驱动控制总结（一）">
+<meta property="og:url" content="https://lx2035.github.io/2022/03/23/123658350_%E6%AD%A5%E8%BF%9B%E7%94%B5%E6%9C%BA%E9%A9%B1%E5%8A%A8%E6%8E%A7%E5%88%B6%E6%80%BB%E7%BB%93%EF%BC%88%E4%B8%80%EF%BC%89/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="本文驱动的步进电机为较基础的28BYJ-48步进电机，属于入门级水平，比较好驱动，价格也是相对便宜的，因而步进电机驱动开篇就讲他了！  1、步进电机驱动原理之前在网上看到一张动态图是很详细的描述了步进电机的驱动过程，没有了解专业知识的同学也可以看下，比较通俗易懂！ 下面我们回到我们本文用到的步进电机，常见的电机还有驱动如下所示，当然ULN2003驱动模块也有贴片式的，不过都差不多，是没有很大区别">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/7bc06859918c47f2088b283cee71ca7c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b5c316eb3821e8cba21480dab260e139.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8bc3a5c1c02ab47007ea6e8e315e99c1.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8771936edec0f1da5469f5f2b985de73.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c41b241a0cf463b0b5535b9551fe5181.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/bcf4ad4388247eecf64ab0dd85caf411.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d6444ff03844a32de5fd4004116bccd4.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a0a1bd45eb84e7da4f250f92da838808.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/dce7e9765e9607b4972088bee1259e69.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a324097026de10180f1620f6a48d54bb.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/6f6d7fc85c284e5a79c7e628700ea6fc.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ea084f05fc406aca77f5287117bf136e.png">
+<meta property="article:published_time" content="2022-03-23T15:45:00.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.816Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="arm">
+<meta property="article:tag" content="c语言">
+<meta property="article:tag" content="stm32">
+<meta property="article:tag" content="单片机">
+<meta property="article:tag" content="嵌入式硬件">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/7bc06859918c47f2088b283cee71ca7c.png">
+  
+  
+  
+  <title>步进电机驱动控制总结（一） - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="步进电机驱动控制总结（一）"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2022-03-23 23:45" pubdate>
+          2022年3月23日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">步进电机驱动控制总结（一）</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <blockquote>
+<p><strong>本文驱动的步进电机为较基础的28BYJ-48步进电机，属于入门级水平，比较好驱动，价格也是相对便宜的，因而步进电机驱动开篇就讲他了！</strong></p>
+</blockquote>
+<h2 id="1、步进电机驱动原理"><a href="#1、步进电机驱动原理" class="headerlink" title="1、步进电机驱动原理"></a>1、步进电机驱动原理</h2><p>之前在网上看到一张动态图是很详细的描述了步进电机的驱动过程，没有了解专业知识的同学也可以看下，比较通俗易懂！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/7bc06859918c47f2088b283cee71ca7c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面我们回到我们本文用到的步进电机，常见的电机还有驱动如下所示，当然ULN2003驱动模块也有贴片式的，不过都差不多，是没有很大区别的，可以自行选用！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b5c316eb3821e8cba21480dab260e139.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<blockquote>
+<p><strong>步进电机的驱动方式可以描述为：</strong></p>
+</blockquote>
+<ul>
+<li>1、步进电机是一种将电脉冲转化为角位移的执行机构。</li>
+<li>2、当步进驱动器接收到一个脉冲信号，它就驱动步进电机按设定的方向转动一个固定的角度（及步进角）。</li>
+<li>3、通过控制脉冲个来控制角位移量，从而达到准确定位的目的。</li>
+<li>4、同时可以通过控制脉冲频率来控制电机转动的速度和加速度，从而达到调速的目的。</li>
+</ul>
+<blockquote>
+<p>具体到本文讲的电机，28BYJ48步进电机而言：</p>
+</blockquote>
+<ul>
+<li>1、驱动电压为DC5V—DC12V。</li>
+<li>2、每一个脉冲信号对应步进电机的某一相或两相绕组的通电状态改变一次，也就对应转子转过一定的角度（一个步距角）。</li>
+<li>3、当通电状态的改变完成一个循环时，转子转过一个齿距。</li>
+<li>4、四相步进电机可以在不同的通电方式下运行，<strong>常见的通电方式有单（单相绕组通电）四拍（A-B-C-D-A）双（双相绕组通电）四拍（AB-BC-CD-DA-AB），八拍（A-AB-B-BC-C-CD-D-DA-A）。</strong></li>
+</ul>
+<h2 id="2、步进电机驱动设计"><a href="#2、步进电机驱动设计" class="headerlink" title="2、步进电机驱动设计"></a>2、步进电机驱动设计</h2><p>上面讲的拍数对应的关系图如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/8bc3a5c1c02ab47007ea6e8e315e99c1.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<blockquote>
+<p>这里我把他列成表格：</p>
+</blockquote>
+<p>四项八拍</p>
+<table>
+<thead>
+<tr>
+<th>绕组</th>
+<th>一</th>
+<th>二</th>
+<th>三</th>
+<th>四</th>
+<th>五</th>
+<th>六</th>
+<th>七</th>
+<th>八</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>B</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>C</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>D</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>对应示意图</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><img src="https://i-blog.csdnimg.cn/blog_migrate/8771936edec0f1da5469f5f2b985de73.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<p>四项单四拍</p>
+<table>
+<thead>
+<tr>
+<th>绕组</th>
+<th>一</th>
+<th>二</th>
+<th>三</th>
+<th>四</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>B</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>C</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>D</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>对应示意图</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><img src="https://i-blog.csdnimg.cn/blog_migrate/c41b241a0cf463b0b5535b9551fe5181.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>四项双四拍</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>绕组</td>
+<td>一</td>
+<td>二</td>
+<td>三</td>
+<td>四</td>
+</tr>
+<tr>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>A</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>B</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>C</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>D</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>关于转动角度的计算：</p>
+</blockquote>
+<p>28BYJ-48步进电动机的步距角是5.625度，也就是说每个脉冲转5.625度而360&#x2F;5.625&#x3D;64，所以64个脉冲转一圈，但这是指电机的转子而转子到输出轴有齿轮减速器连接，减速比为64，<strong>那么转子转64圈，输出轴转一圈</strong>，所以结论是<strong>64*64&#x3D;4096</strong>个脉冲才能使输出轴转一圈。</p>
+<blockquote>
+<p>对应四拍和八拍的计算角度来看：</p>
+</blockquote>
+<p>8拍计算公式 &#x3D; 64<em>角度&#x2F;360&#x2F;8，4拍计算公式 &#x3D; 64</em>角度&#x2F;360&#x2F;4。</p>
+<h2 id="3、步进电机驱动编写"><a href="#3、步进电机驱动编写" class="headerlink" title="3、步进电机驱动编写"></a>3、步进电机驱动编写</h2><p>首先我们在cubemx中初始化对应的引脚：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/bcf4ad4388247eecf64ab0dd85caf411.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>根据上面讲到的时序编写四项单四拍对应的程序</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/d6444ff03844a32de5fd4004116bccd4.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>根据上面讲到的时序编写四项双四拍对应的程序</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a0a1bd45eb84e7da4f250f92da838808.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>根据上面讲到的时序编写四项八拍对应的程序</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/dce7e9765e9607b4972088bee1259e69.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<blockquote>
+<p><strong>注意上面四项四拍和八拍额区别就在于精度，其他其实没什么区别的，当然肯定是八拍的精度高于四拍的：</strong></p>
+</blockquote>
+<p>当然要想做的更好一点，我们还可以准备下方向速度函数，改变方向其实就是把前面说的四拍八拍这个顺序倒着来一下就行了，也是很方便的！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a324097026de10180f1620f6a48d54bb.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里我还加入了角度函数，也是在上面讲到的角度计算方法里面讲的！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/6f6d7fc85c284e5a79c7e628700ea6fc.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>主函数中调用情况如下，这里我们让他正转180度，在反转180度</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/ea084f05fc406aca77f5287117bf136e.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="4、源码"><a href="#4、源码" class="headerlink" title="4、源码"></a>4、源码</h2><p>uln2003.c</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-comment">/*</span><br><span class="hljs-comment"> * uln2003.c</span><br><span class="hljs-comment"> *</span><br><span class="hljs-comment"> *  Created on: Feb 17, 2022</span><br><span class="hljs-comment"> *      Author: LX</span><br><span class="hljs-comment"> */</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;uln2003.h&quot;</span></span><br><br><span class="hljs-type">void</span> <span class="hljs-title function_">motor_stop</span><span class="hljs-params">()</span><br>&#123;<br>	MA_LOW;MB_LOW;MC_LOW;MD_LOW;<br>&#125;<br><br><span class="hljs-type">void</span> <span class="hljs-title function_">motor_start_sig4</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> motor,<span class="hljs-type">uint8_t</span> speed)</span> <span class="hljs-comment">//四项单四拍</span><br>&#123;<br>	<span class="hljs-keyword">switch</span>(motor)<br>	&#123; <span class="hljs-comment">// 0111 1011 1101 1110，这个过程逆向为反向</span><br>	<span class="hljs-keyword">case</span> <span class="hljs-number">0</span>:<br>		MA_LOW;MB_HIGH;MC_HIGH;MD_HIGH;<br>		<span class="hljs-keyword">break</span>;<br>	<span class="hljs-keyword">case</span> <span class="hljs-number">1</span>:<br>		MA_HIGH;MB_LOW;MC_HIGH;MD_HIGH;<br>		<span class="hljs-keyword">break</span>;<br>	<span class="hljs-keyword">case</span> <span class="hljs-number">2</span>:<br>		MA_HIGH;MB_HIGH;MC_LOW;MD_HIGH;<br>		<span class="hljs-keyword">break</span>;<br>	<span class="hljs-keyword">case</span> <span class="hljs-number">3</span>:<br>		MA_HIGH;MB_HIGH;MC_HIGH;MD_LOW;<br>		<span class="hljs-keyword">break</span>;<br>	&#125;<br>	HAL_Delay(speed);<br>	motor_stop();<br>&#125;<br><br><span class="hljs-type">void</span> <span class="hljs-title function_">motor_start_dou4</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> motor,<span class="hljs-type">uint8_t</span> speed)</span> <span class="hljs-comment">//四项双四拍</span><br>&#123;<br>	<span class="hljs-keyword">switch</span>(motor)<br>	&#123; <span class="hljs-comment">// 0110 0011 1011 1100，这个过程逆向为反向</span><br>	<span class="hljs-keyword">case</span> <span class="hljs-number">0</span>:<br>		MA_LOW;MB_HIGH;MC_HIGH;MD_LOW;<br>		<span class="hljs-keyword">break</span>;<br>	<span class="hljs-keyword">case</span> <span class="hljs-number">1</span>:<br>		MA_LOW;MB_LOW;MC_HIGH;MD_HIGH;<br>		<span class="hljs-keyword">break</span>;<br>	<span class="hljs-keyword">case</span> <span class="hljs-number">2</span>:<br>		MA_HIGH;MB_LOW;MC_HIGH;MD_HIGH;<br>		<span class="hljs-keyword">break</span>;<br>	<span class="hljs-keyword">case</span> <span class="hljs-number">3</span>:<br>		MA_HIGH;MB_HIGH;MC_LOW;MD_LOW;<br>		<span class="hljs-keyword">break</span>;<br>	&#125;<br>	HAL_Delay(speed);<br>	motor_stop();<br>&#125;<br><br><span class="hljs-type">void</span> <span class="hljs-title function_">motor_start_eig</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> motor,<span class="hljs-type">uint8_t</span> speed)</span> <span class="hljs-comment">//四项八拍</span><br>&#123;<br>	<span class="hljs-keyword">switch</span>(motor)<br>	&#123; <span class="hljs-comment">// 0111 0011 1011 1001 1101 1100 1110 0110，这个过程逆向为反向</span><br>	<span class="hljs-keyword">case</span> <span class="hljs-number">0</span>:<br>		MA_LOW;MB_HIGH;MC_HIGH;MD_HIGH;<br>		<span class="hljs-keyword">break</span>;<br>	<span class="hljs-keyword">case</span> <span class="hljs-number">1</span>:<br>		MA_LOW;MB_LOW;MC_HIGH;MD_HIGH;<br>		<span class="hljs-keyword">break</span>;<br>	<span class="hljs-keyword">case</span> <span class="hljs-number">2</span>:<br>		MA_HIGH;MB_LOW;MC_HIGH;MD_HIGH;<br>		<span class="hljs-keyword">break</span>;<br>	<span class="hljs-keyword">case</span> <span class="hljs-number">3</span>:<br>		MA_HIGH;MB_LOW;MC_HIGH;MD_LOW;<br>		<span class="hljs-keyword">break</span>;<br>	<span class="hljs-keyword">case</span> <span class="hljs-number">4</span>:<br>		MA_HIGH;MB_HIGH;MC_LOW;MD_HIGH;<br>		<span class="hljs-keyword">break</span>;<br>	<span class="hljs-keyword">case</span> <span class="hljs-number">5</span>:<br>		MA_HIGH;MB_HIGH;MC_LOW;MD_HIGH;<br>		<span class="hljs-keyword">break</span>;<br>	<span class="hljs-keyword">case</span> <span class="hljs-number">6</span>:<br>		MA_HIGH;MB_HIGH;MC_HIGH;MD_LOW;<br>		<span class="hljs-keyword">break</span>;<br>	<span class="hljs-keyword">case</span> <span class="hljs-number">7</span>:<br>		MA_LOW;MB_HIGH;MC_HIGH;MD_LOW;<br>		<span class="hljs-keyword">break</span>;<br>	&#125;<br>	HAL_Delay(speed);<br>	motor_stop();<br>&#125;<br><br><span class="hljs-type">uint8_t</span> motor;<br><span class="hljs-type">void</span> <span class="hljs-title function_">motor_uln2003</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> dir,<span class="hljs-type">uint8_t</span> speed)</span><br>&#123;<br>	<span class="hljs-keyword">for</span>(<span class="hljs-type">uint8_t</span> i = <span class="hljs-number">0</span>;i&lt;<span class="hljs-number">8</span>;i++)<br>	&#123;<br>		<span class="hljs-keyword">if</span>(dir == <span class="hljs-number">1</span>)<br>		&#123;<br>			motor++;<br>			<span class="hljs-keyword">if</span>(motor &gt; <span class="hljs-number">7</span>)motor = <span class="hljs-number">0</span>;<br>		&#125;<br>		<span class="hljs-keyword">else</span><br>		&#123;<br>			<span class="hljs-keyword">if</span>(motor == <span class="hljs-number">0</span>)motor = <span class="hljs-number">8</span>;<br>			motor--;<br>		&#125;<br>		motor_start_eig(motor,speed);<br>	&#125;<br>&#125;<br><br><span class="hljs-type">void</span> <span class="hljs-title function_">motor_angle</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> dir,<span class="hljs-type">uint16_t</span> angle,<span class="hljs-type">uint8_t</span> speed)</span><br>&#123;<br>	<span class="hljs-type">static</span> <span class="hljs-type">uint8_t</span> flag = <span class="hljs-number">1</span>;<br>	<span class="hljs-keyword">if</span>(flag == <span class="hljs-number">1</span>)<br>	&#123;<br>		<span class="hljs-keyword">for</span>(<span class="hljs-type">uint16_t</span> num;num&lt;<span class="hljs-number">64</span>*angle/<span class="hljs-number">45</span>;num++)<br>		&#123;<br>			motor_uln2003(dir,speed);<br>			flag = <span class="hljs-number">0</span>;<br>		&#125;<br>		flag = <span class="hljs-number">1</span>;<br>	&#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>uln2003.h</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">ifndef</span> ULN2003_H_</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> ULN2003_H_</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;main.h&quot;</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MA_HIGH HAL_GPIO_WritePin(INTC_GPIO_Port, INTC_Pin, GPIO_PIN_SET)</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MA_LOW HAL_GPIO_WritePin(INTC_GPIO_Port, INTC_Pin, GPIO_PIN_RESET)</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MB_HIGH HAL_GPIO_WritePin(INTD_GPIO_Port, INTD_Pin, GPIO_PIN_SET)</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MB_LOW HAL_GPIO_WritePin(INTD_GPIO_Port, INTD_Pin, GPIO_PIN_RESET)</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MC_HIGH HAL_GPIO_WritePin(INTB_GPIO_Port, INTB_Pin, GPIO_PIN_SET)</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MC_LOW HAL_GPIO_WritePin(INTB_GPIO_Port, INTB_Pin, GPIO_PIN_RESET)</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MD_HIGH HAL_GPIO_WritePin(INTA_GPIO_Port, INTA_Pin, GPIO_PIN_SET)</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MD_LOW HAL_GPIO_WritePin(INTA_GPIO_Port, INTA_Pin, GPIO_PIN_RESET)</span><br><br><span class="hljs-type">void</span> <span class="hljs-title function_">motor_stop</span><span class="hljs-params">()</span>;<br><span class="hljs-type">void</span> <span class="hljs-title function_">motor_start_sig4</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> motor,<span class="hljs-type">uint8_t</span> speed)</span>;<br><span class="hljs-type">void</span> <span class="hljs-title function_">motor_start_dou4</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> motor,<span class="hljs-type">uint8_t</span> speed)</span>;<br><span class="hljs-type">void</span> <span class="hljs-title function_">motor_start_eig</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> motor,<span class="hljs-type">uint8_t</span> speed)</span>;<br><span class="hljs-type">void</span> <span class="hljs-title function_">motor_uln2003</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> dir,<span class="hljs-type">uint8_t</span> speed)</span>;<br><span class="hljs-type">void</span> <span class="hljs-title function_">motor_angle</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> dir,<span class="hljs-type">uint16_t</span> angle,<span class="hljs-type">uint8_t</span> speed)</span>;<br><br><span class="hljs-meta">#<span class="hljs-keyword">endif</span> <span class="hljs-comment">/* ULN2003_H_ */</span></span><br></code></pre></td></tr></table></figure>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/c%E8%AF%AD%E8%A8%80/" class="print-no-link">#c语言</a>
+      
+        <a href="/tags/arm/" class="print-no-link">#arm</a>
+      
+        <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/" class="print-no-link">#嵌入式硬件</a>
+      
+        <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/" class="print-no-link">#单片机</a>
+      
+        <a href="/tags/stm32/" class="print-no-link">#stm32</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>步进电机驱动控制总结（一）</div>
+      <div>https://lx2035.github.io/2022/03/23/123658350_步进电机驱动控制总结（一）/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2022年3月23日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2022/03/24/123658382_%E6%AD%A5%E8%BF%9B%E7%94%B5%E6%9C%BA%E9%A9%B1%E5%8A%A8%E6%8E%A7%E5%88%B6%E6%80%BB%E7%BB%93%EF%BC%88%E4%BA%8C%EF%BC%89/" title="步进电机驱动控制总结（二）">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">步进电机驱动控制总结（二）</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2022/03/22/123564015_SPI%E5%86%99OLED%EF%BC%88%E8%BD%AF%E7%A1%AC%E4%BB%B6%E5%88%87%E6%8D%A2%EF%BC%89/" title="SPI写OLED（软硬件切换）">
+                        <span class="hidden-mobile">SPI写OLED（软硬件切换）</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

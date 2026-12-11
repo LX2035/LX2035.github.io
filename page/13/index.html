@@ -1,0 +1,932 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta property="og:type" content="website">
+<meta property="og:title" content="LX2035 Blog">
+<meta property="og:url" content="https://lx2035.github.io/page/13/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="LX2035">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 100vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="lx2035的个人博客"></span>
+          
+        </div>
+
+        
+      </div>
+
+      
+        <div class="scroll-down-bar">
+          <i class="iconfont icon-arrowdown"></i>
+        </div>
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      <div class="container nopadding-x-md">
+        <div id="board"
+          style="margin-top: 0">
+          
+          <div class="container">
+            <div class="row">
+              <div class="col-12 col-md-10 m-auto">
+                
+
+<h1 style="display: none">LX2035 Blog</h1>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
+        <a href="/2022/04/09/123961165_stm32%E7%9C%8B%E9%97%A8%E7%8B%97%E5%AE%9A%E6%97%B6%E5%99%A8%E8%AE%B0%E5%BD%95/" target="_self">
+          stm32看门狗定时器记录
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/2022/04/09/123961165_stm32%E7%9C%8B%E9%97%A8%E7%8B%97%E5%AE%9A%E6%97%B6%E5%99%A8%E8%AE%B0%E5%BD%95/" target="_self">
+        <div>
+          1、看门狗介绍 STM32 有两个看门狗，一个是独立看门狗另外一个是窗口看门狗。  独立看门狗简单来说就是一个 12 位的递减计数器，&#x3D;&#x3D;当计数器的值从某个值一直减到 0 的时候，系统就会产生一个复位信号，即IWDG_RESET。如果在计数没减到 0 之前，刷新了计数器的值的话，那么就不会产生复位信号&#x3D;&#x3D;，这个动作就是我们经常说的喂狗。 看门狗功能由 VDD
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2022-04-09 23:45" pubdate>
+              2022-04-09
+            </time>
+          </div>
+        
+        
+        
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            
+              <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/">#嵌入式硬件</a>
+            
+              <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/">#单片机</a>
+            
+              <a href="/tags/ide/">#ide</a>
+            
+              <a href="/tags/stm32/">#stm32</a>
+            
+              <a href="/tags/mcu/">#mcu</a>
+            
+          </div>
+        
+      </div>
+    </article>
+  </div>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
+        <a href="/2022/04/08/123948622_stm32%E5%86%85%E6%A0%B8%E5%AE%9A%E6%97%B6%E5%99%A8%E7%9A%84%E4%BD%BF%E7%94%A8/" target="_self">
+          stm32内核定时器的使用
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/2022/04/08/123948622_stm32%E5%86%85%E6%A0%B8%E5%AE%9A%E6%97%B6%E5%99%A8%E7%9A%84%E4%BD%BF%E7%94%A8/" target="_self">
+        <div>
+          之前的文章讲到过Systick定时器，其实DWT内核定时器也是很常见的，而且就是基本上arm内核的芯片都会有这个芯片，这就给我们进行移植提供了方便，关于Systick定时器的记录可以查看：Systick定时器使用以及一些问题记录 1、内核定时器介绍在 Cortex-M 里面有一个外设叫 DWT(Data Watchpoint and Trace)，是用于系统调试及跟踪， 它有一个 32 位的寄存器
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2022-04-08 23:45" pubdate>
+              2022-04-08
+            </time>
+          </div>
+        
+        
+        
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            
+              <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/">#嵌入式硬件</a>
+            
+              <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/">#单片机</a>
+            
+              <a href="/tags/ide/">#ide</a>
+            
+              <a href="/tags/stm32/">#stm32</a>
+            
+              <a href="/tags/mcu/">#mcu</a>
+            
+          </div>
+        
+      </div>
+    </article>
+  </div>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
+        <a href="/2022/04/07/123603404_STM32%E4%BD%BF%E7%94%A8CJSON%E8%8E%B7%E5%8F%96%E5%BF%83%E7%9F%A5%E5%A4%A9%E6%B0%94/" target="_self">
+          STM32使用CJSON获取心知天气
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/2022/04/07/123603404_STM32%E4%BD%BF%E7%94%A8CJSON%E8%8E%B7%E5%8F%96%E5%BF%83%E7%9F%A5%E5%A4%A9%E6%B0%94/" target="_self">
+        <div>
+          本文是接着上一篇文章的后续来写，上一篇写的太长了后面太累了就没写完，决定就是新开一篇来继续把他写完。  上一篇文章为： STM32使用esp01s上云，MQTT.fx调试 1、程序配置建议可以看这篇博主讲的，我觉得讲的很好，这里我把他的内容变成我自己的来用下，链接如下：  https://blog.csdn.net/weixin_45488643/article/details/10713206
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2022-04-07 23:45" pubdate>
+              2022-04-07
+            </time>
+          </div>
+        
+        
+        
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            
+              <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/">#嵌入式硬件</a>
+            
+              <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/">#单片机</a>
+            
+              <a href="/tags/iot/">#iot</a>
+            
+              <a href="/tags/stm32/">#stm32</a>
+            
+              <a href="/tags/mcu/">#mcu</a>
+            
+          </div>
+        
+      </div>
+    </article>
+  </div>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
+        <a href="/2022/04/06/123913161_c%E8%AF%AD%E8%A8%80%E9%9B%B6%E6%95%A3%E8%AE%B0%E5%BD%95/" target="_self">
+          c语言零散记录
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/2022/04/06/123913161_c%E8%AF%AD%E8%A8%80%E9%9B%B6%E6%95%A3%E8%AE%B0%E5%BD%95/" target="_self">
+        <div>
+          1、assert_param 断言异常处理用，断言表示为一些布尔表达式，程序员相信在程序中的某个特定点该表达式值为真。可以在任何时候启用和禁用断言验证，因此可以在测试时启用断言，而在部署时禁用断言。同样，程序投入运行后，最终用户在遇到问题时可以重新启用断言。  断言使用示例  12345678910111213#include &lt;stdio.h&gt;#include &lt;assert.
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2022-04-06 19:00" pubdate>
+              2022-04-06
+            </time>
+          </div>
+        
+        
+        
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            
+              <a href="/tags/c%E8%AF%AD%E8%A8%80/">#c语言</a>
+            
+              <a href="/tags/arm/">#arm</a>
+            
+              <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/">#嵌入式硬件</a>
+            
+              <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/">#单片机</a>
+            
+              <a href="/tags/stm32/">#stm32</a>
+            
+          </div>
+        
+      </div>
+    </article>
+  </div>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
+        <a href="/2022/04/05/123880490_%E6%B0%B4%E6%AF%94%E8%B5%9B%E4%B8%93%E7%94%A8-%E8%93%9D%E7%89%99%E8%B0%83%E8%AF%95%E5%99%A8/" target="_self">
+          水比赛专用-蓝牙调试器
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/2022/04/05/123880490_%E6%B0%B4%E6%AF%94%E8%B5%9B%E4%B8%93%E7%94%A8-%E8%93%9D%E7%89%99%E8%B0%83%E8%AF%95%E5%99%A8/" target="_self">
+        <div>
+          &#x3D;&#x3D;做比赛的时候免不了要做一些页面方面的展示，亦或者一些遥控什么的方面的远程启动&#x3D;&#x3D;，常见的无线通信方式如蓝牙，wifi等是很多大学生竞赛中的常客，因此这里我就把我之前用的很熟的一款蓝牙调试器给分享下，同时也算是做个记录吧！  该调试器是某大佬做的，我只是应用，这里特别感谢这位大佬，提供了这么好用的工具，yyds!，原文链接如下：https://www.ji
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2022-04-05 19:00" pubdate>
+              2022-04-05
+            </time>
+          </div>
+        
+        
+        
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            
+              <a href="/tags/c%E8%AF%AD%E8%A8%80/">#c语言</a>
+            
+              <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/">#嵌入式硬件</a>
+            
+              <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/">#单片机</a>
+            
+              <a href="/tags/stm32/">#stm32</a>
+            
+              <a href="/tags/mcu/">#mcu</a>
+            
+          </div>
+        
+      </div>
+    </article>
+  </div>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
+        <a href="/2022/04/04/123734247_%E8%A7%A3%E6%9E%90GPS%E6%95%B0%E6%8D%AE%EF%BC%88%E9%95%BF%E5%AD%97%E7%AC%A6%E4%B8%B2%E8%A7%A3%E6%9E%90%E7%A4%BA%E4%BE%8B%EF%BC%89/" target="_self">
+          解析GPS数据（长字符串解析示例）
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/2022/04/04/123734247_%E8%A7%A3%E6%9E%90GPS%E6%95%B0%E6%8D%AE%EF%BC%88%E9%95%BF%E5%AD%97%E7%AC%A6%E4%B8%B2%E8%A7%A3%E6%9E%90%E7%A4%BA%E4%BE%8B%EF%BC%89/" target="_self">
+        <div>
+          这里GPS一般返回的都是大量的数据，而且是一行行的那种，大部分数据也不太用的到，所以这个时候用串口DMA空闲中断其实就意义不大，这样我们就可以用一种新的思路来进行数据解析，专门针对这样的数据！！！ 1、ATGM336H模块介绍这里我用的大概长这样，还有很多其他版本的，不过区别不大，都差不多，可对照学习 参数说明：    参数 详情说明    波特率： 9600（默认），可用软件设置   可用卫星：
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2022-04-04 23:45" pubdate>
+              2022-04-04
+            </time>
+          </div>
+        
+        
+        
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            
+              <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/">#嵌入式硬件</a>
+            
+              <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/">#单片机</a>
+            
+              <a href="/tags/ide/">#ide</a>
+            
+              <a href="/tags/stm32/">#stm32</a>
+            
+              <a href="/tags/mcu/">#mcu</a>
+            
+          </div>
+        
+      </div>
+    </article>
+  </div>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
+        <a href="/2022/04/04/123811438_Cura%E5%8F%82%E6%95%B0%E8%AE%BE%E7%BD%AE-%E9%81%BF%E5%85%8D%E6%94%AF%E6%92%91%E6%8B%86%E9%99%A4%E5%B8%A6%E6%9D%A5%E7%9A%84%E5%9B%B0%E9%9A%BE/" target="_self">
+          Cura参数设置-避免支撑拆除带来的困难
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/2022/04/04/123811438_Cura%E5%8F%82%E6%95%B0%E8%AE%BE%E7%BD%AE-%E9%81%BF%E5%85%8D%E6%94%AF%E6%92%91%E6%8B%86%E9%99%A4%E5%B8%A6%E6%9D%A5%E7%9A%84%E5%9B%B0%E9%9A%BE/" target="_self">
+        <div>
+          1、先记录一个SW报错的解决方案 solidworks应该算是比较常用的建模软件了，用起来也比较方便容易上手，然而今天一起来打开就给我报错了，之前也出现过，好像是隔一段时间就会来这么一下，所以这里还是记录下解决方案，避免下次报错到处去找办法。  报错信息提示如下所示： 应该是那个注册机的问题了，但是不同的有不同的解决方案，我参考了这篇文章，感谢大佬的分享：https://zhuanlan.zhih
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2022-04-04 09:45" pubdate>
+              2022-04-04
+            </time>
+          </div>
+        
+        
+        
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            
+              <a href="/tags/%E7%A7%91%E6%8A%80/">#科技</a>
+            
+              <a href="/tags/%E5%85%B6%E4%BB%96/">#其他</a>
+            
+              <a href="/tags/%E7%BB%8F%E9%AA%8C%E5%88%86%E4%BA%AB/">#经验分享</a>
+            
+          </div>
+        
+      </div>
+    </article>
+  </div>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
+        <a href="/2022/04/03/123791062_%E4%BD%BF%E7%94%A8stm32%E8%A7%A3%E6%9E%90%E5%AF%8C%E6%96%AFi6%E6%8E%A5%E6%94%B6%E6%9C%BA%EF%BC%88IBUS%EF%BC%89/" target="_self">
+          使用stm32解析富斯i6接收机（IBUS）
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/2022/04/03/123791062_%E4%BD%BF%E7%94%A8stm32%E8%A7%A3%E6%9E%90%E5%AF%8C%E6%96%AFi6%E6%8E%A5%E6%94%B6%E6%9C%BA%EF%BC%88IBUS%EF%BC%89/" target="_self">
+        <div>
+          1、通信协议解析说明常见的官方遥控器大概如下所示： 常用的搭配接收机： 这里需要注意的是：&#x3D;&#x3D;i6是可以刷十通道固件的，但是十通道的性能要发挥出来需要用IA10B的接收机才行，IA6B的接收机解码IBUS（富斯官方的协议）最多仅支持到8通道，所以你看到下面我们解码最后两个通道无论怎么动都没有反应是正常的：&#x3D;&#x3D;  然后官方也公开了通信协议  从官网我们可以获取
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2022-04-03 14:00" pubdate>
+              2022-04-03
+            </time>
+          </div>
+        
+        
+        
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            
+              <a href="/tags/arm/">#arm</a>
+            
+              <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/">#嵌入式硬件</a>
+            
+              <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/">#单片机</a>
+            
+              <a href="/tags/ide/">#ide</a>
+            
+              <a href="/tags/stm32/">#stm32</a>
+            
+          </div>
+        
+      </div>
+    </article>
+  </div>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
+        <a href="/2022/04/02/123727497_st7735%E5%B1%8F%E5%B9%95%E7%A7%BB%E6%A4%8D-%E9%AB%98%E6%B8%85%E5%9B%BE%E7%89%87%E6%98%BE%E7%A4%BA/" target="_self">
+          st7735屏幕移植-高清图片显示
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/2022/04/02/123727497_st7735%E5%B1%8F%E5%B9%95%E7%A7%BB%E6%A4%8D-%E9%AB%98%E6%B8%85%E5%9B%BE%E7%89%87%E6%98%BE%E7%A4%BA/" target="_self">
+        <div>
+          最近在b站上看到有这个，是国外的一个大佬做的，主控用的是f103，然后屏幕用的是ST7735的驱动IC，该大佬还做了播放视频做的真不错，就想着来复现下，不过大佬是用的ARDUINO写的代码，属实是太强了，然后我把他移植到了我的驱动这边来尝试下，效果如下所示：  1、屏幕驱动原理我们常见的st7735屏幕大概这样的，可能有一点区别，但是区别不大，最起码的引脚都是有的，可以当成同一种使用。 接口说明：
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2022-04-02 23:45" pubdate>
+              2022-04-02
+            </time>
+          </div>
+        
+        
+        
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            
+              <a href="/tags/arm/">#arm</a>
+            
+              <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/">#嵌入式硬件</a>
+            
+              <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/">#单片机</a>
+            
+              <a href="/tags/ide/">#ide</a>
+            
+              <a href="/tags/stm32/">#stm32</a>
+            
+          </div>
+        
+      </div>
+    </article>
+  </div>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
+        <a href="/2022/04/01/123736515_stm32%E5%86%85%E9%83%A8Flash%E8%AF%BB%E5%86%99/" target="_self">
+          stm32内部Flash读写
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/2022/04/01/123736515_stm32%E5%86%85%E9%83%A8Flash%E8%AF%BB%E5%86%99/" target="_self">
+        <div>
+          上篇文章讲到了STM32来驱动外部flah的操作，flash真是好东西啊，内存大，能存的东西多，这样我们就可以用它来做一些大点的事情了，比如我们一般在写程序的时候，点击编译下，一看下内存占用情况！ 好家伙，才这么点啊，这不是我们风格啊，必须得把单片机榨干才行，不然怎么能算结束呢，就这么点不是很浪费吗，特别是当我们需要用到一些数据需要掉电后还能读取的，那肯定就很需要啊！ &#x3D;&#x3D;关于
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2022-04-01 23:45" pubdate>
+              2022-04-01
+            </time>
+          </div>
+        
+        
+        
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            
+              <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/">#单片机</a>
+            
+              <a href="/tags/ide/">#ide</a>
+            
+              <a href="/tags/stm32/">#stm32</a>
+            
+              <a href="/tags/git/">#git</a>
+            
+              <a href="/tags/github/">#github</a>
+            
+          </div>
+        
+      </div>
+    </article>
+  </div>
+
+
+
+  <nav aria-label="navigation">
+    <span class="pagination" id="pagination">
+      <a class="extend prev" rel="prev" href="/page/12/#board"><i class="iconfont icon-arrowleft"></i></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/11/#board">11</a><a class="page-number" href="/page/12/#board">12</a><span class="page-number current">13</span><a class="page-number" href="/page/14/#board">14</a><a class="page-number" href="/page/15/#board">15</a><span class="space">&hellip;</span><a class="page-number" href="/page/20/#board">20</a><a class="extend next" rel="next" href="/page/14/#board"><i class="iconfont icon-arrowright"></i></a>
+    </span>
+  </nav>
+
+
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

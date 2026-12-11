@@ -1,0 +1,969 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="1、开箱最近官方给寄了板子，顺便测评一下吧，首先是开箱环节 板子是调试器+开发板的布局，接口上用了typec接口好评默认的是个流水灯的效果，来看个图现在来了解下这个板子，资料的话参考这个官网的数据吧https:&#x2F;&#x2F;www.arterytek.com&#x2F;cn&#x2F;product&#x2F;AT32F423.jsp#Resource这个芯片还是不错的，主打一个国产替代 这个是开发板的资料，直接下载这个压缩包就能拿到开">
+<meta property="og:type" content="article">
+<meta property="og:title" content="雅特力AT-START-F423开发板">
+<meta property="og:url" content="https://lx2035.github.io/2024/09/01/141073231_%E9%9B%85%E7%89%B9%E5%8A%9BAT-START-F423%E5%BC%80%E5%8F%91%E6%9D%BF/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="1、开箱最近官方给寄了板子，顺便测评一下吧，首先是开箱环节 板子是调试器+开发板的布局，接口上用了typec接口好评默认的是个流水灯的效果，来看个图现在来了解下这个板子，资料的话参考这个官网的数据吧https:&#x2F;&#x2F;www.arterytek.com&#x2F;cn&#x2F;product&#x2F;AT32F423.jsp#Resource这个芯片还是不错的，主打一个国产替代 这个是开发板的资料，直接下载这个压缩包就能拿到开">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/8c48ea93e98844b3a063688490db735c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/43c44424c51943858b26f6ef1592f71b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/2ebbddfd73064540928e531c13ad67e1.gif">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/2300c93d2523442cbd1d08e225a64b1e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/4b5a1befb60040c0b7567e28f53f2137.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/b48a940fdcc6407fa13e09784018e69a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/b54c59d297694ab292f2a2ae9e104510.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/8976b22bcf1745ce829bab3e78fc0749.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/b37062a0e74245be965394a295d8101c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/9fee1c532edf4f3d8ef6145c3ea3b1a3.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/ce02c0082d384269be0539e359a613e6.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/ce67024b1a0647e19ee706d14c262bcd.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/6ac091a21a8a4ffb8c09f3afe7776c36.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/17c0a22893ab45e68edc9d677d0bdf04.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/8b929d395baf452bbe436099a440efef.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/8ba561cbbffc45fb98fce1345d2dc36d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/bc3ed379f6b342d5b39c850d925b435d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/b8a1da180d98470ba37ccb324333e36e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/3c3a2d636a144bd4be33718ebe788aad.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/9e75ffe5a94b4877b8a0725e0d88f48d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/e7a7421daeb54ef7957c91cd7b9d5ce2.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/2b3d83ebd988468abeb54c0b77104e71.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/a637f8deb6dc4391972dd3151f482127.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/cf84a96d779343148f29f156ead7d92e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/d95cb41180ab4daa86e5a953c8183627.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/55c5a22d1f764560b7ff55773940ff91.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/39f02bd2c08e40409100d32ead63569d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/afdc1d74998d4030becb291363008234.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/f0b7fe0375ee4a7f8d6f8d1dd1943031.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/a650c7b3ea4c4dfe823f508ec61ae544.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/6f73ed0eb7d64cc4bbdedc64198c8a98.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/afa5d80ac9e74602814f72e32e245077.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/2f435482889242cc9501d88ff791761c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/d7aefcca7bd047e39b590314eda6d702.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/d356ead2aded4c4fbaf2d25864a039c7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/5a43991b32584ebba3af8135a68d2ddf.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/40dfeb0289f74ba7b2b507d537a6419e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/f9682f53336f40f48c6e68467df90d9f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/3617a37b2aee43a486c68c8618774ec9.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/195699a058654213b5cfb610650cc5ed.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/f6572cb3c4f14632a96b83d86b66e42d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/2ace1aea9db24e8c8e070bb1f0a08098.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/6f29d514fcbe49f695af67b1fcc82cfc.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/36c587bd302d43b1b596080f5f40808d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/700ff1689d904074b6c9372a4077bbeb.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/74cb409eaccf4abe84d44540e68fbdda.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/6d95db071dd2473585ad0a546a2d0c6c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/d2aa321584ed4201b31cebe9d8ecb5d6.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/58ff305c31324c56a8ebf2e8536a9a3f.gif">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/eb52cef67fe94651aff00cee7caa7dfc.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/17c5164e5a1f411998ce6969b4dca79b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/8893089cdc294c14a850fe2ec3507e7c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/3b94a17a840d491f8ace15a0bd99776c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/38b53afed9734da6ba2583c8b84d4212.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/010eddb9e9f74f049f3dd9c1a3615265.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/d638cdd0dad34c938d6f1f7621342ce7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/c09415d1696e4f0bb53cd05138c416aa.gif">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/66ac1ff307d341c686c758a4e91e82d5.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/156b3988123b4624b40ba175f1a14f36.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/7a96267709b94c2ea6f20f92d2e54fc0.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/811f6ee1e6f444c49589ddc79e5f8910.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/855e93e439eb4f688253773622d6dda7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/f340629d18604c5fb9a4f80d080b7942.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/a9a9ac0889644d9ebc292be708363cc0.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/4d956c9f07aa43ac95251433b17b9e0b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/3e58e52555d148958860596704ac07e5.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/6fb08b9c996e43e0bafdf29b78d97b68.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/e25180654adc4ea7af3eec67d181b7ac.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/565c4d3e3d774137995de1dc2f6b0500.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/a0e2443f330e421595a3e30f6053d003.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/c7e0f935b55b447eb668d85a98e2c7ea.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/604bfb6028764ba6a0f9aa293199af61.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/97e3e21a57ef4fefabe586f6f11d5eb7.gif">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/e7c03a3f016445a2957a9d640ffba3cc.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/f24b436d102e45eb9dec609a8606df28.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/613722863d664f80b56b99c98917da00.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/976607cc44ed4fb5ba62d81fd8ecbc1b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/e9c911ad6f004c7193c16a7142477b1b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/d45701ed68814634b9869bfa41fe087d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/d462a9ddf27f4d9c932e4b29ca6c14b9.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/d926e34639294892b05c6b97dacb0671.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/af0eeb9a47f4473c8d5f6a90ecec5e04.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/87ae704682fb48088340de61d3bc55db.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/7a68af64d0a645e9b200378f0e410ea4.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/715bc90a61f84205b74a088cd696b72b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/1249817db73e4b259927a5f67627a928.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/ae7723a710f044b7a848e64ee4c0919c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/39411c59707541f9a6045d99893c09e0.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/993c730aa821408a81b5ab3aa0282bcc.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/5f38a2acaf9c4e24acb5c5acabbf0037.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/8ae06d1aadba4e15bdb46f11b29be827.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/eaa6fd294dfb4331a689f95ac837ff42.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/b40db22b1f104b9587637f7b9638508a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/3491c8a2715a4c6fbbc9d1dc8c003089.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/ffb121c4793449f8ad854c3e608062f7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/4cef08b62db14d2eae7ef9d18e27a418.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/e918d68c4a8746e395701706ccd1e228.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/ee7cc37528b24a31ba1de806209f0c0a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/bee91add9f1d44de9bfbbfb41f4c11f5.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/074fb0949464476ea915056532cdcbe6.jpeg">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/a54e26675b6044b5a064a25353715225.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/64b8f68dc84a4c25b7f10b2cc1067106.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/fb3aba0ea74f4b2a9e4f3e999f598ae9.jpeg">
+<meta property="article:published_time" content="2024-09-01T14:43:32.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.869Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="ide">
+<meta property="article:tag" content="单片机">
+<meta property="article:tag" content="嵌入式硬件">
+<meta property="article:tag" content="编辑器">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/direct/8c48ea93e98844b3a063688490db735c.png">
+  
+  
+  
+  <title>雅特力AT-START-F423开发板 - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="雅特力AT-START-F423开发板"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2024-09-01 22:43" pubdate>
+          2024年9月1日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">雅特力AT-START-F423开发板</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h2 id="1、开箱"><a href="#1、开箱" class="headerlink" title="1、开箱"></a>1、开箱</h2><p>最近官方给寄了板子，顺便测评一下吧，首先是开箱环节</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/8c48ea93e98844b3a063688490db735c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>板子是调试器+开发板的布局，接口上用了typec接口好评<br><img src="https://i-blog.csdnimg.cn/direct/43c44424c51943858b26f6ef1592f71b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>默认的是个流水灯的效果，来看个图<br><img src="https://i-blog.csdnimg.cn/direct/2ebbddfd73064540928e531c13ad67e1.gif" srcset="/img/loading.gif" lazyload alt="请添加图片描述"><br>现在来了解下这个板子，资料的话参考这个官网的数据吧<br><a target="_blank" rel="noopener" href="https://www.arterytek.com/cn/product/AT32F423.jsp#Resource">https://www.arterytek.com/cn/product/AT32F423.jsp#Resource</a><br>这个芯片还是不错的，主打一个国产替代</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/2300c93d2523442cbd1d08e225a64b1e.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这个是开发板的资料，直接下载这个压缩包就能拿到开发板的相关资料了</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/4b5a1befb60040c0b7567e28f53f2137.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面是keil的pack包，如果用keil开发的话就下载这个包然后安装就行了<br><img src="https://i-blog.csdnimg.cn/direct/b48a940fdcc6407fa13e09784018e69a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>让人比较惊喜的是这个，这是个开发工具，大概流程有点像stm32的cube的那一套了<br><img src="https://i-blog.csdnimg.cn/direct/b54c59d297694ab292f2a2ae9e104510.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>如果用官方的工具来开发的话，大概流程是这样的：<br>· 1、先用下面的工具生成代码<br><img src="https://i-blog.csdnimg.cn/direct/8976b22bcf1745ce829bab3e78fc0749.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>· 2、使用at32ide写代码</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/b37062a0e74245be965394a295d8101c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>编译和调试也都可以走at32ide来实现</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/9fee1c532edf4f3d8ef6145c3ea3b1a3.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>当然也可以用keil来弄，只要在这个里面选一下使用mdk来生成就行了<br><img src="https://i-blog.csdnimg.cn/direct/ce02c0082d384269be0539e359a613e6.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后就能打开了，编译也是正常的</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/ce67024b1a0647e19ee706d14c262bcd.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>调试器用默认的这个dsp就行</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/6ac091a21a8a4ffb8c09f3afe7776c36.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>直接下载OK</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/17c0a22893ab45e68edc9d677d0bdf04.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="2、硬件设计"><a href="#2、硬件设计" class="headerlink" title="2、硬件设计"></a>2、硬件设计</h2><p>看一下测评的这个开发板的参数吧，这个软件还挺好用的，打开就这样了</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/8b929d395baf452bbe436099a440efef.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这个板子主频还不错，有150mhz，比st的一些f4的板子都要好了，时钟树如下</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/8ba561cbbffc45fb98fce1345d2dc36d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面看下硬件吧，板子是核心板加调试器的布局，调试器也是一个at32的mcu，型号如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/bc3ed379f6b342d5b39c850d925b435d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>然后是核心板<br><img src="https://i-blog.csdnimg.cn/direct/b8a1da180d98470ba37ccb324333e36e.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>5v-3.3v的ldo电路<br><img src="https://i-blog.csdnimg.cn/direct/3c3a2d636a144bd4be33718ebe788aad.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>再关注一下这里的按键和led</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/9e75ffe5a94b4877b8a0725e0d88f48d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="3、点灯初试"><a href="#3、点灯初试" class="headerlink" title="3、点灯初试"></a>3、点灯初试</h2><p>这里我们先用at32 ide来尝试吧，但是我感觉这个ide不太好用，有缺点，这个我们后面再说，先配置一下led</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/e7a7421daeb54ef7957c91cd7b9d5ce2.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>设置一下这三个led即可<br><img src="https://i-blog.csdnimg.cn/direct/2b3d83ebd988468abeb54c0b77104e71.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>可以在工具的代码预览看到代码</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/a637f8deb6dc4391972dd3151f482127.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面使用ide来打开，这里选择导入我们刚刚生成的工程</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/cf84a96d779343148f29f156ead7d92e.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>选择现有项目</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/d95cb41180ab4daa86e5a953c8183627.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后选定刚刚的路径即可<br><img src="https://i-blog.csdnimg.cn/direct/55c5a22d1f764560b7ff55773940ff91.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>打开工程就是这样了</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/39f02bd2c08e40409100d32ead63569d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>点击左上角的锤子图标编译通过</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/afdc1d74998d4030becb291363008234.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下载的话要配置一下先<br><img src="https://i-blog.csdnimg.cn/direct/f0b7fe0375ee4a7f8d6f8d1dd1943031.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>跟我一样就行<br><img src="https://i-blog.csdnimg.cn/direct/a650c7b3ea4c4dfe823f508ec61ae544.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下载软件</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/6f73ed0eb7d64cc4bbdedc64198c8a98.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>如果要debug，就点击这个虫子就行，跑起来是这个样子<br><img src="https://i-blog.csdnimg.cn/direct/afa5d80ac9e74602814f72e32e245077.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>如果要添加自己的文件，尽量用这三个</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/2f435482889242cc9501d88ff791761c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>包含路径就是属性里面的这个<br><img src="https://i-blog.csdnimg.cn/direct/d7aefcca7bd047e39b590314eda6d702.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>当然也可以用keil来开发，生成代码的时候选一下mdk就行了<br><img src="https://i-blog.csdnimg.cn/direct/d356ead2aded4c4fbaf2d25864a039c7.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>打开项目是这样的</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/5a43991b32584ebba3af8135a68d2ddf.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面开始点个灯，在固件库里面找到这个函数<br><img src="https://i-blog.csdnimg.cn/direct/40dfeb0289f74ba7b2b507d537a6419e.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>然后它本身也有个延时函数，是这个wk_system.c里面的<br><img src="https://i-blog.csdnimg.cn/direct/f9682f53336f40f48c6e68467df90d9f.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>代码大概就是这样的，就是循环亮三个灯了<br><img src="https://i-blog.csdnimg.cn/direct/3617a37b2aee43a486c68c8618774ec9.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>但是我觉得他这个官方的延时函数不是很好用，就模仿正点原子重新弄了一套，基于嘀嗒定时器实现的，需要的自取，代码如下：<br>systick.c</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-comment">/*</span><br><span class="hljs-comment"> * systick.c</span><br><span class="hljs-comment"> *</span><br><span class="hljs-comment"> *  Created on: 2024 Aug 5</span><br><span class="hljs-comment"> *      Author: lx</span><br><span class="hljs-comment"> */</span><br><br><span class="hljs-comment">/**</span><br><span class="hljs-comment">  **************************************************************************</span><br><span class="hljs-comment">  * @file     at32f423_board.c</span><br><span class="hljs-comment">  * @brief    set of firmware functions to manage leds and push-button.</span><br><span class="hljs-comment">  *           initialize delay function.</span><br><span class="hljs-comment">  **************************************************************************</span><br><span class="hljs-comment">  *                       Copyright notice &amp; Disclaimer</span><br><span class="hljs-comment">  *</span><br><span class="hljs-comment">  * The software Board Support Package (BSP) that is made available to</span><br><span class="hljs-comment">  * download from Artery official website is the copyrighted work of Artery.</span><br><span class="hljs-comment">  * Artery authorizes customers to use, copy, and distribute the BSP</span><br><span class="hljs-comment">  * software and its related documentation for the purpose of design and</span><br><span class="hljs-comment">  * development in conjunction with Artery microcontrollers. Use of the</span><br><span class="hljs-comment">  * software is governed by this copyright notice and the following disclaimer.</span><br><span class="hljs-comment">  *</span><br><span class="hljs-comment">  * THIS SOFTWARE IS PROVIDED ON &quot;AS IS&quot; BASIS WITHOUT WARRANTIES,</span><br><span class="hljs-comment">  * GUARANTEES OR REPRESENTATIONS OF ANY KIND. ARTERY EXPRESSLY DISCLAIMS,</span><br><span class="hljs-comment">  * TO THE FULLEST EXTENT PERMITTED BY LAW, ALL EXPRESS, IMPLIED OR</span><br><span class="hljs-comment">  * STATUTORY OR OTHER WARRANTIES, GUARANTEES OR REPRESENTATIONS,</span><br><span class="hljs-comment">  * INCLUDING BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY,</span><br><span class="hljs-comment">  * FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT.</span><br><span class="hljs-comment">  *</span><br><span class="hljs-comment">  **************************************************************************</span><br><span class="hljs-comment">  */</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;systick.h&quot;</span></span><br><br><span class="hljs-comment">/** @addtogroup AT32F423_board</span><br><span class="hljs-comment">  * @&#123;</span><br><span class="hljs-comment">  */</span><br><br><span class="hljs-comment">/** @defgroup BOARD</span><br><span class="hljs-comment">  * @brief onboard periph driver</span><br><span class="hljs-comment">  * @&#123;</span><br><span class="hljs-comment">  */</span><br><br><span class="hljs-comment">/* delay macros */</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> STEP_DELAY_MS                    50</span><br><br><span class="hljs-comment">/* delay variable */</span><br><span class="hljs-type">static</span> __IO <span class="hljs-type">uint32_t</span> fac_us;<br><span class="hljs-type">static</span> __IO <span class="hljs-type">uint32_t</span> fac_ms;<br><br><span class="hljs-comment">/**</span><br><span class="hljs-comment">  * @brief  initialize delay function</span><br><span class="hljs-comment">  * @param  none</span><br><span class="hljs-comment">  * @retval none</span><br><span class="hljs-comment">  */</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">delay_init</span><span class="hljs-params">()</span><br>&#123;<br>  <span class="hljs-comment">/* configure systick */</span><br>  systick_clock_source_config(SYSTICK_CLOCK_SOURCE_AHBCLK_NODIV);<br>  fac_us = system_core_clock / (<span class="hljs-number">1000000U</span>);<br>  fac_ms = fac_us * (<span class="hljs-number">1000U</span>);<br>&#125;<br><br><span class="hljs-comment">/**</span><br><span class="hljs-comment">  * @brief  inserts a delay time.</span><br><span class="hljs-comment">  * @param  nus: specifies the delay time length, in microsecond.</span><br><span class="hljs-comment">  * @retval none</span><br><span class="hljs-comment">  */</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">delay_us</span><span class="hljs-params">(<span class="hljs-type">uint32_t</span> nus)</span><br>&#123;<br>  <span class="hljs-type">uint32_t</span> temp = <span class="hljs-number">0</span>;<br>  SysTick-&gt;LOAD = (<span class="hljs-type">uint32_t</span>)(nus * fac_us);<br>  SysTick-&gt;VAL = <span class="hljs-number">0x00</span>;<br>  SysTick-&gt;CTRL |= SysTick_CTRL_ENABLE_Msk ;<br>  <span class="hljs-keyword">do</span><br>  &#123;<br>    temp = SysTick-&gt;CTRL;<br>  &#125;<span class="hljs-keyword">while</span>((temp &amp; <span class="hljs-number">0x01</span>) &amp;&amp; !(temp &amp; (<span class="hljs-number">1</span> &lt;&lt; <span class="hljs-number">16</span>)));<br><br>  SysTick-&gt;CTRL &amp;= ~SysTick_CTRL_ENABLE_Msk;<br>  SysTick-&gt;VAL = <span class="hljs-number">0x00</span>;<br>&#125;<br><br><span class="hljs-comment">/**</span><br><span class="hljs-comment">  * @brief  inserts a delay time.</span><br><span class="hljs-comment">  * @param  nms: specifies the delay time length, in milliseconds.</span><br><span class="hljs-comment">  * @retval none</span><br><span class="hljs-comment">  */</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">delay_ms</span><span class="hljs-params">(<span class="hljs-type">uint16_t</span> nms)</span><br>&#123;<br>  <span class="hljs-type">uint32_t</span> temp = <span class="hljs-number">0</span>;<br>  <span class="hljs-keyword">while</span>(nms)<br>  &#123;<br>    <span class="hljs-keyword">if</span>(nms &gt; STEP_DELAY_MS)<br>    &#123;<br>      SysTick-&gt;LOAD = (<span class="hljs-type">uint32_t</span>)(STEP_DELAY_MS * fac_ms);<br>      nms -= STEP_DELAY_MS;<br>    &#125;<br>    <span class="hljs-keyword">else</span><br>    &#123;<br>      SysTick-&gt;LOAD = (<span class="hljs-type">uint32_t</span>)(nms * fac_ms);<br>      nms = <span class="hljs-number">0</span>;<br>    &#125;<br>    SysTick-&gt;VAL = <span class="hljs-number">0x00</span>;<br>    SysTick-&gt;CTRL |= SysTick_CTRL_ENABLE_Msk;<br>    <span class="hljs-keyword">do</span><br>    &#123;<br>      temp = SysTick-&gt;CTRL;<br>    &#125;<span class="hljs-keyword">while</span>((temp &amp; <span class="hljs-number">0x01</span>) &amp;&amp; !(temp &amp; (<span class="hljs-number">1</span> &lt;&lt; <span class="hljs-number">16</span>)));<br><br>    SysTick-&gt;CTRL &amp;= ~SysTick_CTRL_ENABLE_Msk;<br>    SysTick-&gt;VAL = <span class="hljs-number">0x00</span>;<br>  &#125;<br>&#125;<br><br><span class="hljs-comment">/**</span><br><span class="hljs-comment">  * @brief  inserts a delay time.</span><br><span class="hljs-comment">  * @param  sec: specifies the delay time, in seconds.</span><br><span class="hljs-comment">  * @retval none</span><br><span class="hljs-comment">  */</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">delay_sec</span><span class="hljs-params">(<span class="hljs-type">uint16_t</span> sec)</span><br>&#123;<br>  <span class="hljs-type">uint16_t</span> index;<br>  <span class="hljs-keyword">for</span>(index = <span class="hljs-number">0</span>; index &lt; sec; index++)<br>  &#123;<br>    delay_ms(<span class="hljs-number">500</span>);<br>    delay_ms(<span class="hljs-number">500</span>);<br>  &#125;<br>&#125;<br><br><span class="hljs-comment">/**</span><br><span class="hljs-comment">  * @&#125;</span><br><span class="hljs-comment">  */</span><br><br><span class="hljs-comment">/**</span><br><span class="hljs-comment">  * @&#125;</span><br><span class="hljs-comment">  */</span><br><br></code></pre></td></tr></table></figure>
+
+<p>systick.h</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-comment">/*</span><br><span class="hljs-comment"> * systick.h</span><br><span class="hljs-comment"> *</span><br><span class="hljs-comment"> *  Created on: 2024 Aug 5</span><br><span class="hljs-comment"> *      Author: lx</span><br><span class="hljs-comment"> */</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">ifndef</span> SYSTICK_H_</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> SYSTICK_H_</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">ifdef</span> __cplusplus</span><br><span class="hljs-keyword">extern</span> <span class="hljs-string">&quot;C&quot;</span> &#123;<br><span class="hljs-meta">#<span class="hljs-keyword">endif</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;stdio.h&quot;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;at32f423.h&quot;</span></span><br><br><span class="hljs-comment">/* delay function */</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">delay_init</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>;<br><span class="hljs-type">void</span> <span class="hljs-title function_">delay_us</span><span class="hljs-params">(<span class="hljs-type">uint32_t</span> nus)</span>;<br><span class="hljs-type">void</span> <span class="hljs-title function_">delay_ms</span><span class="hljs-params">(<span class="hljs-type">uint16_t</span> nms)</span>;<br><span class="hljs-type">void</span> <span class="hljs-title function_">delay_sec</span><span class="hljs-params">(<span class="hljs-type">uint16_t</span> sec)</span>;<br><br><span class="hljs-comment">/**</span><br><span class="hljs-comment">  * @&#125;</span><br><span class="hljs-comment">  */</span><br><br><span class="hljs-comment">/**</span><br><span class="hljs-comment">  * @&#125;</span><br><span class="hljs-comment">  */</span><br><br><span class="hljs-comment">/**</span><br><span class="hljs-comment">  * @&#125;</span><br><span class="hljs-comment">  */</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">ifdef</span> __cplusplus</span><br>&#125;<br><span class="hljs-meta">#<span class="hljs-keyword">endif</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">endif</span> <span class="hljs-comment">/* SYSTICK_H_ */</span></span><br><br></code></pre></td></tr></table></figure>
+
+<p>需要的话就添加如下:<br><img src="https://i-blog.csdnimg.cn/direct/195699a058654213b5cfb610650cc5ed.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>使用逻辑分析仪测量，跟实际上的差了3ms</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/f6572cb3c4f14632a96b83d86b66e42d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="4、gpio输入和中断"><a href="#4、gpio输入和中断" class="headerlink" title="4、gpio输入和中断"></a>4、gpio输入和中断</h2><p>上面的led算是gpio输出了，这个来看一下gpio输入吧，还是使用自家的图形化配置工具，选择pin，可以看到之前设置过的gpio<br><img src="https://i-blog.csdnimg.cn/direct/2ace1aea9db24e8c8e070bb1f0a08098.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>点开可以看到具体的io设置<br><img src="https://i-blog.csdnimg.cn/direct/6f29d514fcbe49f695af67b1fcc82cfc.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里我们的按键是PA0引脚，看电路默认是下拉的，按下后触发高电平<br><img src="https://i-blog.csdnimg.cn/direct/36c587bd302d43b1b596080f5f40808d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里选一下下拉模式<br><img src="https://i-blog.csdnimg.cn/direct/700ff1689d904074b6c9372a4077bbeb.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>保存代码后查看也能看到我们的修改<br><img src="https://i-blog.csdnimg.cn/direct/74cb409eaccf4abe84d44540e68fbdda.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面开始实现按键修改led状态，去库里面查找，应该就是这个函数了<br><img src="https://i-blog.csdnimg.cn/direct/6d95db071dd2473585ad0a546a2d0c6c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>简单实现一个轮询的方式，代码如下：<br><img src="https://i-blog.csdnimg.cn/direct/d2aa321584ed4201b31cebe9d8ecb5d6.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>烧录后正常运行<br><img src="https://i-blog.csdnimg.cn/direct/58ff305c31324c56a8ebf2e8536a9a3f.gif" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>下面实现一下中断触发吧，先还是在这里配置一下<br><img src="https://i-blog.csdnimg.cn/direct/eb52cef67fe94651aff00cee7caa7dfc.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>上升沿<br><img src="https://i-blog.csdnimg.cn/direct/17c5164e5a1f411998ce6969b4dca79b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>设置为下拉<br><img src="https://i-blog.csdnimg.cn/direct/8893089cdc294c14a850fe2ec3507e7c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>最后开启一下中断<br><img src="https://i-blog.csdnimg.cn/direct/3b94a17a840d491f8ace15a0bd99776c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>生成代码，然后打开，已经有中断的程序了<br><img src="https://i-blog.csdnimg.cn/direct/38b53afed9734da6ba2583c8b84d4212.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>中断回调函数也自己生成了<br><img src="https://i-blog.csdnimg.cn/direct/010eddb9e9f74f049f3dd9c1a3615265.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>把之前的逻辑放到这里，看下效果，也能实现按键触发中断<br><img src="https://i-blog.csdnimg.cn/direct/d638cdd0dad34c938d6f1f7621342ce7.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>效果如下<br><img src="https://i-blog.csdnimg.cn/direct/c09415d1696e4f0bb53cd05138c416aa.gif" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="5、定时器基本定时"><a href="#5、定时器基本定时" class="headerlink" title="5、定时器基本定时"></a>5、定时器基本定时</h2><p>下面实现一下定时器的基本定时功能，查看一下大概有这么多<br><img src="https://i-blog.csdnimg.cn/direct/66ac1ff307d341c686c758a4e91e82d5.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>数据手册中描述如下：<br><img src="https://i-blog.csdnimg.cn/direct/156b3988123b4624b40ba175f1a14f36.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>跟stm32比较相似，因此可以采用定时器6&#x2F;7实现一个基本的定时器设置如下图（这样生成的时间是1ms一次的溢出）<br><img src="https://i-blog.csdnimg.cn/direct/7a96267709b94c2ea6f20f92d2e54fc0.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>其实我发现他这里还有个图，这个图就很直观了，对新手很友好<br><img src="https://i-blog.csdnimg.cn/direct/811f6ee1e6f444c49589ddc79e5f8910.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>然后记得开中断</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/855e93e439eb4f688253773622d6dda7.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面实现一下定时器点灯，下面的逻辑也是1s闪烁一次了<br><img src="https://i-blog.csdnimg.cn/direct/f340629d18604c5fb9a4f80d080b7942.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>但是发现跑不起来，后面查了一下资料才发现原来有bug，要在这里加一行这个才行。<br><img src="https://i-blog.csdnimg.cn/direct/a9a9ac0889644d9ebc292be708363cc0.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>也用逻辑分析仪跑一下<br><img src="https://i-blog.csdnimg.cn/direct/4d956c9f07aa43ac95251433b17b9e0b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="6、定时器输出PWM"><a href="#6、定时器输出PWM" class="headerlink" title="6、定时器输出PWM"></a>6、定时器输出PWM</h2><p>之前设置led的时候，发现这个led其实还绑定着pwm呢，例如下面的这个PD15，就绑定了TMR4的4通道，因此可以来测试一下这个定时器，这三个通道分别对应定时器4的的234通道，在下面设置一下<br><img src="https://i-blog.csdnimg.cn/direct/3e58e52555d148958860596704ac07e5.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>开启定时器<br><img src="https://i-blog.csdnimg.cn/direct/6fb08b9c996e43e0bafdf29b78d97b68.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>设置模式<br><img src="https://i-blog.csdnimg.cn/direct/e25180654adc4ea7af3eec67d181b7ac.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>使用下面的函数设置占空比<br><img src="https://i-blog.csdnimg.cn/direct/565c4d3e3d774137995de1dc2f6b0500.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>使用下面的函数设置占空比<br><img src="https://i-blog.csdnimg.cn/direct/a0e2443f330e421595a3e30f6053d003.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>逻辑分析仪测一下<br><img src="https://i-blog.csdnimg.cn/direct/c7e0f935b55b447eb668d85a98e2c7ea.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>在定时器的循环里面实现一下流水灯<br><img src="https://i-blog.csdnimg.cn/direct/604bfb6028764ba6a0f9aa293199af61.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>效果如下：<br><img src="https://i-blog.csdnimg.cn/direct/97e3e21a57ef4fefabe586f6f11d5eb7.gif" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="7、串口使用"><a href="#7、串口使用" class="headerlink" title="7、串口使用"></a>7、串口使用</h2><p><img src="https://i-blog.csdnimg.cn/direct/e7c03a3f016445a2957a9d640ffba3cc.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p><img src="https://i-blog.csdnimg.cn/direct/f24b436d102e45eb9dec609a8606df28.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br><img src="https://i-blog.csdnimg.cn/direct/613722863d664f80b56b99c98917da00.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面测试一下串口中断，在配置工具上开启这个中断<br><img src="https://i-blog.csdnimg.cn/direct/976607cc44ed4fb5ba62d81fd8ecbc1b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>加入下面的回环测试程序</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">define</span> UART_BUFFER_LEN 20</span><br><span class="hljs-type">uint8_t</span> uart_buffer[UART_BUFFER_LEN] = &#123;<span class="hljs-number">0</span>&#125;;<br><span class="hljs-type">uint8_t</span> uart_rxindex = <span class="hljs-number">0</span>;<br><span class="hljs-type">uint8_t</span> uart_rxlen = <span class="hljs-number">0</span>;<br><span class="hljs-type">uint8_t</span> uart_txindex = <span class="hljs-number">0</span>;<br><span class="hljs-type">uint8_t</span> uart_txlen = <span class="hljs-number">0</span>;<br><br><span class="hljs-type">void</span> <span class="hljs-title function_">starttx</span><span class="hljs-params">()</span><br>&#123;<br>    uart_txlen += uart_rxlen;<br>    uart_rxlen = <span class="hljs-number">0</span>;<br>    usart_interrupt_enable(USART1, USART_TDBE_INT, TRUE);<br>&#125;<br><br><span class="hljs-type">void</span> <span class="hljs-title function_">USART1_IRQHandler</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>  <span class="hljs-comment">/* add user code begin USART1_IRQ 0 */</span><br>    <span class="hljs-keyword">if</span>(usart_flag_get(USART1, USART_RDBF_FLAG) != RESET)<br>    &#123;<br>        usart_flag_clear(USART1, USART_RDBF_FLAG);<br>        uart_buffer[uart_rxindex++] = usart_data_receive(USART1);<br>        <span class="hljs-keyword">if</span>(uart_rxindex == UART_BUFFER_LEN)<br>            uart_rxindex = <span class="hljs-number">0</span>;<br>        uart_rxlen++;<br>    &#125;<br>    <span class="hljs-keyword">if</span>(usart_flag_get(USART1, USART_IDLEF_FLAG) != RESET || uart_rxlen == UART_BUFFER_LEN/<span class="hljs-number">2</span>)<br>    &#123;<br>        usart_flag_clear(USART1, USART_IDLEF_FLAG);<br>        starttx();<br>    &#125;<br>    <span class="hljs-keyword">if</span>(usart_flag_get(USART1, USART_TDBE_FLAG) != RESET)<br>    &#123;<br>        usart_flag_clear(USART1, USART_TDBE_FLAG);<br>        <span class="hljs-keyword">if</span>(uart_txlen &gt; <span class="hljs-number">0</span>)<br>        &#123;<br>            usart_data_transmit(USART1, uart_buffer[uart_txindex++]);<br>            <span class="hljs-keyword">if</span>(uart_txindex == UART_BUFFER_LEN)<br>                uart_txindex = <span class="hljs-number">0</span>;<br>            uart_txlen--;<br>        &#125;<br>        <span class="hljs-keyword">else</span><br>        &#123;<br>            usart_interrupt_enable(USART1, USART_TDBE_INT, FALSE);<br>        &#125;<br>    &#125;<br>  <span class="hljs-comment">/* add user code end USART1_IRQ 0 */</span><br>  <span class="hljs-comment">/* add user code begin USART1_IRQ 1 */</span><br><br>  <span class="hljs-comment">/* add user code end USART1_IRQ 1 */</span><br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>接上串口，测试结果如下<br><img src="https://i-blog.csdnimg.cn/direct/e9c911ad6f004c7193c16a7142477b1b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="8、ADC和DAC测试"><a href="#8、ADC和DAC测试" class="headerlink" title="8、ADC和DAC测试"></a>8、ADC和DAC测试</h2><p>下面开始测试adc，在图形化配置工具开启adc<br><img src="https://i-blog.csdnimg.cn/direct/d45701ed68814634b9869bfa41fe087d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这边的默认即可，这里我改到了12位，这样就是0-3.3v对应的0-4096的值<br><img src="https://i-blog.csdnimg.cn/direct/d462a9ddf27f4d9c932e4b29ca6c14b9.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里生成代码也要注意，开启这个才行<br><img src="https://i-blog.csdnimg.cn/direct/d926e34639294892b05c6b97dacb0671.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>然后每次测试都加上这个<br><img src="https://i-blog.csdnimg.cn/direct/af0eeb9a47f4473c8d5f6a90ecec5e04.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>测试结果如下，可以看到adc正常工作<br><img src="https://i-blog.csdnimg.cn/direct/87ae704682fb48088340de61d3bc55db.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面来测试使用dma的效果<br><img src="https://i-blog.csdnimg.cn/direct/7a68af64d0a645e9b200378f0e410ea4.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>对三个通道进行如下设置<br><img src="https://i-blog.csdnimg.cn/direct/715bc90a61f84205b74a088cd696b72b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>定义一个数组来临时存储数据<br><img src="https://i-blog.csdnimg.cn/direct/1249817db73e4b259927a5f67627a928.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>根据生成代码的注释，这里是设置的地址<br><img src="https://i-blog.csdnimg.cn/direct/ae7723a710f044b7a848e64ee4c0919c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>周期开启dma转换，开启中断和adc的转换<br><img src="https://i-blog.csdnimg.cn/direct/39411c59707541f9a6045d99893c09e0.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>中断进行如下设置，就是在dma拿到数据后更新数据<br><img src="https://i-blog.csdnimg.cn/direct/993c730aa821408a81b5ab3aa0282bcc.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下载测试结果如下：<br><img src="https://i-blog.csdnimg.cn/direct/5f38a2acaf9c4e24acb5c5acabbf0037.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面测试dac，在配置工具中开启dac<br><img src="https://i-blog.csdnimg.cn/direct/8ae06d1aadba4e15bdb46f11b29be827.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里直接设置默认就行<br><img src="https://i-blog.csdnimg.cn/direct/eaa6fd294dfb4331a689f95ac837ff42.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>尝试设置一下电压<br><img src="https://i-blog.csdnimg.cn/direct/b40db22b1f104b9587637f7b9638508a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>用万用表测量电压准确，实际上这个还有很多好玩的，可以生成噪声信号，正弦信号啥的，直接可以用，应该是sdk里面提供的，还是很舒服的。</p>
+<h2 id="9、IIC驱动OLED测试"><a href="#9、IIC驱动OLED测试" class="headerlink" title="9、IIC驱动OLED测试"></a>9、IIC驱动OLED测试</h2><p>开启iic，配置如下<br><img src="https://i-blog.csdnimg.cn/direct/3491c8a2715a4c6fbbc9d1dc8c003089.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里面最坑的一点在这里，就是这个库里面没有常用的iic的函数<br><img src="https://i-blog.csdnimg.cn/direct/ffb121c4793449f8ad854c3e608062f7.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>得加入这个库才行<br><img src="https://i-blog.csdnimg.cn/direct/4cef08b62db14d2eae7ef9d18e27a418.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这个库的函数如下，这才是我们要用的库<br><img src="https://i-blog.csdnimg.cn/direct/e918d68c4a8746e395701706ccd1e228.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>但是这个库又跟dma绑定了，所以为了防止编译错误，要开启这个才行<br><img src="https://i-blog.csdnimg.cn/direct/ee7cc37528b24a31ba1de806209f0c0a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后加入iic的驱动</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br><span class="line">141</span><br><span class="line">142</span><br><span class="line">143</span><br><span class="line">144</span><br><span class="line">145</span><br><span class="line">146</span><br><span class="line">147</span><br><span class="line">148</span><br><span class="line">149</span><br><span class="line">150</span><br><span class="line">151</span><br><span class="line">152</span><br><span class="line">153</span><br><span class="line">154</span><br><span class="line">155</span><br><span class="line">156</span><br><span class="line">157</span><br><span class="line">158</span><br><span class="line">159</span><br><span class="line">160</span><br><span class="line">161</span><br><span class="line">162</span><br><span class="line">163</span><br><span class="line">164</span><br><span class="line">165</span><br><span class="line">166</span><br><span class="line">167</span><br><span class="line">168</span><br><span class="line">169</span><br><span class="line">170</span><br><span class="line">171</span><br><span class="line">172</span><br><span class="line">173</span><br><span class="line">174</span><br><span class="line">175</span><br><span class="line">176</span><br><span class="line">177</span><br><span class="line">178</span><br><span class="line">179</span><br><span class="line">180</span><br><span class="line">181</span><br><span class="line">182</span><br><span class="line">183</span><br><span class="line">184</span><br><span class="line">185</span><br><span class="line">186</span><br><span class="line">187</span><br><span class="line">188</span><br><span class="line">189</span><br><span class="line">190</span><br><span class="line">191</span><br><span class="line">192</span><br><span class="line">193</span><br><span class="line">194</span><br><span class="line">195</span><br><span class="line">196</span><br><span class="line">197</span><br><span class="line">198</span><br><span class="line">199</span><br><span class="line">200</span><br><span class="line">201</span><br><span class="line">202</span><br><span class="line">203</span><br><span class="line">204</span><br><span class="line">205</span><br><span class="line">206</span><br><span class="line">207</span><br><span class="line">208</span><br><span class="line">209</span><br><span class="line">210</span><br><span class="line">211</span><br><span class="line">212</span><br><span class="line">213</span><br><span class="line">214</span><br><span class="line">215</span><br><span class="line">216</span><br><span class="line">217</span><br><span class="line">218</span><br><span class="line">219</span><br><span class="line">220</span><br><span class="line">221</span><br><span class="line">222</span><br><span class="line">223</span><br><span class="line">224</span><br><span class="line">225</span><br><span class="line">226</span><br><span class="line">227</span><br><span class="line">228</span><br><span class="line">229</span><br><span class="line">230</span><br><span class="line">231</span><br><span class="line">232</span><br><span class="line">233</span><br><span class="line">234</span><br><span class="line">235</span><br><span class="line">236</span><br><span class="line">237</span><br><span class="line">238</span><br><span class="line">239</span><br><span class="line">240</span><br><span class="line">241</span><br><span class="line">242</span><br><span class="line">243</span><br><span class="line">244</span><br><span class="line">245</span><br><span class="line">246</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;iic.h&quot;</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;i2c_application.h&quot;</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> I2Cx_ADDRESS                     0x78</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> I2Cx_PORT                        I2C1</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> I2Cx_CLK                         CRM_I2C1_PERIPH_CLOCK</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> I2Cx_DMA                         DMA1</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> I2Cx_DMA_CLK                     CRM_DMA1_PERIPH_CLOCK</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> I2Cx_SCL_GPIO_CLK                CRM_GPIOB_PERIPH_CLOCK</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> I2Cx_SCL_GPIO_PIN                GPIO_PINS_6</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> I2Cx_SCL_GPIO_PinsSource         GPIO_PINS_SOURCE6</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> I2Cx_SCL_GPIO_PORT               GPIOB</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> I2Cx_SCL_GPIO_MUX                GPIO_MUX_4</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> I2Cx_SDA_GPIO_CLK                CRM_GPIOB_PERIPH_CLOCK</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> I2Cx_SDA_GPIO_PIN                GPIO_PINS_7</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> I2Cx_SDA_GPIO_PinsSource         GPIO_PINS_SOURCE7</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> I2Cx_SDA_GPIO_PORT               GPIOB</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> I2Cx_SDA_GPIO_MUX                GPIO_MUX_4</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> I2Cx_CLKCTRL                   0x10F03C6A   <span class="hljs-comment">//200K</span></span><br><br>i2c_handle_type hi2cx;<br><br><span class="hljs-comment">/**</span><br><span class="hljs-comment">  * @brief  initializes peripherals used by the i2c.</span><br><span class="hljs-comment">  * @param  none</span><br><span class="hljs-comment">  * @retval none</span><br><span class="hljs-comment">  */</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">i2c_lowlevel_init</span><span class="hljs-params">(i2c_handle_type *hi2c)</span><br>&#123;<br>    gpio_init_type gpio_init_structure;<br><br>    <span class="hljs-keyword">if</span> (hi2c-&gt;i2cx == I2Cx_PORT) &#123;<br>        <span class="hljs-comment">/* i2c periph clock enable */</span><br>        crm_periph_clock_enable(I2Cx_CLK, TRUE);<br>        crm_periph_clock_enable(I2Cx_SCL_GPIO_CLK, TRUE);<br>        crm_periph_clock_enable(I2Cx_SDA_GPIO_CLK, TRUE);<br>        <span class="hljs-comment">/* gpio configuration */</span><br>        gpio_pin_mux_config(I2Cx_SCL_GPIO_PORT, I2Cx_SCL_GPIO_PinsSource, I2Cx_SCL_GPIO_MUX);<br>        gpio_pin_mux_config(I2Cx_SDA_GPIO_PORT, I2Cx_SDA_GPIO_PinsSource, I2Cx_SDA_GPIO_MUX);<br>        <span class="hljs-comment">/* configure i2c pins: scl */</span><br>        gpio_init_structure.gpio_drive_strength = GPIO_DRIVE_STRENGTH_STRONGER;<br>        gpio_init_structure.gpio_mode           = GPIO_MODE_MUX;<br>        gpio_init_structure.gpio_out_type       = GPIO_OUTPUT_OPEN_DRAIN;<br>        gpio_init_structure.gpio_pull           = GPIO_PULL_UP;<br>        gpio_init_structure.gpio_pins           = I2Cx_SCL_GPIO_PIN;<br>        gpio_init(I2Cx_SCL_GPIO_PORT, &amp;gpio_init_structure);<br>        <span class="hljs-comment">/* configure i2c pins: sda */</span><br>        gpio_init_structure.gpio_pins           = I2Cx_SDA_GPIO_PIN;<br>        gpio_init(I2Cx_SDA_GPIO_PORT, &amp;gpio_init_structure);<br>        <span class="hljs-comment">/* config i2c */</span><br>        i2c_init(hi2c-&gt;i2cx, <span class="hljs-number">0x0F</span>, I2Cx_CLKCTRL);<br>        i2c_own_address1_set(hi2c-&gt;i2cx, I2C_ADDRESS_MODE_7BIT, I2Cx_ADDRESS);<br>    &#125;<br>&#125;<br><br><span class="hljs-type">void</span> <span class="hljs-title function_">II2CGpioInit</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br><span class="hljs-meta">#<span class="hljs-keyword">if</span> 0</span><br>    gpio_init_type gpio_init_struct;<br>    <span class="hljs-comment">/* enable gpioc periph clock */</span><br>    crm_periph_clock_enable(CRM_GPIOC_PERIPH_CLOCK, TRUE);<br>    gpio_default_para_init(&amp;gpio_init_struct);<br>    <span class="hljs-comment">/* gpio output config */</span><br>    gpio_bits_write(GPIOC, IO_SCL_PIN | IO_SDA_PIN, TRUE);<br>    gpio_init_struct.gpio_drive_strength = GPIO_DRIVE_STRENGTH_MODERATE;<br>    gpio_init_struct.gpio_out_type = GPIO_OUTPUT_OPEN_DRAIN;<br>    gpio_init_struct.gpio_mode = GPIO_MODE_OUTPUT;<br>    gpio_init_struct.gpio_pins = IO_SCL_PIN | IO_SDA_PIN;<br>    gpio_init_struct.gpio_pull = GPIO_PULL_UP;<br>    gpio_init(GPIOC, &amp;gpio_init_struct);<br><span class="hljs-meta">#<span class="hljs-keyword">else</span></span><br>    gpio_init_type gpio_init_structure;<br>    crm_periph_clock_enable(I2Cx_CLK, TRUE);<br>    crm_periph_clock_enable(I2Cx_SCL_GPIO_CLK, TRUE);<br>    crm_periph_clock_enable(I2Cx_SDA_GPIO_CLK, TRUE);<br>    <span class="hljs-comment">/* gpio configuration */</span><br>    gpio_pin_mux_config(I2Cx_SCL_GPIO_PORT, I2Cx_SCL_GPIO_PinsSource, I2Cx_SCL_GPIO_MUX);<br>    gpio_pin_mux_config(I2Cx_SDA_GPIO_PORT, I2Cx_SDA_GPIO_PinsSource, I2Cx_SDA_GPIO_MUX);<br>    <span class="hljs-comment">/* configure i2c pins: scl */</span><br>    gpio_init_structure.gpio_drive_strength = GPIO_DRIVE_STRENGTH_STRONGER;<br>    gpio_init_structure.gpio_mode           = GPIO_MODE_MUX;<br>    gpio_init_structure.gpio_out_type       = GPIO_OUTPUT_OPEN_DRAIN;<br>    gpio_init_structure.gpio_pull           = GPIO_PULL_UP;<br>    gpio_init_structure.gpio_pins           = I2Cx_SCL_GPIO_PIN;<br>    gpio_init(I2Cx_SCL_GPIO_PORT, &amp;gpio_init_structure);<br>    <span class="hljs-comment">/* configure i2c pins: sda */</span><br>    gpio_init_structure.gpio_pins           = I2Cx_SDA_GPIO_PIN;<br>    gpio_init(I2Cx_SDA_GPIO_PORT, &amp;gpio_init_structure);<br>    hi2cx.i2cx = I2Cx_PORT;<br>    <span class="hljs-comment">/* i2c config */</span><br>    i2c_config(&amp;hi2cx);<br><span class="hljs-meta">#<span class="hljs-keyword">endif</span></span><br>&#125;<br><span class="hljs-comment">/*****************************************************************************</span><br><span class="hljs-comment"> * @name       :void IIC_Start(void)</span><br><span class="hljs-comment"> * @date       :2018-09-13</span><br><span class="hljs-comment"> * @function   :start iic bus</span><br><span class="hljs-comment"> * @parameters :None</span><br><span class="hljs-comment"> * @retvalue   :None</span><br><span class="hljs-comment">******************************************************************************/</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">IIC_Start</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>    OLED_SCL_SET();<br>    OLED_SDA_SET();<br>    OLED_SDA_CLR();<br>    OLED_SCL_CLR();<br>&#125;<br><br><span class="hljs-comment">/*****************************************************************************</span><br><span class="hljs-comment"> * @name       :void IIC_Stop(void)</span><br><span class="hljs-comment"> * @date       :2018-09-13</span><br><span class="hljs-comment"> * @function   :stop iic bus</span><br><span class="hljs-comment"> * @parameters :None</span><br><span class="hljs-comment"> * @retvalue   :None</span><br><span class="hljs-comment">******************************************************************************/</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">IIC_Stop</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>    OLED_SCL_SET();<br>    OLED_SDA_CLR();<br>    OLED_SDA_SET();<br>&#125;<br><br><span class="hljs-comment">/*****************************************************************************</span><br><span class="hljs-comment"> * @name       :void IIC_Wait_Ack(void)</span><br><span class="hljs-comment"> * @date       :2018-09-13</span><br><span class="hljs-comment"> * @function   :wait iic ack</span><br><span class="hljs-comment"> * @parameters :None</span><br><span class="hljs-comment"> * @retvalue   :None</span><br><span class="hljs-comment">******************************************************************************/</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">IIC_Wait_Ack</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>    OLED_SCL_SET();<br>    OLED_SCL_CLR();<br>&#125;<br><br><span class="hljs-comment">/*****************************************************************************</span><br><span class="hljs-comment"> * @name       :void Write_IIC_Byte(uint8_t IIC_Byte)</span><br><span class="hljs-comment"> * @date       :2018-09-13</span><br><span class="hljs-comment"> * @function   :Write a byte of content with iic bus</span><br><span class="hljs-comment"> * @parameters :IIC_Byte</span><br><span class="hljs-comment"> * @retvalue   :None</span><br><span class="hljs-comment">******************************************************************************/</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">Write_IIC_Byte</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> IIC_Byte)</span><br>&#123;<br>    i2c_status_type i2c_status;<br><span class="hljs-meta">#<span class="hljs-keyword">if</span> 0</span><br>    <span class="hljs-type">uint8_t</span> i;<br>    <span class="hljs-type">uint8_t</span> m, da;<br>    da = IIC_Byte;<br>    OLED_SCL_CLR();<br><br>    <span class="hljs-keyword">for</span> (i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">8</span>; i++) &#123;<br>        m = da;<br>        m = m &amp; <span class="hljs-number">0x80</span>;<br><br>        <span class="hljs-keyword">if</span> (m == <span class="hljs-number">0x80</span>) &#123;<br>            OLED_SDA_SET();<br>        &#125; <span class="hljs-keyword">else</span> &#123;<br>            OLED_SDA_CLR();<br>        &#125;<br><br>        da = da &lt;&lt; <span class="hljs-number">1</span>;<br>        OLED_SCL_SET();<br>        OLED_SCL_CLR();<br>    &#125;<br><br><span class="hljs-meta">#<span class="hljs-keyword">else</span></span><br>    <span class="hljs-type">uint8_t</span> buff[<span class="hljs-number">2</span>] = &#123;<span class="hljs-number">0</span>&#125;;<br>    buff[<span class="hljs-number">0</span>] = IIC_Byte;<br>    i2c_status = i2c_master_transmit(&amp;hi2cx, I2Cx_ADDRESS, buff, <span class="hljs-number">1</span>, <span class="hljs-number">1000</span>);<br><br>    <span class="hljs-keyword">if</span> (i2c_status != I2C_OK) &#123;<br>        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;erro send %d&quot;</span>, i2c_status);<br>    &#125;<br><br><span class="hljs-meta">#<span class="hljs-keyword">endif</span></span><br>&#125;<br><br><span class="hljs-comment">/*****************************************************************************</span><br><span class="hljs-comment"> * @name       :void Write_IIC_Command(uint8_t IIC_Command)</span><br><span class="hljs-comment"> * @date       :2018-09-13</span><br><span class="hljs-comment"> * @function   :Write a byte of command to oled screen</span><br><span class="hljs-comment"> * @parameters :IIC_Command:command to be written</span><br><span class="hljs-comment"> * @retvalue   :None</span><br><span class="hljs-comment">******************************************************************************/</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">Write_IIC_Command</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> IIC_Command)</span><br>&#123;<br>    i2c_status_type i2c_status;<br><span class="hljs-meta">#<span class="hljs-keyword">if</span> 0</span><br>    IIC_Start();<br>    Write_IIC_Byte(IIC_SLAVE_ADDR);            <span class="hljs-comment">//Slave address,SA0=0</span><br>    IIC_Wait_Ack();<br>    Write_IIC_Byte(<span class="hljs-number">0x00</span>);			<span class="hljs-comment">//write command</span><br>    IIC_Wait_Ack();<br>    Write_IIC_Byte(IIC_Command);<br>    IIC_Wait_Ack();<br>    IIC_Stop();<br><span class="hljs-meta">#<span class="hljs-keyword">else</span></span><br>    <span class="hljs-type">uint8_t</span> buff[<span class="hljs-number">2</span>] = &#123;<span class="hljs-number">0</span>&#125;;<br>    buff[<span class="hljs-number">0</span>] = <span class="hljs-number">0x00</span>;<br>    buff[<span class="hljs-number">1</span>] = IIC_Command;<br>    i2c_status = i2c_master_transmit(&amp;hi2cx, I2Cx_ADDRESS, buff, <span class="hljs-number">2</span>, <span class="hljs-number">1000</span>);<br><br>    <span class="hljs-keyword">if</span> (i2c_status != I2C_OK) &#123;<br>        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;erro send %d&quot;</span>, i2c_status);<br>    &#125;<br><br><span class="hljs-meta">#<span class="hljs-keyword">endif</span></span><br>&#125;<br><br><span class="hljs-comment">/*****************************************************************************</span><br><span class="hljs-comment"> * @name       :void Write_IIC_Data(uint8_t IIC_Data)</span><br><span class="hljs-comment"> * @date       :2018-09-13</span><br><span class="hljs-comment"> * @function   :Write a byte of data to oled screen</span><br><span class="hljs-comment"> * @parameters :IIC_Data:data to be written</span><br><span class="hljs-comment"> * @retvalue   :None</span><br><span class="hljs-comment">******************************************************************************/</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">Write_IIC_Data</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> IIC_Data)</span><br>&#123;<br>    i2c_status_type i2c_status;<br><span class="hljs-meta">#<span class="hljs-keyword">if</span> 0</span><br>    IIC_Start();<br>    Write_IIC_Byte(IIC_SLAVE_ADDR);			<span class="hljs-comment">//D/C#=0; R/W#=0</span><br>    IIC_Wait_Ack();<br>    Write_IIC_Byte(<span class="hljs-number">0x40</span>);			<span class="hljs-comment">//write data</span><br>    IIC_Wait_Ack();<br>    Write_IIC_Byte(IIC_Data);<br>    IIC_Wait_Ack();<br>    IIC_Stop();<br><span class="hljs-meta">#<span class="hljs-keyword">else</span></span><br>    <span class="hljs-type">uint8_t</span> buff[<span class="hljs-number">2</span>] = &#123;<span class="hljs-number">0</span>&#125;;<br>    buff[<span class="hljs-number">0</span>] = <span class="hljs-number">0x40</span>;<br>    buff[<span class="hljs-number">1</span>] = IIC_Data;<br>    i2c_status = i2c_master_transmit(&amp;hi2cx, I2Cx_ADDRESS, buff, <span class="hljs-number">2</span>, <span class="hljs-number">1000</span>);<br><br>    <span class="hljs-keyword">if</span> (i2c_status != I2C_OK) &#123;<br>        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;erro send %d&quot;</span>, i2c_status);<br>    &#125;<br><br><span class="hljs-meta">#<span class="hljs-keyword">endif</span></span><br>&#125;<br><br></code></pre></td></tr></table></figure>
+
+<p>iic.h</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">ifndef</span> _IIC_H_</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> _IIC_H_</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;at32f423.h&quot;</span></span><br><br><span class="hljs-comment">//本测试程序使用的是软件模拟IIC接口驱动</span><br><span class="hljs-comment">//IIC的数据引脚定义和时钟引脚定义都可以任意修改</span><br><span class="hljs-comment">//修改引脚定义后，需要对应修改oled.c中OLED_Init_GPIO函数里面引脚初始化</span><br><br><span class="hljs-comment">//定义IIC从设备地址：OLED上设置的访问地址为0x78</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> IIC_SLAVE_ADDR 0x78</span><br><br><span class="hljs-comment">//--------------IIC端口操作定义---------------------</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> IO_SCL_PIN    GPIO_PINS_2</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> IO_SCL_GPIO_PORT    GPIOC</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> IO_SDA_PIN    GPIO_PINS_3</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> IO_SDA_GPIO_PORT    GPIOC</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>	OLED_SDA_SET()  	gpio_bits_write(IO_SCL_GPIO_PORT, IO_SDA_PIN, TRUE)</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>	OLED_SDA_CLR()  	gpio_bits_write(IO_SCL_GPIO_PORT, IO_SDA_PIN, FALSE)</span><br>  <br><span class="hljs-meta">#<span class="hljs-keyword">define</span>	OLED_SCL_SET()  	gpio_bits_write(IO_SCL_GPIO_PORT, IO_SCL_PIN, TRUE)</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>	OLED_SCL_CLR()  	gpio_bits_write(IO_SCL_GPIO_PORT, IO_SCL_PIN, FALSE)</span><br><br><span class="hljs-comment">//IIC操作函数</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">II2CGpioInit</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>;<br><span class="hljs-type">void</span> <span class="hljs-title function_">IIC_Start</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>;<br><span class="hljs-type">void</span> <span class="hljs-title function_">IIC_Stop</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>;<br><span class="hljs-type">void</span> <span class="hljs-title function_">IIC_Wait_Ack</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>;<br><span class="hljs-type">void</span> <span class="hljs-title function_">Write_IIC_Byte</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> IIC_Byte)</span>;<br><span class="hljs-type">void</span> <span class="hljs-title function_">Write_IIC_Command</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> IIC_Command)</span>;<br><span class="hljs-type">void</span> <span class="hljs-title function_">Write_IIC_Data</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> IIC_Data)</span>;<br><br><span class="hljs-meta">#<span class="hljs-keyword">endif</span></span><br><br></code></pre></td></tr></table></figure>
+
+<p>使用下面代码测试<br><img src="https://i-blog.csdnimg.cn/direct/bee91add9f1d44de9bfbbfb41f4c11f5.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>实现如下效果<br><img src="https://i-blog.csdnimg.cn/direct/074fb0949464476ea915056532cdcbe6.jpeg" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="10、SPI驱动测试"><a href="#10、SPI驱动测试" class="headerlink" title="10、SPI驱动测试"></a>10、SPI驱动测试</h2><p>这里用一个spi的屏幕来测试spi，驱动是st7735<br><img src="https://i-blog.csdnimg.cn/direct/a54e26675b6044b5a064a25353715225.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>驱动代码如下</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br><span class="line">141</span><br><span class="line">142</span><br><span class="line">143</span><br><span class="line">144</span><br><span class="line">145</span><br><span class="line">146</span><br><span class="line">147</span><br><span class="line">148</span><br><span class="line">149</span><br><span class="line">150</span><br><span class="line">151</span><br><span class="line">152</span><br><span class="line">153</span><br><span class="line">154</span><br><span class="line">155</span><br><span class="line">156</span><br><span class="line">157</span><br><span class="line">158</span><br><span class="line">159</span><br><span class="line">160</span><br><span class="line">161</span><br><span class="line">162</span><br><span class="line">163</span><br><span class="line">164</span><br><span class="line">165</span><br><span class="line">166</span><br><span class="line">167</span><br><span class="line">168</span><br><span class="line">169</span><br><span class="line">170</span><br><span class="line">171</span><br><span class="line">172</span><br><span class="line">173</span><br><span class="line">174</span><br><span class="line">175</span><br><span class="line">176</span><br><span class="line">177</span><br><span class="line">178</span><br><span class="line">179</span><br><span class="line">180</span><br><span class="line">181</span><br><span class="line">182</span><br><span class="line">183</span><br><span class="line">184</span><br><span class="line">185</span><br><span class="line">186</span><br><span class="line">187</span><br><span class="line">188</span><br><span class="line">189</span><br><span class="line">190</span><br><span class="line">191</span><br><span class="line">192</span><br><span class="line">193</span><br><span class="line">194</span><br><span class="line">195</span><br><span class="line">196</span><br><span class="line">197</span><br><span class="line">198</span><br><span class="line">199</span><br><span class="line">200</span><br><span class="line">201</span><br><span class="line">202</span><br><span class="line">203</span><br><span class="line">204</span><br><span class="line">205</span><br><span class="line">206</span><br><span class="line">207</span><br><span class="line">208</span><br><span class="line">209</span><br><span class="line">210</span><br><span class="line">211</span><br><span class="line">212</span><br><span class="line">213</span><br><span class="line">214</span><br><span class="line">215</span><br><span class="line">216</span><br><span class="line">217</span><br><span class="line">218</span><br><span class="line">219</span><br><span class="line">220</span><br><span class="line">221</span><br><span class="line">222</span><br><span class="line">223</span><br><span class="line">224</span><br><span class="line">225</span><br><span class="line">226</span><br><span class="line">227</span><br><span class="line">228</span><br><span class="line">229</span><br><span class="line">230</span><br><span class="line">231</span><br><span class="line">232</span><br><span class="line">233</span><br><span class="line">234</span><br><span class="line">235</span><br><span class="line">236</span><br><span class="line">237</span><br><span class="line">238</span><br><span class="line">239</span><br><span class="line">240</span><br><span class="line">241</span><br><span class="line">242</span><br><span class="line">243</span><br><span class="line">244</span><br><span class="line">245</span><br><span class="line">246</span><br><span class="line">247</span><br><span class="line">248</span><br><span class="line">249</span><br><span class="line">250</span><br><span class="line">251</span><br><span class="line">252</span><br><span class="line">253</span><br><span class="line">254</span><br><span class="line">255</span><br><span class="line">256</span><br><span class="line">257</span><br><span class="line">258</span><br><span class="line">259</span><br><span class="line">260</span><br><span class="line">261</span><br><span class="line">262</span><br><span class="line">263</span><br><span class="line">264</span><br><span class="line">265</span><br><span class="line">266</span><br><span class="line">267</span><br><span class="line">268</span><br><span class="line">269</span><br><span class="line">270</span><br><span class="line">271</span><br><span class="line">272</span><br><span class="line">273</span><br><span class="line">274</span><br><span class="line">275</span><br><span class="line">276</span><br><span class="line">277</span><br><span class="line">278</span><br><span class="line">279</span><br><span class="line">280</span><br><span class="line">281</span><br><span class="line">282</span><br><span class="line">283</span><br><span class="line">284</span><br><span class="line">285</span><br><span class="line">286</span><br><span class="line">287</span><br><span class="line">288</span><br><span class="line">289</span><br><span class="line">290</span><br><span class="line">291</span><br><span class="line">292</span><br><span class="line">293</span><br><span class="line">294</span><br><span class="line">295</span><br><span class="line">296</span><br><span class="line">297</span><br><span class="line">298</span><br><span class="line">299</span><br><span class="line">300</span><br><span class="line">301</span><br><span class="line">302</span><br><span class="line">303</span><br><span class="line">304</span><br><span class="line">305</span><br><span class="line">306</span><br><span class="line">307</span><br><span class="line">308</span><br><span class="line">309</span><br><span class="line">310</span><br><span class="line">311</span><br><span class="line">312</span><br><span class="line">313</span><br><span class="line">314</span><br><span class="line">315</span><br><span class="line">316</span><br><span class="line">317</span><br><span class="line">318</span><br><span class="line">319</span><br><span class="line">320</span><br><span class="line">321</span><br><span class="line">322</span><br></pre></td><td class="code"><pre><code class="hljs c"><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;lcd_init.h&quot;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;systick.h&quot;</span></span><br><br><span class="hljs-comment">//#define delay_ms delay_1ms</span><br><br><span class="hljs-comment">/******************************************************************</span><br><span class="hljs-comment"> * 函 数 名 称：LCD_GPIO_Init</span><br><span class="hljs-comment"> * 函 数 说 明：对LCD引脚初始化</span><br><span class="hljs-comment"> * 函 数 形 参：无</span><br><span class="hljs-comment"> * 函 数 返 回：无</span><br><span class="hljs-comment"> * 作       者：LC</span><br><span class="hljs-comment"> * 备       注：注意是使用软件SPI还是硬件SPI</span><br><span class="hljs-comment">******************************************************************/</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">LCD_GPIO_Init</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br><span class="hljs-meta">#<span class="hljs-keyword">if</span> 	USE_SOFTWARE</span><br>    <span class="hljs-comment">/* 使能时钟 */</span><br><span class="hljs-comment">//    rcu_periph_clock_enable(RCU_LCD_CLK);</span><br><span class="hljs-comment">//    rcu_periph_clock_enable(RCU_LCD_MOS);</span><br><span class="hljs-comment">//    rcu_periph_clock_enable(RCU_LCD_CS);</span><br><span class="hljs-comment">//    rcu_periph_clock_enable(RCU_LCD_DC);</span><br><span class="hljs-comment">//    rcu_periph_clock_enable(RCU_LCD_RES);</span><br><span class="hljs-comment">//    rcu_periph_clock_enable(RCU_LCD_BLK);</span><br><span class="hljs-comment">//    </span><br><span class="hljs-comment">//    gpio_init(PORT_LCD_CLK, GPIO_MODE_OUT_PP, GPIO_OSPEED_50MHZ, GPIO_LCD_CLK);</span><br><span class="hljs-comment">//    gpio_bit_write(PORT_LCD_CLK, GPIO_LCD_CLK, SET);</span><br><span class="hljs-comment">//    </span><br><span class="hljs-comment">//    gpio_init(PORT_LCD_MOS, GPIO_MODE_OUT_PP, GPIO_OSPEED_50MHZ, GPIO_LCD_MOS);</span><br><span class="hljs-comment">//    gpio_bit_write(PORT_LCD_MOS, GPIO_LCD_MOS, SET);</span><br><span class="hljs-comment">//    </span><br><span class="hljs-comment">//    gpio_init(PORT_LCD_DC, GPIO_MODE_OUT_PP, GPIO_OSPEED_50MHZ, GPIO_LCD_DC);</span><br><span class="hljs-comment">//    gpio_bit_write(PORT_LCD_DC, GPIO_LCD_DC, SET);</span><br><br><span class="hljs-comment">//    gpio_init(PORT_LCD_RES, GPIO_MODE_OUT_PP, GPIO_OSPEED_50MHZ, GPIO_LCD_RES);</span><br><span class="hljs-comment">//    gpio_bit_write(PORT_LCD_RES, GPIO_LCD_RES, SET);</span><br><br><span class="hljs-comment">//    gpio_init(PORT_LCD_BLK, GPIO_MODE_OUT_PP, GPIO_OSPEED_50MHZ, GPIO_LCD_BLK);</span><br><span class="hljs-comment">//    gpio_bit_write(PORT_LCD_BLK, GPIO_LCD_BLK, SET);</span><br><br><span class="hljs-comment">//    gpio_init(PORT_LCD_CS, GPIO_MODE_OUT_PP, GPIO_OSPEED_50MHZ, GPIO_LCD_CS);</span><br><span class="hljs-comment">//    gpio_bit_write(PORT_LCD_CS, GPIO_LCD_CS, SET);</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">else</span></span><br>    spi_parameter_struct spi_init_struct;<br>    rcu_periph_clock_enable(RCU_LCD_CLK);<br>    rcu_periph_clock_enable(RCU_LCD_MOS);<br>    rcu_periph_clock_enable(RCU_LCD_CS);<br>    rcu_periph_clock_enable(RCU_LCD_DC);<br>    rcu_periph_clock_enable(RCU_LCD_RES);<br>    rcu_periph_clock_enable(RCU_LCD_BLK);<br>    rcu_periph_clock_enable(RCU_SPI_HARDWARE);  <span class="hljs-comment">// 使能SPI</span><br>    rcu_periph_clock_enable(RCU_AF);<br>    <br>    gpio_init(GPIOA, GPIO_MODE_AF_PP, GPIO_OSPEED_50MHZ, GPIO_PIN_5 | GPIO_PIN_7);<br>    gpio_init(GPIOA, GPIO_MODE_IN_FLOATING, GPIO_OSPEED_50MHZ, GPIO_PIN_6);<br><br>    gpio_init(PORT_LCD_DC, GPIO_MODE_OUT_PP, GPIO_OSPEED_50MHZ, GPIO_LCD_DC);<br>    gpio_bit_write(PORT_LCD_DC, GPIO_LCD_DC, SET);<br><br>    gpio_init(PORT_LCD_RES, GPIO_MODE_OUT_PP, GPIO_OSPEED_50MHZ, GPIO_LCD_RES);<br>    gpio_bit_write(PORT_LCD_RES, GPIO_LCD_RES, SET);<br><br>    gpio_init(PORT_LCD_BLK, GPIO_MODE_OUT_PP, GPIO_OSPEED_50MHZ, GPIO_LCD_BLK);<br>    gpio_bit_write(PORT_LCD_BLK, GPIO_LCD_BLK, SET);<br><br>    gpio_init(PORT_LCD_CS, GPIO_MODE_OUT_PP, GPIO_OSPEED_50MHZ, GPIO_LCD_CS);<br>    gpio_bit_write(PORT_LCD_CS, GPIO_LCD_CS, SET);<br><br>    <span class="hljs-comment">/* 配置 SPI 参数 */</span><br>    spi_init_struct.trans_mode           = SPI_TRANSMODE_FULLDUPLEX;  <span class="hljs-comment">// 传输模式全双工</span><br>    spi_init_struct.device_mode          = SPI_MASTER;   <span class="hljs-comment">// 配置为主机</span><br>    spi_init_struct.frame_size           = SPI_FRAMESIZE_8BIT; <span class="hljs-comment">// 8位数据</span><br>    spi_init_struct.clock_polarity_phase = SPI_CK_PL_HIGH_PH_2EDGE;<br>    spi_init_struct.nss                  = SPI_NSS_SOFT;  <span class="hljs-comment">// 软件cs</span><br>    spi_init_struct.prescale             = SPI_PSC_32;<span class="hljs-comment">//2分频</span><br>    spi_init_struct.endian               = SPI_ENDIAN_MSB;<br>    spi_init(PORT_SPI, &amp;spi_init_struct);<br>    <span class="hljs-comment">/* 使能 SPI */</span><br>    spi_enable(PORT_SPI);<br><span class="hljs-meta">#<span class="hljs-keyword">endif</span></span><br>&#125;<br><br><span class="hljs-comment">/******************************************************************</span><br><span class="hljs-comment"> * 函 数 名 称：LCD_Writ_Bus</span><br><span class="hljs-comment"> * 函 数 说 明：LCD串行数据写入函数</span><br><span class="hljs-comment"> * 函 数 形 参：dat  要写入的串行数据</span><br><span class="hljs-comment"> * 函 数 返 回：无</span><br><span class="hljs-comment"> * 作       者：LC</span><br><span class="hljs-comment"> * 备       注：注意是使用软件SPI还是硬件SPI</span><br><span class="hljs-comment">******************************************************************/</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">LCD_Writ_Bus</span><span class="hljs-params">(u8 dat)</span><br>&#123;<br><span class="hljs-meta">#<span class="hljs-keyword">if</span> USE_SOFTWARE</span><br>    u8 i;<br>    LCD_CS_Clr();<br><br>    <span class="hljs-keyword">for</span> (i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">8</span>; i++) &#123;<br>        LCD_SCLK_Clr();<br><br>        <span class="hljs-keyword">if</span> (dat &amp; <span class="hljs-number">0x80</span>) &#123;<br>            LCD_MOSI_Set();<br>        &#125; <span class="hljs-keyword">else</span> &#123;<br>            LCD_MOSI_Clr();<br>        &#125;<br><br>        LCD_SCLK_Set();<br>        dat &lt;&lt;= <span class="hljs-number">1</span>;<br>    &#125;<br><br>    LCD_CS_Set();<br><span class="hljs-meta">#<span class="hljs-keyword">else</span></span><br>    LCD_CS_Clr();<br><br>    <span class="hljs-keyword">while</span> (RESET == spi_i2s_flag_get(PORT_SPI, SPI_FLAG_TBE));<br><br>    spi_i2s_data_transmit(PORT_SPI, dat);<br><br>    <span class="hljs-keyword">while</span> (RESET == spi_i2s_flag_get(PORT_SPI, SPI_FLAG_RBNE));<br><br>    spi_i2s_data_receive(PORT_SPI);<br>    LCD_CS_Set();<br><span class="hljs-meta">#<span class="hljs-keyword">endif</span></span><br>&#125;<br><br><span class="hljs-comment">/******************************************************************</span><br><span class="hljs-comment"> * 函 数 名 称：LCD_WR_DATA8</span><br><span class="hljs-comment"> * 函 数 说 明：LCD写入8位数据</span><br><span class="hljs-comment"> * 函 数 形 参：dat 写入的数据</span><br><span class="hljs-comment"> * 函 数 返 回：无</span><br><span class="hljs-comment"> * 作       者：LC</span><br><span class="hljs-comment"> * 备       注：无</span><br><span class="hljs-comment">******************************************************************/</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">LCD_WR_DATA8</span><span class="hljs-params">(u8 dat)</span><br>&#123;<br>    LCD_Writ_Bus(dat);<br>&#125;<br><br><span class="hljs-comment">/******************************************************************</span><br><span class="hljs-comment"> * 函 数 名 称：LCD_WR_DATA</span><br><span class="hljs-comment"> * 函 数 说 明：LCD写入16位数据</span><br><span class="hljs-comment"> * 函 数 形 参：dat 写入的数据</span><br><span class="hljs-comment"> * 函 数 返 回：无</span><br><span class="hljs-comment"> * 作       者：LC</span><br><span class="hljs-comment"> * 备       注：无</span><br><span class="hljs-comment">******************************************************************/</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">LCD_WR_DATA</span><span class="hljs-params">(u16 dat)</span><br>&#123;<br>    LCD_Writ_Bus(dat &gt;&gt; <span class="hljs-number">8</span>);<br>    LCD_Writ_Bus(dat);<br>&#125;<br><br><span class="hljs-comment">/******************************************************************</span><br><span class="hljs-comment"> * 函 数 名 称：LCD_WR_REG</span><br><span class="hljs-comment"> * 函 数 说 明：LCD写入命令</span><br><span class="hljs-comment"> * 函 数 形 参：dat 写入的命令</span><br><span class="hljs-comment"> * 函 数 返 回：无</span><br><span class="hljs-comment"> * 作       者：LC</span><br><span class="hljs-comment"> * 备       注：无</span><br><span class="hljs-comment">******************************************************************/</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">LCD_WR_REG</span><span class="hljs-params">(u8 dat)</span><br>&#123;<br>    LCD_DC_Clr();<span class="hljs-comment">//写命令</span><br>    LCD_Writ_Bus(dat);<br>    LCD_DC_Set();<span class="hljs-comment">//写数据</span><br>&#125;<br><br><span class="hljs-comment">/******************************************************************</span><br><span class="hljs-comment"> * 函 数 名 称：LCD_Address_Set</span><br><span class="hljs-comment"> * 函 数 说 明：设置起始和结束地址</span><br><span class="hljs-comment"> * 函 数 形 参：x1,x2 设置列的起始和结束地址</span><br><span class="hljs-comment">                y1,y2 设置行的起始和结束地址</span><br><span class="hljs-comment"> * 函 数 返 回：无</span><br><span class="hljs-comment"> * 作       者：LC</span><br><span class="hljs-comment"> * 备       注：无</span><br><span class="hljs-comment">******************************************************************/</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">LCD_Address_Set</span><span class="hljs-params">(u16 x1, u16 y1, u16 x2, u16 y2)</span><br>&#123;<br>    <span class="hljs-keyword">if</span> (USE_HORIZONTAL == <span class="hljs-number">0</span>) &#123;<br>        LCD_WR_REG(<span class="hljs-number">0x2a</span>);<span class="hljs-comment">//列地址设置</span><br>        LCD_WR_DATA(x1 + <span class="hljs-number">2</span>);<br>        LCD_WR_DATA(x2 + <span class="hljs-number">2</span>);<br>        LCD_WR_REG(<span class="hljs-number">0x2b</span>);<span class="hljs-comment">//行地址设置</span><br>        LCD_WR_DATA(y1 + <span class="hljs-number">1</span>);<br>        LCD_WR_DATA(y2 + <span class="hljs-number">1</span>);<br>        LCD_WR_REG(<span class="hljs-number">0x2c</span>);<span class="hljs-comment">//储存器写</span><br>    &#125; <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (USE_HORIZONTAL == <span class="hljs-number">1</span>) &#123;<br>        LCD_WR_REG(<span class="hljs-number">0x2a</span>);<span class="hljs-comment">//列地址设置</span><br>        LCD_WR_DATA(x1 + <span class="hljs-number">2</span>);<br>        LCD_WR_DATA(x2 + <span class="hljs-number">2</span>);<br>        LCD_WR_REG(<span class="hljs-number">0x2b</span>);<span class="hljs-comment">//行地址设置</span><br>        LCD_WR_DATA(y1 + <span class="hljs-number">1</span>);<br>        LCD_WR_DATA(y2 + <span class="hljs-number">1</span>);<br>        LCD_WR_REG(<span class="hljs-number">0x2c</span>);<span class="hljs-comment">//储存器写</span><br>    &#125; <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (USE_HORIZONTAL == <span class="hljs-number">2</span>) &#123;<br>        LCD_WR_REG(<span class="hljs-number">0x2a</span>);<span class="hljs-comment">//列地址设置</span><br>        LCD_WR_DATA(x1 + <span class="hljs-number">1</span>);<br>        LCD_WR_DATA(x2 + <span class="hljs-number">1</span>);<br>        LCD_WR_REG(<span class="hljs-number">0x2b</span>);<span class="hljs-comment">//行地址设置</span><br>        LCD_WR_DATA(y1 + <span class="hljs-number">2</span>);<br>        LCD_WR_DATA(y2 + <span class="hljs-number">2</span>);<br>        LCD_WR_REG(<span class="hljs-number">0x2c</span>);<span class="hljs-comment">//储存器写</span><br>    &#125; <span class="hljs-keyword">else</span> &#123;<br>        LCD_WR_REG(<span class="hljs-number">0x2a</span>);<span class="hljs-comment">//列地址设置</span><br>        LCD_WR_DATA(x1 + <span class="hljs-number">1</span>);<br>        LCD_WR_DATA(x2 + <span class="hljs-number">1</span>);<br>        LCD_WR_REG(<span class="hljs-number">0x2b</span>);<span class="hljs-comment">//行地址设置</span><br>        LCD_WR_DATA(y1 + <span class="hljs-number">2</span>);<br>        LCD_WR_DATA(y2 + <span class="hljs-number">2</span>);<br>        LCD_WR_REG(<span class="hljs-number">0x2c</span>);<span class="hljs-comment">//储存器写</span><br>    &#125;<br>&#125;<br><span class="hljs-comment">/******************************************************************</span><br><span class="hljs-comment"> * 函 数 名 称：LCD_Init</span><br><span class="hljs-comment"> * 函 数 说 明：LCD初始化</span><br><span class="hljs-comment"> * 函 数 形 参：无</span><br><span class="hljs-comment"> * 函 数 返 回：无</span><br><span class="hljs-comment"> * 作       者：LC</span><br><span class="hljs-comment"> * 备       注：无</span><br><span class="hljs-comment">******************************************************************/</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">LCD_Init</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>    LCD_GPIO_Init();<span class="hljs-comment">//初始化GPIO</span><br>    LCD_RES_Clr();<span class="hljs-comment">//复位</span><br>    delay_ms(<span class="hljs-number">100</span>);<br>    LCD_RES_Set();<br>    delay_ms(<span class="hljs-number">100</span>);<br>    LCD_BLK_Set();<span class="hljs-comment">//打开背光</span><br>    delay_ms(<span class="hljs-number">100</span>);<br>    <span class="hljs-comment">//************* Start Initial Sequence **********//</span><br>    LCD_WR_REG(<span class="hljs-number">0x11</span>); <span class="hljs-comment">//Sleep out</span><br>    delay_ms(<span class="hljs-number">120</span>);              <span class="hljs-comment">//Delay 120ms</span><br>    <span class="hljs-comment">//------------------------------------ST7735S Frame Rate-----------------------------------------//</span><br>    LCD_WR_REG(<span class="hljs-number">0xB1</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x05</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x3C</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x3C</span>);<br>    LCD_WR_REG(<span class="hljs-number">0xB2</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x05</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x3C</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x3C</span>);<br>    LCD_WR_REG(<span class="hljs-number">0xB3</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x05</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x3C</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x3C</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x05</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x3C</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x3C</span>);<br>    <span class="hljs-comment">//------------------------------------End ST7735S Frame Rate---------------------------------//</span><br>    LCD_WR_REG(<span class="hljs-number">0xB4</span>); <span class="hljs-comment">//Dot inversion</span><br>    LCD_WR_DATA8(<span class="hljs-number">0x03</span>);<br>    <span class="hljs-comment">//------------------------------------ST7735S Power Sequence---------------------------------//</span><br>    LCD_WR_REG(<span class="hljs-number">0xC0</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x28</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x08</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x04</span>);<br>    LCD_WR_REG(<span class="hljs-number">0xC1</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0XC0</span>);<br>    LCD_WR_REG(<span class="hljs-number">0xC2</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x0D</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x00</span>);<br>    LCD_WR_REG(<span class="hljs-number">0xC3</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x8D</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x2A</span>);<br>    LCD_WR_REG(<span class="hljs-number">0xC4</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x8D</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0xEE</span>);<br>    <span class="hljs-comment">//---------------------------------End ST7735S Power Sequence-------------------------------------//</span><br>    LCD_WR_REG(<span class="hljs-number">0xC5</span>); <span class="hljs-comment">//VCOM</span><br>    LCD_WR_DATA8(<span class="hljs-number">0x1A</span>);<br>    LCD_WR_REG(<span class="hljs-number">0x36</span>); <span class="hljs-comment">//MX, MY, RGB mode</span><br><br>    <span class="hljs-keyword">if</span> (USE_HORIZONTAL == <span class="hljs-number">0</span>) &#123;<br>        LCD_WR_DATA8(<span class="hljs-number">0x00</span>);<br>    &#125; <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (USE_HORIZONTAL == <span class="hljs-number">1</span>) &#123;<br>        LCD_WR_DATA8(<span class="hljs-number">0xC0</span>);<br>    &#125; <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (USE_HORIZONTAL == <span class="hljs-number">2</span>) &#123;<br>        LCD_WR_DATA8(<span class="hljs-number">0x70</span>);<br>    &#125; <span class="hljs-keyword">else</span> &#123;<br>        LCD_WR_DATA8(<span class="hljs-number">0xA0</span>);<br>    &#125;<br><br>    <span class="hljs-comment">//------------------------------------ST7735S Gamma Sequence---------------------------------//</span><br>    LCD_WR_REG(<span class="hljs-number">0xE0</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x04</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x22</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x07</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x0A</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x2E</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x30</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x25</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x2A</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x28</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x26</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x2E</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x3A</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x00</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x01</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x03</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x13</span>);<br>    LCD_WR_REG(<span class="hljs-number">0xE1</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x04</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x16</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x06</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x0D</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x2D</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x26</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x23</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x27</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x27</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x25</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x2D</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x3B</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x00</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x01</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x04</span>);<br>    LCD_WR_DATA8(<span class="hljs-number">0x13</span>);<br>    <span class="hljs-comment">//------------------------------------End ST7735S Gamma Sequence-----------------------------//</span><br>    LCD_WR_REG(<span class="hljs-number">0x3A</span>); <span class="hljs-comment">//65k mode</span><br>    LCD_WR_DATA8(<span class="hljs-number">0x05</span>);<br>    LCD_WR_REG(<span class="hljs-number">0x29</span>); <span class="hljs-comment">//Display on</span><br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>lcd_init.h</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br></pre></td><td class="code"><pre><code class="hljs c"><br><span class="hljs-meta">#<span class="hljs-keyword">ifndef</span> __LCD_INIT_H</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> __LCD_INIT_H</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;at32f423.h&quot;</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">ifndef</span> u8</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> u8 uint8_t</span><br><span class="hljs-meta">#<span class="hljs-keyword">endif</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">ifndef</span> u16</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> u16 uint16_t</span><br><span class="hljs-meta">#<span class="hljs-keyword">endif</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">ifndef</span> u32</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> u32 uint32_t</span><br><span class="hljs-meta">#<span class="hljs-keyword">endif</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> USE_SOFTWARE  1  <span class="hljs-comment">//是否使用软件SPI 0使用硬件SPI  1使用软件SPI</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> USE_HORIZONTAL 1  <span class="hljs-comment">//设置横屏或者竖屏显示 0或1为竖屏 2或3为横屏</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">if</span> USE_HORIZONTAL==0||USE_HORIZONTAL==1</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> LCD_W 128</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> LCD_H 160</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">else</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> LCD_W 160</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> LCD_H 128</span><br><span class="hljs-meta">#<span class="hljs-keyword">endif</span></span><br><br><span class="hljs-comment">//#define TCLK 		PBout(13)  	//PB13  SCLK--</span><br><span class="hljs-comment">//#define TDIN 		PBout(15)  	//PB15   MOSI--</span><br><span class="hljs-comment">//#define DOUT 		PBin(14)   	//PB14   MISO--</span><br><span class="hljs-comment">//#define TCS  		PGout(6)  	//PG6  CS2--</span><br><span class="hljs-comment">//#define PEN  		PGin(7)    //PG7  INT--</span><br><br><span class="hljs-comment">//-----------------LCD端口移植----------------</span><br><span class="hljs-comment">//GND  - GND</span><br><span class="hljs-comment">//VCC  - 3.3V</span><br><span class="hljs-comment">//CLK  - PB13 SPI1_SCK</span><br><span class="hljs-comment">//MOS  - PB15 SPI1_MOSI</span><br><span class="hljs-comment">//RES  - PD0(可以接入复位)</span><br><span class="hljs-comment">//DC   - PC6</span><br><span class="hljs-comment">//BLK  - PC7- TIMER7_CH0</span><br><span class="hljs-comment">//MIS  - PB14 SPI1_MISO</span><br><span class="hljs-comment">//CS1  - PB12</span><br><span class="hljs-comment">//CS2  - PG6</span><br><span class="hljs-comment">//PEN  - PG7</span><br><span class="hljs-comment">//NC   - 不用接</span><br><br><span class="hljs-comment">//#define RCU_LCD_CLK     RCU_GPIOA//SCK</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> PORT_LCD_CLK    GPIOA</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> GPIO_LCD_CLK    GPIO_PINS_6</span><br><br><span class="hljs-comment">//#define RCU_LCD_MOS     RCU_GPIOA//MOSI</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> PORT_LCD_MOS    GPIOA</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> GPIO_LCD_MOS    GPIO_PINS_7</span><br><br><span class="hljs-comment">//#define RCU_LCD_CS      RCU_GPIOE//NSS</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> PORT_LCD_CS     GPIOE</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> GPIO_LCD_CS     GPIO_PINS_10</span><br><br><span class="hljs-comment">//#define RCU_LCD_DC      RCU_GPIOA //DC</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> PORT_LCD_DC     GPIOE</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> GPIO_LCD_DC     GPIO_PINS_11</span><br><br><span class="hljs-comment">//#define RCU_LCD_RES     RCU_GPIOA//RES</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> PORT_LCD_RES    GPIOE</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> GPIO_LCD_RES    GPIO_PINS_12</span><br><br><span class="hljs-comment">//#define RCU_LCD_BLK     RCU_GPIOA//BLK</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> PORT_LCD_BLK    GPIOE</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> GPIO_LCD_BLK    GPIO_PINS_13</span><br><br><span class="hljs-comment">/******** 硬件SPI修改此次 ********/</span><br><span class="hljs-comment">//#define RCU_SPI_HARDWARE RCU_SPI0</span><br><span class="hljs-comment">//#define PORT_SPI         SPI0</span><br><span class="hljs-comment">//#define LINE_AF_SPI      GPIO_PINS_5</span><br><br><span class="hljs-comment">//-----------------LCD端口定义----------------</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> LCD_SCLK_Clr() gpio_bits_write(PORT_LCD_CLK, GPIO_LCD_CLK, FALSE)<span class="hljs-comment">//SCL=SCLK</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> LCD_SCLK_Set() gpio_bits_write(PORT_LCD_CLK, GPIO_LCD_CLK, TRUE)</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> LCD_MOSI_Clr() gpio_bits_write(PORT_LCD_MOS, GPIO_LCD_MOS, FALSE)<span class="hljs-comment">//SDA=MOSI</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> LCD_MOSI_Set() gpio_bits_write(PORT_LCD_MOS, GPIO_LCD_MOS, TRUE)</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> LCD_RES_Clr()  gpio_bits_write(PORT_LCD_RES, GPIO_LCD_RES, FALSE)<span class="hljs-comment">//RES</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> LCD_RES_Set()  gpio_bits_write(PORT_LCD_RES, GPIO_LCD_RES, TRUE)</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> LCD_DC_Clr()   gpio_bits_write(PORT_LCD_DC, GPIO_LCD_DC, FALSE)<span class="hljs-comment">//DC</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> LCD_DC_Set()   gpio_bits_write(PORT_LCD_DC, GPIO_LCD_DC, TRUE)</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> LCD_CS_Clr()   gpio_bits_write(PORT_LCD_CS, GPIO_LCD_CS, FALSE)<span class="hljs-comment">//CS</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> LCD_CS_Set()   gpio_bits_write(PORT_LCD_CS, GPIO_LCD_CS, TRUE)</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> LCD_BLK_Clr()  gpio_bits_write(PORT_LCD_BLK, GPIO_LCD_BLK, FALSE)<span class="hljs-comment">//BLK</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> LCD_BLK_Set()  gpio_bits_write(PORT_LCD_BLK, GPIO_LCD_BLK, TRUE)</span><br><br><span class="hljs-type">void</span> <span class="hljs-title function_">LCD_GPIO_Init</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>;<span class="hljs-comment">//初始化GPIO</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">LCD_Writ_Bus</span><span class="hljs-params">(u8 dat)</span>;<span class="hljs-comment">//模拟SPI时序</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">LCD_WR_DATA8</span><span class="hljs-params">(u8 dat)</span>;<span class="hljs-comment">//写入一个字节</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">LCD_WR_DATA</span><span class="hljs-params">(u16 dat)</span>;<span class="hljs-comment">//写入两个字节</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">LCD_WR_REG</span><span class="hljs-params">(u8 dat)</span>;<span class="hljs-comment">//写入一个指令</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">LCD_Address_Set</span><span class="hljs-params">(u16 x1, u16 y1, u16 x2, u16 y2)</span>; <span class="hljs-comment">//设置坐标函数</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">LCD_Init</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>;<span class="hljs-comment">//LCD初始化</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">endif</span></span><br></code></pre></td></tr></table></figure>
+
+<p>使用如下代码<br><img src="https://i-blog.csdnimg.cn/direct/64b8f68dc84a4c25b7f10b2cc1067106.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>测试效果如下</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/fb3aba0ea74f4b2a9e4f3e999f598ae9.jpeg" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="11、总结"><a href="#11、总结" class="headerlink" title="11、总结"></a>11、总结</h2><p>首先这个板子性能很强，有stm32F4的水平了，这个没啥问题，然后生态也不错，这个是我觉得很好的地方，这决定了我在一些地方会用这个板子。<br>但是这个图形化配置工具还是有点bug，比如上次选了勾选全部库，第二次打开就不是了，然后就是iic的bug，希望后续能继续优化，然后希望这个图形化配置工具能融合到ide里面。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/" class="print-no-link">#嵌入式硬件</a>
+      
+        <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/" class="print-no-link">#单片机</a>
+      
+        <a href="/tags/%E7%BC%96%E8%BE%91%E5%99%A8/" class="print-no-link">#编辑器</a>
+      
+        <a href="/tags/ide/" class="print-no-link">#ide</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>雅特力AT-START-F423开发板</div>
+      <div>https://lx2035.github.io/2024/09/01/141073231_雅特力AT-START-F423开发板/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2024年9月1日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2024/12/01/142298710_esp32%20matter%E8%AE%B0%E5%BD%95/" title="esp32 matter记录">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">esp32 matter记录</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2024/06/02/139337377_%E7%B1%B3%E5%B0%94MYC-Y6ULX-V2%E5%BC%80%E5%8F%91%E6%9D%BF%E6%B5%8B%E8%AF%84%E8%AE%B0%E5%BD%95/" title="米尔MYC-Y6ULX-V2开发板测评记录">
+                        <span class="hidden-mobile">米尔MYC-Y6ULX-V2开发板测评记录</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

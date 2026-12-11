@@ -1,0 +1,1060 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="1、背景说明本文还是需要参考mqtt的中文协议文档，所有的变种都是基于这个的。 本文有看不懂的地方需要参考一点我之前的文章： STM32使用esp01s上云，MQTT.fx调试述阿里云使用记录 相信看完一定对mqtt协议有更深入的了解！ 2、mqtt报文解析之前的文章已经提到过一些mqtt的格式，这里不再赘述，需要的可以直接翻看之前的文章了解查看，目前mqtt总的报文如下：   下面分别说明这些报">
+<meta property="og:type" content="article">
+<meta property="og:title" content="mqtt报文逐条解析">
+<meta property="og:url" content="https://lx2035.github.io/2022/09/24/126943947_mqtt%E6%8A%A5%E6%96%87%E9%80%90%E6%9D%A1%E8%A7%A3%E6%9E%90/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="1、背景说明本文还是需要参考mqtt的中文协议文档，所有的变种都是基于这个的。 本文有看不懂的地方需要参考一点我之前的文章： STM32使用esp01s上云，MQTT.fx调试述阿里云使用记录 相信看完一定对mqtt协议有更深入的了解！ 2、mqtt报文解析之前的文章已经提到过一些mqtt的格式，这里不再赘述，需要的可以直接翻看之前的文章了解查看，目前mqtt总的报文如下：   下面分别说明这些报">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/9eab71c0c83d4104ee96fee7e0f3cbbb.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/93b1bd08a677fe76d431d32f78e8565a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/6433f1da8a999189ec92a9304649caf3.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/1538f6d15634878b3e31bc600dbaa255.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/07ad98e31bbc9fc2c719e3108d91d991.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/0d45a06d8416d285efa25915ceb2aa20.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/6ff4f15748e3b2f98720a216d114deea.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/9c5b84233dbb93be8cf46f24070f9a59.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/88eac5d710d33e43b1c444faa681fa73.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a591cfb1ff76b33cd3cd93a8ac5cf0ad.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/7c4a578cd0ebbff59e5bc5ac9107ceae.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/beeeebdb86ec45e75b5e33addf93510a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c11501e65593692c1690990c6a52adf1.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b59b5bfc122633581a504992c0843fb8.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/988ba952c2eca358e3bb8618a52a873d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/6a602819e8a00230b1a6dc5f2bd42bb0.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/090fb91f1b1ac40158cca05ca2b6af50.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/769c7765f962d929c607f3ce08dcf8b4.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/6811fb297594564816dbd71b40b33638.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b49a4426310ff271f5397aa53c76af86.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/1b36b65c897090c10759f3d9c873155a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/9925616b328f3f8f79f82d8d2c508ea8.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/43b0c15c0d96bf506f5234afd0991738.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/eb43216dcd4a7fbfab0770d75989b067.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/cb4b774695f2aec905998e8ce9a5fc38.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e5f272d47c4cc6e02ca26f33bd99597e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d51a87a32465f9cba9d0c773e6b35e3b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/55364c4058f8b60ea6388f310da3d015.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ae2e5e8a4136218e69756fd5d03e1c67.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/fa8641b89b3adc5121ebbcce6329dfd9.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ad3d91f52b86074f61c4c19c21eb50ff.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/7e1be1183aa49464c6fe106682adabde.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/788ba9d896ecf934fde7f54f1ff3b08b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f3d61b2d5ffe6c0a0a7c721a69324e05.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/4f1f612da99ab5170bfb54ae9cd529dd.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/09495e5d57c477096266b04ee9c89a7e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a7b5bcb14637459c5d4c39053d5efab3.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/398b806c003ab0cde3d296882f4f3aa8.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f116f712470088ff0e35e35773bc9c3b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d92f078ad2db263abae089efa5c82116.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d2331fcc08c929eb3595167c80077791.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e97e77ea55fcd15d63e388f393227d2d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b4a843381f883be9a045a48dc520e355.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/1dd95b6b4b87b0ebcba8fdff3bed6a07.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/aa731b902cbfd6dc112a3bf4914661df.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/86fed8b630e02cea6f0a72bca5687177.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/fdd61c21c9f59a58bb4f0a73f81dd319.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/834c378c8b44a8994424062db37ce4ee.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/43a4da4187672ce14b24e608bd0fdbef.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/bbfeabc91b277674b1ba3e0f2118add3.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/19667b66f845dfc47f313c6d79445f57.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c21e961a622c26802402b220d6e411bd.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/0734581df499b36ae3f6a91dcc0b9fb1.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/706cf6f0195c603119b547df9184f6c7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/1339793b89f581d61c9c318bbaecbd1d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/276710ba705867762ac33ba86c7d2df7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/33f56474cc7d7107e1ee5455ea6106a5.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/fff646f82e6d81846ca7e88c8a4d6de5.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/fba1b06404df196c9e635aa27c0f134a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/45ba394184610ed15c5bbffcb74bf5a1.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/1357768c5d96cd5e961bcdc3a911de69.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/061ff100afce5bdf797eb5036ba04864.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/996ba3708d932dcc39b794631220d876.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/61981e265ffbb65ece2e5cbf2642a36e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/0762708d3993296145bd131e8e89d44e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/84517953dd555f010a5eacb5b1cebfb8.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/999bbf8897c8b0cc093c6e86102035e1.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/4b79c778aaa0eb6adc4a36c6fd92c077.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ad4239197fd8b348219bae4d7d2c3969.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a7cd9a980493d0c39056ae549f99eb9c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/41d6c65703ff1c58e0599f361b3c16ab.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/07323aa9ffb5ade6766816c37ef960db.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f504a006500adeea81543a86c4acacc1.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/5bb734e7a0680d9431da3bd47de6e001.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c2bb7482aa9351b99950e384b19891cb.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/01573f3bdff7d4905e9feba73e4c5797.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/33740f2b6189ff1ef5f702f806494d5c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e3c66c19ca45e5528916b6185a198484.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/46cc3b9e63ef0bc347585ac79424fd2c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/82a6cbae4242652eac01bd6dc711d92c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/0cc79cf936bb07eed64e08648087fe3c.png">
+<meta property="article:published_time" content="2022-09-24T05:42:12.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.858Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="服务器">
+<meta property="article:tag" content="网络">
+<meta property="article:tag" content="网络协议">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/9eab71c0c83d4104ee96fee7e0f3cbbb.png">
+  
+  
+  
+  <title>mqtt报文逐条解析 - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="mqtt报文逐条解析"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2022-09-24 13:42" pubdate>
+          2022年9月24日 下午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">mqtt报文逐条解析</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h1 id="1、背景说明"><a href="#1、背景说明" class="headerlink" title="1、背景说明"></a>1、背景说明</h1><p>本文还是需要参考mqtt的中文协议文档，所有的变种都是基于这个的。</p>
+<p>本文有看不懂的地方需要参考一点我之前的文章：</p>
+<p><a target="_blank" rel="noopener" href="https://blog.csdn.net/m0_51220742/article/details/122869177?ops_request_misc=%257B%2522request%255Fid%2522%253A%2522166399819316782425113868%2522%252C%2522scm%2522%253A%252220140713.130102334.pc%255Fblog.%2522%257D&request_id=166399819316782425113868&biz_id=0&utm_medium=distribute.pc_search_result.none-task-blog-2~blog~first_rank_ecpm_v1~rank_v31_ecpm-1-122869177-null-null.nonecase&utm_term=mqtt&spm=1018.2226.3001.4450">STM32使用esp01s上云，MQTT.fx调试述</a><br><a target="_blank" rel="noopener" href="https://blog.csdn.net/m0_51220742/article/details/126686920?ops_request_misc=%257B%2522request%255Fid%2522%253A%2522166399819316782425113868%2522%252C%2522scm%2522%253A%252220140713.130102334.pc%255Fblog.%2522%257D&request_id=166399819316782425113868&biz_id=0&utm_medium=distribute.pc_search_result.none-task-blog-2~blog~first_rank_ecpm_v1~rank_v31_ecpm-5-126686920-null-null.nonecase&utm_term=mqtt&spm=1018.2226.3001.4450">阿里云使用记录</a></p>
+<p>相信看完一定对mqtt协议有更深入的了解！</p>
+<h1 id="2、mqtt报文解析"><a href="#2、mqtt报文解析" class="headerlink" title="2、mqtt报文解析"></a>2、mqtt报文解析</h1><p>之前的文章已经提到过一些mqtt的格式，这里不再赘述，需要的可以直接翻看之前的文章了解查看，目前mqtt总的报文如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/9eab71c0c83d4104ee96fee7e0f3cbbb.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<blockquote>
+<p><strong>下面分别说明这些报文：</strong></p>
+</blockquote>
+<p>connect是一号报文，需要第一个发送，包括一些鉴权信息（用户名，密码等），方向是从客户端到服务器，二号报文是服务器回复客户端的，回复客户端连接正确与否，方向是从服务器到客户端。</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/93b1bd08a677fe76d431d32f78e8565a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>之后关注一下ping相关的报文，PING报文，是用于保活的，方向从客户端到服务器，定期发送保活，同样服务器也要定期回复客户端，就是PINGRSP报文，这样就能建立一个长期的连接了。最后的一个是断开连接，断开连接由客户端发起，服务器无需回应报文。</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/6433f1da8a999189ec92a9304649caf3.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面关注一下订阅相关的报文，分为订阅和取消订阅，订阅和取消订阅都是由客户端发起的，同时服务器需要有相对应的回应。</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/1538f6d15634878b3e31bc600dbaa255.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面是正式的数据通信部分的报文了，数据通信这里就是发布消息的报文，这个过程是双向的，两边都可以实现这个报文，可以看下面的箭头描述，同时需要注意目前绝大多是的mqtt服务器都不支持质量等级为QoS2的通信，所以就都不用关下面的几种消息发布了。</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/07ad98e31bbc9fc2c719e3108d91d991.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>以上就是所有关于mqtt的报文的拆分和解析了，下面来具体看这些报文是如何实现的。</p>
+<h1 id="3、剩余长度计算"><a href="#3、剩余长度计算" class="headerlink" title="3、剩余长度计算"></a>3、剩余长度计算</h1><p>基本上每种报文都需要可变长度，所以每次发消息就都需要计算可变长度（<strong>12,13,14号报文没有可变报头和负载，可变长度直接就是00</strong>，如下图所示）。</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/0d45a06d8416d285efa25915ceb2aa20.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br><strong>剩余长度的的计算值可以表示为可变报头+负载，最少占用一个字节，最多占用4个字节</strong>，这个在前面的文章里面也提到过了，这里在说一点细节相关的东西吧：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/6ff4f15748e3b2f98720a216d114deea.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>看上面的规则，这里比如剩余长度是32，那就是：0x20</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/9c5b84233dbb93be8cf46f24070f9a59.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面假如一个长度超过127就是200吧，需要第二个字节来帮忙表示，那就是200-128&#x3D;72，这里是0x48，</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/88eac5d710d33e43b1c444faa681fa73.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>但是还需要表示进位，就是第一个位来表示进位，那就是：0xc8</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a591cfb1ff76b33cd3cd93a8ac5cf0ad.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>所以这个里面最终的计算结果为：<strong>0xc8 0x01</strong></p>
+<p>下面再来看一个更大的数字，就以20000为例子来查看一下吧，两个字节最大表示16383，所以需要三个字节才能表示的清楚这个数字：20000 - 156*128&#x3D;32所以最下面的一个是32，32再用进位来表示一下：0xA0</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/7c4a578cd0ebbff59e5bc5ac9107ceae.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后就是156了，很明显，156也需要进位，那就是156-128&#x3D;28，进位表示为：0x9c</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/beeeebdb86ec45e75b5e33addf93510a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>所以这样最终的结果就是 <strong>0xa0 0x9c 0x01</strong>，相信通过这个例子能更加看清这个剩余长度的计算方法了。</p>
+<h1 id="4、构建connect报文"><a href="#4、构建connect报文" class="headerlink" title="4、构建connect报文"></a>4、构建connect报文</h1><p>需要注意就是：在一个网络连接上，客户端只能发送一次 CONNECT 报文。服务端必须将客户端发送的第二个 CONNECT报文当作协议违规处理并断开客户端的连接，所以这一次的连接建立还是很重要的。</p>
+<p>首先是固定报头：0x10（<strong>直接一眼看出来就是</strong>），下面是剩余长度，<strong>剩余长度是要等于可变报头的长度加上有效载荷才行，所以这里暂时不知道剩余长度，等确定了内容就知道了。</strong></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c11501e65593692c1690990c6a52adf1.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里connect报文的可变报头总共是10个字节，分别为：<strong>协议名（Protocol Name），协议级别（Protocol<br>Level），连接标志（Connect Flags）和保持连接（Keep Alive）。</strong></p>
+<p>协议名如下所示，直接一眼看出：00 04 4D 51 54 54</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b59b5bfc122633581a504992c0843fb8.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/988ba952c2eca358e3bb8618a52a873d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面是协议级别：04</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/6a602819e8a00230b1a6dc5f2bd42bb0.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>连接标识，这里除了用户名和密码（<strong>可以以游客的身份登陆</strong>），其他的都可以不要，最后加上一个清理会话，最终的结果就是C2</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/090fb91f1b1ac40158cca05ca2b6af50.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>保持连接：这里是心跳保活的时间，这里选一个100秒吧，就是64</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/769c7765f962d929c607f3ce08dcf8b4.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这样就确定了可变报头的内容：00 04 4D 51 54 54 04 C2 00 64，一个是个字节的长度。</p>
+<p>之后是有效载荷的部分了，有效载荷，这里根据平台有不同的选择，这里用的阿里云的平台，相关说明如下所示，注意看这个路径位置：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/6811fb297594564816dbd71b40b33638.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里我们最终拼接的内容如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b49a4426310ff271f5397aa53c76af86.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>当然也可以偷懒，直接去官方产品页面查看，这里我的mqtt连接参数如下所示，这里的连接参数为mqtt的连接参数</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/1b36b65c897090c10759f3d9c873155a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>复制下来如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/9925616b328f3f8f79f82d8d2c508ea8.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>但是发现好像连接端不是需要这个部分的内容，根据官方文档资料，说明的connect的参数应该是这样的：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/43b0c15c0d96bf506f5234afd0991738.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>这个内容可以在MQTT的连接参数中查看到数据，最终形成的连接内容应该是如下所示：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs cpp">gukv3BQLi1G.camera1|securemode=<span class="hljs-number">2</span>,signmethod=hmacsha256,timestamp=<span class="hljs-number">1663601981496</span>|<br>camera1&amp;gukv3BQLi1G<br><span class="hljs-number">2</span>b4af23ae4840f34aad<span class="hljs-number">897e743</span>b776d<span class="hljs-number">847e2</span>aa6d966bef<span class="hljs-number">19e08</span>ea<span class="hljs-number">2e2</span>e2b74384<br></code></pre></td></tr></table></figure>
+
+<p>这里也是根据官方协议来看的，官方协议在CONNECT的报文的可变内容中描述如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/eb43216dcd4a7fbfab0770d75989b067.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>同时也对每个部分的内容做了要求，简单来说就是长度加上内容</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/cb4b774695f2aec905998e8ce9a5fc38.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<blockquote>
+<p><strong>下面来具体的对上述部分进行封装</strong></p>
+</blockquote>
+<p>首先是mqttClientId，转成16进制再发送：00 4f（长度79）</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/e5f272d47c4cc6e02ca26f33bd99597e.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后是：mqttUsername，转成16进制再发送：00 13（长度19）</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/d51a87a32465f9cba9d0c773e6b35e3b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>最后是：mqttPassword，转成16进制再发送：00 40（长度64）</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/55364c4058f8b60ea6388f310da3d015.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>所以最后的内容断数据为：（每条的长度+每条的内容）</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-number">00</span> <span class="hljs-number">4</span>F <span class="hljs-number">67</span> <span class="hljs-number">75</span> <span class="hljs-number">6</span>B <span class="hljs-number">76</span> <span class="hljs-number">33</span> <span class="hljs-number">42</span> <span class="hljs-number">51</span> <span class="hljs-number">4</span>C <span class="hljs-number">69</span> <span class="hljs-number">31</span> <span class="hljs-number">47</span> <span class="hljs-number">2</span>E <span class="hljs-number">63</span> <span class="hljs-number">61</span> <span class="hljs-number">6</span>D <span class="hljs-number">65</span> <span class="hljs-number">72</span> <span class="hljs-number">61</span> <span class="hljs-number">31</span> <span class="hljs-number">7</span>C <span class="hljs-number">73</span> <span class="hljs-number">65</span> <span class="hljs-number">63</span> <span class="hljs-number">75</span> <span class="hljs-number">72</span> <span class="hljs-number">65</span> <span class="hljs-number">6</span>D <span class="hljs-number">6</span>F <span class="hljs-number">64</span> <span class="hljs-number">65</span> <span class="hljs-number">3</span>D <span class="hljs-number">32</span> <span class="hljs-number">2</span>C <span class="hljs-number">73</span> <span class="hljs-number">69</span> <span class="hljs-number">67</span> <span class="hljs-number">6</span>E <span class="hljs-number">6</span>D <span class="hljs-number">65</span> <span class="hljs-number">74</span> <span class="hljs-number">68</span> <span class="hljs-number">6</span>F <span class="hljs-number">64</span> <span class="hljs-number">3</span>D <span class="hljs-number">68</span> <span class="hljs-number">6</span>D <span class="hljs-number">61</span> <span class="hljs-number">63</span> <span class="hljs-number">73</span> <span class="hljs-number">68</span> <span class="hljs-number">61</span> <span class="hljs-number">32</span> <span class="hljs-number">35</span> <span class="hljs-number">36</span> <span class="hljs-number">2</span>C <span class="hljs-number">74</span> <span class="hljs-number">69</span> <span class="hljs-number">6</span>D <span class="hljs-number">65</span> <span class="hljs-number">73</span> <span class="hljs-number">74</span> <span class="hljs-number">61</span> <span class="hljs-number">6</span>D <span class="hljs-number">70</span> <span class="hljs-number">3</span>D <span class="hljs-number">31</span> <span class="hljs-number">36</span> <span class="hljs-number">36</span> <span class="hljs-number">33</span> <span class="hljs-number">36</span> <span class="hljs-number">30</span> <span class="hljs-number">31</span> <span class="hljs-number">39</span> <span class="hljs-number">38</span> <span class="hljs-number">31</span> <span class="hljs-number">34</span> <span class="hljs-number">39</span> <span class="hljs-number">36</span> <span class="hljs-number">7</span>C<br><br><span class="hljs-number">00</span> <span class="hljs-number">13</span> <span class="hljs-number">63</span> <span class="hljs-number">61</span> <span class="hljs-number">6</span>D <span class="hljs-number">65</span> <span class="hljs-number">72</span> <span class="hljs-number">61</span> <span class="hljs-number">31</span> <span class="hljs-number">26</span> <span class="hljs-number">67</span> <span class="hljs-number">75</span> <span class="hljs-number">6</span>B <span class="hljs-number">76</span> <span class="hljs-number">33</span> <span class="hljs-number">42</span> <span class="hljs-number">51</span> <span class="hljs-number">4</span>C <span class="hljs-number">69</span> <span class="hljs-number">31</span> <span class="hljs-number">47</span><br><br><span class="hljs-number">00</span> <span class="hljs-number">40</span> <span class="hljs-number">32</span> <span class="hljs-number">62</span> <span class="hljs-number">34</span> <span class="hljs-number">61</span> <span class="hljs-number">66</span> <span class="hljs-number">32</span> <span class="hljs-number">33</span> <span class="hljs-number">61</span> <span class="hljs-number">65</span> <span class="hljs-number">34</span> <span class="hljs-number">38</span> <span class="hljs-number">34</span> <span class="hljs-number">30</span> <span class="hljs-number">66</span> <span class="hljs-number">33</span> <span class="hljs-number">34</span> <span class="hljs-number">61</span> <span class="hljs-number">61</span> <span class="hljs-number">64</span> <span class="hljs-number">38</span> <span class="hljs-number">39</span> <span class="hljs-number">37</span> <span class="hljs-number">65</span> <span class="hljs-number">37</span> <span class="hljs-number">34</span> <span class="hljs-number">33</span> <span class="hljs-number">62</span> <span class="hljs-number">37</span> <span class="hljs-number">37</span> <span class="hljs-number">36</span> <span class="hljs-number">64</span> <span class="hljs-number">38</span> <span class="hljs-number">34</span> <span class="hljs-number">37</span> <span class="hljs-number">65</span> <span class="hljs-number">32</span> <span class="hljs-number">61</span> <span class="hljs-number">61</span> <span class="hljs-number">36</span> <span class="hljs-number">64</span> <span class="hljs-number">39</span> <span class="hljs-number">36</span> <span class="hljs-number">36</span> <span class="hljs-number">62</span> <span class="hljs-number">65</span> <span class="hljs-number">66</span> <span class="hljs-number">31</span> <span class="hljs-number">39</span> <span class="hljs-number">65</span> <span class="hljs-number">30</span> <span class="hljs-number">38</span> <span class="hljs-number">65</span> <span class="hljs-number">61</span> <span class="hljs-number">32</span> <span class="hljs-number">65</span> <span class="hljs-number">32</span> <span class="hljs-number">65</span> <span class="hljs-number">32</span> <span class="hljs-number">62</span> <span class="hljs-number">37</span> <span class="hljs-number">34</span> <span class="hljs-number">33</span> <span class="hljs-number">38</span> <span class="hljs-number">34</span><br></code></pre></td></tr></table></figure>
+
+<p>总的可变长度就是10+79+19+64+6&#x3D;178，表示为 <strong>0xB2 0x01</strong></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/ae2e5e8a4136218e69756fd5d03e1c67.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>因此最终发送的内容为：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-number">10</span> B2 <span class="hljs-number">01</span> <span class="hljs-number">00</span> <span class="hljs-number">04</span> <span class="hljs-number">4</span>D <span class="hljs-number">51</span> <span class="hljs-number">54</span> <span class="hljs-number">54</span> <span class="hljs-number">04</span> C2 <span class="hljs-number">00</span> <span class="hljs-number">64</span> <span class="hljs-number">00</span> <span class="hljs-number">4</span>F <span class="hljs-number">67</span> <span class="hljs-number">75</span> <span class="hljs-number">6</span>B <span class="hljs-number">76</span> <span class="hljs-number">33</span> <span class="hljs-number">42</span> <span class="hljs-number">51</span> <span class="hljs-number">4</span>C <span class="hljs-number">69</span> <span class="hljs-number">31</span> <span class="hljs-number">47</span> <span class="hljs-number">2</span>E <span class="hljs-number">63</span> <span class="hljs-number">61</span> <span class="hljs-number">6</span>D <span class="hljs-number">65</span> <span class="hljs-number">72</span> <span class="hljs-number">61</span> <span class="hljs-number">31</span> <span class="hljs-number">7</span>C <span class="hljs-number">73</span> <span class="hljs-number">65</span> <span class="hljs-number">63</span> <span class="hljs-number">75</span> <span class="hljs-number">72</span> <span class="hljs-number">65</span> <span class="hljs-number">6</span>D <span class="hljs-number">6</span>F <span class="hljs-number">64</span> <span class="hljs-number">65</span> <span class="hljs-number">3</span>D <span class="hljs-number">32</span> <span class="hljs-number">2</span>C <span class="hljs-number">73</span> <span class="hljs-number">69</span> <span class="hljs-number">67</span> <span class="hljs-number">6</span>E <span class="hljs-number">6</span>D <span class="hljs-number">65</span> <span class="hljs-number">74</span> <span class="hljs-number">68</span> <span class="hljs-number">6</span>F <span class="hljs-number">64</span> <span class="hljs-number">3</span>D <span class="hljs-number">68</span> <span class="hljs-number">6</span>D <span class="hljs-number">61</span> <span class="hljs-number">63</span> <span class="hljs-number">73</span> <span class="hljs-number">68</span> <span class="hljs-number">61</span> <span class="hljs-number">32</span> <span class="hljs-number">35</span> <span class="hljs-number">36</span> <span class="hljs-number">2</span>C <span class="hljs-number">74</span> <span class="hljs-number">69</span> <span class="hljs-number">6</span>D <span class="hljs-number">65</span> <span class="hljs-number">73</span> <span class="hljs-number">74</span> <span class="hljs-number">61</span> <span class="hljs-number">6</span>D <span class="hljs-number">70</span> <span class="hljs-number">3</span>D <span class="hljs-number">31</span> <span class="hljs-number">36</span> <span class="hljs-number">36</span> <span class="hljs-number">33</span> <span class="hljs-number">36</span> <span class="hljs-number">30</span> <span class="hljs-number">31</span> <span class="hljs-number">39</span> <span class="hljs-number">38</span> <span class="hljs-number">31</span> <span class="hljs-number">34</span> <span class="hljs-number">39</span> <span class="hljs-number">36</span> <span class="hljs-number">7</span>C <span class="hljs-number">00</span> <span class="hljs-number">13</span> <span class="hljs-number">63</span> <span class="hljs-number">61</span> <span class="hljs-number">6</span>D <span class="hljs-number">65</span> <span class="hljs-number">72</span> <span class="hljs-number">61</span> <span class="hljs-number">31</span> <span class="hljs-number">26</span> <span class="hljs-number">67</span> <span class="hljs-number">75</span> <span class="hljs-number">6</span>B <span class="hljs-number">76</span> <span class="hljs-number">33</span> <span class="hljs-number">42</span> <span class="hljs-number">51</span> <span class="hljs-number">4</span>C <span class="hljs-number">69</span> <span class="hljs-number">31</span> <span class="hljs-number">47</span> <span class="hljs-number">00</span> <span class="hljs-number">40</span> <span class="hljs-number">32</span> <span class="hljs-number">62</span> <span class="hljs-number">34</span> <span class="hljs-number">61</span> <span class="hljs-number">66</span> <span class="hljs-number">32</span> <span class="hljs-number">33</span> <span class="hljs-number">61</span> <span class="hljs-number">65</span> <span class="hljs-number">34</span> <span class="hljs-number">38</span> <span class="hljs-number">34</span> <span class="hljs-number">30</span> <span class="hljs-number">66</span> <span class="hljs-number">33</span> <span class="hljs-number">34</span> <span class="hljs-number">61</span> <span class="hljs-number">61</span> <span class="hljs-number">64</span> <span class="hljs-number">38</span> <span class="hljs-number">39</span> <span class="hljs-number">37</span> <span class="hljs-number">65</span> <span class="hljs-number">37</span> <span class="hljs-number">34</span> <span class="hljs-number">33</span> <span class="hljs-number">62</span> <span class="hljs-number">37</span> <span class="hljs-number">37</span> <span class="hljs-number">36</span> <span class="hljs-number">64</span> <span class="hljs-number">38</span> <span class="hljs-number">34</span> <span class="hljs-number">37</span> <span class="hljs-number">65</span> <span class="hljs-number">32</span> <span class="hljs-number">61</span> <span class="hljs-number">61</span> <span class="hljs-number">36</span> <span class="hljs-number">64</span> <span class="hljs-number">39</span> <span class="hljs-number">36</span> <span class="hljs-number">36</span> <span class="hljs-number">62</span> <span class="hljs-number">65</span> <span class="hljs-number">66</span> <span class="hljs-number">31</span> <span class="hljs-number">39</span> <span class="hljs-number">65</span> <span class="hljs-number">30</span> <span class="hljs-number">38</span> <span class="hljs-number">65</span> <span class="hljs-number">61</span> <span class="hljs-number">32</span> <span class="hljs-number">65</span> <span class="hljs-number">32</span> <span class="hljs-number">65</span> <span class="hljs-number">32</span> <span class="hljs-number">62</span> <span class="hljs-number">37</span> <span class="hljs-number">34</span> <span class="hljs-number">33</span> <span class="hljs-number">38</span> <span class="hljs-number">34</span><br></code></pre></td></tr></table></figure>
+
+<p>数据发送如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/fa8641b89b3adc5121ebbcce6329dfd9.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>可以看到返回的消息如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/ad3d91f52b86074f61c4c19c21eb50ff.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h1 id="5、CONNACK报文示例"><a href="#5、CONNACK报文示例" class="headerlink" title="5、CONNACK报文示例"></a>5、CONNACK报文示例</h1><p>可以看到上面发送完（<strong>这里一定是建立在发送了正确的CONNECK报文的基础上</strong>）CONNECK报文之后，服务器返回了 <strong>20 02 00 00</strong>的四个数据，下面来查看下这四个数据表示的含义：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/7e1be1183aa49464c6fe106682adabde.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>首先是CONNACK报文的连接确认：<strong>20 02</strong>（这是固定报头）</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/788ba9d896ecf934fde7f54f1ff3b08b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>可变报头的描述如下所示，可以看到第一个字节也是00 </p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/f3d61b2d5ffe6c0a0a7c721a69324e05.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>第二个是连接返回码，关于连接返回码的表示如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/4f1f612da99ab5170bfb54ae9cd529dd.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>从上表中可以看出，连接返回码为00 正是表示服务器接受连接的意思，所以这个就很正常了，表示连接正确建立。</p>
+<p><strong>同时去阿里云的物联网平台也可以看到设备连接上了：</strong></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/09495e5d57c477096266b04ee9c89a7e.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h1 id="6、心跳PING报文"><a href="#6、心跳PING报文" class="headerlink" title="6、心跳PING报文"></a>6、心跳PING报文</h1><p>这里就一个报头，直接从表中读数据就行，应该就是<strong>C0 00</strong></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a7b5bcb14637459c5d4c39053d5efab3.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>发送可以看到数据的返回：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/398b806c003ab0cde3d296882f4f3aa8.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>同时刚才的过程也可以用wireshark工具来抓包看看是什么数据：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/f116f712470088ff0e35e35773bc9c3b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>上面的地方设置规则为mqtt即可，相关的报文详解如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/d92f078ad2db263abae089efa5c82116.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h1 id="7、心跳回应PINGRESP报文"><a href="#7、心跳回应PINGRESP报文" class="headerlink" title="7、心跳回应PINGRESP报文"></a>7、心跳回应PINGRESP报文</h1><p>服务端发送 PINGRESP 报文响应客户端的 PINGREQ 报文。 表示服务端还活着，相关描述如下所示：（<strong>这个也是只有固定报头一项参数可以用</strong>）</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/d2331fcc08c929eb3595167c80077791.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>根据上面图表的描述，可以知道，服务器正确返回的参数应该是：<strong>D0 00</strong></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/e97e77ea55fcd15d63e388f393227d2d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h1 id="8、断开连接DISCONNECT报文"><a href="#8、断开连接DISCONNECT报文" class="headerlink" title="8、断开连接DISCONNECT报文"></a>8、断开连接DISCONNECT报文</h1><p>DISCONNECT 报文是客户端发给服务端的最后一个控制报文。表示客户端正常断开连接。下面是相关的描述参数，这个同样是只有一项参数固定报头。</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b4a843381f883be9a045a48dc520e355.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>根据上面图表的描述，可以知道，服务器正确返回的参数应该是：<strong>E0 00</strong></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/1dd95b6b4b87b0ebcba8fdff3bed6a07.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>发送完成之后就可以看到服务器主动断开了连接，说明这个报文还是很有用的！</p>
+<h1 id="9、订阅请求SUBSCRIBE"><a href="#9、订阅请求SUBSCRIBE" class="headerlink" title="9、订阅请求SUBSCRIBE"></a>9、订阅请求SUBSCRIBE</h1><p>查文档可以看到固定报头是 82 xx（剩余长度暂不清楚）</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/aa731b902cbfd6dc112a3bf4914661df.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面是可变报头，这里的可变报头是指报文标识符的部分：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/86fed8b630e02cea6f0a72bca5687177.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br><strong>上面是00 10为报文标识符等于10的可变报头，那我们可以自己选的，就是说这个标识符只是用来区别不同报文的，那这里选一个 00 01</strong></p>
+<blockquote>
+<p>这里我们去阿里云找一个主题来订阅下看看</p>
+</blockquote>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/fdd61c21c9f59a58bb4f0a73f81dd319.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>替换设备名称后结果如下所示：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs cpp">/sys/gukv3BQLi1G/camera1/thing/service/property/set<br>转成<span class="hljs-number">16</span>进制 下面长度是<span class="hljs-number">53</span>个字节<br><br><span class="hljs-number">2</span>F <span class="hljs-number">73</span> <span class="hljs-number">79</span> <span class="hljs-number">73</span> <span class="hljs-number">2</span>F <span class="hljs-number">67</span> <span class="hljs-number">75</span> <span class="hljs-number">6</span>B <span class="hljs-number">76</span> <span class="hljs-number">33</span> <span class="hljs-number">42</span> <span class="hljs-number">51</span> <span class="hljs-number">4</span>C <span class="hljs-number">69</span> <span class="hljs-number">31</span> <span class="hljs-number">47</span> <span class="hljs-number">2</span>F <span class="hljs-number">63</span> <span class="hljs-number">61</span> <span class="hljs-number">6</span>D <span class="hljs-number">65</span> <span class="hljs-number">72</span> <span class="hljs-number">61</span> <span class="hljs-number">31</span> <span class="hljs-number">2</span>F <span class="hljs-number">74</span> <span class="hljs-number">68</span> <span class="hljs-number">69</span> <span class="hljs-number">6</span>E <span class="hljs-number">67</span> <span class="hljs-number">2</span>F <span class="hljs-number">73</span> <span class="hljs-number">65</span> <span class="hljs-number">72</span> <span class="hljs-number">76</span> <span class="hljs-number">69</span> <span class="hljs-number">63</span> <span class="hljs-number">65</span> <span class="hljs-number">2</span>F <span class="hljs-number">70</span> <span class="hljs-number">72</span> <span class="hljs-number">6</span>F <span class="hljs-number">70</span> <span class="hljs-number">65</span> <span class="hljs-number">72</span> <span class="hljs-number">74</span> <span class="hljs-number">79</span> <span class="hljs-number">2</span>F <span class="hljs-number">73</span> <span class="hljs-number">65</span> <span class="hljs-number">74</span> <br></code></pre></td></tr></table></figure>
+
+<p>所以根据这个长度拼接一下：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-number">00</span> <span class="hljs-number">33</span> <span class="hljs-number">2</span>F <span class="hljs-number">73</span> <span class="hljs-number">79</span> <span class="hljs-number">73</span> <span class="hljs-number">2</span>F <span class="hljs-number">67</span> <span class="hljs-number">75</span> <span class="hljs-number">6</span>B <span class="hljs-number">76</span> <span class="hljs-number">33</span> <span class="hljs-number">42</span> <span class="hljs-number">51</span> <span class="hljs-number">4</span>C <span class="hljs-number">69</span> <span class="hljs-number">31</span> <span class="hljs-number">47</span> <span class="hljs-number">2</span>F <span class="hljs-number">63</span> <span class="hljs-number">61</span> <span class="hljs-number">6</span>D <span class="hljs-number">65</span> <span class="hljs-number">72</span> <span class="hljs-number">61</span> <span class="hljs-number">31</span> <span class="hljs-number">2</span>F <span class="hljs-number">74</span> <span class="hljs-number">68</span> <span class="hljs-number">69</span> <span class="hljs-number">6</span>E <span class="hljs-number">67</span> <span class="hljs-number">2</span>F <span class="hljs-number">73</span> <span class="hljs-number">65</span> <span class="hljs-number">72</span> <span class="hljs-number">76</span> <span class="hljs-number">69</span> <span class="hljs-number">63</span> <span class="hljs-number">65</span> <span class="hljs-number">2</span>F <span class="hljs-number">70</span> <span class="hljs-number">72</span> <span class="hljs-number">6</span>F <span class="hljs-number">70</span> <span class="hljs-number">65</span> <span class="hljs-number">72</span> <span class="hljs-number">74</span> <span class="hljs-number">79</span> <span class="hljs-number">2</span>F <span class="hljs-number">73</span> <span class="hljs-number">65</span> <span class="hljs-number">74</span><br></code></pre></td></tr></table></figure>
+
+<p>但是这还不够，订阅还需要一个质量等级，但是这个质量等级这里不需要算到长度里面</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/834c378c8b44a8994424062db37ce4ee.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>阿里云这里默认都是0，所以直接用0就行了：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/43a4da4187672ce14b24e608bd0fdbef.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这样的话现在的内容就是这样了：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-number">00</span> <span class="hljs-number">33</span> <span class="hljs-number">2</span>F <span class="hljs-number">73</span> <span class="hljs-number">79</span> <span class="hljs-number">73</span> <span class="hljs-number">2</span>F <span class="hljs-number">67</span> <span class="hljs-number">75</span> <span class="hljs-number">6</span>B <span class="hljs-number">76</span> <span class="hljs-number">33</span> <span class="hljs-number">42</span> <span class="hljs-number">51</span> <span class="hljs-number">4</span>C <span class="hljs-number">69</span> <span class="hljs-number">31</span> <span class="hljs-number">47</span> <span class="hljs-number">2</span>F <span class="hljs-number">63</span> <span class="hljs-number">61</span> <span class="hljs-number">6</span>D <span class="hljs-number">65</span> <span class="hljs-number">72</span> <span class="hljs-number">61</span> <span class="hljs-number">31</span> <span class="hljs-number">2</span>F <span class="hljs-number">74</span> <span class="hljs-number">68</span> <span class="hljs-number">69</span> <span class="hljs-number">6</span>E <span class="hljs-number">67</span> <span class="hljs-number">2</span>F <span class="hljs-number">73</span> <span class="hljs-number">65</span> <span class="hljs-number">72</span> <span class="hljs-number">76</span> <span class="hljs-number">69</span> <span class="hljs-number">63</span> <span class="hljs-number">65</span> <span class="hljs-number">2</span>F <span class="hljs-number">70</span> <span class="hljs-number">72</span> <span class="hljs-number">6</span>F <span class="hljs-number">70</span> <span class="hljs-number">65</span> <span class="hljs-number">72</span> <span class="hljs-number">74</span> <span class="hljs-number">79</span> <span class="hljs-number">2</span>F <span class="hljs-number">73</span> <span class="hljs-number">65</span> <span class="hljs-number">74</span> <span class="hljs-number">00</span><br></code></pre></td></tr></table></figure>
+
+<p>再次对总长度进行拼接（<strong>之前不清楚的剩余长度现在就可以计算出来了</strong>）：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-number">82</span> <span class="hljs-number">38</span><br><span class="hljs-number">00</span> <span class="hljs-number">01</span><br><span class="hljs-number">00</span> <span class="hljs-number">33</span> <span class="hljs-number">2</span>F <span class="hljs-number">73</span> <span class="hljs-number">79</span> <span class="hljs-number">73</span> <span class="hljs-number">2</span>F <span class="hljs-number">67</span> <span class="hljs-number">75</span> <span class="hljs-number">6</span>B <span class="hljs-number">76</span> <span class="hljs-number">33</span> <span class="hljs-number">42</span> <span class="hljs-number">51</span> <span class="hljs-number">4</span>C <span class="hljs-number">69</span> <span class="hljs-number">31</span> <span class="hljs-number">47</span> <span class="hljs-number">2</span>F <span class="hljs-number">63</span> <span class="hljs-number">61</span> <span class="hljs-number">6</span>D <span class="hljs-number">65</span> <span class="hljs-number">72</span> <span class="hljs-number">61</span> <span class="hljs-number">31</span> <span class="hljs-number">2</span>F <span class="hljs-number">74</span> <span class="hljs-number">68</span> <span class="hljs-number">69</span> <span class="hljs-number">6</span>E <span class="hljs-number">67</span> <span class="hljs-number">2</span>F <span class="hljs-number">73</span> <span class="hljs-number">65</span> <span class="hljs-number">72</span> <span class="hljs-number">76</span> <span class="hljs-number">69</span> <span class="hljs-number">63</span> <span class="hljs-number">65</span> <span class="hljs-number">2</span>F <span class="hljs-number">70</span> <span class="hljs-number">72</span> <span class="hljs-number">6</span>F <span class="hljs-number">70</span> <span class="hljs-number">65</span> <span class="hljs-number">72</span> <span class="hljs-number">74</span> <span class="hljs-number">79</span> <span class="hljs-number">2</span>F <span class="hljs-number">73</span> <span class="hljs-number">65</span> <span class="hljs-number">74</span> <span class="hljs-number">00</span><br></code></pre></td></tr></table></figure>
+
+<p>最上面一行是报文标识符和剩余长度，第二行是报文标识符，第三行是订阅的主题长度和主题</p>
+<p>发送，可以看到阿里云回复如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/bbfeabc91b277674b1ba3e0f2118add3.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>同时可以在阿里云的后台看到消息如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/19667b66f845dfc47f313c6d79445f57.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h1 id="10、订阅请求确认SUBACK"><a href="#10、订阅请求确认SUBACK" class="headerlink" title="10、订阅请求确认SUBACK"></a>10、订阅请求确认SUBACK</h1><p>上面已经成功订阅了主题，并收到了服务器的消息回复，这里我们直接分析一下服务器回复的消息就行了：</p>
+<p>回复了 <strong>90 03 00 01 01</strong></p>
+<p>查文档可以知道 90 03为固定报头还有剩余长度</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c21e961a622c26802402b220d6e411bd.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>00 01位可变报头，这里也可以直接认为是报文标识符，我们之前设置的是 00 01，那他回复的就是 00 01</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/0734581df499b36ae3f6a91dcc0b9fb1.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>最后一个01 是最大支持的服务质量等级 01表示最大为服务等级1</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/706cf6f0195c603119b547df9184f6c7.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h1 id="11、取消订阅UNSUBSCRIBE"><a href="#11、取消订阅UNSUBSCRIBE" class="headerlink" title="11、取消订阅UNSUBSCRIBE"></a>11、取消订阅UNSUBSCRIBE</h1><p>查文档可以看到取消订阅的报头为：A2 XX(剩余长度暂不清楚)</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/1339793b89f581d61c9c318bbaecbd1d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后就是标识符还有有效载荷的部分了，类似这种取消的都比较简单，这里标识符我们换一个 00 02（上面用过00 01了）</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/276710ba705867762ac33ba86c7d2df7.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>另外需要注意取消订阅不需要服务质量等级，剩下的直接抄：（<strong>上面订阅了什么这里就取消什么，因此内容字段直接抄</strong>）</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/33f56474cc7d7107e1ee5455ea6106a5.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面来发送进行一下测试：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/fff646f82e6d81846ca7e88c8a4d6de5.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>阿里云后台的信息如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/fba1b06404df196c9e635aa27c0f134a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>上述说明成功实现了订阅和取消订阅</p>
+<h1 id="12、取消订阅确认UNSUBACK"><a href="#12、取消订阅确认UNSUBACK" class="headerlink" title="12、取消订阅确认UNSUBACK"></a>12、取消订阅确认UNSUBACK</h1><p>上面我们已经拿到了取消订阅的返回，其实就是UNSUBACK的报文信息，下面来详细分析一下这个部分的报文：<br><strong>B0 02 00 02</strong> </p>
+<p>其实还是看文档，因为这个服务器一定是按照文档来写的：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/45ba394184610ed15c5bbffcb74bf5a1.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>从图中可以知道 B0 02是固定报头和剩余长度，00 02是我们刚才取消订阅的报文标识符</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/1357768c5d96cd5e961bcdc3a911de69.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>OK，解析完成！</p>
+<h1 id="13、发布消息PUBLISH（服务质量等级为0）"><a href="#13、发布消息PUBLISH（服务质量等级为0）" class="headerlink" title="13、发布消息PUBLISH（服务质量等级为0）"></a>13、发布消息PUBLISH（服务质量等级为0）</h1><p>这里还是先看一下头：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/061ff100afce5bdf797eb5036ba04864.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里其他部分都不要，服务质量等级选0，因此就是 30 xx（剩余长度不清楚），下面可变报头的部分，可以看到，这里可变报头是需要包含主题的</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/996ba3708d932dcc39b794631220d876.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里我们用一个属性上报来做实验：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/61981e265ffbb65ece2e5cbf2642a36e.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>因此就是：（前面是长度，后面是topic）</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-number">00</span> <span class="hljs-number">32</span> <span class="hljs-number">2</span>F <span class="hljs-number">73</span> <span class="hljs-number">79</span> <span class="hljs-number">73</span> <span class="hljs-number">2</span>F <span class="hljs-number">67</span> <span class="hljs-number">75</span> <span class="hljs-number">6</span>B <span class="hljs-number">76</span> <span class="hljs-number">33</span> <span class="hljs-number">42</span> <span class="hljs-number">51</span> <span class="hljs-number">4</span>C <span class="hljs-number">69</span> <span class="hljs-number">31</span> <span class="hljs-number">47</span> <span class="hljs-number">2</span>F <span class="hljs-number">63</span> <span class="hljs-number">61</span> <span class="hljs-number">6</span>D <span class="hljs-number">65</span> <span class="hljs-number">72</span> <span class="hljs-number">61</span> <span class="hljs-number">31</span> <span class="hljs-number">2</span>F <span class="hljs-number">74</span> <span class="hljs-number">68</span> <span class="hljs-number">69</span> <span class="hljs-number">6</span>E <span class="hljs-number">67</span> <span class="hljs-number">2</span>F <span class="hljs-number">65</span> <span class="hljs-number">76</span> <span class="hljs-number">65</span> <span class="hljs-number">6</span>E <span class="hljs-number">74</span> <span class="hljs-number">2</span>F <span class="hljs-number">70</span> <span class="hljs-number">72</span> <span class="hljs-number">6</span>F <span class="hljs-number">70</span> <span class="hljs-number">65</span> <span class="hljs-number">72</span> <span class="hljs-number">74</span> <span class="hljs-number">79</span> <span class="hljs-number">2</span>F <span class="hljs-number">70</span> <span class="hljs-number">6</span>F <span class="hljs-number">73</span> <span class="hljs-number">74</span> <br></code></pre></td></tr></table></figure>
+
+<p>下面是报文标识符，这里因为我们用Qos &#x3D; 0，所以就没有报文标识符</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/0762708d3993296145bd131e8e89d44e.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面是发送内容：（内容本来是可以随便发的，但是阿里云有要求，不能随便发）</p>
+<p>这里我们要用之前的物模型：(这里我用的我之前测试的一个物模型吧)</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/84517953dd555f010a5eacb5b1cebfb8.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>在阿里云平台导出物模型就是这样的：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/999bbf8897c8b0cc093c6e86102035e1.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里我们要设置他的属性就需要：（<strong>这里内容为什么是这个可以看我之前的文章，其实就是用set属性发一下一个参数看他发送的是什么就可以反推内容了</strong>）</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cpp">&#123;<span class="hljs-string">&quot;method&quot;</span>:<span class="hljs-string">&quot;thing.service.property.set&quot;</span>,<span class="hljs-string">&quot;id&quot;</span>:<span class="hljs-string">&quot;1993907181&quot;</span>,<span class="hljs-string">&quot;params&quot;</span>:&#123;<span class="hljs-string">&quot;test111&quot;</span>:<span class="hljs-number">0</span>&#125;,<span class="hljs-string">&quot;version&quot;</span>:<span class="hljs-string">&quot;1.0.0&quot;</span>&#125; <br></code></pre></td></tr></table></figure>
+
+<p>因此我们来构造一下我们的报文：（<strong>发布的内容如下，下面我转成了16进制的内容</strong>）</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/4b79c778aaa0eb6adc4a36c6fd92c077.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>内容：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs cpp">发布消息：<br>/sys/gukv3BQLi1G/camera1/thing/event/property/post <span class="hljs-number">50</span><br>&#123;<span class="hljs-string">&quot;method&quot;</span>:<span class="hljs-string">&quot;thing.service.property.set&quot;</span>,<span class="hljs-string">&quot;id&quot;</span>:<span class="hljs-string">&quot;1993907181&quot;</span>,<span class="hljs-string">&quot;params&quot;</span>:&#123;<span class="hljs-string">&quot;test111&quot;</span>:<span class="hljs-number">0</span>&#125;,<span class="hljs-string">&quot;version&quot;</span>:<span class="hljs-string">&quot;1.0.0&quot;</span>&#125; <span class="hljs-number">98</span><br><span class="hljs-number">30</span> <span class="hljs-number">96</span> <span class="hljs-number">01</span><br><span class="hljs-number">00</span> <span class="hljs-number">32</span> <span class="hljs-number">2</span>F <span class="hljs-number">73</span> <span class="hljs-number">79</span> <span class="hljs-number">73</span> <span class="hljs-number">2</span>F <span class="hljs-number">67</span> <span class="hljs-number">75</span> <span class="hljs-number">6</span>B <span class="hljs-number">76</span> <span class="hljs-number">33</span> <span class="hljs-number">42</span> <span class="hljs-number">51</span> <span class="hljs-number">4</span>C <span class="hljs-number">69</span> <span class="hljs-number">31</span> <span class="hljs-number">47</span> <span class="hljs-number">2</span>F <span class="hljs-number">63</span> <span class="hljs-number">61</span> <span class="hljs-number">6</span>D <span class="hljs-number">65</span> <span class="hljs-number">72</span> <span class="hljs-number">61</span> <span class="hljs-number">31</span> <span class="hljs-number">2</span>F <span class="hljs-number">74</span> <span class="hljs-number">68</span> <span class="hljs-number">69</span> <span class="hljs-number">6</span>E <span class="hljs-number">67</span> <span class="hljs-number">2</span>F <span class="hljs-number">65</span> <span class="hljs-number">76</span> <span class="hljs-number">65</span> <span class="hljs-number">6</span>E <span class="hljs-number">74</span> <span class="hljs-number">2</span>F <span class="hljs-number">70</span> <span class="hljs-number">72</span> <span class="hljs-number">6</span>F <span class="hljs-number">70</span> <span class="hljs-number">65</span> <span class="hljs-number">72</span> <span class="hljs-number">74</span> <span class="hljs-number">79</span> <span class="hljs-number">2</span>F <span class="hljs-number">70</span> <span class="hljs-number">6</span>F <span class="hljs-number">73</span> <span class="hljs-number">74</span> <br><span class="hljs-number">7</span>B <span class="hljs-number">22</span> <span class="hljs-number">6</span>D <span class="hljs-number">65</span> <span class="hljs-number">74</span> <span class="hljs-number">68</span> <span class="hljs-number">6</span>F <span class="hljs-number">64</span> <span class="hljs-number">22</span> <span class="hljs-number">3</span>A <span class="hljs-number">22</span> <span class="hljs-number">74</span> <span class="hljs-number">68</span> <span class="hljs-number">69</span> <span class="hljs-number">6</span>E <span class="hljs-number">67</span> <span class="hljs-number">2</span>E <span class="hljs-number">73</span> <span class="hljs-number">65</span> <span class="hljs-number">72</span> <span class="hljs-number">76</span> <span class="hljs-number">69</span> <span class="hljs-number">63</span> <span class="hljs-number">65</span> <span class="hljs-number">2</span>E <span class="hljs-number">70</span> <span class="hljs-number">72</span> <span class="hljs-number">6</span>F <span class="hljs-number">70</span> <span class="hljs-number">65</span> <span class="hljs-number">72</span> <span class="hljs-number">74</span> <span class="hljs-number">79</span> <span class="hljs-number">2</span>E <span class="hljs-number">73</span> <span class="hljs-number">65</span> <span class="hljs-number">74</span> <span class="hljs-number">22</span> <span class="hljs-number">2</span>C <span class="hljs-number">22</span> <span class="hljs-number">69</span> <span class="hljs-number">64</span> <span class="hljs-number">22</span> <span class="hljs-number">3</span>A <span class="hljs-number">22</span> <span class="hljs-number">31</span> <span class="hljs-number">39</span> <span class="hljs-number">39</span> <span class="hljs-number">33</span> <span class="hljs-number">39</span> <span class="hljs-number">30</span> <span class="hljs-number">37</span> <span class="hljs-number">31</span> <span class="hljs-number">38</span> <span class="hljs-number">31</span> <span class="hljs-number">22</span> <span class="hljs-number">2</span>C <span class="hljs-number">22</span> <span class="hljs-number">70</span> <span class="hljs-number">61</span> <span class="hljs-number">72</span> <span class="hljs-number">61</span> <span class="hljs-number">6</span>D <span class="hljs-number">73</span> <span class="hljs-number">22</span> <span class="hljs-number">3</span>A <span class="hljs-number">7</span>B <span class="hljs-number">22</span> <span class="hljs-number">74</span> <span class="hljs-number">65</span> <span class="hljs-number">73</span> <span class="hljs-number">74</span> <span class="hljs-number">31</span> <span class="hljs-number">31</span> <span class="hljs-number">31</span> <span class="hljs-number">22</span> <span class="hljs-number">3</span>A <span class="hljs-number">30</span> <span class="hljs-number">7</span>D <span class="hljs-number">2</span>C <span class="hljs-number">22</span> <span class="hljs-number">76</span> <span class="hljs-number">65</span> <span class="hljs-number">72</span> <span class="hljs-number">73</span> <span class="hljs-number">69</span> <span class="hljs-number">6</span>F <span class="hljs-number">6</span>E <span class="hljs-number">22</span> <span class="hljs-number">3</span>A <span class="hljs-number">22</span> <span class="hljs-number">31</span> <span class="hljs-number">2</span>E <span class="hljs-number">30</span> <span class="hljs-number">2</span>E <span class="hljs-number">30</span> <span class="hljs-number">22</span> <span class="hljs-number">7</span>D <br><br></code></pre></td></tr></table></figure>
+
+<p>下面用我们在之前构建好的客户端给他发送出去，然后看一下回来接收的内容：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/ad4239197fd8b348219bae4d7d2c3969.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里为了证实我们成功发布了消息，可以在阿里云的日志这里看到我们发布的消息：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a7cd9a980493d0c39056ae549f99eb9c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>同时在物模型这里可以看到我们的物模型发生了变化：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/41d6c65703ff1c58e0599f361b3c16ab.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h1 id="14、发布确认PUBACK"><a href="#14、发布确认PUBACK" class="headerlink" title="14、发布确认PUBACK"></a>14、发布确认PUBACK</h1><p>这里因为我们上面采用的是QoS0级别的消息发送，所以应该是没有内容回复的，因为这个级别不需要知道另一方有没有收到消息，如果不是QoS0级别的才要看有没有确认：</p>
+<p>同样的也可以看到这个的发布确认发布头如下所示：为 40 02</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/07323aa9ffb5ade6766816c37ef960db.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>那他就是固定长度为为40 然后长度为02，然后02是报文标识符：（<strong>报文标识符自然要和订阅的报文是相关的！</strong>）</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/f504a006500adeea81543a86c4acacc1.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里没有有效载荷。</p>
+<h1 id="15、其他报文"><a href="#15、其他报文" class="headerlink" title="15、其他报文"></a>15、其他报文</h1><p>其他报文都是和Qos2等级相关的，因此这里就不讨论了！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/5bb734e7a0680d9431da3bd47de6e001.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h1 id="16、本地测试方法"><a href="#16、本地测试方法" class="headerlink" title="16、本地测试方法"></a>16、本地测试方法</h1><p>本地可以自己搭建服务器进行测试，这里我推荐mosquitto，也有人推荐使用emqx，但是我觉得使用emqx有点蛮烦，如果是做开发可能更方便一点吧，这里直接介绍使用mosquitto的方案吧！</p>
+<p>下载链接如下所示：</p>
+<blockquote>
+<p><a target="_blank" rel="noopener" href="https://mosquitto.org/download/">https://mosquitto.org/download/</a></p>
+</blockquote>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c2bb7482aa9351b99950e384b19891cb.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>可以根据需求下载，这里我用的是win版本的，比较方便，下面是一些建议设置：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/01573f3bdff7d4905e9feba73e4c5797.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后设置我们服务器的启动为手动：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/33740f2b6189ff1ef5f702f806494d5c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/e3c66c19ca45e5528916b6185a198484.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后找到下载安装的路径，点击启动即可</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/46cc3b9e63ef0bc347585ac79424fd2c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后就会出现这样一个黑框，不要关闭它，我们的服务器就一直都在：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/82a6cbae4242652eac01bd6dc711d92c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>新建一个其他的窗口来订阅和发布主题：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/0cc79cf936bb07eed64e08648087fe3c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<blockquote>
+<p>常见的命令如下：</p>
+</blockquote>
+<p>运行服务器：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cpp">mosquitto -v<br></code></pre></td></tr></table></figure>
+
+<p>订阅主题：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cpp">mosquitto_sub  -v -t mytopic<br></code></pre></td></tr></table></figure>
+
+<p>发布主题：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cpp">mosquitto_pub  -t mytopic -m <span class="hljs-string">&quot;xxxxxxxx&quot;</span><br></code></pre></td></tr></table></figure>
+
+<p>当然他的功能远不止这么点，这些只是示例。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E7%BD%91%E7%BB%9C%E5%8D%8F%E8%AE%AE/" class="print-no-link">#网络协议</a>
+      
+        <a href="/tags/%E7%BD%91%E7%BB%9C/" class="print-no-link">#网络</a>
+      
+        <a href="/tags/%E6%9C%8D%E5%8A%A1%E5%99%A8/" class="print-no-link">#服务器</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>mqtt报文逐条解析</div>
+      <div>https://lx2035.github.io/2022/09/24/126943947_mqtt报文逐条解析/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2022年9月24日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2022/10/24/127195417_shell%E8%84%9A%E6%9C%AC%E8%AE%B0%E5%BD%95/" title="shell脚本记录">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">shell脚本记录</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2022/09/17/126861282_tftp%E6%9C%8D%E5%8A%A1%E5%99%A8%E9%85%8D%E7%BD%AE%E5%8F%8A%E8%AF%B4%E6%98%8E/" title="tftp服务器配置及说明">
+                        <span class="hidden-mobile">tftp服务器配置及说明</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

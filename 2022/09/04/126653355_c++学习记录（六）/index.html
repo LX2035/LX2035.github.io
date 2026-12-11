@@ -1,0 +1,1434 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="前面总结了vector容器的一些知识，这篇文章来总结其他一些容器的相关概念。 1、deque容器1、基本概念deque容器的示意图如下所示，他与vector容器的区别在于他是一个双端的数组，因此可以对头部的进行很方便的插入删除操作。形成这样的工作原理为，deque内部有一个中控器，由中控器维护每段缓冲区的内容，而缓冲区中存放真实的数据，示意图如下所示：（这样整个容器看起来就是一片连续的内存空间）">
+<meta property="og:type" content="article">
+<meta property="og:title" content="c++学习记录（六）">
+<meta property="og:url" content="https://lx2035.github.io/2022/09/04/126653355_c++%E5%AD%A6%E4%B9%A0%E8%AE%B0%E5%BD%95%EF%BC%88%E5%85%AD%EF%BC%89/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="前面总结了vector容器的一些知识，这篇文章来总结其他一些容器的相关概念。 1、deque容器1、基本概念deque容器的示意图如下所示，他与vector容器的区别在于他是一个双端的数组，因此可以对头部的进行很方便的插入删除操作。形成这样的工作原理为，deque内部有一个中控器，由中控器维护每段缓冲区的内容，而缓冲区中存放真实的数据，示意图如下所示：（这样整个容器看起来就是一片连续的内存空间）">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ef1e72cd296a9bbeb1b95f611a84468d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/aedffda93c5b60aeda4c02e16a1931b1.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a89dff1a3b45abd2361531e06ceeaa72.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/19a77192078e90304fe42a8a76b945b8.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d0002acb478068a4dd8244352b8e07b0.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/432509f812631c1e899164bd108dd938.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/871d59dd4b0af8649532d7a818394019.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/626d49693329916e04a813193f0ed197.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d418dd86beb16e4293a96f5051998f2a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e786db7719f7734f83e1ac85d2d80889.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/168552de41dd5c3c77a09966e3be840f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/bd0bfe22fef2a3c81fdea8f706f42ff3.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/02f48fefc28c5042d0d8a0be192d2410.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/92381f5c10074ee784b2925b8bc78a33.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/6390bc96691740e9b9766675cf4af906.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/4285c00c6832cffd84cd4f09ae9a4da2.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/39162b1431efb0c828364b0ea938cff0.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b9653b89e85a3f8ce79af42a69ca804f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/02f01ed0feaeada8fd63da6c883d4fa1.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e8f72b993014bca5b859b6932562b9ac.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/9d3f8d16ed35da93135c8cb1eccbffb9.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ab2965a8d27250306e5637f5650a0fec.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/6838631f45ee153f3333cf66edf25040.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ce839d2e54e1e9c532802f3539672934.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/7ced43a46d3b12cdddf187a53e367e90.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d6343c8879ba3ccb3ffdbeb04b0181d6.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/2b1e5d4ccf2a4026df869ecc5f20d63a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3f0d79525fc1e963481713650048ce06.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/0a39b8d1b14185b76ec8766f5706f442.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a04d0270c9b1c5a9c68b82acca36a10b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/51f595055eac6f1d62be872f07690cd4.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8a1c9aa3c0f2e725785da990d01b4c61.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/aed2c11521f9cb0bf1bd5f9863efe257.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/488dbd0e1083bcf4c77c24c20d5355ac.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/255d2c3bd6140d5a6c2191f09f67df7d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/eab85be3aeed1d3170d98d9b62a6fdcc.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e1c10968109911b30b2f01566b8bd0aa.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/47c4443c80d0084e193b74fb03e36c1e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/cd1bf7b51a60e27b05ca5969736b06c3.png">
+<meta property="article:published_time" content="2022-09-04T02:39:27.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.854Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="c++">
+<meta property="article:tag" content="学习">
+<meta property="article:tag" content="开发语言">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/ef1e72cd296a9bbeb1b95f611a84468d.png">
+  
+  
+  
+  <title>c++学习记录（六） - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="c++学习记录（六）"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2022-09-04 10:39" pubdate>
+          2022年9月4日 上午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">c++学习记录（六）</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>前面总结了vector容器的一些知识，这篇文章来总结其他一些容器的相关概念。</p>
+<h1 id="1、deque容器"><a href="#1、deque容器" class="headerlink" title="1、deque容器"></a>1、deque容器</h1><h2 id="1、基本概念"><a href="#1、基本概念" class="headerlink" title="1、基本概念"></a>1、基本概念</h2><p>deque容器的示意图如下所示，他与vector容器的区别在于他是一个双端的数组，因此可以对头部的进行很方便的插入删除操作。<br><img src="https://i-blog.csdnimg.cn/blog_migrate/ef1e72cd296a9bbeb1b95f611a84468d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>形成这样的工作原理为，deque内部有一个中控器，由中控器维护每段缓冲区的内容，而缓冲区中存放真实的数据，示意图如下所示：（这样整个容器看起来就是一片连续的内存空间）<br><img src="https://i-blog.csdnimg.cn/blog_migrate/aedffda93c5b60aeda4c02e16a1931b1.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="2、构造函数"><a href="#2、构造函数" class="headerlink" title="2、构造函数"></a>2、构造函数</h2><p>deque的构造相关函数如下：</p>
+<table>
+<thead>
+<tr>
+<th>函数名</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>deque&lt;T&gt;</code> deqT</td>
+<td>默认构造形式</td>
+</tr>
+<tr>
+<td><code>deque(beg, end)</code></td>
+<td>构造函数将[beg, end)区间中的元素拷贝给本身</td>
+</tr>
+<tr>
+<td><code>deque(n, elem</code></td>
+<td>构造函数将n个elem拷贝给本身</td>
+</tr>
+<tr>
+<td><code>deque(const deque &amp;deq)</code></td>
+<td>拷贝构造函数</td>
+</tr>
+</tbody></table>
+<p>完整示例代码如下，可以看到，基本上和vector容器是一样的：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span><br><span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;<br><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;deque&gt;</span></span><br><br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">printDeque</span><span class="hljs-params">(<span class="hljs-type">const</span> deque&lt;<span class="hljs-type">int</span>&gt;&amp; d)</span></span><br><span class="hljs-function"></span>&#123;<br>	<span class="hljs-keyword">for</span> (deque&lt;<span class="hljs-type">int</span>&gt;::const_iterator it = d.<span class="hljs-built_in">begin</span>(); it != d.<span class="hljs-built_in">end</span>(); it++) &#123;<br>		cout &lt;&lt; *it &lt;&lt; <span class="hljs-string">&quot; &quot;</span>;<br><br>	&#125;<br>	cout &lt;&lt; endl;<br>&#125;<br><span class="hljs-comment">//deque构造</span><br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">test01</span><span class="hljs-params">()</span> </span><br><span class="hljs-function"></span>&#123;<br>	deque&lt;<span class="hljs-type">int</span>&gt; d1; <span class="hljs-comment">//无参构造函数</span><br>	<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">10</span>; i++)<br>	&#123;<br>		d<span class="hljs-number">1.</span><span class="hljs-built_in">push_back</span>(i);<br>	&#125;<br>	<span class="hljs-built_in">printDeque</span>(d1);<br>	<span class="hljs-function">deque&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">d2</span><span class="hljs-params">(d<span class="hljs-number">1.</span>begin(), d<span class="hljs-number">1.</span>end())</span></span>;<br>	<span class="hljs-built_in">printDeque</span>(d2);<br><br>	deque&lt;<span class="hljs-type">int</span>&gt;<span class="hljs-built_in">d3</span>(<span class="hljs-number">10</span>, <span class="hljs-number">100</span>);<br>	<span class="hljs-built_in">printDeque</span>(d3);<br><br>	deque&lt;<span class="hljs-type">int</span>&gt;d4 = d3;<br>	<span class="hljs-built_in">printDeque</span>(d4);<br>&#125;<br><br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>	<span class="hljs-built_in">test01</span>();<br>	<span class="hljs-built_in">system</span>(<span class="hljs-string">&quot;pause&quot;</span>);<br>	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>最终运行结果如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a89dff1a3b45abd2361531e06ceeaa72.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="3、赋值操作"><a href="#3、赋值操作" class="headerlink" title="3、赋值操作"></a>3、赋值操作</h2><p>下面实现对deque容器的赋值操作，相关函数如下：</p>
+<table>
+<thead>
+<tr>
+<th>* <code>deque&amp; operator=(const deque &amp;deq)</code></th>
+<th>重载等号操作符</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>* <code>assign(beg, end)</code></td>
+<td>将[beg, end)区间中的数据拷贝赋值给本身</td>
+</tr>
+<tr>
+<td>* <code>assign(n, elem)</code></td>
+<td>将n个elem拷贝赋值给本身</td>
+</tr>
+</tbody></table>
+<p>使用上述函数进行赋值，结果如下所示：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">test01</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>	deque&lt;<span class="hljs-type">int</span>&gt; d1;<br>	<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">10</span>; i++)<br>	&#123;<br>		d<span class="hljs-number">1.</span><span class="hljs-built_in">push_back</span>(i);<br>	&#125;<br>	<span class="hljs-built_in">printDeque</span>(d1);<br><br>	deque&lt;<span class="hljs-type">int</span>&gt;d2;<br>	d2 = d1;<br>	<span class="hljs-built_in">printDeque</span>(d2);<br><br>	deque&lt;<span class="hljs-type">int</span>&gt;d3;<br>	d<span class="hljs-number">3.</span><span class="hljs-built_in">assign</span>(d<span class="hljs-number">1.</span><span class="hljs-built_in">begin</span>(), d<span class="hljs-number">1.</span><span class="hljs-built_in">end</span>());<br>	<span class="hljs-built_in">printDeque</span>(d3);<br><br>	deque&lt;<span class="hljs-type">int</span>&gt;d4;<br>	d<span class="hljs-number">4.</span><span class="hljs-built_in">assign</span>(<span class="hljs-number">10</span>, <span class="hljs-number">100</span>);<br>	<span class="hljs-built_in">printDeque</span>(d4);<br><br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>运行结果如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/19a77192078e90304fe42a8a76b945b8.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="4、获取容器的大小"><a href="#4、获取容器的大小" class="headerlink" title="4、获取容器的大小"></a>4、获取容器的大小</h2><p>对deque容器的大小进行操作的相关功能函数如下所示：</p>
+<table>
+<thead>
+<tr>
+<th><code>deque.empty()</code></th>
+<th>判断容器是否为空</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>deque.size()</code></td>
+<td>返回容器中元素的个数</td>
+</tr>
+<tr>
+<td><code>deque.resize(num)</code></td>
+<td>重新指定容器的长度为num,若容器变长，则以默认值填充新位置，如果容器变短，则末尾超出容器长度的元素被删除</td>
+</tr>
+<tr>
+<td><code>deque.resize(num, elem)</code></td>
+<td>重新指定容器的长度为num,若容器变长，则以elem值填充新位置，如果容器变短，则末尾超出容器长度的元素被删除。</td>
+</tr>
+</tbody></table>
+<p>相关示例代码如下所示：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">test01</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>	deque&lt;<span class="hljs-type">int</span>&gt; d1;<br>	<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">10</span>; i++)<br>	&#123;<br>		d<span class="hljs-number">1.</span><span class="hljs-built_in">push_back</span>(i);<br>	&#125;<br>	<span class="hljs-built_in">printDeque</span>(d1);<br><br>	<span class="hljs-comment">//判断容器是否为空</span><br>	<span class="hljs-keyword">if</span> (d<span class="hljs-number">1.</span><span class="hljs-built_in">empty</span>()) &#123;<br>		cout &lt;&lt; <span class="hljs-string">&quot;d1为空!&quot;</span> &lt;&lt; endl;<br>	&#125;<br>	<span class="hljs-keyword">else</span> &#123;<br>		cout &lt;&lt; <span class="hljs-string">&quot;d1不为空!&quot;</span> &lt;&lt; endl;<br>		<span class="hljs-comment">//统计大小</span><br>		cout &lt;&lt; <span class="hljs-string">&quot;d1的大小为：&quot;</span> &lt;&lt; d<span class="hljs-number">1.</span><span class="hljs-built_in">size</span>() &lt;&lt; endl;<br>	&#125;<br>	cout &lt;&lt; <span class="hljs-string">&quot;大小变为15，以1填充&quot;</span> &lt;&lt; endl;<br>	<span class="hljs-comment">//重新指定大小</span><br>	d<span class="hljs-number">1.</span><span class="hljs-built_in">resize</span>(<span class="hljs-number">15</span>, <span class="hljs-number">1</span>);<br>	<span class="hljs-built_in">printDeque</span>(d1);<br>	cout &lt;&lt; <span class="hljs-string">&quot;大小减小为5&quot;</span> &lt;&lt; endl;<br>	d<span class="hljs-number">1.</span><span class="hljs-built_in">resize</span>(<span class="hljs-number">5</span>);<br>	<span class="hljs-built_in">printDeque</span>(d1);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>运行结果如下所示：<br>  <img src="https://i-blog.csdnimg.cn/blog_migrate/d0002acb478068a4dd8244352b8e07b0.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="5、插入和删除"><a href="#5、插入和删除" class="headerlink" title="5、插入和删除"></a>5、插入和删除</h2><p>向deque插入和删除元素可以分为两种情况，分别如下所示：<br><strong>两端插入操作：</strong></p>
+<table>
+<thead>
+<tr>
+<th>- <code>push_back(elem);</code></th>
+<th>在容器尾部添加一个数据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>- <code>push_front(elem);</code></td>
+<td>在容器头部插入一个数据</td>
+</tr>
+<tr>
+<td>- <code>pop_back();</code></td>
+<td>删除容器最后一个数据</td>
+</tr>
+<tr>
+<td>- <code>pop_front();</code></td>
+<td>删除容器第一个数据</td>
+</tr>
+</tbody></table>
+<p><strong>指定位置操作：</strong></p>
+<table>
+<thead>
+<tr>
+<th><code>insert(pos,elem);</code></th>
+<th>在pos位置插入一个elem元素的拷贝，返回新数据的位置。</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>insert(pos,n,elem);</code></td>
+<td>在pos位置插入n个elem数据，无返回值。</td>
+</tr>
+<tr>
+<td><code>insert(pos,beg,end);</code></td>
+<td>在pos位置插入[beg,end)区间的数据，无返回值。</td>
+</tr>
+<tr>
+<td><code>clear();</code></td>
+<td>清空容器的所有数据</td>
+</tr>
+<tr>
+<td><code>erase(beg,end);</code></td>
+<td>删除[beg,end)区间的数据，返回下一个数据的位置。</td>
+</tr>
+<tr>
+<td><code>erase(pos);</code></td>
+<td>删除pos位置的数据，返回下一个数据的位置。</td>
+</tr>
+</tbody></table>
+<p>相关代码如下：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-comment">//两端操作</span><br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">test01</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>	deque&lt;<span class="hljs-type">int</span>&gt; d;<br>	<span class="hljs-comment">//尾插</span><br>	d.<span class="hljs-built_in">push_back</span>(<span class="hljs-number">10</span>);<br>	d.<span class="hljs-built_in">push_back</span>(<span class="hljs-number">20</span>);<br>	<span class="hljs-comment">//头插</span><br>	d.<span class="hljs-built_in">push_front</span>(<span class="hljs-number">100</span>);<br>	d.<span class="hljs-built_in">push_front</span>(<span class="hljs-number">200</span>);<br><br>	<span class="hljs-built_in">printDeque</span>(d);<br><br>	<span class="hljs-comment">//尾删</span><br>	d.<span class="hljs-built_in">pop_back</span>();<br>	<span class="hljs-comment">//头删</span><br>	d.<span class="hljs-built_in">pop_front</span>();<br>	<span class="hljs-built_in">printDeque</span>(d);<br>&#125;<br><br><span class="hljs-comment">//插入</span><br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">test02</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>	deque&lt;<span class="hljs-type">int</span>&gt; d;<br>	d.<span class="hljs-built_in">push_back</span>(<span class="hljs-number">10</span>);<br>	d.<span class="hljs-built_in">push_back</span>(<span class="hljs-number">20</span>);<br>	d.<span class="hljs-built_in">push_front</span>(<span class="hljs-number">100</span>);<br>	d.<span class="hljs-built_in">push_front</span>(<span class="hljs-number">200</span>);<br>	<span class="hljs-built_in">printDeque</span>(d);<br><br>	d.<span class="hljs-built_in">insert</span>(d.<span class="hljs-built_in">begin</span>(), <span class="hljs-number">1000</span>);<br>	<span class="hljs-built_in">printDeque</span>(d);<br><br>	d.<span class="hljs-built_in">insert</span>(d.<span class="hljs-built_in">begin</span>(), <span class="hljs-number">2</span>,<span class="hljs-number">10000</span>);<br>	<span class="hljs-built_in">printDeque</span>(d);<br><br>	deque&lt;<span class="hljs-type">int</span>&gt;d2;<br>	d<span class="hljs-number">2.</span><span class="hljs-built_in">push_back</span>(<span class="hljs-number">1</span>);<br>	d<span class="hljs-number">2.</span><span class="hljs-built_in">push_back</span>(<span class="hljs-number">2</span>);<br>	d<span class="hljs-number">2.</span><span class="hljs-built_in">push_back</span>(<span class="hljs-number">3</span>);<br><br>	d.<span class="hljs-built_in">insert</span>(d.<span class="hljs-built_in">begin</span>(), d<span class="hljs-number">2.</span><span class="hljs-built_in">begin</span>(), d<span class="hljs-number">2.</span><span class="hljs-built_in">end</span>());<br>	<span class="hljs-built_in">printDeque</span>(d);<br><br>&#125;<br><br><span class="hljs-comment">//删除</span><br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">test03</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>	deque&lt;<span class="hljs-type">int</span>&gt; d;<br>	d.<span class="hljs-built_in">push_back</span>(<span class="hljs-number">10</span>);<br>	d.<span class="hljs-built_in">push_back</span>(<span class="hljs-number">20</span>);<br>	d.<span class="hljs-built_in">push_front</span>(<span class="hljs-number">100</span>);<br>	d.<span class="hljs-built_in">push_front</span>(<span class="hljs-number">200</span>);<br>	<span class="hljs-built_in">printDeque</span>(d);<br><br>	d.<span class="hljs-built_in">erase</span>(d.<span class="hljs-built_in">begin</span>());<br>	<span class="hljs-built_in">printDeque</span>(d);<br><br>	d.<span class="hljs-built_in">erase</span>(d.<span class="hljs-built_in">begin</span>(), d.<span class="hljs-built_in">end</span>());<br>	d.<span class="hljs-built_in">clear</span>();<br>	<span class="hljs-built_in">printDeque</span>(d);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>尾部插入和头部插入<br><img src="https://i-blog.csdnimg.cn/blog_migrate/432509f812631c1e899164bd108dd938.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>中间插入<br><img src="https://i-blog.csdnimg.cn/blog_migrate/871d59dd4b0af8649532d7a818394019.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>删除操作<br><img src="https://i-blog.csdnimg.cn/blog_migrate/626d49693329916e04a813193f0ed197.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="6、数据存取"><a href="#6、数据存取" class="headerlink" title="6、数据存取"></a>6、数据存取</h2><p>相关的操作函数如下所示：</p>
+<table>
+<thead>
+<tr>
+<th><code>at(int idx) </code></th>
+<th>返回索引idx所指的数据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>operator[] </code></td>
+<td>返回索引idx所指的数据</td>
+</tr>
+<tr>
+<td><code>front()</code></td>
+<td>返回容器中第一个数据元素</td>
+</tr>
+<tr>
+<td><code>back()</code></td>
+<td>返回容器中最后一个数据元素</td>
+</tr>
+</tbody></table>
+<p>数据存取的样例如下所示：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">test01</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>	deque&lt;<span class="hljs-type">int</span>&gt; d;<br>	d.<span class="hljs-built_in">push_back</span>(<span class="hljs-number">10</span>);<br>	d.<span class="hljs-built_in">push_back</span>(<span class="hljs-number">20</span>);<br>	d.<span class="hljs-built_in">push_front</span>(<span class="hljs-number">100</span>);<br>	d.<span class="hljs-built_in">push_front</span>(<span class="hljs-number">200</span>);<br>	<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; d.<span class="hljs-built_in">size</span>(); i++) &#123;<br>		cout &lt;&lt; d[i] &lt;&lt; <span class="hljs-string">&quot; &quot;</span>;<br>	&#125;<br>	cout &lt;&lt; endl;<br>	<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; d.<span class="hljs-built_in">size</span>(); i++) &#123;<br>		cout &lt;&lt; d.<span class="hljs-built_in">at</span>(i) &lt;&lt; <span class="hljs-string">&quot; &quot;</span>;<br>	&#125;<br>	cout &lt;&lt; endl;<br>	cout &lt;&lt; <span class="hljs-string">&quot;front:&quot;</span> &lt;&lt; d.<span class="hljs-built_in">front</span>() &lt;&lt; endl;<br>	cout &lt;&lt; <span class="hljs-string">&quot;back:&quot;</span> &lt;&lt; d.<span class="hljs-built_in">back</span>() &lt;&lt; endl;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>运行结果如下所示：<br><img src="https://i-blog.csdnimg.cn/blog_migrate/d418dd86beb16e4293a96f5051998f2a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="7、排序"><a href="#7、排序" class="headerlink" title="7、排序"></a>7、排序</h2><p><strong>这里deque容器实现排序也有现成的函数：</strong></p>
+<p><code>sort(iterator beg, iterator end)</code>   对beg和end区间内元素进行排序<br>使用示例如下：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">test01</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>	deque&lt;<span class="hljs-type">int</span>&gt; d;<br>	d.<span class="hljs-built_in">push_back</span>(<span class="hljs-number">10</span>);<br>	d.<span class="hljs-built_in">push_back</span>(<span class="hljs-number">20</span>);<br>	d.<span class="hljs-built_in">push_front</span>(<span class="hljs-number">100</span>);<br>	d.<span class="hljs-built_in">push_front</span>(<span class="hljs-number">200</span>);<br><br>	<span class="hljs-built_in">printDeque</span>(d);<br>	<span class="hljs-built_in">sort</span>(d.<span class="hljs-built_in">begin</span>(), d.<span class="hljs-built_in">end</span>());<br>	<span class="hljs-built_in">printDeque</span>(d);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>使用这个排序算法需要包含头文件：<br><img src="https://i-blog.csdnimg.cn/blog_migrate/e786db7719f7734f83e1ac85d2d80889.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>运行结果如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/168552de41dd5c3c77a09966e3be840f.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h1 id="2、stack容器"><a href="#2、stack容器" class="headerlink" title="2、stack容器"></a>2、stack容器</h1><h2 id="1、基本概念-1"><a href="#1、基本概念-1" class="headerlink" title="1、基本概念"></a>1、基本概念</h2><p>下面继续介绍stack容器，这个就跟c中的栈比较像，也是一种先进后出的数据结构，因为只有一个出口，所以就像这样先进去的进入栈底，然后后进去的在栈顶，所以出栈的时候先出。<br><img src="https://i-blog.csdnimg.cn/blog_migrate/bd0bfe22fef2a3c81fdea8f706f42ff3.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="2、常用接口"><a href="#2、常用接口" class="headerlink" title="2、常用接口"></a>2、常用接口</h2><p>stack的常用接口如下所示：</p>
+<p><strong>构造操作</strong></p>
+<table>
+<thead>
+<tr>
+<th><code>stack&lt;T&gt; stk</code></th>
+<th>stack采用模板类实现， stack对象的默认构造形式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>stack(const stack &amp;stk)</code></td>
+<td>拷贝构造函数</td>
+</tr>
+</tbody></table>
+<p><strong>赋值操作：</strong></p>
+<table>
+<thead>
+<tr>
+<th><code>stack&amp; operator=(const stack &amp;stk)</code></th>
+<th>重载等号操作符</th>
+</tr>
+</thead>
+</table>
+<p><strong>数据存取：</strong></p>
+<table>
+<thead>
+<tr>
+<th><code>push(elem)</code></th>
+<th>向栈顶添加元素</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>pop()</code></td>
+<td>从栈顶移除第一个元素</td>
+</tr>
+<tr>
+<td><code>top() </code></td>
+<td>返回栈顶元素</td>
+</tr>
+</tbody></table>
+<p><strong>大小操作：</strong></p>
+<table>
+<thead>
+<tr>
+<th><code>empty()</code></th>
+<th>判断堆栈是否为空</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>size() </code></td>
+<td>返回栈的大小</td>
+</tr>
+</tbody></table>
+<p>使用栈需要包含他的头文件：<br><img src="https://i-blog.csdnimg.cn/blog_migrate/02f48fefc28c5042d0d8a0be192d2410.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>测试上述函数如下所示：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">test01</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>	<span class="hljs-comment">//创建栈容器 栈容器必须符合先进后出</span><br>	stack&lt;<span class="hljs-type">int</span>&gt; s;<br><br>	<span class="hljs-comment">//向栈中添加元素，叫做 压栈 入栈</span><br>	s.<span class="hljs-built_in">push</span>(<span class="hljs-number">10</span>);<br>	s.<span class="hljs-built_in">push</span>(<span class="hljs-number">20</span>);<br>	s.<span class="hljs-built_in">push</span>(<span class="hljs-number">30</span>);<br><br>	<span class="hljs-keyword">while</span> (!s.<span class="hljs-built_in">empty</span>()) <br>	&#123;<br>		<span class="hljs-comment">//输出栈顶元素</span><br>		cout &lt;&lt; <span class="hljs-string">&quot;栈顶元素为： &quot;</span> &lt;&lt; s.<span class="hljs-built_in">top</span>() &lt;&lt; endl;<br>		<span class="hljs-comment">//弹出栈顶元素</span><br>		s.<span class="hljs-built_in">pop</span>();<br>	&#125;<br>	cout &lt;&lt; <span class="hljs-string">&quot;栈的大小为：&quot;</span> &lt;&lt; s.<span class="hljs-built_in">size</span>() &lt;&lt; endl;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>运行结果如下所示：<br><img src="https://i-blog.csdnimg.cn/blog_migrate/92381f5c10074ee784b2925b8bc78a33.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h1 id="3、queue容器"><a href="#3、queue容器" class="headerlink" title="3、queue容器"></a>3、queue容器</h1><h2 id="1、基本概念-2"><a href="#1、基本概念-2" class="headerlink" title="1、基本概念"></a>1、基本概念</h2><p>这个又和c中的一种数据结构很像了，是一种先进先出的数据结构，和stack不同的在于他有两个出口，结构示意图如下所示：<br><img src="https://i-blog.csdnimg.cn/blog_migrate/6390bc96691740e9b9766675cf4af906.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="2、常用接口-1"><a href="#2、常用接口-1" class="headerlink" title="2、常用接口"></a>2、常用接口</h2><p><strong>构造函数：</strong></p>
+<table>
+<thead>
+<tr>
+<th><code>queue&lt;T&gt; que</code></th>
+<th>queue采用模板类实现，queue对象的默认构造形式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>queue(const queue &amp;que)</code></td>
+<td>拷贝构造函数</td>
+</tr>
+</tbody></table>
+<p><strong>赋值操作：</strong></p>
+<table>
+<thead>
+<tr>
+<th><code>queue&amp; operator=(const queue &amp;que)</code></th>
+<th>重载等号操作符</th>
+</tr>
+</thead>
+</table>
+<p><strong>数据存取：</strong></p>
+<table>
+<thead>
+<tr>
+<th><code>push(elem)</code></th>
+<th>往队尾添加元素</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>pop()</code></td>
+<td>从队头移除第一个元素</td>
+</tr>
+<tr>
+<td><code>back()</code></td>
+<td>返回最后一个元素</td>
+</tr>
+<tr>
+<td><code>front() </code></td>
+<td>返回第一个元素</td>
+</tr>
+</tbody></table>
+<p><strong>大小操作：</strong></p>
+<table>
+<thead>
+<tr>
+<th><code>empty()</code></th>
+<th>判断堆栈是否为空</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>size() </code></td>
+<td>返回栈的大小</td>
+</tr>
+</tbody></table>
+<p>下面是上述一些接口的使用示例：</p>
+<p>开头需要引用容器：<br><img src="https://i-blog.csdnimg.cn/blog_migrate/4285c00c6832cffd84cd4f09ae9a4da2.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>示例代码如下：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Person</span><br>&#123;<br><span class="hljs-keyword">public</span>:<br>	<span class="hljs-built_in">Person</span>(string name, <span class="hljs-type">int</span> age)<br>	&#123;<br>		<span class="hljs-keyword">this</span>-&gt;m_Name = name;<br>		<span class="hljs-keyword">this</span>-&gt;m_Age = age;<br>	&#125;<br>	string m_Name;<br>	<span class="hljs-type">int</span> m_Age;<br>&#125;;<br><br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">test01</span><span class="hljs-params">()</span> </span><br><span class="hljs-function"></span>&#123;<br>	<span class="hljs-comment">//创建队列</span><br>	queue&lt;Person&gt; q;<br>	<span class="hljs-comment">//准备数据</span><br>	<span class="hljs-function">Person <span class="hljs-title">p1</span><span class="hljs-params">(<span class="hljs-string">&quot;唐僧&quot;</span>, <span class="hljs-number">30</span>)</span></span>;<br>	<span class="hljs-function">Person <span class="hljs-title">p2</span><span class="hljs-params">(<span class="hljs-string">&quot;孙悟空&quot;</span>, <span class="hljs-number">1000</span>)</span></span>;<br>	<span class="hljs-function">Person <span class="hljs-title">p3</span><span class="hljs-params">(<span class="hljs-string">&quot;猪八戒&quot;</span>, <span class="hljs-number">900</span>)</span></span>;<br>	<span class="hljs-function">Person <span class="hljs-title">p4</span><span class="hljs-params">(<span class="hljs-string">&quot;沙僧&quot;</span>, <span class="hljs-number">800</span>)</span></span>;<br>	<span class="hljs-comment">//向队列中添加元素  入队操作</span><br>	q.<span class="hljs-built_in">push</span>(p1);<br>	q.<span class="hljs-built_in">push</span>(p2);<br>	q.<span class="hljs-built_in">push</span>(p3);<br>	q.<span class="hljs-built_in">push</span>(p4);<br><br>	<span class="hljs-comment">//队列不提供迭代器，更不支持随机访问	</span><br>	<span class="hljs-keyword">while</span> (!q.<span class="hljs-built_in">empty</span>()) <br>	&#123;<br>		<span class="hljs-comment">//输出队头元素</span><br>		cout &lt;&lt; <span class="hljs-string">&quot;队头元素-- 姓名： &quot;</span> &lt;&lt; q.<span class="hljs-built_in">front</span>().m_Name<br>			&lt;&lt; <span class="hljs-string">&quot; 年龄： &quot;</span> &lt;&lt; q.<span class="hljs-built_in">front</span>().m_Age &lt;&lt; endl;<br><br>		cout &lt;&lt; <span class="hljs-string">&quot;队尾元素-- 姓名： &quot;</span> &lt;&lt; q.<span class="hljs-built_in">back</span>().m_Name<br>			&lt;&lt; <span class="hljs-string">&quot; 年龄： &quot;</span> &lt;&lt; q.<span class="hljs-built_in">back</span>().m_Age &lt;&lt; endl;<br>		cout &lt;&lt; endl;<br>		<span class="hljs-comment">//弹出队头元素</span><br>		q.<span class="hljs-built_in">pop</span>();<br>	&#125;<br>	cout &lt;&lt; <span class="hljs-string">&quot;队列大小为：&quot;</span> &lt;&lt; q.<span class="hljs-built_in">size</span>() &lt;&lt; endl;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>运行结果如下所示：<br><img src="https://i-blog.csdnimg.cn/blog_migrate/39162b1431efb0c828364b0ea938cff0.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h1 id="4、list容器"><a href="#4、list容器" class="headerlink" title="4、list容器"></a>4、list容器</h1><h2 id="1、基本概念-3"><a href="#1、基本概念-3" class="headerlink" title="1、基本概念"></a>1、基本概念</h2><p>list容器是将数据进行链式存储，就是链表，链表一种链式表形式的数据结构，但是它在物理储存单元上是非连续的，形成链式表是通过链表中的指针链接实现的，示意图如下所示：<br><img src="https://i-blog.csdnimg.cn/blog_migrate/b9653b89e85a3f8ce79af42a69ca804f.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br><strong>这样的优点在于：</strong></p>
+<ul>
+<li>采用动态存储分配，不会造成内存浪费和溢出</li>
+<li>链表执行插入和删除操作十分方便，修改指针即可，不需要移动大量元素</li>
+</ul>
+<p><strong>但是也有缺点，就是：</strong></p>
+<ul>
+<li>本身前后指针会占用内存空间，对内存耗费较大，在进行一些操作的时候时间复杂度和空间复杂度也都会很大</li>
+</ul>
+<h2 id="2、构造函数-1"><a href="#2、构造函数-1" class="headerlink" title="2、构造函数"></a>2、构造函数</h2><p>相应的构造函数如下：</p>
+<table>
+<thead>
+<tr>
+<th><code>list&lt;T&gt; lst</code></th>
+<th>list采用采用模板类实现,对象的默认构造形式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>list(beg,end)</code></td>
+<td>构造函数将[beg, end)区间中的元素拷贝给本身</td>
+</tr>
+<tr>
+<td><code>list(n,elem)</code></td>
+<td>构造函数将n个elem拷贝给本身</td>
+</tr>
+<tr>
+<td><code>list(const list &amp;lst)</code></td>
+<td>拷贝构造函数</td>
+</tr>
+</tbody></table>
+<p>这里使用前还是要引用一下头文件：<br><img src="https://i-blog.csdnimg.cn/blog_migrate/02f01ed0feaeada8fd63da6c883d4fa1.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>示例代码如下所示：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">printList</span><span class="hljs-params">(<span class="hljs-type">const</span> list&lt;<span class="hljs-type">int</span>&gt;&amp; L)</span> </span>&#123;<br><br>	<span class="hljs-keyword">for</span> (list&lt;<span class="hljs-type">int</span>&gt;::const_iterator it = L.<span class="hljs-built_in">begin</span>(); it != L.<span class="hljs-built_in">end</span>(); it++) &#123;<br>		cout &lt;&lt; *it &lt;&lt; <span class="hljs-string">&quot; &quot;</span>;<br>	&#125;<br>	cout &lt;&lt; endl;<br>&#125;<br><br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">test01</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>	list&lt;<span class="hljs-type">int</span>&gt;L1;<br>	L<span class="hljs-number">1.</span><span class="hljs-built_in">push_back</span>(<span class="hljs-number">10</span>);<br>	L<span class="hljs-number">1.</span><span class="hljs-built_in">push_back</span>(<span class="hljs-number">20</span>);<br>	L<span class="hljs-number">1.</span><span class="hljs-built_in">push_back</span>(<span class="hljs-number">30</span>);<br>	L<span class="hljs-number">1.</span><span class="hljs-built_in">push_back</span>(<span class="hljs-number">40</span>);<br><br>	<span class="hljs-built_in">printList</span>(L1);<br><br>	list&lt;<span class="hljs-type">int</span>&gt;<span class="hljs-built_in">L2</span>(L<span class="hljs-number">1.</span><span class="hljs-built_in">begin</span>(), L<span class="hljs-number">1.</span><span class="hljs-built_in">end</span>());<br>	<span class="hljs-built_in">printList</span>(L2);<br><br>	list&lt;<span class="hljs-type">int</span>&gt;<span class="hljs-built_in">L3</span>(L2);<br>	<span class="hljs-built_in">printList</span>(L3);<br><br>	list&lt;<span class="hljs-type">int</span>&gt;<span class="hljs-built_in">L4</span>(<span class="hljs-number">10</span>, <span class="hljs-number">1000</span>);<br>	<span class="hljs-built_in">printList</span>(L4);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>运行结果如下所示：<br><img src="https://i-blog.csdnimg.cn/blog_migrate/e8f72b993014bca5b859b6932562b9ac.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="3、赋值操作-1"><a href="#3、赋值操作-1" class="headerlink" title="3、赋值操作"></a>3、赋值操作</h2><p>相关操作函数如下所示：</p>
+<table>
+<thead>
+<tr>
+<th><code>assign(beg, end)</code></th>
+<th>将[beg, end)区间中的数据拷贝赋值给本身</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>assign(n, elem)</code></td>
+<td>将n个elem拷贝赋值给本身。</td>
+</tr>
+<tr>
+<td><code>list&amp; operator=(const list &amp;lst)</code></td>
+<td>重载等号操作符</td>
+</tr>
+<tr>
+<td><code>swap(lst)</code></td>
+<td>将lst与本身的元素互换。</td>
+</tr>
+</tbody></table>
+<p>这里主要是赋值和交换的函数，下面分别一一举例来看一下：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">test01</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>	list&lt;<span class="hljs-type">int</span>&gt;L1;<br>	L<span class="hljs-number">1.</span><span class="hljs-built_in">push_back</span>(<span class="hljs-number">10</span>);<br>	L<span class="hljs-number">1.</span><span class="hljs-built_in">push_back</span>(<span class="hljs-number">20</span>);<br>	L<span class="hljs-number">1.</span><span class="hljs-built_in">push_back</span>(<span class="hljs-number">30</span>);<br>	L<span class="hljs-number">1.</span><span class="hljs-built_in">push_back</span>(<span class="hljs-number">40</span>);<br>	<span class="hljs-built_in">printList</span>(L1);<br>	<span class="hljs-comment">//赋值</span><br>	list&lt;<span class="hljs-type">int</span>&gt;L2;<br>	L2 = L1;<br>	<span class="hljs-built_in">printList</span>(L2);<br>	list&lt;<span class="hljs-type">int</span>&gt;L3;<br>	L<span class="hljs-number">3.</span><span class="hljs-built_in">assign</span>(L<span class="hljs-number">2.</span><span class="hljs-built_in">begin</span>(), L<span class="hljs-number">2.</span><span class="hljs-built_in">end</span>());<br>	<span class="hljs-built_in">printList</span>(L3);<br>	list&lt;<span class="hljs-type">int</span>&gt;L4;<br>	L<span class="hljs-number">4.</span><span class="hljs-built_in">assign</span>(<span class="hljs-number">10</span>, <span class="hljs-number">100</span>);<br>	<span class="hljs-built_in">printList</span>(L4);<br>&#125;<br><br><span class="hljs-comment">//交换</span><br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">test02</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>	list&lt;<span class="hljs-type">int</span>&gt;L1;<br>	L<span class="hljs-number">1.</span><span class="hljs-built_in">push_back</span>(<span class="hljs-number">10</span>);<br>	L<span class="hljs-number">1.</span><span class="hljs-built_in">push_back</span>(<span class="hljs-number">20</span>);<br>	L<span class="hljs-number">1.</span><span class="hljs-built_in">push_back</span>(<span class="hljs-number">30</span>);<br>	L<span class="hljs-number">1.</span><span class="hljs-built_in">push_back</span>(<span class="hljs-number">40</span>);<br>	list&lt;<span class="hljs-type">int</span>&gt;L2;<br>	L<span class="hljs-number">2.</span><span class="hljs-built_in">assign</span>(<span class="hljs-number">10</span>, <span class="hljs-number">100</span>);<br>	cout &lt;&lt; <span class="hljs-string">&quot;交换前： &quot;</span> &lt;&lt; endl;<br>	<span class="hljs-built_in">printList</span>(L1);<br>	<span class="hljs-built_in">printList</span>(L2);<br>	cout &lt;&lt; endl;<br>	L<span class="hljs-number">1.</span><span class="hljs-built_in">swap</span>(L2);<br>	cout &lt;&lt; <span class="hljs-string">&quot;交换后： &quot;</span> &lt;&lt; endl;<br>	<span class="hljs-built_in">printList</span>(L1);<br>	<span class="hljs-built_in">printList</span>(L2);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>赋值结果如下</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/9d3f8d16ed35da93135c8cb1eccbffb9.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>交换的结果如下<br><img src="https://i-blog.csdnimg.cn/blog_migrate/ab2965a8d27250306e5637f5650a0fec.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="4、大小操作"><a href="#4、大小操作" class="headerlink" title="4、大小操作"></a>4、大小操作</h2><p>主要是获取容器的大小操作，相关功能函数如下：</p>
+<table>
+<thead>
+<tr>
+<th><code>size() </code></th>
+<th>返回容器中元素的个数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>empty() </code></td>
+<td>判断容器是否为空</td>
+</tr>
+<tr>
+<td><code>resize(num)</code></td>
+<td>重新指定容器的长度为num，若容器变长，则以默认值填充新位置。如果容器变短，则末尾超出容器长度的元素被删除。</td>
+</tr>
+<tr>
+<td><code>resize(num, elem) </code></td>
+<td>重新指定容器的长度为num，若容器变长，则以elem值填充新位置。如果容器变短，则末尾超出容器长度的元素被删除。</td>
+</tr>
+</tbody></table>
+<p>相关示例代码如下：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">test01</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>	list&lt;<span class="hljs-type">int</span>&gt;L1;<br>	L<span class="hljs-number">1.</span><span class="hljs-built_in">push_back</span>(<span class="hljs-number">10</span>);<br>	L<span class="hljs-number">1.</span><span class="hljs-built_in">push_back</span>(<span class="hljs-number">20</span>);<br>	L<span class="hljs-number">1.</span><span class="hljs-built_in">push_back</span>(<span class="hljs-number">30</span>);<br>	L<span class="hljs-number">1.</span><span class="hljs-built_in">push_back</span>(<span class="hljs-number">40</span>);<br><br>	<span class="hljs-keyword">if</span> (L<span class="hljs-number">1.</span><span class="hljs-built_in">empty</span>())<br>	&#123;<br>		cout &lt;&lt; <span class="hljs-string">&quot;L1为空&quot;</span> &lt;&lt; endl;<br>	&#125;<br>	<span class="hljs-keyword">else</span><br>	&#123;<br>		cout &lt;&lt; <span class="hljs-string">&quot;L1不为空&quot;</span> &lt;&lt; endl;<br>		cout &lt;&lt; <span class="hljs-string">&quot;L1的大小为： &quot;</span> &lt;&lt; L<span class="hljs-number">1.</span><span class="hljs-built_in">size</span>() &lt;&lt; endl;<br>	&#125;<br><br>	<span class="hljs-comment">//重新指定大小</span><br>	L<span class="hljs-number">1.</span><span class="hljs-built_in">resize</span>(<span class="hljs-number">10</span>);<br>	<span class="hljs-built_in">printList</span>(L1);<br><br>	L<span class="hljs-number">1.</span><span class="hljs-built_in">resize</span>(<span class="hljs-number">2</span>);<br>	<span class="hljs-built_in">printList</span>(L1);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>运行结果如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/6838631f45ee153f3333cf66edf25040.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="5、插入和删除-1"><a href="#5、插入和删除-1" class="headerlink" title="5、插入和删除"></a>5、插入和删除</h2><p>相关操作的功能函数如下所示：</p>
+<table>
+<thead>
+<tr>
+<th>push_back(elem)</th>
+<th>&#x2F;&#x2F;在容器尾部加入一个元素</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>pop_back()</td>
+<td>删除容器中最后一个元素</td>
+</tr>
+<tr>
+<td>push_front(elem)</td>
+<td>在容器开头插入一个元素</td>
+</tr>
+<tr>
+<td>pop_front()</td>
+<td>从容器开头移除第一个元素</td>
+</tr>
+<tr>
+<td>insert(pos,elem)</td>
+<td>在pos位置插elem元素的拷贝，返回新数据的位置。</td>
+</tr>
+<tr>
+<td>insert(pos,n,elem)</td>
+<td>在pos位置插入n个elem数据，无返回值。</td>
+</tr>
+<tr>
+<td>insert(pos,beg,end)</td>
+<td>在pos位置插入[beg,end)区间的数据，无返回值。</td>
+</tr>
+<tr>
+<td>clear()</td>
+<td>移除容器的所有数据</td>
+</tr>
+<tr>
+<td>erase(beg,end)</td>
+<td>删除[beg,end)区间的数据，返回下一个数据的位置。</td>
+</tr>
+<tr>
+<td>erase(pos)</td>
+<td>删除pos位置的数据，返回下一个数据的位置。</td>
+</tr>
+<tr>
+<td>remove(elem)</td>
+<td>删除容器中所有与elem值匹配的元素。</td>
+</tr>
+</tbody></table>
+<p>相关示例代码如下：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">test01</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>	list&lt;<span class="hljs-type">int</span>&gt; L;<br>	<span class="hljs-comment">//尾插</span><br>	L.<span class="hljs-built_in">push_back</span>(<span class="hljs-number">10</span>);<br>	L.<span class="hljs-built_in">push_back</span>(<span class="hljs-number">20</span>);<br>	L.<span class="hljs-built_in">push_back</span>(<span class="hljs-number">30</span>);<br>	<span class="hljs-comment">//头插</span><br>	L.<span class="hljs-built_in">push_front</span>(<span class="hljs-number">100</span>);<br>	L.<span class="hljs-built_in">push_front</span>(<span class="hljs-number">200</span>);<br>	L.<span class="hljs-built_in">push_front</span>(<span class="hljs-number">300</span>);<br><br>	<span class="hljs-built_in">printList</span>(L);<br><br>	<span class="hljs-comment">//尾删</span><br>	L.<span class="hljs-built_in">pop_back</span>();<br>	<span class="hljs-built_in">printList</span>(L);<br><br>	<span class="hljs-comment">//头删</span><br>	L.<span class="hljs-built_in">pop_front</span>();<br>	<span class="hljs-built_in">printList</span>(L);<br><br>	<span class="hljs-comment">//插入</span><br>	list&lt;<span class="hljs-type">int</span>&gt;::iterator it = L.<span class="hljs-built_in">begin</span>();<br>	L.<span class="hljs-built_in">insert</span>(++it, <span class="hljs-number">1000</span>);<br>	<span class="hljs-built_in">printList</span>(L);<br><br>	<span class="hljs-comment">//删除</span><br>	it = L.<span class="hljs-built_in">begin</span>();<br>	L.<span class="hljs-built_in">erase</span>(++it);<br>	<span class="hljs-built_in">printList</span>(L);<br><br>	<span class="hljs-comment">//移除</span><br>	L.<span class="hljs-built_in">push_back</span>(<span class="hljs-number">10000</span>);<br>	L.<span class="hljs-built_in">push_back</span>(<span class="hljs-number">10000</span>);<br>	L.<span class="hljs-built_in">push_back</span>(<span class="hljs-number">10000</span>);<br>	<span class="hljs-built_in">printList</span>(L);<br>	L.<span class="hljs-built_in">remove</span>(<span class="hljs-number">10000</span>);<br>	<span class="hljs-built_in">printList</span>(L);<br>    <br>    <span class="hljs-comment">//清空</span><br>	L.<span class="hljs-built_in">clear</span>();<br>	<span class="hljs-built_in">printList</span>(L);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>运行结果如下所示：<br><img src="https://i-blog.csdnimg.cn/blog_migrate/ce839d2e54e1e9c532802f3539672934.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="6、数据存取-1"><a href="#6、数据存取-1" class="headerlink" title="6、数据存取"></a>6、数据存取</h2><p>进行数据存取的相关功能函数如下所示：</p>
+<table>
+<thead>
+<tr>
+<th><code>front()</code></th>
+<th>返回第一个元素</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>back()</code></td>
+<td>返回最后一个元素</td>
+</tr>
+</tbody></table>
+<p>相关示例代码如下所示：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">test01</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>	list&lt;<span class="hljs-type">int</span>&gt;L1;<br>	L<span class="hljs-number">1.</span><span class="hljs-built_in">push_back</span>(<span class="hljs-number">10</span>);<br>	L<span class="hljs-number">1.</span><span class="hljs-built_in">push_back</span>(<span class="hljs-number">20</span>);<br>	L<span class="hljs-number">1.</span><span class="hljs-built_in">push_back</span>(<span class="hljs-number">30</span>);<br>	L<span class="hljs-number">1.</span><span class="hljs-built_in">push_back</span>(<span class="hljs-number">40</span>);<br><br>	cout &lt;&lt; <span class="hljs-string">&quot;第一个元素为： &quot;</span> &lt;&lt; L<span class="hljs-number">1.f</span>ront() &lt;&lt; endl;<br>	cout &lt;&lt; <span class="hljs-string">&quot;最后一个元素为： &quot;</span> &lt;&lt; L<span class="hljs-number">1.</span><span class="hljs-built_in">back</span>() &lt;&lt; endl;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>运行结果如下所示：<br><img src="https://i-blog.csdnimg.cn/blog_migrate/7ced43a46d3b12cdddf187a53e367e90.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="7、排序-1"><a href="#7、排序-1" class="headerlink" title="7、排序"></a>7、排序</h2><p>排序的主要功能函数包括将容器中的元素反转，或者是将容器中的数据进行排序，相关功能函数如下所示：</p>
+<table>
+<thead>
+<tr>
+<th><code>reverse()</code></th>
+<th>反转链表</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>sort()</code></td>
+<td>链表排序</td>
+</tr>
+</tbody></table>
+<p>示例代码如下所示：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">myCompare</span><span class="hljs-params">(<span class="hljs-type">int</span> val1, <span class="hljs-type">int</span> val2)</span></span><br><span class="hljs-function"></span>&#123;<br>	<span class="hljs-keyword">return</span> val1 &gt; val2;<br>&#125;<br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">test01</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>	list&lt;<span class="hljs-type">int</span>&gt; L;<br>	L.<span class="hljs-built_in">push_back</span>(<span class="hljs-number">90</span>);<br>	L.<span class="hljs-built_in">push_back</span>(<span class="hljs-number">30</span>);<br>	L.<span class="hljs-built_in">push_back</span>(<span class="hljs-number">20</span>);<br>	L.<span class="hljs-built_in">push_back</span>(<span class="hljs-number">70</span>);<br>	<span class="hljs-built_in">printList</span>(L);<br><br>	<span class="hljs-comment">//反转容器的元素</span><br>	L.<span class="hljs-built_in">reverse</span>();<br>	<span class="hljs-built_in">printList</span>(L);<br><br>	<span class="hljs-comment">//排序</span><br>	L.<span class="hljs-built_in">sort</span>(); <span class="hljs-comment">//默认的排序规则 从小到大</span><br>	<span class="hljs-built_in">printList</span>(L);<br><br>	L.<span class="hljs-built_in">sort</span>(myCompare); <span class="hljs-comment">//指定规则，从大到小</span><br>	<span class="hljs-built_in">printList</span>(L);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>运行结果如下所示：<br><img src="https://i-blog.csdnimg.cn/blog_migrate/d6343c8879ba3ccb3ffdbeb04b0181d6.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h1 id="5、set-multiset-容器"><a href="#5、set-multiset-容器" class="headerlink" title="5、set&#x2F; multiset 容器"></a>5、set&#x2F; multiset 容器</h1><h2 id="1、基本概念-4"><a href="#1、基本概念-4" class="headerlink" title="1、基本概念"></a>1、基本概念</h2><p>set和multiset会根据特定的排序原则将元素排序。两者不同之处在于，multisets允许元素重复，而set不允许重复。他们是关联性容器，底层结构是用二叉树来实现。</p>
+<h2 id="2、set的基本构造"><a href="#2、set的基本构造" class="headerlink" title="2、set的基本构造"></a>2、set的基本构造</h2><p>示例代码如下所示：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span></span><br><span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;<br><br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">printSet</span><span class="hljs-params">(set&lt;<span class="hljs-type">int</span>&gt; &amp; s)</span></span><br><span class="hljs-function"></span>&#123;<br>	<span class="hljs-keyword">for</span> (set&lt;<span class="hljs-type">int</span>&gt;::iterator it = s.<span class="hljs-built_in">begin</span>(); it != s.<span class="hljs-built_in">end</span>(); it++)<br>	&#123;<br>		cout &lt;&lt; *it &lt;&lt; <span class="hljs-string">&quot; &quot;</span>;<br>	&#125;<br>	cout &lt;&lt; endl;<br>&#125;<br><br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">test01</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>	set&lt;<span class="hljs-type">int</span>&gt; s1;<br>	s<span class="hljs-number">1.</span><span class="hljs-built_in">insert</span>(<span class="hljs-number">10</span>);<br>	s<span class="hljs-number">1.</span><span class="hljs-built_in">insert</span>(<span class="hljs-number">30</span>);<br>	s<span class="hljs-number">1.</span><span class="hljs-built_in">insert</span>(<span class="hljs-number">20</span>);<br>	s<span class="hljs-number">1.</span><span class="hljs-built_in">insert</span>(<span class="hljs-number">40</span>);<br>	<span class="hljs-built_in">printSet</span>(s1);<br><br>	set&lt;<span class="hljs-type">int</span>&gt;<span class="hljs-built_in">s2</span>(s1);<br>	<span class="hljs-built_in">printSet</span>(s2);<br><br>	set&lt;<span class="hljs-type">int</span>&gt;s3;<br>	s3 = s2;<br>	<span class="hljs-built_in">printSet</span>(s3);<br>&#125;<br><br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span><br><span class="hljs-function"></span>&#123;<br>	<span class="hljs-built_in">test01</span>();<br>	<span class="hljs-built_in">system</span>(<span class="hljs-string">&quot;pause&quot;</span>);<br>	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>相关说明如下所示：<br><img src="https://i-blog.csdnimg.cn/blog_migrate/2b1e5d4ccf2a4026df869ecc5f20d63a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这三个都是排序好的：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/3f0d79525fc1e963481713650048ce06.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="3、获取大小"><a href="#3、获取大小" class="headerlink" title="3、获取大小"></a>3、获取大小</h2><p>set容器中与大小相关的函数原型如下所示：</p>
+<table>
+<thead>
+<tr>
+<th>size()</th>
+<th>返回容器中元素的数目</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>empty()</td>
+<td>判断容器是否为空</td>
+</tr>
+<tr>
+<td>swap(st)</td>
+<td>交换两个集合容器</td>
+</tr>
+</tbody></table>
+<p>示例代码如下所示：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-comment">//大小</span><br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">test01</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>	set&lt;<span class="hljs-type">int</span>&gt; s1;<br>	s<span class="hljs-number">1.</span><span class="hljs-built_in">insert</span>(<span class="hljs-number">10</span>);<br>	s<span class="hljs-number">1.</span><span class="hljs-built_in">insert</span>(<span class="hljs-number">30</span>);<br>	s<span class="hljs-number">1.</span><span class="hljs-built_in">insert</span>(<span class="hljs-number">20</span>);<br>	s<span class="hljs-number">1.</span><span class="hljs-built_in">insert</span>(<span class="hljs-number">40</span>);<br>	<span class="hljs-keyword">if</span> (s<span class="hljs-number">1.</span><span class="hljs-built_in">empty</span>())<br>	&#123;<br>		cout &lt;&lt; <span class="hljs-string">&quot;s1为空&quot;</span> &lt;&lt; endl;<br>	&#125;<br>	<span class="hljs-keyword">else</span><br>	&#123;<br>		cout &lt;&lt; <span class="hljs-string">&quot;s1不为空&quot;</span> &lt;&lt; endl;<br>		cout &lt;&lt; <span class="hljs-string">&quot;s1的大小为： &quot;</span> &lt;&lt; s<span class="hljs-number">1.</span><span class="hljs-built_in">size</span>() &lt;&lt; endl;<br>	&#125;<br>&#125;<br><br><span class="hljs-comment">//交换</span><br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">test02</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>	set&lt;<span class="hljs-type">int</span>&gt; s1;<br>	s<span class="hljs-number">1.</span><span class="hljs-built_in">insert</span>(<span class="hljs-number">10</span>);<br>	s<span class="hljs-number">1.</span><span class="hljs-built_in">insert</span>(<span class="hljs-number">30</span>);<br>	s<span class="hljs-number">1.</span><span class="hljs-built_in">insert</span>(<span class="hljs-number">20</span>);<br>	s<span class="hljs-number">1.</span><span class="hljs-built_in">insert</span>(<span class="hljs-number">40</span>);<br>	set&lt;<span class="hljs-type">int</span>&gt; s2;<br>	s<span class="hljs-number">2.</span><span class="hljs-built_in">insert</span>(<span class="hljs-number">100</span>);<br>	s<span class="hljs-number">2.</span><span class="hljs-built_in">insert</span>(<span class="hljs-number">300</span>);<br>	s<span class="hljs-number">2.</span><span class="hljs-built_in">insert</span>(<span class="hljs-number">200</span>);<br>	s<span class="hljs-number">2.</span><span class="hljs-built_in">insert</span>(<span class="hljs-number">400</span>);<br>	cout &lt;&lt; <span class="hljs-string">&quot;交换前&quot;</span> &lt;&lt; endl;<br>	<span class="hljs-built_in">printSet</span>(s1);<br>	<span class="hljs-built_in">printSet</span>(s2);<br>	cout &lt;&lt; endl;<br>	cout &lt;&lt; <span class="hljs-string">&quot;交换后&quot;</span> &lt;&lt; endl;<br>	s<span class="hljs-number">1.</span><span class="hljs-built_in">swap</span>(s2);<br>	<span class="hljs-built_in">printSet</span>(s1);<br>	<span class="hljs-built_in">printSet</span>(s2);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>运行结果如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/0a39b8d1b14185b76ec8766f5706f442.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>交换结果<br><img src="https://i-blog.csdnimg.cn/blog_migrate/a04d0270c9b1c5a9c68b82acca36a10b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="4、插入和删除"><a href="#4、插入和删除" class="headerlink" title="4、插入和删除"></a>4、插入和删除</h2><p>相关函数原型如下所示：</p>
+<table>
+<thead>
+<tr>
+<th>insert(elem)</th>
+<th>在容器中插入元素。</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>clear()</td>
+<td>清除所有元素</td>
+</tr>
+<tr>
+<td>erase(pos)</td>
+<td>删除pos迭代器所指的元素，返回下一个元素的迭代器。</td>
+</tr>
+<tr>
+<td>erase(beg, end)</td>
+<td>删除区间[beg,end)的所有元素 ，返回下一个元素的迭代器。</td>
+</tr>
+<tr>
+<td>erase(elem)</td>
+<td>删除容器中值为elem的元素。</td>
+</tr>
+</tbody></table>
+<p>示例代码如下所示：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">test01</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>	set&lt;<span class="hljs-type">int</span>&gt; s1;<br>	<span class="hljs-comment">//插入</span><br>	s<span class="hljs-number">1.</span><span class="hljs-built_in">insert</span>(<span class="hljs-number">10</span>);<br>	s<span class="hljs-number">1.</span><span class="hljs-built_in">insert</span>(<span class="hljs-number">30</span>);<br>	s<span class="hljs-number">1.</span><span class="hljs-built_in">insert</span>(<span class="hljs-number">20</span>);<br>	s<span class="hljs-number">1.</span><span class="hljs-built_in">insert</span>(<span class="hljs-number">40</span>);<br>	<span class="hljs-built_in">printSet</span>(s1);<br>	<span class="hljs-comment">//删除</span><br>	s<span class="hljs-number">1.</span><span class="hljs-built_in">erase</span>(s<span class="hljs-number">1.</span><span class="hljs-built_in">begin</span>());<br>	<span class="hljs-built_in">printSet</span>(s1);<br>	s<span class="hljs-number">1.</span><span class="hljs-built_in">erase</span>(<span class="hljs-number">30</span>);<br>	<span class="hljs-built_in">printSet</span>(s1);<br>	<span class="hljs-comment">//清空</span><br>	s<span class="hljs-number">1.</span><span class="hljs-built_in">clear</span>();<br>	<span class="hljs-built_in">printSet</span>(s1);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>运行结果如下所示：（<strong>最后一次打印是空的，所以就什么也没有</strong>）</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/51f595055eac6f1d62be872f07690cd4.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="5、统计和查找"><a href="#5、统计和查找" class="headerlink" title="5、统计和查找"></a>5、统计和查找</h2><p>这个函数比较简单，如下所示：</p>
+<ul>
+<li>find(key); &#x2F;&#x2F;查找key是否存在,若存在，返回该键的元素的迭代器；若不存在，返回set.end();</li>
+<li>count(key); &#x2F;&#x2F;统计key的元素个数</li>
+</ul>
+<p>示例代码如下所示：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">test01</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>	set&lt;<span class="hljs-type">int</span>&gt; s1;<br>	<span class="hljs-comment">//插入</span><br>	s<span class="hljs-number">1.</span><span class="hljs-built_in">insert</span>(<span class="hljs-number">10</span>);<br>	s<span class="hljs-number">1.</span><span class="hljs-built_in">insert</span>(<span class="hljs-number">30</span>);<br>	s<span class="hljs-number">1.</span><span class="hljs-built_in">insert</span>(<span class="hljs-number">20</span>);<br>	s<span class="hljs-number">1.</span><span class="hljs-built_in">insert</span>(<span class="hljs-number">40</span>);<br>	<span class="hljs-comment">//查找</span><br>	set&lt;<span class="hljs-type">int</span>&gt;::iterator pos = s<span class="hljs-number">1.f</span>ind(<span class="hljs-number">30</span>);<br>	<span class="hljs-keyword">if</span> (pos != s<span class="hljs-number">1.</span><span class="hljs-built_in">end</span>())<br>	&#123;<br>		cout &lt;&lt; <span class="hljs-string">&quot;找到了元素 ： &quot;</span> &lt;&lt; *pos &lt;&lt; endl;<br>	&#125;<br>	<span class="hljs-keyword">else</span><br>	&#123;<br>		cout &lt;&lt; <span class="hljs-string">&quot;未找到元素&quot;</span> &lt;&lt; endl;<br>	&#125;<br>	<span class="hljs-comment">//统计</span><br>	<span class="hljs-type">int</span> num = s<span class="hljs-number">1.</span><span class="hljs-built_in">count</span>(<span class="hljs-number">30</span>);<br>	cout &lt;&lt; <span class="hljs-string">&quot;num = &quot;</span> &lt;&lt; num &lt;&lt; endl;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>运行结果如下所示：<br><img src="https://i-blog.csdnimg.cn/blog_migrate/8a1c9aa3c0f2e725785da990d01b4c61.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="6、使用set对容器进行排序"><a href="#6、使用set对容器进行排序" class="headerlink" title="6、使用set对容器进行排序"></a>6、使用set对容器进行排序</h2><p>set默认情况下是会对加入到容器内的数据进行排序的，但是默认是从小到大的，不过我们可以修改这个排序规则，下面是几种改变排序规则的方法：</p>
+<p>方法一：（使用内置数据类型）</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">test01</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>	set&lt;<span class="hljs-type">int</span>&gt; s1;<br>	s<span class="hljs-number">1.</span><span class="hljs-built_in">insert</span>(<span class="hljs-number">10</span>);<br>	s<span class="hljs-number">1.</span><span class="hljs-built_in">insert</span>(<span class="hljs-number">40</span>);<br>	s<span class="hljs-number">1.</span><span class="hljs-built_in">insert</span>(<span class="hljs-number">20</span>);<br>	s<span class="hljs-number">1.</span><span class="hljs-built_in">insert</span>(<span class="hljs-number">30</span>);<br>	s<span class="hljs-number">1.</span><span class="hljs-built_in">insert</span>(<span class="hljs-number">50</span>);<br><br>	cout &lt;&lt; <span class="hljs-string">&quot;使用默认排序规则&quot;</span> &lt;&lt; endl;<br>	<span class="hljs-comment">//默认从小到大</span><br>	<span class="hljs-keyword">for</span> (set&lt;<span class="hljs-type">int</span>&gt;::iterator it = s<span class="hljs-number">1.</span><span class="hljs-built_in">begin</span>(); it != s<span class="hljs-number">1.</span><span class="hljs-built_in">end</span>(); it++) &#123;<br>		cout &lt;&lt; *it &lt;&lt; <span class="hljs-string">&quot; &quot;</span>;<br>	&#125;<br>	cout &lt;&lt; endl;<br><br>	<span class="hljs-comment">//指定排序规则</span><br>	set&lt;<span class="hljs-type">int</span>, MyCompare&gt; s2;<br>	s<span class="hljs-number">2.</span><span class="hljs-built_in">insert</span>(<span class="hljs-number">10</span>);<br>	s<span class="hljs-number">2.</span><span class="hljs-built_in">insert</span>(<span class="hljs-number">40</span>);<br>	s<span class="hljs-number">2.</span><span class="hljs-built_in">insert</span>(<span class="hljs-number">20</span>);<br>	s<span class="hljs-number">2.</span><span class="hljs-built_in">insert</span>(<span class="hljs-number">30</span>);<br>	s<span class="hljs-number">2.</span><span class="hljs-built_in">insert</span>(<span class="hljs-number">50</span>);<br>	cout &lt;&lt; <span class="hljs-string">&quot;使用指定排序规则&quot;</span> &lt;&lt; endl;<br>	<span class="hljs-keyword">for</span> (set&lt;<span class="hljs-type">int</span>, MyCompare&gt;::iterator it = s<span class="hljs-number">2.</span><span class="hljs-built_in">begin</span>(); it != s<span class="hljs-number">2.</span><span class="hljs-built_in">end</span>(); it++) &#123;<br>		cout &lt;&lt; *it &lt;&lt; <span class="hljs-string">&quot; &quot;</span>;<br>	&#125;<br>	cout &lt;&lt; endl;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>运行结果如下所示：<br><img src="https://i-blog.csdnimg.cn/blog_migrate/aed2c11521f9cb0bf1bd5f9863efe257.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>方法二：使用自定义数据类型来排序</p>
+<p>示例代码如下：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Person</span><br>&#123;<br><span class="hljs-keyword">public</span>:<br>	<span class="hljs-built_in">Person</span>(string name, <span class="hljs-type">int</span> age)<br>	&#123;<br>		<span class="hljs-keyword">this</span>-&gt;m_Name = name;<br>		<span class="hljs-keyword">this</span>-&gt;m_Age = age;<br>	&#125;<br>	string m_Name;<br>	<span class="hljs-type">int</span> m_Age;<br>&#125;;<br><span class="hljs-keyword">class</span> <span class="hljs-title class_">comparePerson</span><br>&#123;<br><span class="hljs-keyword">public</span>:<br>	<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">operator</span><span class="hljs-params">()</span><span class="hljs-params">(<span class="hljs-type">const</span> Person&amp; p1, <span class="hljs-type">const</span> Person &amp;p2)</span></span><br><span class="hljs-function">	</span>&#123;<br>		<span class="hljs-comment">//按照年龄进行排序  降序</span><br>		<span class="hljs-keyword">return</span> p<span class="hljs-number">1.</span>m_Age &gt; p<span class="hljs-number">2.</span>m_Age;<br>	&#125;<br>&#125;;<br><br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">test01</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>	set&lt;Person, comparePerson&gt; s;<br>	<span class="hljs-function">Person <span class="hljs-title">p1</span><span class="hljs-params">(<span class="hljs-string">&quot;小刘&quot;</span>, <span class="hljs-number">17</span>)</span></span>;<br>	<span class="hljs-function">Person <span class="hljs-title">p2</span><span class="hljs-params">(<span class="hljs-string">&quot;小张&quot;</span>, <span class="hljs-number">52</span>)</span></span>;<br>	<span class="hljs-function">Person <span class="hljs-title">p3</span><span class="hljs-params">(<span class="hljs-string">&quot;小赵&quot;</span>, <span class="hljs-number">21</span>)</span></span>;<br>	<span class="hljs-function">Person <span class="hljs-title">p4</span><span class="hljs-params">(<span class="hljs-string">&quot;小李&quot;</span>, <span class="hljs-number">26</span>)</span></span>;<br>	s.<span class="hljs-built_in">insert</span>(p1);<br>	s.<span class="hljs-built_in">insert</span>(p2);<br>	s.<span class="hljs-built_in">insert</span>(p3);<br>	s.<span class="hljs-built_in">insert</span>(p4);<br>	<span class="hljs-keyword">for</span> (set&lt;Person, comparePerson&gt;::iterator it = s.<span class="hljs-built_in">begin</span>(); it != s.<span class="hljs-built_in">end</span>(); it++)<br>	&#123;<br>		cout &lt;&lt; <span class="hljs-string">&quot;姓名： &quot;</span> &lt;&lt; it-&gt;m_Name &lt;&lt; <span class="hljs-string">&quot; 年龄： &quot;</span> &lt;&lt; it-&gt;m_Age &lt;&lt; endl;<br>	&#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>运行结果如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/488dbd0e1083bcf4c77c24c20d5355ac.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h1 id="6、map-multimap容器"><a href="#6、map-multimap容器" class="headerlink" title="6、map&#x2F;multimap容器"></a>6、map&#x2F;multimap容器</h1><h2 id="1、基本概念-5"><a href="#1、基本概念-5" class="headerlink" title="1、基本概念"></a>1、基本概念</h2><p>multimap 容器保存的是有序的键&#x2F;值对，但它可以保存重复的元素。multimap 中会出现具有相同键的元素序列，它们会被添加到容器中。</p>
+<p>采用这种的数据类型可以根据key值迅速找到value的值，就跟python里面的字典差不多。</p>
+<h2 id="2、构造函数-2"><a href="#2、构造函数-2" class="headerlink" title="2、构造函数"></a>2、构造函数</h2><p>直接看代码吧，一般构造函数都差不多的：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">printMap</span><span class="hljs-params">(map&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;&amp;m)</span></span><br><span class="hljs-function"></span>&#123;<br>	<span class="hljs-keyword">for</span> (map&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;::iterator it = m.<span class="hljs-built_in">begin</span>(); it != m.<span class="hljs-built_in">end</span>(); it++)<br>	&#123;<br>		cout &lt;&lt; <span class="hljs-string">&quot;key = &quot;</span> &lt;&lt; it-&gt;first &lt;&lt; <span class="hljs-string">&quot; value = &quot;</span> &lt;&lt; it-&gt;second &lt;&lt; endl;<br>	&#125;<br>	cout &lt;&lt; endl;<br>&#125;<br><br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">test01</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>	map&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;m; <span class="hljs-comment">//默认构造</span><br>	m.<span class="hljs-built_in">insert</span>(<span class="hljs-built_in">pair</span>&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;(<span class="hljs-number">1</span>, <span class="hljs-number">10</span>));<br>	m.<span class="hljs-built_in">insert</span>(<span class="hljs-built_in">pair</span>&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;(<span class="hljs-number">2</span>, <span class="hljs-number">20</span>));<br>	m.<span class="hljs-built_in">insert</span>(<span class="hljs-built_in">pair</span>&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;(<span class="hljs-number">3</span>, <span class="hljs-number">30</span>));<br>	<span class="hljs-built_in">printMap</span>(m);<br><br>	map&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;<span class="hljs-built_in">m2</span>(m); <span class="hljs-comment">//拷贝构造</span><br>	<span class="hljs-built_in">printMap</span>(m2);<br><br>	map&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;m3;<br>	m3 = m2; <span class="hljs-comment">//赋值</span><br>	<span class="hljs-built_in">printMap</span>(m3);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>这里跟之前set容器是一样的方法生成的，结果如下所示：<br><img src="https://i-blog.csdnimg.cn/blog_migrate/255d2c3bd6140d5a6c2191f09f67df7d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="3、获取大小-1"><a href="#3、获取大小-1" class="headerlink" title="3、获取大小"></a>3、获取大小</h2><p>相关的函数原型如下所示：</p>
+<ul>
+<li>size(); &#x2F;&#x2F;返回容器中元素的数目</li>
+<li>empty(); &#x2F;&#x2F;判断容器是否为空</li>
+<li>swap(st); &#x2F;&#x2F;交换两个集合容器</li>
+</ul>
+<p>示例代码如下：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">test01</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>	map&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;m;<br>	m.<span class="hljs-built_in">insert</span>(<span class="hljs-built_in">pair</span>&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;(<span class="hljs-number">1</span>, <span class="hljs-number">10</span>));<br>	m.<span class="hljs-built_in">insert</span>(<span class="hljs-built_in">pair</span>&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;(<span class="hljs-number">2</span>, <span class="hljs-number">20</span>));<br>	m.<span class="hljs-built_in">insert</span>(<span class="hljs-built_in">pair</span>&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;(<span class="hljs-number">3</span>, <span class="hljs-number">30</span>));<br>	<span class="hljs-keyword">if</span> (m.<span class="hljs-built_in">empty</span>())<br>	&#123;<br>		cout &lt;&lt; <span class="hljs-string">&quot;m为空&quot;</span> &lt;&lt; endl;<br>	&#125;<br>	<span class="hljs-keyword">else</span><br>	&#123;<br>		cout &lt;&lt; <span class="hljs-string">&quot;m不为空&quot;</span> &lt;&lt; endl;<br>		cout &lt;&lt; <span class="hljs-string">&quot;m的大小为： &quot;</span> &lt;&lt; m.<span class="hljs-built_in">size</span>() &lt;&lt; endl;<br>	&#125;<br>&#125;<br><span class="hljs-comment">//交换</span><br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">test02</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>	map&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;m;<br>	m.<span class="hljs-built_in">insert</span>(<span class="hljs-built_in">pair</span>&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;(<span class="hljs-number">1</span>, <span class="hljs-number">10</span>));<br>	m.<span class="hljs-built_in">insert</span>(<span class="hljs-built_in">pair</span>&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;(<span class="hljs-number">2</span>, <span class="hljs-number">20</span>));<br>	m.<span class="hljs-built_in">insert</span>(<span class="hljs-built_in">pair</span>&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;(<span class="hljs-number">3</span>, <span class="hljs-number">30</span>));<br><br>	map&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;m2;<br>	m<span class="hljs-number">2.</span><span class="hljs-built_in">insert</span>(<span class="hljs-built_in">pair</span>&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;(<span class="hljs-number">4</span>, <span class="hljs-number">100</span>));<br>	m<span class="hljs-number">2.</span><span class="hljs-built_in">insert</span>(<span class="hljs-built_in">pair</span>&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;(<span class="hljs-number">5</span>, <span class="hljs-number">200</span>));<br>	m<span class="hljs-number">2.</span><span class="hljs-built_in">insert</span>(<span class="hljs-built_in">pair</span>&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;(<span class="hljs-number">6</span>, <span class="hljs-number">300</span>));<br><br>	cout &lt;&lt; <span class="hljs-string">&quot;交换前&quot;</span> &lt;&lt; endl;<br>	<span class="hljs-built_in">printMap</span>(m);<br>	<span class="hljs-built_in">printMap</span>(m2);<br><br>	cout &lt;&lt; <span class="hljs-string">&quot;交换后&quot;</span> &lt;&lt; endl;<br>	m.<span class="hljs-built_in">swap</span>(m2);<br>	<span class="hljs-built_in">printMap</span>(m);<br>	<span class="hljs-built_in">printMap</span>(m2);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>运行结果如下所示：<br><img src="https://i-blog.csdnimg.cn/blog_migrate/eab85be3aeed1d3170d98d9b62a6fdcc.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>交换的结果如下：（这里是两个容器之间的数据交换）<br><img src="https://i-blog.csdnimg.cn/blog_migrate/e1c10968109911b30b2f01566b8bd0aa.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="4、map的插入和删除"><a href="#4、map的插入和删除" class="headerlink" title="4、map的插入和删除"></a>4、map的插入和删除</h2><p>插入和删除相关的函数原型如下所示：</p>
+<table>
+<thead>
+<tr>
+<th>insert(elem)</th>
+<th>在容器中插入元素</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>clear()</td>
+<td>清除所有元素</td>
+</tr>
+<tr>
+<td>erase(pos)</td>
+<td>删除pos迭代器所指的元素，返回下一个元素的迭代器</td>
+</tr>
+<tr>
+<td>erase(beg, end)</td>
+<td>删除区间[beg,end)的所有元素 ，返回下一个元素的迭代器</td>
+</tr>
+<tr>
+<td>erase(key)</td>
+<td>删除容器中值为key的元素</td>
+</tr>
+</tbody></table>
+<p>示例代码如下所示：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">test01</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>	<span class="hljs-comment">//插入</span><br>	map&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt; m;<br>	<span class="hljs-comment">//第一种插入方式</span><br>	m.<span class="hljs-built_in">insert</span>(<span class="hljs-built_in">pair</span>&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;(<span class="hljs-number">1</span>, <span class="hljs-number">10</span>));<br>	<span class="hljs-comment">//第二种插入方式</span><br>	m.<span class="hljs-built_in">insert</span>(<span class="hljs-built_in">make_pair</span>(<span class="hljs-number">2</span>, <span class="hljs-number">20</span>));<br>	<span class="hljs-comment">//第三种插入方式</span><br>	m.<span class="hljs-built_in">insert</span>(map&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;::<span class="hljs-built_in">value_type</span>(<span class="hljs-number">3</span>, <span class="hljs-number">30</span>));<br>	<span class="hljs-comment">//第四种插入方式</span><br>	m[<span class="hljs-number">4</span>] = <span class="hljs-number">40</span>;<br>	<span class="hljs-built_in">printMap</span>(m);<br><br>	<span class="hljs-comment">//删除</span><br>	m.<span class="hljs-built_in">erase</span>(m.<span class="hljs-built_in">begin</span>());<br>	<span class="hljs-built_in">printMap</span>(m);<br><br>	m.<span class="hljs-built_in">erase</span>(<span class="hljs-number">3</span>);<br>	<span class="hljs-built_in">printMap</span>(m);<br><br>	<span class="hljs-comment">//清空</span><br>	m.<span class="hljs-built_in">erase</span>(m.<span class="hljs-built_in">begin</span>(), m.<span class="hljs-built_in">end</span>());<br>	m.<span class="hljs-built_in">clear</span>();<br>	<span class="hljs-built_in">printMap</span>(m);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>运行结果如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/47c4443c80d0084e193b74fb03e36c1e.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="5、查找和统计元素"><a href="#5、查找和统计元素" class="headerlink" title="5、查找和统计元素"></a>5、查找和统计元素</h2><p>这个也是使用find和count函数来实现，示例代码如下所示：</p>
+<p>查找如下所示：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cpp">map&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;::iterator pos = m.<span class="hljs-built_in">find</span>(<span class="hljs-number">3</span>);<br></code></pre></td></tr></table></figure>
+
+<p>如果要计数：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> num = m.<span class="hljs-built_in">count</span>(<span class="hljs-number">3</span>);<br></code></pre></td></tr></table></figure>
+
+<h2 id="6、map容器排序"><a href="#6、map容器排序" class="headerlink" title="6、map容器排序"></a>6、map容器排序</h2><p>这里可以用自己定义的函数来实现自定义排序，示例代码如下所示：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">class</span> <span class="hljs-title class_">MyCompare</span> <br>&#123;<br><span class="hljs-keyword">public</span>:<br>	<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">operator</span><span class="hljs-params">()</span><span class="hljs-params">(<span class="hljs-type">int</span> v1, <span class="hljs-type">int</span> v2)</span> </span>&#123;<br>		<span class="hljs-keyword">return</span> v1 &gt; v2;<br>	&#125;<br>&#125;;<br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">test01</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>	map&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>, MyCompare&gt; m;<br>	m.<span class="hljs-built_in">insert</span>(<span class="hljs-built_in">make_pair</span>(<span class="hljs-number">1</span>, <span class="hljs-number">10</span>));<br>	m.<span class="hljs-built_in">insert</span>(<span class="hljs-built_in">make_pair</span>(<span class="hljs-number">2</span>, <span class="hljs-number">20</span>));<br>	m.<span class="hljs-built_in">insert</span>(<span class="hljs-built_in">make_pair</span>(<span class="hljs-number">3</span>, <span class="hljs-number">30</span>));<br>	m.<span class="hljs-built_in">insert</span>(<span class="hljs-built_in">make_pair</span>(<span class="hljs-number">4</span>, <span class="hljs-number">40</span>));<br>	m.<span class="hljs-built_in">insert</span>(<span class="hljs-built_in">make_pair</span>(<span class="hljs-number">5</span>, <span class="hljs-number">50</span>));<br><br>	<span class="hljs-keyword">for</span> (map&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>, MyCompare&gt;::iterator it = m.<span class="hljs-built_in">begin</span>(); it != m.<span class="hljs-built_in">end</span>(); it++) <br>	&#123;<br>		cout &lt;&lt; <span class="hljs-string">&quot;key:&quot;</span> &lt;&lt; it-&gt;first &lt;&lt; <span class="hljs-string">&quot; value:&quot;</span> &lt;&lt; it-&gt;second &lt;&lt; endl;<br>	&#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>运行结果如下所示<br><img src="https://i-blog.csdnimg.cn/blog_migrate/cd1bf7b51a60e27b05ca5969736b06c3.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/c/" class="print-no-link">#c++</a>
+      
+        <a href="/tags/%E5%BC%80%E5%8F%91%E8%AF%AD%E8%A8%80/" class="print-no-link">#开发语言</a>
+      
+        <a href="/tags/%E5%AD%A6%E4%B9%A0/" class="print-no-link">#学习</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>c++学习记录（六）</div>
+      <div>https://lx2035.github.io/2022/09/04/126653355_c++学习记录（六）/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2022年9月4日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2022/09/05/126711517_%E8%BF%91%E6%9C%9F%E7%9A%84%E4%B8%80%E4%BA%9B%E5%B0%8F%E6%80%BB%E7%BB%93%EF%BC%88%E5%85%B3%E4%BA%8ETCP_IP%E5%8D%8F%E8%AE%AE%E7%9B%B8%E5%85%B3%E7%9A%84%EF%BC%89/" title="近期的一些小总结（关于TCP/IP协议相关的）">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">近期的一些小总结（关于TCP/IP协议相关的）</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2022/09/01/125945604_c++%E5%AD%A6%E4%B9%A0%E8%AE%B0%E5%BD%95%EF%BC%88%E4%BA%94%EF%BC%89/" title="c++学习记录（五）">
+                        <span class="hidden-mobile">c++学习记录（五）</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

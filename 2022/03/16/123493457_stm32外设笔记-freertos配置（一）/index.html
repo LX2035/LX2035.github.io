@@ -1,0 +1,934 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="本文用到的实验平台：  野火MINI-stm32开发板 STM32CUBE-IDE开发工具   随着产品要实现的功能越来越多，单纯的裸机系统已经不能够完美地解决问题，反而会使编程变得更加复杂，如果想降低编程的难度， 可以考虑引入RTOS 实现多任务管理， 这是使用RTOS 的最大优势。  关于FreeRTOS收费问题： FreeRTOS 是一款 “开源免费” 的实时操作系统，遵循的是 GPLv2+">
+<meta property="og:type" content="article">
+<meta property="og:title" content="stm32外设笔记-freertos配置（一）">
+<meta property="og:url" content="https://lx2035.github.io/2022/03/16/123493457_stm32%E5%A4%96%E8%AE%BE%E7%AC%94%E8%AE%B0-freertos%E9%85%8D%E7%BD%AE%EF%BC%88%E4%B8%80%EF%BC%89/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="本文用到的实验平台：  野火MINI-stm32开发板 STM32CUBE-IDE开发工具   随着产品要实现的功能越来越多，单纯的裸机系统已经不能够完美地解决问题，反而会使编程变得更加复杂，如果想降低编程的难度， 可以考虑引入RTOS 实现多任务管理， 这是使用RTOS 的最大优势。  关于FreeRTOS收费问题： FreeRTOS 是一款 “开源免费” 的实时操作系统，遵循的是 GPLv2+">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/71fcbca7d064945b4171c5f2bc0ac8f0.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/bb04e1ab1c2a57681f5474ce315d348e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f22b8561c14a23a5b5ccf61aba3817a0.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d6fffee6d80850b025f0339db022cf00.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/85d72d69a96d9f0b4d7e02014317033b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a7aefad493c369d3d6ea49af7397c482.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/34232d7b650bd5e3a2e8652062851de7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/cdd081900b4033ea0cce53d614808276.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/efeb5361d119e570d0b8871d5d5274fe.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/315d24e82df59e11edeefa467e9ed5c4.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d7582c12289edea8e181af06b8926858.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/2917f283bfe34ce19f9e41bee7d6b441.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/5addbe1614e5f76f06a022b0204c5e0c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/2ed0df7f4cc4d501a6808b119afde323.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/12717eb2f11bb5ff9de00f17b6a9d079.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/56dabcd8e84d44102fd62cf3c661e31d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/5c59cf0e05c953973e88a5ff04dcde20.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/140a2ec32ea801e662445ac0de247084.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/285beebd029321f2d3b175597ef1bfec.png">
+<meta property="article:published_time" content="2022-03-16T15:45:00.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.810Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="arm">
+<meta property="article:tag" content="c语言">
+<meta property="article:tag" content="stm32">
+<meta property="article:tag" content="单片机">
+<meta property="article:tag" content="嵌入式硬件">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/71fcbca7d064945b4171c5f2bc0ac8f0.png">
+  
+  
+  
+  <title>stm32外设笔记-freertos配置（一） - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="stm32外设笔记-freertos配置（一）"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2022-03-16 23:45" pubdate>
+          2022年3月16日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">stm32外设笔记-freertos配置（一）</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p><strong>本文用到的实验平台：</strong></p>
+<ul>
+<li>野火MINI-stm32开发板</li>
+<li>STM32CUBE-IDE开发工具</li>
+</ul>
+<blockquote>
+<p>随着产品要实现的功能越来越多，单纯的裸机系统已经不能够完美地解决问题，反而会使编程变得更加复杂，如果想降低编程的难度， 可以考虑引入RTOS 实现多任务管理， 这是使用RTOS 的最大优势。</p>
+</blockquote>
+<p><strong>关于FreeRTOS收费问题：</strong></p>
+<p>FreeRTOS 是一款 “开源免费” 的实时操作系统，遵循的是 GPLv2+的许可协议。 就是可以免费用他的源代码，如果没有修改他的源代码，用到的这个系统是可以商用的，不过要是修改了里面的源代码，就必须把修改的这个部分贡献给社区。不过像我这种菜鸡也就是用用了，希望有一天我也能为社区做点贡献啊！</p>
+<p><strong>关于FreeRTOS移植使用问题：</strong></p>
+<p>一般以前我们使用rtos都是去官方下载代码，然后移植的，但是cubemx上集成了rtos的接口，这样我们就不需要去做那些工作了，直接在cubemx上进行配置就行了，我之前也做过关于rt-thread系统的移植，也是基于cubemx的，这里附上链接：</p>
+<p><a target="_blank" rel="noopener" href="https://blog.csdn.net/m0_51220742/article/details/122524273?spm=1001.2014.3001.5501">Cubeide新建RT-thread（3.1.5）工程记录</a></p>
+<p><a target="_blank" rel="noopener" href="https://www.freertos.org/">FreeRTOS 的源码和相应的官方书籍</a></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/71fcbca7d064945b4171c5f2bc0ac8f0.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="1、内核参数介绍"><a href="#1、内核参数介绍" class="headerlink" title="1、内核参数介绍"></a>1、内核参数介绍</h2><p>在cubemx中间件中选择freertos点击即可创建系统，之后这里我们选择v1版本的（因为一直用的是这个，等以后有时间了解下v2）</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/bb04e1ab1c2a57681f5474ce315d348e.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面的参数如果不修改也是可以直接用的，<strong>一般如果仅仅是创建个任务，确实是只需要按照默认即可的</strong>。</p>
+<blockquote>
+<p>这里我们来看一些参数具体是什么吧：</p>
+</blockquote>
+<p>来看下这个参数：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/f22b8561c14a23a5b5ccf61aba3817a0.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>大概意思就是为1的时候RTOS用的是抢占是调度器，为0的时候RTOS用的是协调式调度器</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/d6fffee6d80850b025f0339db022cf00.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>上面就是系统的心跳设置了，可以看到下面说了必须在1-1000之间</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/85d72d69a96d9f0b4d7e02014317033b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>任务优先级数量</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a7aefad493c369d3d6ea49af7397c482.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>任务大小还有优先级什么的</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/34232d7b650bd5e3a2e8652062851de7.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>信号量和互斥量的使用</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/cdd081900b4033ea0cce53d614808276.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>然后是信号量互斥量，版本相关的</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/efeb5361d119e570d0b8871d5d5274fe.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>上面就是内存管理，钩子函数，时间片什么的</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/315d24e82df59e11edeefa467e9ed5c4.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>最后一行就是深圳优先级了</p>
+<blockquote>
+<p><strong>上述内容点击项目下面都有注释，不太清楚用翻译软件翻译下就行了！！！！</strong></p>
+</blockquote>
+<h2 id="2、基本任务创建"><a href="#2、基本任务创建" class="headerlink" title="2、基本任务创建"></a>2、基本任务创建</h2><p>进到任务这一栏，然后点击添加即可</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/d7582c12289edea8e181af06b8926858.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里我新建一个led的任务，修改下任务的参数</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/2917f283bfe34ce19f9e41bee7d6b441.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里任务的含义如下：</p>
+<table>
+<thead>
+<tr>
+<th>名称</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Task Name</td>
+<td>任务名称</td>
+</tr>
+<tr>
+<td>Priority</td>
+<td>任务创建时的优先级</td>
+</tr>
+<tr>
+<td>Stack Size</td>
+<td>任务栈的大小，默认单位为字节</td>
+</tr>
+<tr>
+<td>Entry Function</td>
+<td>任务函数的入口</td>
+</tr>
+<tr>
+<td>Code Generation Option</td>
+<td>任务函数代码生成方式</td>
+</tr>
+<tr>
+<td>As weak</td>
+<td>产生一个用__weak 修饰符修饰的任务函数</td>
+</tr>
+<tr>
+<td>As external</td>
+<td>产生一个外部引用的任务函数，用户需要自己实现该函数</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>产生一个默认格式的任务函数，用户需要在该函数实现功能</td>
+</tr>
+<tr>
+<td>Parameter</td>
+<td>传入的参数&#x2F;指针,一般为NULL</td>
+</tr>
+<tr>
+<td>Allocation</td>
+<td>创建方式（动态或静态，一般使用动态，很少使用静态方式）</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>这里一般用的多的就是那个as weak，as external这几块了，外部就是你要写一个，不写编译就会报错，弱定义就是需要重写这个任务函数</p>
+</blockquote>
+<p>使能led并开启</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/5addbe1614e5f76f06a022b0204c5e0c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里我们生成代码，一般来说会有这样的一个警告，这个是啥意思呢</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/2ed0df7f4cc4d501a6808b119afde323.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>翻译如下：<strong>使用 RTOS 时，强烈建议使用 Systick 以外的 HAL 时基源，可以从 SYS 下的 Pinout 选项卡更改 HAL 时基源是否仍要生成代码</strong></p>
+<blockquote>
+<p><strong>这个就是本身的单片机使用的时基时嘀嗒定时器，然后freertos也用这个，有的时候会有一些干扰，特别是在对时序要求很高的驱动会出现这个问题，但是我用的一些基本的还是没有出现过，这里视情况而定吧，保险起见可以将系统时基改用一个基本定时器就OK了！</strong></p>
+</blockquote>
+<p>之后我们在freertos.c的函数中就可以看到我们的任务了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/12717eb2f11bb5ff9de00f17b6a9d079.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>可以和while（1）说拜拜了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/56dabcd8e84d44102fd62cf3c661e31d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>将程序下载到开发板就可以看到led闪烁了！！！</p>
+<h2 id="3、绝对延时和相对延时"><a href="#3、绝对延时和相对延时" class="headerlink" title="3、绝对延时和相对延时"></a>3、绝对延时和相对延时</h2><p>freertos有两种延时，分别是vTaskDelay和vTaskDelayUntil，前者为相对延时，但是我们平时看到的确是osDelay(1)，其实这个函数就是在调用vTaskDelay，我们跳转到他的定义就可以看到详情：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/5c59cf0e05c953973e88a5ff04dcde20.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<blockquote>
+<p><strong>而vTaskDelayUntil为绝对延时，且运行过程会打断其他任务，以保证延时的准确性，如果有对时序要求较高的任务，可以考虑使用vTaskDelayUntil来作为延时。</strong></p>
+</blockquote>
+<p>开启vTaskDelayUntil的方法如下，首先使能这个延时方式“</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/140a2ec32ea801e662445ac0de247084.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后就可以在代码中加入延时内容了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/285beebd029321f2d3b175597ef1bfec.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>源码如下</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs c">  <span class="hljs-keyword">for</span>(;;)<br>  &#123;<br>	<span class="hljs-type">uint32_t</span> time = osKernelSysTick();<br>	HAL_GPIO_TogglePin(LED1_GPIO_Port, LED1_Pin);<br><span class="hljs-comment">//    osDelay(1000);</span><br>	osDelayUntil(&amp;time, <span class="hljs-number">1000</span>);<br>  &#125;<br></code></pre></td></tr></table></figure>
+
+<p>将程序下载到开发板，就可以看到led闪烁了</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/c%E8%AF%AD%E8%A8%80/" class="print-no-link">#c语言</a>
+      
+        <a href="/tags/arm/" class="print-no-link">#arm</a>
+      
+        <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/" class="print-no-link">#嵌入式硬件</a>
+      
+        <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/" class="print-no-link">#单片机</a>
+      
+        <a href="/tags/stm32/" class="print-no-link">#stm32</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>stm32外设笔记-freertos配置（一）</div>
+      <div>https://lx2035.github.io/2022/03/16/123493457_stm32外设笔记-freertos配置（一）/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2022年3月16日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2022/03/17/123549327_sd%E5%8D%A1%E8%AF%BB%E5%86%99%E7%A7%BB%E6%A4%8D%E8%AE%B0%E5%BD%95/" title="sd卡读写移植记录">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">sd卡读写移植记录</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2022/03/15/123488771_stm32%E5%A4%96%E8%AE%BE%E7%AC%94%E8%AE%B0-LCD%EF%BC%88%E4%BA%8C%EF%BC%89/" title="stm32外设笔记-LCD（二）">
+                        <span class="hidden-mobile">stm32外设笔记-LCD（二）</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

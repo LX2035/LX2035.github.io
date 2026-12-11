@@ -1,0 +1,871 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="这里GPS一般返回的都是大量的数据，而且是一行行的那种，大部分数据也不太用的到，所以这个时候用串口DMA空闲中断其实就意义不大，这样我们就可以用一种新的思路来进行数据解析，专门针对这样的数据！！！ 1、ATGM336H模块介绍这里我用的大概长这样，还有很多其他版本的，不过区别不大，都差不多，可对照学习 参数说明：    参数 详情说明    波特率： 9600（默认），可用软件设置   可用卫星：">
+<meta property="og:type" content="article">
+<meta property="og:title" content="解析GPS数据（长字符串解析示例）">
+<meta property="og:url" content="https://lx2035.github.io/2022/04/04/123734247_%E8%A7%A3%E6%9E%90GPS%E6%95%B0%E6%8D%AE%EF%BC%88%E9%95%BF%E5%AD%97%E7%AC%A6%E4%B8%B2%E8%A7%A3%E6%9E%90%E7%A4%BA%E4%BE%8B%EF%BC%89/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="这里GPS一般返回的都是大量的数据，而且是一行行的那种，大部分数据也不太用的到，所以这个时候用串口DMA空闲中断其实就意义不大，这样我们就可以用一种新的思路来进行数据解析，专门针对这样的数据！！！ 1、ATGM336H模块介绍这里我用的大概长这样，还有很多其他版本的，不过区别不大，都差不多，可对照学习 参数说明：    参数 详情说明    波特率： 9600（默认），可用软件设置   可用卫星：">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3d2802c6776c746d25b56f8e313c825d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/fa71eae2feaf929cee60420c7320dde7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/abf38f3a95dbc720c8b11eb296d96cc5.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3046fb3ec3fada93c6a13d4b437c61e1.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/7f641317e30090bb252b103068fdce40.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/be945f8108fb1db48f030b5d14dead48.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a5cb2d9a0a9c693c9ffd24c9a9f669bf.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/9883705fe6bad6429cbaf05a44b739e5.png">
+<meta property="article:published_time" content="2022-04-04T15:45:00.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.821Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="ide">
+<meta property="article:tag" content="mcu">
+<meta property="article:tag" content="stm32">
+<meta property="article:tag" content="单片机">
+<meta property="article:tag" content="嵌入式硬件">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/3d2802c6776c746d25b56f8e313c825d.png">
+  
+  
+  
+  <title>解析GPS数据（长字符串解析示例） - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="解析GPS数据（长字符串解析示例）"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2022-04-04 23:45" pubdate>
+          2022年4月4日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">解析GPS数据（长字符串解析示例）</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>这里GPS一般返回的都是大量的数据，而且是一行行的那种，大部分数据也不太用的到，所以这个时候用串口DMA空闲中断其实就意义不大，这样我们就可以用一种新的思路来进行数据解析，专门针对这样的数据！！！</p>
+<h2 id="1、ATGM336H模块介绍"><a href="#1、ATGM336H模块介绍" class="headerlink" title="1、ATGM336H模块介绍"></a>1、ATGM336H模块介绍</h2><p>这里我用的大概长这样，还有很多其他版本的，不过区别不大，都差不多，可对照学习</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/3d2802c6776c746d25b56f8e313c825d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>参数说明：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>详情说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>波特率：</td>
+<td>9600（默认），可用软件设置</td>
+</tr>
+<tr>
+<td>可用卫星：</td>
+<td>GPS和北斗双模</td>
+</tr>
+<tr>
+<td>输出协议：</td>
+<td>NMEA-0183</td>
+</tr>
+<tr>
+<td>TXD&#x2F;RXD电平：</td>
+<td>串口TTL电平</td>
+</tr>
+<tr>
+<td>超小尺寸：</td>
+<td>15mm*13mm</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>这里官方还给出了输出经纬度转换的计算方法</p>
+</blockquote>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/fa71eae2feaf929cee60420c7320dde7.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="2、驱动编写"><a href="#2、驱动编写" class="headerlink" title="2、驱动编写"></a>2、驱动编写</h2><p>在cubemx中配置如下，该模块是使用串口进行数据接受的，因此我们这里准备两个串口，&#x3D;&#x3D;其中接收数据的串口开启中断&#x3D;&#x3D;</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/abf38f3a95dbc720c8b11eb296d96cc5.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后我们根据官方数据格式编写数据结构体，同时在结构体中进行标志位等的设计</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/3046fb3ec3fada93c6a13d4b437c61e1.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面就是我们数据解析的重头戏了，不像以往空闲中断的方式，&#x3D;&#x3D;一次放入一大堆数据，这样比较吃内存，如果是数据比较规律就还好，但是如果数据里面有很多无效信息的时候，就没有必要浪费这个内存&#x3D;&#x3D;，这种采用接收中端来解析的方式就比较合适了，可以很好的处理数据，而且不会过度的占用内存，但是缺点也比较明显，就是设备会频繁的进入中断，这个是我们需要考量的因素，根据实际情况来选用！！！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/7f641317e30090bb252b103068fdce40.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>经过上面的过程我们只是获取到了数据，并将数据放到结构体里面，但是还没有把数据把数据放到我们想要的变量里面，因此我们下面就要对这个有效数据进行进一步的处理，这里我们用到了strstr这个函数，&#x3D;&#x3D;函数的用法如下所示，就是查找函数，这里我们用来查找字符串里面的分隔符，函数的描述如下所示，根据这个方法，我们就可以很方便的获取我们需要的字符串子串。&#x3D;&#x3D;</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/be945f8108fb1db48f030b5d14dead48.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面是解析函数的使用说明，他的计算流程我已经在图中说清楚了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a5cb2d9a0a9c693c9ffd24c9a9f669bf.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后我们就可以解析并打印数据了，打印数据这里只是比较简单的printf函数，就不具体介绍了，详情可以查看源代码</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/9883705fe6bad6429cbaf05a44b739e5.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<blockquote>
+<p>这里特别注意</p>
+</blockquote>
+<ul>
+<li><strong>gps在室内一般是没有信号的，不要尝试在室内使用，最好是阳台，这样效果好点！</strong></li>
+<li>第一次使用官方宣称是冷启动，耗时比较长，1-10分钟，所以不要急</li>
+</ul>
+<h2 id="3、源码"><a href="#3、源码" class="headerlink" title="3、源码"></a>3、源码</h2><p>gps.c</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-comment">/*</span><br><span class="hljs-comment"> * gps.c</span><br><span class="hljs-comment"> *</span><br><span class="hljs-comment"> *  Created on: Mar 25, 2022</span><br><span class="hljs-comment"> *      Author: LX</span><br><span class="hljs-comment"> */</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;gps.h&quot;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;string.h&quot;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;stdio.h&quot;</span></span><br><br>_SaveData Save_Data;<br><br><span class="hljs-type">void</span> <span class="hljs-title function_">errorLog</span><span class="hljs-params">(<span class="hljs-type">int</span> num)</span><br>&#123;<br>  <span class="hljs-keyword">while</span> (<span class="hljs-number">1</span>)<br>  &#123;<br>    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;ERROR%d\r\n&quot;</span>, num);<br>  &#125;<br>&#125;<br><span class="hljs-type">void</span> <span class="hljs-title function_">clrStruct</span><span class="hljs-params">()</span><br>&#123;<br>  Save_Data.isGetData = <span class="hljs-number">0</span>;<br>  Save_Data.isParseData = <span class="hljs-number">0</span>;<br>  Save_Data.isUsefull = <span class="hljs-number">0</span>;<br>  <span class="hljs-built_in">memset</span>(Save_Data.GPS_Buffer, <span class="hljs-number">0</span>, GPS_Buffer_Length);      <span class="hljs-comment">//清空</span><br>  <span class="hljs-built_in">memset</span>(Save_Data.UTCTime, <span class="hljs-number">0</span>, UTCTime_Length);<br>  <span class="hljs-built_in">memset</span>(Save_Data.latitude, <span class="hljs-number">0</span>, latitude_Length);<br>  <span class="hljs-built_in">memset</span>(Save_Data.N_S, <span class="hljs-number">0</span>, N_S_Length);<br>  <span class="hljs-built_in">memset</span>(Save_Data.longitude, <span class="hljs-number">0</span>, longitude_Length);<br>  <span class="hljs-built_in">memset</span>(Save_Data.E_W, <span class="hljs-number">0</span>, E_W_Length);<br>&#125;<br><span class="hljs-comment">//gps数据解析</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">parseGpsBuffer</span><span class="hljs-params">()</span><br>&#123;<br>    <span class="hljs-type">char</span> *subString;<br>    <span class="hljs-type">char</span> *subStringNext;<br>    <span class="hljs-type">char</span> i = <span class="hljs-number">0</span>;<br>    <span class="hljs-keyword">if</span> (Save_Data.isGetData)<br>    &#123;<br>        Save_Data.isGetData = <span class="hljs-number">0</span>;<br>        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;**************\r\n&quot;</span>);<br>        <span class="hljs-built_in">printf</span>(Save_Data.GPS_Buffer);<br><br>        <span class="hljs-keyword">for</span> (i = <span class="hljs-number">0</span>; i &lt;= <span class="hljs-number">6</span>; i++)<br>        &#123;<br>            <span class="hljs-keyword">if</span> (i == <span class="hljs-number">0</span>)<br>            &#123;<br>                <span class="hljs-keyword">if</span> ((subString = <span class="hljs-built_in">strstr</span>(Save_Data.GPS_Buffer, <span class="hljs-string">&quot;,&quot;</span>)) == <span class="hljs-literal">NULL</span>)<br>                    errorLog(<span class="hljs-number">1</span>); <span class="hljs-comment">//解析错误</span><br>            &#125;<br>            <span class="hljs-keyword">else</span><br>            &#123;<br>                subString++;<br>                <span class="hljs-keyword">if</span> ((subStringNext = <span class="hljs-built_in">strstr</span>(subString, <span class="hljs-string">&quot;,&quot;</span>)) != <span class="hljs-literal">NULL</span>)<br>                &#123;<br>                    <span class="hljs-type">char</span> usefullBuffer[<span class="hljs-number">2</span>];<br>                    <span class="hljs-keyword">switch</span> (i)<br>                    &#123;<br>                    <span class="hljs-keyword">case</span> <span class="hljs-number">1</span>:<br>                        <span class="hljs-built_in">memcpy</span>(Save_Data.UTCTime, subString, subStringNext - subString);<br>                        <span class="hljs-keyword">break</span>; <span class="hljs-comment">//获取UTC时间</span><br>                    <span class="hljs-keyword">case</span> <span class="hljs-number">2</span>:<br>                        <span class="hljs-built_in">memcpy</span>(usefullBuffer, subString, subStringNext - subString);<br>                        <span class="hljs-keyword">break</span>; <span class="hljs-comment">//获取UTC时间</span><br>                    <span class="hljs-keyword">case</span> <span class="hljs-number">3</span>:<br>                        <span class="hljs-built_in">memcpy</span>(Save_Data.latitude, subString, subStringNext - subString);<br>                        <span class="hljs-keyword">break</span>; <span class="hljs-comment">//获取纬度信息</span><br>                    <span class="hljs-keyword">case</span> <span class="hljs-number">4</span>:<br>                        <span class="hljs-built_in">memcpy</span>(Save_Data.N_S, subString, subStringNext - subString);<br>                        <span class="hljs-keyword">break</span>; <span class="hljs-comment">//获取N/S</span><br>                    <span class="hljs-keyword">case</span> <span class="hljs-number">5</span>:<br>                        <span class="hljs-built_in">memcpy</span>(Save_Data.longitude, subString, subStringNext - subString);<br>                        <span class="hljs-keyword">break</span>; <span class="hljs-comment">//获取经度信息</span><br>                    <span class="hljs-keyword">case</span> <span class="hljs-number">6</span>:<br>                        <span class="hljs-built_in">memcpy</span>(Save_Data.E_W, subString, subStringNext - subString);<br>                        <span class="hljs-keyword">break</span>; <span class="hljs-comment">//获取E/W</span><br><br>                    <span class="hljs-keyword">default</span>:<br>                        <span class="hljs-keyword">break</span>;<br>                    &#125;<br>                    subString = subStringNext;<br>                    Save_Data.isParseData = <span class="hljs-number">1</span>;<br>                    <span class="hljs-keyword">if</span> (usefullBuffer[<span class="hljs-number">0</span>] == <span class="hljs-string">&#x27;A&#x27;</span>)<br>                        Save_Data.isUsefull = <span class="hljs-number">1</span>;<br>                    <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (usefullBuffer[<span class="hljs-number">0</span>] == <span class="hljs-string">&#x27;V&#x27;</span>)<br>                        Save_Data.isUsefull = <span class="hljs-number">0</span>;<br>                &#125;<br>                <span class="hljs-keyword">else</span><br>                &#123;<br>                    errorLog(<span class="hljs-number">2</span>); <span class="hljs-comment">//解析错误</span><br>                &#125;<br>            &#125;<br>        &#125;<br>    &#125;<br>&#125;<br><span class="hljs-comment">//gps数据打印</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">printGpsBuffer</span><span class="hljs-params">()</span><br>&#123;<br>    <span class="hljs-keyword">if</span> (Save_Data.isParseData)<br>    &#123;<br>        Save_Data.isParseData = <span class="hljs-number">0</span>;<br><br>        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Save_Data.UTCTime = &quot;</span>);<br>        <span class="hljs-built_in">printf</span>(Save_Data.UTCTime);<br>        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\r\n&quot;</span>);<br><br>        <span class="hljs-keyword">if</span> (Save_Data.isUsefull)<br>        &#123;<br>            Save_Data.isUsefull = <span class="hljs-number">0</span>;<br>            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Save_Data.latitude = &quot;</span>);<br>            <span class="hljs-built_in">printf</span>(Save_Data.latitude);<br>            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\r\n&quot;</span>);<br><br>            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Save_Data.N_S = &quot;</span>);<br>            <span class="hljs-built_in">printf</span>(Save_Data.N_S);<br>            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\r\n&quot;</span>);<br><br>            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Save_Data.longitude = &quot;</span>);<br>            <span class="hljs-built_in">printf</span>(Save_Data.longitude);<br>            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\r\n&quot;</span>);<br><br>            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Save_Data.E_W = &quot;</span>);<br>            <span class="hljs-built_in">printf</span>(Save_Data.E_W);<br>            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\r\n&quot;</span>);<br>        &#125;<br>        <span class="hljs-keyword">else</span><br>        &#123;<br>            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;GPS DATA is not usefull!\r\n&quot;</span>);<br>        &#125;<br>    &#125;<br>&#125;<br><br></code></pre></td></tr></table></figure>
+
+<p>gps.h</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-comment">/*</span><br><span class="hljs-comment"> * gps.h</span><br><span class="hljs-comment"> *</span><br><span class="hljs-comment"> *  Created on: Mar 25, 2022</span><br><span class="hljs-comment"> *      Author: LX</span><br><span class="hljs-comment"> */</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">ifndef</span> GPS_H_</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> GPS_H_</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;main.h&quot;</span></span><br><br><span class="hljs-comment">//定义数组长度</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> GPS_Buffer_Length 80</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> UTCTime_Length 11</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> latitude_Length 11</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> N_S_Length 2</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> longitude_Length 12</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> E_W_Length 2</span><br><br><span class="hljs-keyword">typedef</span> <span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">SaveData</span></span><br><span class="hljs-class">&#123;</span><br>	<span class="hljs-type">uint8_t</span> GPS_Buffer[GPS_Buffer_Length];<br>	<span class="hljs-type">uint8_t</span> isGetData;		<span class="hljs-comment">//是否获取到GPS数据</span><br>	<span class="hljs-type">uint8_t</span> isParseData;	<span class="hljs-comment">//是否解析完成</span><br>	<span class="hljs-type">uint8_t</span> UTCTime[UTCTime_Length];		<span class="hljs-comment">//UTC时间</span><br>	<span class="hljs-type">uint8_t</span> latitude[latitude_Length];		<span class="hljs-comment">//纬度</span><br>	<span class="hljs-type">uint8_t</span> N_S[N_S_Length];		<span class="hljs-comment">//N/S</span><br>	<span class="hljs-type">uint8_t</span> longitude[longitude_Length];		<span class="hljs-comment">//经度</span><br>	<span class="hljs-type">uint8_t</span> E_W[E_W_Length];		<span class="hljs-comment">//E/W</span><br>	<span class="hljs-type">uint8_t</span> isUsefull;		<span class="hljs-comment">//定位信息是否有效</span><br>&#125; _SaveData;<br><br><span class="hljs-type">void</span> <span class="hljs-title function_">clrStruct</span><span class="hljs-params">()</span>;<br><span class="hljs-type">void</span> <span class="hljs-title function_">parseGpsBuffer</span><span class="hljs-params">()</span>;<br><span class="hljs-type">void</span> <span class="hljs-title function_">printGpsBuffer</span><span class="hljs-params">()</span>;<br><br><span class="hljs-meta">#<span class="hljs-keyword">endif</span> <span class="hljs-comment">/* GPS_H_ */</span></span><br><br></code></pre></td></tr></table></figure>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/" class="print-no-link">#嵌入式硬件</a>
+      
+        <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/" class="print-no-link">#单片机</a>
+      
+        <a href="/tags/ide/" class="print-no-link">#ide</a>
+      
+        <a href="/tags/stm32/" class="print-no-link">#stm32</a>
+      
+        <a href="/tags/mcu/" class="print-no-link">#mcu</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>解析GPS数据（长字符串解析示例）</div>
+      <div>https://lx2035.github.io/2022/04/04/123734247_解析GPS数据（长字符串解析示例）/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2022年4月4日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2022/04/05/123880490_%E6%B0%B4%E6%AF%94%E8%B5%9B%E4%B8%93%E7%94%A8-%E8%93%9D%E7%89%99%E8%B0%83%E8%AF%95%E5%99%A8/" title="水比赛专用-蓝牙调试器">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">水比赛专用-蓝牙调试器</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2022/04/04/123811438_Cura%E5%8F%82%E6%95%B0%E8%AE%BE%E7%BD%AE-%E9%81%BF%E5%85%8D%E6%94%AF%E6%92%91%E6%8B%86%E9%99%A4%E5%B8%A6%E6%9D%A5%E7%9A%84%E5%9B%B0%E9%9A%BE/" title="Cura参数设置-避免支撑拆除带来的困难">
+                        <span class="hidden-mobile">Cura参数设置-避免支撑拆除带来的困难</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

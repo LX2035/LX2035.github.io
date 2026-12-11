@@ -1,0 +1,940 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="1、从c到c++采用c语言的方式来写一个求周长面积的工程，如下所示： 12345678910111213141516#include&lt;iostream&gt;using namespace std;void main(void)&#123;	double r, girth, area;	const double Pi &#x3D; 3.1415926;	cout &lt;&lt; &quot;inpu">
+<meta property="og:type" content="article">
+<meta property="og:title" content="c++学习记录（一）">
+<meta property="og:url" content="https://lx2035.github.io/2022/06/27/125130297_c++%E5%AD%A6%E4%B9%A0%E8%AE%B0%E5%BD%95%EF%BC%88%E4%B8%80%EF%BC%89/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="1、从c到c++采用c语言的方式来写一个求周长面积的工程，如下所示： 12345678910111213141516#include&lt;iostream&gt;using namespace std;void main(void)&#123;	double r, girth, area;	const double Pi &#x3D; 3.1415926;	cout &lt;&lt; &quot;inpu">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f7e4d0b01567c1dc1aef1b1cd14ebc88.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/813e806e8eb1c3e6b6fe61438bfec91b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/0fd197a6fed0252dcae5509eb6c41482.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/2d22934179e60432fa1cade1730702a0.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/339fae0fe279e13b47f8fcd47d89d01a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/78b8c4aad4dad19a52b9a63aa46238de.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/2405749eb28e9773bbc3a1fbc1998520.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/1c578ca1f82f87ca9f7be52f3e3e8d81.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/1599826d1b3e7b433db5bacdaef37639.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/7d34cf73e38151f5f2f74d05c7c13288.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/55fae19267d87eea0885ede19913d429.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e7897c1cd39a32278d40b0e7c0b5bea0.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/057566e6d4390d516e49d8352837c2f1.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/1c79adc07ca8ae3f1af974cc129f1fea.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c05e34b648accc40dd086fc04ee4d81c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3490adf772ec51730b525d7c5608cd44.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/856629bdf645e38a6d30517235c8d1f4.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/0764f24b4671b6f8a56cd51e1c3df270.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ef740f8e00cbac9bb3303614b02a2d30.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3b97df4ccbacb90eb84038ee71847412.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/dfe47429d04e151227cc5ca55c6a24ea.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ab022156e420de311bc8f2dd3300a4cd.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e50b729717daf395f636d1353e37e584.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e2854cf04d6dc96dae85a100399ebfbf.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c826392b3db04bc101aa831fea479f3f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/36f44d53a75923e221352ee34e9e7374.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/9f55c780f5d701cf3d5444b112ca6936.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/035a6c6a6786118d67f58cc5175a80c7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/bafae00b0ad3296a1afcd069771f3151.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8be5720c44cd6db794eadc1f84046da7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3e9681ff1a42f4dedbb2b3734856e6e7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/532a98466451798177d180c9b8f3a316.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/cf6e80038bafcb42d129ef92e560d53d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/7162ce60eb0d3741d3af51cf2318a4c5.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b9470257218f593e998fff1dd23fa896.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/981a64a59b2fd8c84007b8e4ed3c1086.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/fa6d2ad89d2f85d3a523e5720b134081.png">
+<meta property="article:published_time" content="2022-06-27T03:14:27.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.845Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="c++">
+<meta property="article:tag" content="学习">
+<meta property="article:tag" content="开发语言">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/f7e4d0b01567c1dc1aef1b1cd14ebc88.png">
+  
+  
+  
+  <title>c++学习记录（一） - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="c++学习记录（一）"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2022-06-27 11:14" pubdate>
+          2022年6月27日 上午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">c++学习记录（一）</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h1 id="1、从c到c"><a href="#1、从c到c" class="headerlink" title="1、从c到c++"></a>1、从c到c++</h1><p>采用c语言的方式来写一个求周长面积的工程，如下所示：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iostream&gt;</span></span><br><span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;<br><br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">main</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span></span><br><span class="hljs-function"></span>&#123;<br>	<span class="hljs-type">double</span> r, girth, area;<br>	<span class="hljs-type">const</span> <span class="hljs-type">double</span> Pi = <span class="hljs-number">3.1415926</span>;<br><br>	cout &lt;&lt; <span class="hljs-string">&quot;input number\n&quot;</span>&lt;&lt; endl;<br>	cin &gt;&gt; r;  <span class="hljs-comment">//输入</span><br>	girth = <span class="hljs-number">2</span> * Pi * r;<br>	area = Pi * r * r;<br>	cout &lt;&lt; <span class="hljs-string">&quot;radius = &quot;</span> &lt;&lt; r &lt;&lt; endl;<br>	cout &lt;&lt; <span class="hljs-string">&quot;girth = &quot;</span> &lt;&lt; girth &lt;&lt; endl;<br>	cout &lt;&lt; <span class="hljs-string">&quot;area = &quot;</span> &lt;&lt; area &lt;&lt; endl;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>结果如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/f7e4d0b01567c1dc1aef1b1cd14ebc88.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面改用c++的写法，代码如下：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iostream&gt;</span></span><br><span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;<br><br><span class="hljs-keyword">class</span> <span class="hljs-title class_">Circle</span><br>&#123;<br>	<span class="hljs-type">double</span> radius;<br>	<span class="hljs-keyword">public</span>:<br>		<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">Set_Radius</span><span class="hljs-params">(<span class="hljs-type">double</span> r)</span></span><br><span class="hljs-function">		</span>&#123;<br>			radius = r;<br>		&#125;<br>		<span class="hljs-function"><span class="hljs-type">double</span> <span class="hljs-title">Get_Radius</span><span class="hljs-params">()</span></span><br><span class="hljs-function">		</span>&#123;<br>			<span class="hljs-keyword">return</span> radius;<br>		&#125;<br>		<span class="hljs-function"><span class="hljs-type">double</span> <span class="hljs-title">Get_Girth</span><span class="hljs-params">()</span></span><br><span class="hljs-function">		</span>&#123;<br>			<span class="hljs-keyword">return</span> <span class="hljs-number">2</span>*<span class="hljs-number">3.14f</span>*radius;<br>		&#125;<br>		<span class="hljs-function"><span class="hljs-type">double</span> <span class="hljs-title">Get_Area</span><span class="hljs-params">()</span></span><br><span class="hljs-function">		</span>&#123;<br>			<span class="hljs-keyword">return</span> <span class="hljs-number">3.14f</span>*radius*radius;<br>		&#125;<br>&#125;;<br><br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>	Circle A,B;<br>	A.<span class="hljs-built_in">Set_Radius</span>(<span class="hljs-number">6.23</span>);<br>	cout &lt;&lt; <span class="hljs-string">&quot;半径=&quot;</span> &lt;&lt; A.<span class="hljs-built_in">Get_Radius</span>() &lt;&lt; endl;<br>	cout &lt;&lt; <span class="hljs-string">&quot;周长=&quot;</span> &lt;&lt; A.<span class="hljs-built_in">Get_Girth</span>() &lt;&lt; endl;<br>	cout &lt;&lt; <span class="hljs-string">&quot;面积=&quot;</span> &lt;&lt; A.<span class="hljs-built_in">Get_Area</span>() &lt;&lt; endl;<br>	B.<span class="hljs-built_in">Set_Radius</span>(<span class="hljs-number">5.26</span>);<br>	cout &lt;&lt; <span class="hljs-string">&quot;半径=&quot;</span> &lt;&lt; B.<span class="hljs-built_in">Get_Radius</span>() &lt;&lt; endl;<br>	cout &lt;&lt; <span class="hljs-string">&quot;周长=&quot;</span> &lt;&lt; B.<span class="hljs-built_in">Get_Girth</span>() &lt;&lt; endl;<br>	cout &lt;&lt; <span class="hljs-string">&quot;面积=&quot;</span> &lt;&lt; B.<span class="hljs-built_in">Get_Area</span>() &lt;&lt; endl;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>运行结果如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/813e806e8eb1c3e6b6fe61438bfec91b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>可以看到这就是c和c++的区别所在了，c的话还是比较结构化的编程方式，但是c++已经开始跟python有点像了，已经是对一个个对象进行操作了，新建对象，对对象进行赋值，调用对象里面的函数也就是方法来进行运算。</p>
+<blockquote>
+<p>下面是我从菜鸟教程里面截取的c++的类的说明：</p>
+</blockquote>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/0fd197a6fed0252dcae5509eb6c41482.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h1 id="2、一些需要注意的地方"><a href="#2、一些需要注意的地方" class="headerlink" title="2、一些需要注意的地方"></a>2、一些需要注意的地方</h1><p>但是要注意的一点就是c++的对象里面最好要写一下方法，不然会出问题，下面的例子很好的说明了这个情况，代码如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/2d22934179e60432fa1cade1730702a0.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>运行结果如下所示，可以看到结果是一个乱码的情况，这当然不是我们希望看到的</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/339fae0fe279e13b47f8fcd47d89d01a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>那么到底是什么原因造成了这种情况呢，因为我们的对象里面其实只有定义，包括最后那个计算面积的其实也是定义，所以他其实就只是一个初始值的运算，就是在对象初始化之后这个结果就出来了，我们后面的输入对于结果没有影响，如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/78b8c4aad4dad19a52b9a63aa46238de.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里我们可以给相关变量赋一个初值看看是啥情况</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/2405749eb28e9773bbc3a1fbc1998520.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h1 id="3、c-中的指针"><a href="#3、c-中的指针" class="headerlink" title="3、c++中的指针"></a>3、c++中的指针</h1><h2 id="1、指针的基本了解"><a href="#1、指针的基本了解" class="headerlink" title="1、指针的基本了解"></a>1、指针的基本了解</h2><p>这里首先要明确一点就是c++是完全兼容c的，也就是说，c的语法c++全部适用，但是反过来不行，所以这里c++的指针和c的基本上是一样的，在c语言中，指针就是指向变量的地址，c++中也是一样的，下面是指针指向地址的描述：（&#x3D;&#x3D;指针记录的就是地址&#x3D;&#x3D;）</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/1c578ca1f82f87ca9f7be52f3e3e8d81.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面来使用指针：（&#x3D;&#x3D;解引用&#x3D;&#x3D;）</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/1599826d1b3e7b433db5bacdaef37639.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="2、指针的一些小知识"><a href="#2、指针的一些小知识" class="headerlink" title="2、指针的一些小知识"></a>2、指针的一些小知识</h2><ul>
+<li>指针占用的内存空间</li>
+</ul>
+<p>在32位系统下，一般都是占用4个字节的空间（<strong>64位下就是8个字节</strong>）</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/7d34cf73e38151f5f2f74d05c7c13288.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>编写函数进行输出，可以看到是四个字节</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/55fae19267d87eea0885ede19913d429.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>同时无论是整数还是浮点数都是四个字节，因为这里只是存一个变量地址，所以就不像变量那个大小会改变的。</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/e7897c1cd39a32278d40b0e7c0b5bea0.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<ul>
+<li>空指针和野指针</li>
+</ul>
+<p><strong>首先看一下概念：</strong><br>空指针：指针变量指向内存中编号为0的空间，一般用于初始化指针变量，不可以被访问，如果访问空指针就会报错（<strong>空指针是系统占用的，一般用于这个变量前期不用，后面需要修改的时候使用</strong>）</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/057566e6d4390d516e49d8352837c2f1.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>野指针：指针指向非法的内存空间，程序中要避免野指针，野指针也会引发程序报错等异常现象</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/1c79adc07ca8ae3f1af974cc129f1fea.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<ul>
+<li>const修饰指针，指针常量和常量指针</li>
+</ul>
+<p>主要用常量指针和指针常量，下面是常量指针，常量指针指针指向的值不可以改，但是指针指向可以修改</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c05e34b648accc40dd086fc04ee4d81c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面是指针常量</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/3490adf772ec51730b525d7c5608cd44.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面是同时进行修饰的情况，简单总结下就是const修饰谁，谁就不可以被修改，所以真实情况下就看const离谁更近一点了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/856629bdf645e38a6d30517235c8d1f4.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="3、指针和数组结合"><a href="#3、指针和数组结合" class="headerlink" title="3、指针和数组结合"></a>3、指针和数组结合</h2><p>这里需要注意的就是数组是一串地址，并且数组名是这一串地址的开头，如下所示</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/0764f24b4671b6f8a56cd51e1c3df270.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>如果要看看其他元素的话，&#x3D;&#x3D;这里注意指针变量+1其实就是偏移4个字节。&#x3D;&#x3D;</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/ef740f8e00cbac9bb3303614b02a2d30.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面来分别使用数组的基本方法和指针来进行遍历查看效果，如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/3b97df4ccbacb90eb84038ee71847412.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="4、指针和函数"><a href="#4、指针和函数" class="headerlink" title="4、指针和函数"></a>4、指针和函数</h2><p>这里主要就是值传递和址传递相关的知识，值传递不会改变值，址传递才会改变，在一些交换的函数中比较常见</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/dfe47429d04e151227cc5ca55c6a24ea.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>但是地址传递可以改变，如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/ab022156e420de311bc8f2dd3300a4cd.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="5、指针数组函数进行联合"><a href="#5、指针数组函数进行联合" class="headerlink" title="5、指针数组函数进行联合"></a>5、指针数组函数进行联合</h2><p>这里实现了一个冒泡排序，代码如下：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> arr[<span class="hljs-number">10</span>] = &#123; <span class="hljs-number">4</span>,<span class="hljs-number">5</span>,<span class="hljs-number">8</span>,<span class="hljs-number">6</span>,<span class="hljs-number">7</span>,<span class="hljs-number">4</span>,<span class="hljs-number">88</span>,<span class="hljs-number">5</span>,<span class="hljs-number">5</span>,<span class="hljs-number">4</span> &#125;;<br><br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">maopao</span><span class="hljs-params">(<span class="hljs-type">int</span> *arr,<span class="hljs-type">int</span> len)</span></span><br><span class="hljs-function"></span>&#123;<br>	<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; len - <span class="hljs-number">1</span>; i++)<br>	&#123;<br>		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">0</span>; j &lt; len - i - <span class="hljs-number">1</span>; j++)<br>		&#123;<br>			<span class="hljs-keyword">if</span> (arr[j] &gt; arr[j + <span class="hljs-number">1</span>])<br>			&#123;<br>				<span class="hljs-type">int</span> temp = arr[j];<br>				arr[j] = arr[j + <span class="hljs-number">1</span>];<br>				arr[j + <span class="hljs-number">1</span>] = temp;<br>			&#125;<br>		&#125;<br>	&#125;<br>&#125;<br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>	<span class="hljs-type">int</span> len = <span class="hljs-built_in">sizeof</span>(arr) / <span class="hljs-built_in">sizeof</span>(arr[<span class="hljs-number">0</span>]);<span class="hljs-comment">//获取数组的长度</span><br>	<span class="hljs-built_in">maopao</span>(arr, len);<br>	<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; len; i++)<br>	&#123;<br>		cout &lt;&lt; *(arr + i) &lt;&lt; endl;<br>	&#125;<br>	<span class="hljs-built_in">system</span>(<span class="hljs-string">&quot;pause&quot;</span>);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>运行结果如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/e50b729717daf395f636d1353e37e584.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>冒泡排序是很经典的排序方式了，很多人认为是最简单的排序方式，其基本原理为，先第一个数逐个和后面的数进行比较，如果大于后面的就进行置换，反正就不变，这样第一轮选出最大的一个数，然后第二轮一样的，只是不和最后的一个数进行比较，因为已经知道了最后的一个数是最大的数字了，这样一直下去就可以了，如果要进行逆序排列，还是根据这个思路对代码进行简单修改，只要修改判断条件为小于一个数就行了，最终代码如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/e2854cf04d6dc96dae85a100399ebfbf.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h1 id="4、结构体"><a href="#4、结构体" class="headerlink" title="4、结构体"></a>4、结构体</h1><p>c++的结构体和c的结构体基本是一样的，这里就不机械记录了，直接写结构体数组函数相关的一些内容，首先是结构体数组，代码如下：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">struct</span> <span class="hljs-title class_">MyStruct</span><span class="hljs-comment">//定义一个学生结构体</span><br>&#123;<br>	string name;<br>	<span class="hljs-type">int</span> age;<br>	<span class="hljs-type">int</span> score;<br>&#125;;<br><br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>	<span class="hljs-keyword">struct</span> <span class="hljs-title class_">MyStruct</span> stuarr[<span class="hljs-number">4</span>] = <br>	&#123;<br>		&#123;<span class="hljs-string">&quot;11&quot;</span>,<span class="hljs-number">15</span>,<span class="hljs-number">85</span>&#125;,<br>		&#123;<span class="hljs-string">&quot;12&quot;</span>,<span class="hljs-number">25</span>,<span class="hljs-number">75</span>&#125;,<br>		&#123;<span class="hljs-string">&quot;13&quot;</span>,<span class="hljs-number">63</span>,<span class="hljs-number">96</span>&#125;,<br>		&#123;<span class="hljs-string">&quot;13&quot;</span>,<span class="hljs-number">63</span>,<span class="hljs-number">96</span>&#125;<br>	&#125;;<br><br>	stuarr[<span class="hljs-number">3</span>].name = <span class="hljs-string">&quot;dfsd&quot;</span>;<br>	stuarr[<span class="hljs-number">3</span>].age = <span class="hljs-number">56</span>;<br>	stuarr[<span class="hljs-number">3</span>].score = <span class="hljs-number">74</span>;<br><br>	<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">4</span>; i++)<br>	&#123;<br>		cout &lt;&lt; <span class="hljs-string">&quot;姓名&quot;</span> &lt;&lt; stuarr[i].name <br>			&lt;&lt; <span class="hljs-string">&quot;年龄&quot;</span> &lt;&lt; stuarr[i].age <br>			&lt;&lt; <span class="hljs-string">&quot;分数&quot;</span> &lt;&lt; stuarr[i].score &lt;&lt; endl;<br>	&#125;<br><br>	<span class="hljs-built_in">system</span>(<span class="hljs-string">&quot;pause&quot;</span>);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>运行结果如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c826392b3db04bc101aa831fea479f3f.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里注意如果是老版本的vs的话要加上引用，因为用到了字符型变量（&#x3D;&#x3D;新版的忽略，没有这个问题，我这里是vs2017是需要加上的&#x3D;&#x3D;）</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/36f44d53a75923e221352ee34e9e7374.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面是结构体指针，利用指针访问地址来访问结构体的成员：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">struct</span> <span class="hljs-title class_">MyStruct</span><span class="hljs-comment">//定义一个学生结构体</span><br>&#123;<br>	string name;<br>	<span class="hljs-type">int</span> age;<br>	<span class="hljs-type">int</span> score;<br>&#125;;<br><br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>	MyStruct stu = &#123; <span class="hljs-string">&quot;dsfsd&quot;</span>,<span class="hljs-number">18</span>,<span class="hljs-number">45</span> &#125;;<br><br>	MyStruct *p = &amp;stu; <span class="hljs-comment">//定义一个结构体指针指向我们准备好的结构体</span><br><br>	cout &lt;&lt; <span class="hljs-string">&quot;姓名&quot;</span> &lt;&lt; p-&gt;name &lt;&lt; <span class="hljs-string">&quot;年龄&quot;</span> &lt;&lt; p-&gt;score &lt;&lt; <span class="hljs-string">&quot;分数&quot;</span> &lt;&lt; p-&gt;age &lt;&lt; endl;<br><br>	<span class="hljs-built_in">system</span>(<span class="hljs-string">&quot;pause&quot;</span>);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>运行结果如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/9f55c780f5d701cf3d5444b112ca6936.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面是结构体之间进行嵌套，代码如下所示：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">struct</span> <span class="hljs-title class_">student</span><span class="hljs-comment">//定义一个学生结构体</span><br>&#123;<br>	string name;<br>	<span class="hljs-type">int</span> age;<br>	<span class="hljs-type">int</span> score;<br>&#125;;<br><span class="hljs-keyword">struct</span> <span class="hljs-title class_">MyStruct</span><span class="hljs-comment">//定义一个学生结构体</span><br>&#123;<br>	<span class="hljs-type">int</span> id;<br>	string name;<br>	<span class="hljs-type">int</span> age;<br>	<span class="hljs-keyword">struct</span> <span class="hljs-title class_">student</span> stu; <span class="hljs-comment">//嵌套的学生结构体</span><br>&#125;;<br><br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>	MyStruct teacher;<br>	teacher.age = <span class="hljs-number">45</span>;<br>	teacher.id = <span class="hljs-number">85</span>;<br>	teacher.name = <span class="hljs-string">&quot;fsfds&quot;</span>;<br>	teacher.stu.age = <span class="hljs-number">52</span>;<br>	teacher.stu.name = <span class="hljs-number">48</span>;<br>	teacher.stu.score = <span class="hljs-number">85</span>;<br><br>	cout &lt;&lt; <span class="hljs-string">&quot;学生的考试分数&quot;</span> &lt;&lt; teacher.stu.score &lt;&lt; endl;<br><br>	<span class="hljs-built_in">system</span>(<span class="hljs-string">&quot;pause&quot;</span>);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>运行结果如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/035a6c6a6786118d67f58cc5175a80c7.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面是结构体作为函数参数，代码如下所示：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">struct</span> <span class="hljs-title class_">student</span><span class="hljs-comment">//定义一个学生结构体</span><br>&#123;<br>	string name;<br>	<span class="hljs-type">int</span> age;<br>	<span class="hljs-type">int</span> score;<br>&#125;;<br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">printf_stu</span><span class="hljs-params">(<span class="hljs-keyword">struct</span> student s)</span> <span class="hljs-comment">//结构体值传递</span></span><br><span class="hljs-function"></span>&#123;<br>	cout &lt;&lt; <span class="hljs-string">&quot;考试分数&quot;</span> &lt;&lt; s.score &lt;&lt; endl;<br>&#125;<br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">printf_stu01</span><span class="hljs-params">(<span class="hljs-keyword">struct</span> student *s)</span> <span class="hljs-comment">//结构体址传递</span></span><br><span class="hljs-function"></span>&#123;<br>	cout &lt;&lt; <span class="hljs-string">&quot;考试分数&quot;</span> &lt;&lt; s-&gt;score &lt;&lt; endl;<br>&#125;<br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>	<span class="hljs-keyword">struct</span> <span class="hljs-title class_">student</span> s;<br>	s.name = <span class="hljs-string">&quot;fsfdfs&quot;</span>;<br>	s.age = <span class="hljs-number">20</span>;<br>	s.score = <span class="hljs-number">45</span>;<br><br>	<span class="hljs-built_in">printf_stu</span>(s);<br>	<span class="hljs-built_in">printf_stu01</span>(&amp;s);<br><br>	<span class="hljs-built_in">system</span>(<span class="hljs-string">&quot;pause&quot;</span>);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>下面是是值传递的修改状况</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/bafae00b0ad3296a1afcd069771f3151.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面是址传递带来的修改</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/8be5720c44cd6db794eadc1f84046da7.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里要注意就是址传递和值函数的改变的变化仍然存在！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/3e9681ff1a42f4dedbb2b3734856e6e7.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h1 id="5、内存分区"><a href="#5、内存分区" class="headerlink" title="5、内存分区"></a>5、内存分区</h1><p>之前在单片机部分也提到过，没想到学c++的时候又看到了：<a target="_blank" rel="noopener" href="https://blog.csdn.net/m0_51220742/article/details/122502463?ops_request_misc=%257B%2522request%255Fid%2522%253A%2522165629573216782391819152%2522%252C%2522scm%2522%253A%252220140713.130102334.pc%255Fblog.%2522%257D&request_id=165629573216782391819152&biz_id=0&utm_medium=distribute.pc_search_result.none-task-blog-2~blog~first_rank_ecpm_v1~rank_v31_ecpm-1-122502463-null-null.nonecase&utm_term=%E5%A0%86%E6%A0%88&spm=1018.2226.3001.4450">堆栈记录（stm32为例）</a><br><strong>c++在程序执行时，会将内存大方向划分为四个区域：（其中代码区和全局区是在代码执行前就有，堆栈是在代码执行之后才会产生的。）</strong></p>
+<ul>
+<li>代码区：存放函数代码<br>&#x3D;&#x3D;这里的代码是二进制代码，就是cpu的机器指令，是经过编译器编译出来的，代码区是共享的，也是只读的，是不可以被修改的。&#x3D;&#x3D;</li>
+<li>全局区：全局变量，静态变量还有常量<br>&#x3D;&#x3D;存放了上面说的一些变量，这块区域的数据在程序结束之后会由操作系统进行释放。&#x3D;&#x3D;</li>
+<li>栈区：编译器自动分配释放，存放函数的参数值和局部变量</li>
+<li>堆区：程序员分配和释放，程序员如果没有分配和释放会在程序结束之后操作系统进行回收</li>
+</ul>
+<p>使用栈来操作，要注意用了一次之后会被释放掉，这里编译器帮保存了一下，但是也只会保存一下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/532a98466451798177d180c9b8f3a316.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>使用堆来进行操作，利用new关键字，可以将数据开辟到堆区</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/cf6e80038bafcb42d129ef92e560d53d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里指针本质上也是局部变量，因此函数中我们定义的指针放在栈上面，指针保存的数据放在了堆区。</p>
+<blockquote>
+<p>上面提到了new关键字，这里new是我们向系统申请内存，这路继续介绍下一下相关的操作符，主要是new和delete操作符</p>
+</blockquote>
+<ul>
+<li>new的基本语法</li>
+</ul>
+<p>这里我们使用new重复下上面的测试，可以看到他可以一直都在</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/7162ce60eb0d3741d3af51cf2318a4c5.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>使用delete可以删除掉它，这样就不会再出现了，再次输出会显示异常</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b9470257218f593e998fff1dd23fa896.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<ul>
+<li>下面我们尝试在堆区来开辟数组</li>
+</ul>
+<p>测试代码如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/981a64a59b2fd8c84007b8e4ed3c1086.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>同时，这里释放数组这样写</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/fa6d2ad89d2f85d3a523e5720b134081.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/c/" class="print-no-link">#c++</a>
+      
+        <a href="/tags/%E5%BC%80%E5%8F%91%E8%AF%AD%E8%A8%80/" class="print-no-link">#开发语言</a>
+      
+        <a href="/tags/%E5%AD%A6%E4%B9%A0/" class="print-no-link">#学习</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>c++学习记录（一）</div>
+      <div>https://lx2035.github.io/2022/06/27/125130297_c++学习记录（一）/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2022年6月27日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2022/06/30/125540130_%E5%B9%B3%E8%A1%A1%E5%B0%8F%E8%BD%A6%E7%9A%84%E4%B8%80%E4%BA%9B%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E6%80%BB%E7%BB%93/" title="平衡小车的一些常见问题总结">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">平衡小车的一些常见问题总结</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2022/06/09/125031928_51%E5%8D%95%E7%89%87%E6%9C%BA%E5%AD%A6%E4%B9%A0%E8%AE%B0%E5%BD%95%EF%BC%88%E5%85%AD%EF%BC%89IIC%EF%BC%8CADC%E9%83%A8%E5%88%86/" title="51单片机学习记录（六）IIC，ADC部分">
+                        <span class="hidden-mobile">51单片机学习记录（六）IIC，ADC部分</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

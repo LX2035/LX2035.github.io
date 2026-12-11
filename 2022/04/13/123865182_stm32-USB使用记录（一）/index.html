@@ -1,0 +1,914 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="1、USB设备介绍USB，即为&#x3D;&#x3D;通用串行总线&#x3D;&#x3D;，是一个外部总线标准，用于规范电脑与外部设备的连接和通讯。是应用在PC领域的接口技术。USB接口支持设备的即插即用和热插拔功能。USB是在1994年底由英特尔、康柏、IBM、Microsoft等多家公司联合提出的。 标准 USB 共四根线组成，除 VCC&#x2F;GND 外,另外为 D+，D-；这两根数据线">
+<meta property="og:type" content="article">
+<meta property="og:title" content="stm32-USB使用记录（一）">
+<meta property="og:url" content="https://lx2035.github.io/2022/04/13/123865182_stm32-USB%E4%BD%BF%E7%94%A8%E8%AE%B0%E5%BD%95%EF%BC%88%E4%B8%80%EF%BC%89/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="1、USB设备介绍USB，即为&#x3D;&#x3D;通用串行总线&#x3D;&#x3D;，是一个外部总线标准，用于规范电脑与外部设备的连接和通讯。是应用在PC领域的接口技术。USB接口支持设备的即插即用和热插拔功能。USB是在1994年底由英特尔、康柏、IBM、Microsoft等多家公司联合提出的。 标准 USB 共四根线组成，除 VCC&#x2F;GND 外,另外为 D+，D-；这两根数据线">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ad1d723d8682b698673c0c5a292fb760.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/61944772c0292a750782989c39f41017.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/6edac3a13d1bb39fc976d5c04fe43773.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/80c1c3dc83153fff1b32033b30ece4fe.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/2f780757e409eb91bf355d32056fc120.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/0d9f0d3379b173d39f6c866b4da6d2ac.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/531bebe2f36bc6103819cc053bc0403d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d4084410f3b928e18ea8db684afa5cd2.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a198ce893c55c4e5c863b8608df405ff.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/25864b3a903c8156a8258860711666c6.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b0c8e57c9291f4cfa76527ff8ef4d0db.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/4f461a0926377dab07c7c9f2b1915cdf.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/839857da8f9c6a0443f349714103ff47.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c9d92ae45e25e39dbffb6d19c31e4a24.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3766ee6edb9254ca7eeb778d907957be.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/9fbe31b6372cd504b42b2096f7609f52.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/81e7aea1371c42d6764b61588f5e98c1.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f21d7538e699842c9e35f4d7076cbbf3.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/7471bbbc1fee57a3566a64feb80eb74b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/4b11cfef9d2e19a2ad1f5ba130702e27.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/69ef2556372ad03d928e2098cc412793.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3003b07b544792baee55dbe4e91ea5c9.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e71ef22f7a291df8a6be2ae764dc0b70.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/9e7f44cad29fa86c5c8d626f10cf64a1.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b761f005596f49b16356204ed4142b5d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a407fd245bf81ec21a16c58b39683a7d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/573738088c79cecb26388ff787ddbcdb.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/9bb51c89159457c1b6f001702a567453.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/2804e63d67c6619af24d6a9112ba1d96.png">
+<meta property="article:published_time" content="2022-04-13T02:29:01.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.824Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="arm">
+<meta property="article:tag" content="mcu">
+<meta property="article:tag" content="stm32">
+<meta property="article:tag" content="单片机">
+<meta property="article:tag" content="嵌入式硬件">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/ad1d723d8682b698673c0c5a292fb760.png">
+  
+  
+  
+  <title>stm32-USB使用记录（一） - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="stm32-USB使用记录（一）"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2022-04-13 10:29" pubdate>
+          2022年4月13日 上午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">stm32-USB使用记录（一）</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h2 id="1、USB设备介绍"><a href="#1、USB设备介绍" class="headerlink" title="1、USB设备介绍"></a>1、USB设备介绍</h2><p>USB，即为&#x3D;&#x3D;通用串行总线&#x3D;&#x3D;，是一个外部总线标准，用于<strong>规范电脑与外部设备的连接和通讯</strong>。是应用在PC领域的接口技术。USB接口支持设备的即插即用和热插拔功能。USB是在1994年底由英特尔、康柏、IBM、Microsoft等多家公司联合提出的。</p>
+<p>标准 USB 共四根线组成，除 VCC&#x2F;GND 外,另外为 D+，D-；这两根数据线采用的是差分电压的方式进行数据传输的。在 USB 主机上， D-和 D+都是接了 15K 的电阻到低的，所以在没有设备接入的时候， D+、 D-均是低电平。而在 USB 设备中，&#x3D;&#x3D;如果是高速设备，则会在D+上接一个 1.5K 的电阻到 VCC，而如果是低速设备，则会在 D-上接一个 1.5K 的电阻到 VCC&#x3D;&#x3D;。<strong>这样当设备接入主机的时候，主机就可以判断是否有设备接入，并能判断设备是高速设备还是低速设备。</strong></p>
+<p><strong>正点原子精英板上采用的USB如下所示：</strong></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/ad1d723d8682b698673c0c5a292fb760.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>USB设备框图如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/61944772c0292a750782989c39f41017.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里我们还是不讨论USB过多的原理性的东西，重点还是介绍怎么使用USB这个设备，就是他的驱动，一些相关资料我都传到我的gitee上了，需要的可以自行获取。</p>
+<p>这里比较推荐看这个视频，USB讲的还是很不错的 <a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1F64y1U7d8?spm_id_from=333.337.header_right.fav_list.click">https://www.bilibili.com/video/BV1F64y1U7d8?spm_id_from=333.337.header_right.fav_list.click</a></p>
+<h2 id="2、虚拟串口进行数据收发"><a href="#2、虚拟串口进行数据收发" class="headerlink" title="2、虚拟串口进行数据收发"></a>2、虚拟串口进行数据收发</h2><h3 id="1、在stm32F1上进行"><a href="#1、在stm32F1上进行" class="headerlink" title="1、在stm32F1上进行"></a>1、在stm32F1上进行</h3><p>首先是配置cubemx开启USB功能</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/6edac3a13d1bb39fc976d5c04fe43773.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面我们要使用USB的功能需要配置这个中间件，说白了就是对应的库</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/80c1c3dc83153fff1b32033b30ece4fe.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面我们来看下这个配置的一些参数，这一部分其实默认即可，不用怎么修改</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/2f780757e409eb91bf355d32056fc120.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>继续看设备描述</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/0d9f0d3379b173d39f6c866b4da6d2ac.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里我们看下插上电脑的设备，已经可以正常运转了，就是正常监测到我们我们刚才设置的端口了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/531bebe2f36bc6103819cc053bc0403d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这个时候我们就可以用虚拟串口收发函数来进行测试了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/d4084410f3b928e18ea8db684afa5cd2.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>将程序下载到开发板，可以看到效果如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a198ce893c55c4e5c863b8608df405ff.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>当然我们也可以用对他进行格式化包装，让他可以像prinf一样的工作，封装的代码如下所示：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">void</span> <span class="hljs-title function_">usb_printf</span><span class="hljs-params">(<span class="hljs-type">const</span> <span class="hljs-type">char</span> *format, ...)</span><br>&#123;<br>    va_list args;<br>    <span class="hljs-type">uint32_t</span> length;<br><br>    va_start(args, format);<br>    length = vsnprintf((<span class="hljs-type">char</span> *)UserTxBufferFS, APP_TX_DATA_SIZE, (<span class="hljs-type">char</span> *)format, args);<br>    va_end(args);<br>    CDC_Transmit_FS(UserTxBufferFS, length);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>这样我们就可以在主函数中进行调用了！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/25864b3a903c8156a8258860711666c6.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="2、在stm32F4上进行"><a href="#2、在stm32F4上进行" class="headerlink" title="2、在stm32F4上进行"></a>2、在stm32F4上进行</h3><p>这里如果也是按照就是原设定的步骤的话不太成功，会出现就是找不到设备的问题，采用的f4的板子上采用USB连接图如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b0c8e57c9291f4cfa76527ff8ef4d0db.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里后面还尝试了好几种方案，反正都是不太成功，如果有正好看到这篇文章的大佬清楚的话欢迎指正！</p>
+<h2 id="3、大容量设备"><a href="#3、大容量设备" class="headerlink" title="3、大容量设备"></a>3、大容量设备</h2><p>在前面的文章中，已经介绍过相关STM32内部flash的操作，还有读写外部挂在的flash，以及外部挂载的eeprom，以及使用SDIO还有SPI来读写SD卡，这里我们了解了USB，就可以用USB来作为接口，将这些内存设备通过USB接口和电脑等设备进行交互了，实现类似U盘的功能，相关的链接如下，需要的可以去下了解下：</p>
+<p><a target="_blank" rel="noopener" href="https://blog.csdn.net/m0_51220742/article/details/123736515?spm=1001.2014.3001.5501">stm32内部Flash读写</a><br><a target="_blank" rel="noopener" href="https://blog.csdn.net/m0_51220742/article/details/123549327?spm=1001.2014.3001.5501">sd卡读写移植记录</a></p>
+<p>这里我们再来看下他的这个USB功能描述：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/4f461a0926377dab07c7c9f2b1915cdf.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>可以看到USB设备支持的功能还是挺多的，这里就主要介绍这个大容量储存这块的设计，通过设计大容量储存的接口，就可以使得我们得以访问内部的flash以及一些外接的sd卡这样的！</p>
+<h3 id="访问内部flash"><a href="#访问内部flash" class="headerlink" title="访问内部flash"></a>访问内部flash</h3><p>在前面的文章中已经讲过就是如何将STM32编译出的FLSH表达出来，上次用的是keil的方式，这里我继续采用CUBEIDE的方式介绍下吧！</p>
+<ul>
+<li>首先还是看下keil的，编译情况如下，&#x3D;&#x3D;那么它所占的的内存为14236+344&#x3D;14580的大小，这个单位是字节，那么换算成我们熟悉的点来说就是：14580&#x2F;1024&#x3D;14.238KB&#x3D;&#x3D;</li>
+</ul>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/839857da8f9c6a0443f349714103ff47.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<ul>
+<li>这里我们可以看下另一个cubeide的工程：</li>
+</ul>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c9d92ae45e25e39dbffb6d19c31e4a24.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>&#x3D;&#x3D;这里有个大佬讲过了这些字段的意思&#x3D;&#x3D; <a target="_blank" rel="noopener" href="https://blog.csdn.net/wxh0000mm/article/details/80364701">https://blog.csdn.net/wxh0000mm/article/details/80364701</a></p>
+<blockquote>
+<p>详细的解释</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>text</th>
+<th>代码和常量</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>data</td>
+<td>初始化的全局变量</td>
+</tr>
+<tr>
+<td>bss</td>
+<td>未初始化的变量</td>
+</tr>
+<tr>
+<td>dec</td>
+<td>就是前面三个的加和</td>
+</tr>
+</tbody></table>
+<p><strong>这里占用的代码大小就是：</strong></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/3766ee6edb9254ca7eeb778d907957be.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>转化成我们熟悉的kb来说就是：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/9fbe31b6372cd504b42b2096f7609f52.png" srcset="/img/loading.gif" lazyload alt="**加粗样式**"><br>这里我用的是103RCT6，总的FLASH大小是：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/81e7aea1371c42d6764b61588f5e98c1.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里再看下我们的FLASH占用情况，可以说是基本一致了，基于这些情况我们就可以开始来设计这个flash的内存设置了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/f21d7538e699842c9e35f4d7076cbbf3.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>我们这里内存占用是49kb的样子，因此这里我们就从60KB之后来算（这个只要大于49就都是合理的），具体计算如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/7471bbbc1fee57a3566a64feb80eb74b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>将他转换成我们熟悉的KB值，因此这个就是60KB了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/4b11cfef9d2e19a2ad1f5ba130702e27.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>我们在新建的工程里来设置这个大小和起始地址：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/69ef2556372ad03d928e2098cc412793.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后在这里将我们刚才设置的加入进去</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/3003b07b544792baee55dbe4e91ea5c9.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后就可以添加读函数还有写函数了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/e71ef22f7a291df8a6be2ae764dc0b70.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里我附上源码，需要参考的可以借鉴查看</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">int8_t</span> <span class="hljs-title function_">STORAGE_Read_FS</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> lun, <span class="hljs-type">uint8_t</span> *buf, <span class="hljs-type">uint32_t</span> blk_addr, <span class="hljs-type">uint16_t</span> blk_len)</span><br>&#123;<br>  <span class="hljs-comment">/* USER CODE BEGIN 6 */</span><br>	<span class="hljs-keyword">if</span> (lun == <span class="hljs-number">0</span>) &#123;<br>		<span class="hljs-built_in">memcpy</span>(buf, (<span class="hljs-type">uint8_t</span>*) (FLASH_START_ADDR + blk_addr * FLASH_PAGE_SIZE),<br>				blk_len * FLASH_PAGE_SIZE);<br>		<span class="hljs-keyword">return</span> USBD_OK;<br>	&#125;<br>  <span class="hljs-keyword">return</span> (USBD_OK);<br>  <span class="hljs-comment">/* USER CODE END 6 */</span><br>&#125;<br><br><span class="hljs-comment">/**</span><br><span class="hljs-comment">  * @brief  .</span><br><span class="hljs-comment">  * @param  lun: .</span><br><span class="hljs-comment">  * @retval USBD_OK if all operations are OK else USBD_FAIL</span><br><span class="hljs-comment">  */</span><br><span class="hljs-type">int8_t</span> <span class="hljs-title function_">STORAGE_Write_FS</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> lun, <span class="hljs-type">uint8_t</span> *buf, <span class="hljs-type">uint32_t</span> blk_addr, <span class="hljs-type">uint16_t</span> blk_len)</span><br>&#123;<br>  <span class="hljs-comment">/* USER CODE BEGIN 7 */</span><br>	<span class="hljs-keyword">if</span> (lun == <span class="hljs-number">0</span>) &#123;<br>		<span class="hljs-type">uint16_t</span> i;<br>		HAL_FLASH_Unlock();<br><br>		FLASH_EraseInitTypeDef f;<br>		f.TypeErase = FLASH_TYPEERASE_PAGES;<br>		f.PageAddress = FLASH_START_ADDR + blk_addr * FLASH_PAGE_SIZE;<br>		f.NbPages = blk_len;<br>		<span class="hljs-type">uint32_t</span> PageError = <span class="hljs-number">0</span>;<br>		HAL_FLASHEx_Erase(&amp;f, &amp;PageError);<br><br>		<span class="hljs-keyword">for</span> (i = <span class="hljs-number">0</span>; i &lt; blk_len * FLASH_PAGE_SIZE; i += <span class="hljs-number">4</span>)<br>			HAL_FLASH_Program(FLASH_TYPEPROGRAM_WORD,<br>					FLASH_START_ADDR + blk_addr * FLASH_PAGE_SIZE + i,<br>					*(<span class="hljs-type">uint32_t</span>*) (&amp;buf[i]));<br><br>		HAL_FLASH_Lock();<br>		<span class="hljs-keyword">return</span> USBD_OK;<br>	&#125;<br>  <span class="hljs-keyword">return</span> (USBD_OK);<br>  <span class="hljs-comment">/* USER CODE END 7 */</span><br>&#125;<br><br></code></pre></td></tr></table></figure>
+
+<p>这样我们就完成了读写了部分了，只要就是连接上对应的USB口就行了，一般开发板上都会设置的，我们只需要根据实际情况连接就行了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/9e7f44cad29fa86c5c8d626f10cf64a1.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>哦，居然失败了，就一直这样啊，后面查了原因才知道不对劲啊，前面的文章讲了就是小容量的芯片就是移动单位是一个字节，但是RCT6是大容量芯片，他是按照两个字节为基本单位的，所以这里就不行小于我们两个字节</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b761f005596f49b16356204ed4142b5d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里选择大小为2048个比特，就是2kb了，这样我们修改好之后再次编译就可以了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a407fd245bf81ec21a16c58b39683a7d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>哦对了就是这里也要注意就是我们这里的VID还有PID可以做一些适当的修改，不然电脑就会把他们认为是同一种USB设备，那就不太好了<br>这些东西的含义涉及到USB外设的一些理论知识，USB是一个庞大的系统，涉及的东西比较多，这里就不一一介绍了（我也不会），可以参考下面的这篇文章：<a target="_blank" rel="noopener" href="https://www.cnblogs.com/airoot/p/10673090.html">https://www.cnblogs.com/airoot/p/10673090.html</a></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/573738088c79cecb26388ff787ddbcdb.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这样我们就可以开始把设备插进电脑了，第一次的话会提示需要格式化，之后就可以看到我们的设备了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/9bb51c89159457c1b6f001702a567453.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里我们可以尝试将数据文本文件写入U盘，直接拖拽即可，可以看到成功写入</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/2804e63d67c6619af24d6a9112ba1d96.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>当然我们把U盘拔掉，在插入这个数据也是不会丢失的！</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/arm/" class="print-no-link">#arm</a>
+      
+        <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/" class="print-no-link">#嵌入式硬件</a>
+      
+        <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/" class="print-no-link">#单片机</a>
+      
+        <a href="/tags/stm32/" class="print-no-link">#stm32</a>
+      
+        <a href="/tags/mcu/" class="print-no-link">#mcu</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>stm32-USB使用记录（一）</div>
+      <div>https://lx2035.github.io/2022/04/13/123865182_stm32-USB使用记录（一）/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2022年4月13日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2022/04/14/124142429_stm32-USB%E4%BD%BF%E7%94%A8%E8%AE%B0%E5%BD%95%EF%BC%88%E4%BA%8C%EF%BC%89/" title="stm32-USB使用记录（二）">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">stm32-USB使用记录（二）</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2022/04/12/123955312_%E6%B0%B4%E6%AF%94%E8%B5%9B%E7%B3%BB%E5%88%97-HMI%E4%B8%B2%E5%8F%A3%E5%B1%8F%E7%9A%84%E4%BD%BF%E7%94%A8/" title="水比赛系列-HMI串口屏的使用">
+                        <span class="hidden-mobile">水比赛系列-HMI串口屏的使用</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

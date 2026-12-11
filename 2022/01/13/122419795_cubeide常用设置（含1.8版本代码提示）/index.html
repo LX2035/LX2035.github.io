@@ -1,0 +1,1078 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="目录 1、下载与安装 2、下载与调试 3、ITM调试 4、添加文件，文件夹 5、Cubeide1.8版本的代码提示 6、修改主题： 7、新建文件夹的说明 8、页面显示不正常？ 9、汉化 10、1.8版本的老是炸掉 11、关于stlink报错的问题 12、修改库文件位置 13、添加浮点数打印选项 14、修改文件编码 15、keil移植工程怎么弄  1、          下载 **">
+<meta property="og:type" content="article">
+<meta property="og:title" content="cubeide常用设置（含1.8版本代码提示）">
+<meta property="og:url" content="https://lx2035.github.io/2022/01/13/122419795_cubeide%E5%B8%B8%E7%94%A8%E8%AE%BE%E7%BD%AE%EF%BC%88%E5%90%AB1.8%E7%89%88%E6%9C%AC%E4%BB%A3%E7%A0%81%E6%8F%90%E7%A4%BA%EF%BC%89/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="目录 1、下载与安装 2、下载与调试 3、ITM调试 4、添加文件，文件夹 5、Cubeide1.8版本的代码提示 6、修改主题： 7、新建文件夹的说明 8、页面显示不正常？ 9、汉化 10、1.8版本的老是炸掉 11、关于stlink报错的问题 12、修改库文件位置 13、添加浮点数打印选项 14、修改文件编码 15、keil移植工程怎么弄  1、          下载 **">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/6656091a9b5767dffd436d9a7900bee2.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ba2acadf9b545cd4c28685bfe7beb286.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/474e011ff71261413b2baa96e0e9e333.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/20c983248ae185a60dedd69cb4c5d9fb.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/420776ffedb62de6de69887980debb1c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/bdfd41e9ef249ef0c7770bf9dde3c488.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/0646cefd597c4df304a8abddc6dec496.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8c5e15f16a3f22131c65b75af41e6b5b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c02611b8d5ab7edd42303d0265d05309.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c5e6525889a2c1a53407532fbddb3fbc.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3ce397af0ab1001420ab5b0f527af1d4.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/884161c6413967bbc67b94ae743a2086.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f8191bbdc2730ce819c878c3fca918be.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c5044da4c7db1d8f9b3410623eb51db0.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/50e8013f4701a0f26907d67a10cd26c6.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b345764ce53011a05d1f53179dd99bc2.gif">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3c37aa5d1b7780ca4a61108f7900b12d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b8c561570576c4988774ef6253480e18.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/5cb1f78dfbe4e90a529844ed97d30d20.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e05664390df3191c48a8654be3899408.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/12b93e99f876d124eac084d8d461a807.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/fa39880b9db8b2884d10e152d8277048.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ab21dd7d80798ffaf522cf58687fd376.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8e1e5b49c05394e3393cff13e8da4d96.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/317ec9d97a78e348fe690b49eb0e5098.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ceab27e8ca25008d526fa105a79cb404.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f4f87a0a0b260c0357cee23d54539dde.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/239d136746f91b8028efe2ae5155cba9.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/891c45cd3bab970d25c3505e298c77c6.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/cb511e5fcfbb3aeb880a61d4e4e440eb.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e02b1d8eeed1667da9ab60945828aad5.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3e8518955ac4991e51b6862f8a6b996d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/de491ff453a68b6aebf27750d0dbcc44.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/2f2485eb40171cafed36e5d8ee45c5bd.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e565e40d467a2d136fd0255cb0b035f3.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/09e9bcea18273109003166c16c2c7099.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8bfdedd496a8f2d76579df9ee07ac32f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/23542b1d4e7f5284497c4c3dfdaa2ffa.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/daf25f0ffd175593d250d9224f212248.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/88d71249930407bc48e12a5d5387c639.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/304f6d8792ef79d2ebfc94be8bf222e0.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d99ce5ec47638be3cee74d0fcf410815.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d43b80c0cf730861e8291f4ad3aa26f3.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/6d1022c86972fe399bd3dcdd03c92228.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8be8ff3555b8bf80124b882e0aef5556.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e775edb2f92523c2558430f511a9993c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a84e5555111bb679c42ccaeeff44e933.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/73b431754ad18831919801c38772451c.gif">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f4bdf61a9343008e70b88fa2423fff71.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d85e0ff53aedbcf0a9c1afb1b69f68fc.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/4d6d3a0121a2f36401f65b56968a7e1e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/67c854422cd6905758c2085c18fb756c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/995edcdd78b3c93ccd97f60a3d49d9e1.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/2b988106ced966bf60d83f51ac8be57b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/97bc806e0dd3ae9bd81186901daa3937.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/5c5db07e121824f8fe5dfbf2bea88ae8.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ec07a03e208604020e3140d341e77e61.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/da6d64983f78cfe7a37ce782cecbf62d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/49ad7e18957d3cd7467de37352457cf0.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/da970f7090357744d3f106d9de3afc9e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/fdd0a5cad9b8935403928369af11d210.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ff8f42b465c6ae469ade1bad0f6935e5.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/15a2549361b7c7c71b31555e1b9b76cd.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/42ad827963fb0915d26a03f672df22cf.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/544ce728e39bed4b195664dbf7ad475b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/2e74a5c38303fea2698f993a88922f0c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/26673ac1ed3491586b927e452f819a45.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/35ebf77700cfd355ab0f6a626af7c5f3.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/be6b34939c9f624aab14d38fa13a89ed.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a57869d0efda521e370e19b78167b94d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/dd2215a1eba3460a17e97b9837c14bb3.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b1c0c45962120cd35e0171ea24f2b07e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/498495075c28d9fc544d2862c2cf7f26.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/9b7bf3791cda12dbfb9379e14cf4efec.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d76e772f8e562a600702067bc724fbe5.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e0bd8c66fe07d8cec4feaaa9bd039886.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/00f6321f3127c9047ad38feec2aaa215.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/856844c0081dbede4dfa3848047eea67.png">
+<meta property="article:published_time" content="2022-01-13T00:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.790Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="单片机">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/6656091a9b5767dffd436d9a7900bee2.png">
+  
+  
+  
+  <title>cubeide常用设置（含1.8版本代码提示） - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="cubeide常用设置（含1.8版本代码提示）"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2022-01-13 08:00" pubdate>
+          2022年1月13日 早上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">cubeide常用设置（含1.8版本代码提示）</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p><strong>目录</strong></p>
+<p><a href="#t0">1、下载与安装</a></p>
+<p><a href="#t1">2、下载与调试</a></p>
+<p><a href="#t2">3、ITM调试</a></p>
+<p><a href="#t3">4、添加文件，文件夹</a></p>
+<p><a href="#t4">5、Cubeide1.8版本的代码提示</a></p>
+<p><a href="#t5">6、修改主题：</a></p>
+<p><a href="#t6">7、新建文件夹的说明</a></p>
+<p><a href="#t7">8、页面显示不正常？</a></p>
+<p><a href="#t8">9、汉化</a></p>
+<p><a href="#t9">10、1.8版本的老是炸掉</a></p>
+<p><a href="#t10">11、关于stlink报错的问题</a></p>
+<p><a href="#t11">12、修改库文件位置</a></p>
+<p><a href="#t12">13、添加浮点数打印选项</a></p>
+<p><a href="#t13">14、修改文件编码</a></p>
+<p><a href="#t14">15、keil移植工程怎么弄</a></p>
+<hr>
+<h3 id=""><a href="#" class="headerlink" title=""></a></h3><h3 id="1、"><a href="#1、" class="headerlink" title="1、"></a>1、</h3><pre><code class="hljs">          下载 **
+          与安装
+</code></pre>
+<p><strong>国内下载路径</strong></p>
+<p>可以去安富莱的论坛下载，安富莱同样提供mdk等的链接，下载速度极快（最近好像没更新了）</p>
+<p><a target="_blank" rel="noopener" href="https://www.armbbs.cn/forum.php?mod=viewthread&tid=97370&extra=page=1">【安富莱】STM32CubeIDE，STM32CubeMX，STM32CubeProg，STLINK驱动，标准库等镜像下载（2021-02-27） - 开发环境 - 硬汉嵌入式论坛 - Powered by Discuz! (armbbs.cn)</a><img src="https://i-blog.csdnimg.cn/blog_migrate/6656091a9b5767dffd436d9a7900bee2.png" srcset="/img/loading.gif" lazyload></p>
+<p><strong>软件包管理</strong></p>
+<p>因为默认包在c盘，如果cpan空间不够可以考虑下</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/ba2acadf9b545cd4c28685bfe7beb286.png" srcset="/img/loading.gif" lazyload></p>
+<p>选择从本地导入即可</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/474e011ff71261413b2baa96e0e9e333.png" srcset="/img/loading.gif" lazyload></p>
+<p>那么这个包又是哪里来的呢，其实是cubemx下载的，hhh还是默认下载的，不过就是cubemx可以指定位置，这里我打开cubemx看下</p>
+<p>打开选择更新设置</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/20c983248ae185a60dedd69cb4c5d9fb.png" srcset="/img/loading.gif" lazyload></p>
+<p>可以看到这里有下载<br>              文件夹 **<br>              ，这里我们改到其他地方即可</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/420776ffedb62de6de69887980debb1c.png" srcset="/img/loading.gif" lazyload></p>
+<p>打开文件夹就能看到包的位置，大概就是几个压缩包和对应的文件夹，另外就是几张广告，打开其实里面也有例程，算是比较官方的</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/bdfd41e9ef249ef0c7770bf9dde3c488.png" srcset="/img/loading.gif" lazyload></p>
+<p>可以看到F1的里面支持四块板子，下面还有个网页的概述<img src="https://i-blog.csdnimg.cn/blog_migrate/0646cefd597c4df304a8abddc6dec496.png" srcset="/img/loading.gif" lazyload></p>
+<p>打卡就是例程了，可以看到后面支持的板子，还有库的类型，有hal库和LL库以及两种库的混合</p>
+<h3 id="-1"><a href="#-1" class="headerlink" title=""></a><img src="https://i-blog.csdnimg.cn/blog_migrate/8c5e15f16a3f22131c65b75af41e6b5b.png" srcset="/img/loading.gif" lazyload></h3><h3 id="2、下载与调试"><a href="#2、下载与调试" class="headerlink" title="2、下载与调试"></a><strong>2、下载与调试</strong></h3><p>调试选择</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c02611b8d5ab7edd42303d0265d05309.png" srcset="/img/loading.gif" lazyload></p>
+<p>可以看到调试使用的是debug目录下的elf文件<img src="https://i-blog.csdnimg.cn/blog_migrate/c5e6525889a2c1a53407532fbddb3fbc.png" srcset="/img/loading.gif" lazyload></p>
+<p>调试器支持本地和远程，openocd以及<br>              st-link **<br>              还有j-link</p>
+<p>这里先用st-link下载，当然前提是安装st-link驱动</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/3ce397af0ab1001420ab5b0f527af1d4.png" srcset="/img/loading.gif" lazyload></p>
+<p>安装完成后会有这个提示，右键可以看到显示st-link， 配置页面如下</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/884161c6413967bbc67b94ae743a2086.png" srcset="/img/loading.gif" lazyload></p>
+<p>这里关注一点swv，后面可以来了解它的强大，这里我们点击应用之后关闭即可</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/f8191bbdc2730ce819c878c3fca918be.png" srcset="/img/loading.gif" lazyload></p>
+<p>如果提示需要更新，进入更新，拔掉再插入就进入dfu模式了，即可进行更新</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c5044da4c7db1d8f9b3410623eb51db0.png" srcset="/img/loading.gif" lazyload></p>
+<p>更新完后会提示更新成功，之后点击小虫子就进入debuge模式了，主要关注一个是调试设置窗口，一个是观察窗口</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/50e8013f4701a0f26907d67a10cd26c6.png" srcset="/img/loading.gif" lazyload></p>
+<p>这里我们在while循环中加入一小段代码，用来查看变量</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs cobol">HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);<br> HAL_Delay(1000);<br>i++;<br>if(i == 10)<br>	i=0;<br></code></pre></td></tr></table></figure>
+
+<p>在前面的现场表达式这里添加我们需要观察的变量 ，点击全速运行，可以看到变量变化情况</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b345764ce53011a05d1f53179dd99bc2.gif" srcset="/img/loading.gif" lazyload></p>
+<p>如果没有窗口可在这里添加<img src="https://i-blog.csdnimg.cn/blog_migrate/3c37aa5d1b7780ca4a61108f7900b12d.png" srcset="/img/loading.gif" lazyload></p>
+<p><strong>使用jlink调试，选择jlink即可其他的不变</strong></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b8c561570576c4988774ef6253480e18.png" srcset="/img/loading.gif" lazyload></p>
+<p>调试结果，还是一样的</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/5cb1f78dfbe4e90a529844ed97d30d20.png" srcset="/img/loading.gif" lazyload></p>
+<h3 id="3、ITM调试"><a href="#3、ITM调试" class="headerlink" title="3、ITM调试"></a><strong>3、ITM调试</strong></h3><p>首先当然是调试这里选上swv的调试</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/e05664390df3191c48a8654be3899408.png" srcset="/img/loading.gif" lazyload></p>
+<p>可以看到需要接上SWO这个引脚<img src="https://i-blog.csdnimg.cn/blog_migrate/12b93e99f876d124eac084d8d461a807.png" srcset="/img/loading.gif" lazyload></p>
+<p>准备一段代码，这个是用来重定向printf用的</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs cobol">uint32_t _write(uint32_t file, char *ptr, uint32_t len)<br>&#123;<br>	uint32_t i = 0;<br>	for(i = 0; i &lt; len; i++)<br>	&#123;<br>		ITM_SendChar((*ptr++));<br>	&#125;<br>	return len;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>下面我们加入while循环中的代码</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs cobol">HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);<br>HAL_Delay(1000);<br>i++;<br>printf(&quot;Hello world i = %d\n&quot;, (int)i);<br>if(i == 10)<br>	i=0;<br></code></pre></td></tr></table></figure>
+
+<p>使能swv调试<img src="https://i-blog.csdnimg.cn/blog_migrate/fa39880b9db8b2884d10e152d8277048.png" srcset="/img/loading.gif" lazyload></p>
+<p>添加这两个窗口</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/ab21dd7d80798ffaf522cf58687fd376.png" srcset="/img/loading.gif" lazyload></p>
+<p>修改配置选项</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/8e1e5b49c05394e3393cff13e8da4d96.png" srcset="/img/loading.gif" lazyload></p>
+<p>如下配置<img src="https://i-blog.csdnimg.cn/blog_migrate/317ec9d97a78e348fe690b49eb0e5098.png" srcset="/img/loading.gif" lazyload></p>
+<p>可以看到这里多了一个port0</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/ceab27e8ca25008d526fa105a79cb404.png" srcset="/img/loading.gif" lazyload></p>
+<p>点击开始</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/f4f87a0a0b260c0357cee23d54539dde.png" srcset="/img/loading.gif" lazyload></p>
+<p>之后开启调试，可以看到打印信息</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/239d136746f91b8028efe2ae5155cba9.png" srcset="/img/loading.gif" lazyload></p>
+<p>在图表这里看到变量变化情况</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/891c45cd3bab970d25c3505e298c77c6.png" srcset="/img/loading.gif" lazyload></p>
+<p>上面我用的是jlink，市面上买的小的st-link没有这种口，需要的要买st官方的st-link，都是标准jtack口，对着接就行</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/cb511e5fcfbb3aeb880a61d4e4e440eb.png" srcset="/img/loading.gif" lazyload></p>
+<p>**使用DAP调试 **</p>
+<p>这里很遗憾我尝试结果是失败了，看到安富莱论坛有这个回答，可以参考下</p>
+<p><a target="_blank" rel="noopener" href="https://www.armbbs.cn/forum.php?mod=viewthread&tid=109994">STM32CubeIDE使用OpenOCD老是提示Could not verify ST Device - 开发环境 - 硬汉嵌入式论坛 - Powered by Discuz! (armbbs.cn)</a></p>
+<p>openocd下载：<a target="_blank" rel="noopener" href="https://gnutoolchains.com/arm-eabi/openocd/">Download OpenOCD for Windows (gnutoolchains.com)</a></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/e02b1d8eeed1667da9ab60945828aad5.png" srcset="/img/loading.gif" lazyload></p>
+<p>下载完解压就ok，放到你想放的文件夹，没有其他操作</p>
+<p>Cubeide **<br>              大致操作如下，选择openocd的方式，会自动给你配好端口号</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/3e8518955ac4991e51b6862f8a6b996d.png" srcset="/img/loading.gif" lazyload></p>
+<p>之后在下载的openocd的文件夹下面开启命令行，输入下面命令就可以启动了</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cobol">openocd -f interface/cmsis-dap.cfg -f target/stm32f1x.cfg<br></code></pre></td></tr></table></figure>
+
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/de491ff453a68b6aebf27750d0dbcc44.png" srcset="/img/loading.gif" lazyload> 可以看到开始监听这个端口，这里注意上面的cubeide部分一定要关闭现场表达式这块</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/2f2485eb40171cafed36e5d8ee45c5bd.png" srcset="/img/loading.gif" lazyload></p>
+<p>之后debuge这里报错，验证芯片失败，原来我的芯片是盗版的hhh</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/e565e40d467a2d136fd0255cb0b035f3.png" srcset="/img/loading.gif" lazyload></p>
+<p>openocd这里也报错</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/09e9bcea18273109003166c16c2c7099.png" srcset="/img/loading.gif" lazyload></p>
+<p>后面网上也找了一些方法，具体查看这个子标题最开端处，目前暂未解决</p>
+<p>** openocd另外两种方法：**</p>
+<p>就是向每次这样输命令太繁琐了，你就可以简化一点，第一种是采用<br>              bat **<br>              命令，就是win的处理文件</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/8bfdedd496a8f2d76579df9ee07ac32f.png" srcset="/img/loading.gif" lazyload></p>
+<p>比如我将我常用的几种 写成bat，每次要用直接双击就行了</p>
+<p>里面的内容就是上面的话，放到openocd文件夹的bin目录下</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/23542b1d4e7f5284497c4c3dfdaa2ffa.png" srcset="/img/loading.gif" lazyload></p>
+<p>另一种是使用cubeide的外部扩展工具，参见这篇博主文章，1.8的跑不动我就懒得跑了</p>
+<p><a target="_blank" rel="noopener" href="https://blog.csdn.net/lone5moon/article/details/120092024?spm=1001.2014.3001.5501">通过External Tools在STM32CubeIDE下使用DAP-LINK_lone5moon的博客-CSDN博客_stm32cubeide使用dap</a></p>
+<h3 id="4、添加文件，文件夹"><a href="#4、添加文件，文件夹" class="headerlink" title="4、添加文件，文件夹"></a><strong>4、添加文件，文件夹</strong></h3><p>项目文件夹处右键即可添加.c .h文件</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/daf25f0ffd175593d250d9224f212248.png" srcset="/img/loading.gif" lazyload></p>
+<p>如果我们需要移植某个库或者自己的文件夹，就需要一个文件夹</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/88d71249930407bc48e12a5d5387c639.png" srcset="/img/loading.gif" lazyload></p>
+<p>还是一样的右键新建，直接新建</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/304f6d8792ef79d2ebfc94be8bf222e0.png" srcset="/img/loading.gif" lazyload></p>
+<p>就可以对新建的文件夹进行添加.c.h文件了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/d99ce5ec47638be3cee74d0fcf410815.png" srcset="/img/loading.gif" lazyload></p>
+<p>但是这个时候他还没有进入我们的工程目录，需要添加下，这里右击工程，进入工程属性</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/d43b80c0cf730861e8291f4ad3aa26f3.png" srcset="/img/loading.gif" lazyload></p>
+<p>可以看到这里有一个路径的选项</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/6d1022c86972fe399bd3dcdd03c92228.png" srcset="/img/loading.gif" lazyload>点击添加选择文件系统即可</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/8be8ff3555b8bf80124b882e0aef5556.png" srcset="/img/loading.gif" lazyload></p>
+<p>可以在包含中看到已加入</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/e775edb2f92523c2558430f511a9993c.png" srcset="/img/loading.gif" lazyload></p>
+<p>这样就能移植整个文件夹了，不过还有一个办法可以不用包含，就是直接使用文件路径</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a84e5555111bb679c42ccaeeff44e933.png" srcset="/img/loading.gif" lazyload></p>
+<p>这样就可以了。</p>
+<h3 id="5、Cubeide1-8版本的代码提示"><a href="#5、Cubeide1-8版本的代码提示" class="headerlink" title="5、Cubeide1.8版本的代码提示"></a><strong>5、Cubeide1.8版本的代码提示</strong></h3><p>效果如下</p>
+<p><strong><img src="https://i-blog.csdnimg.cn/blog_migrate/73b431754ad18831919801c38772451c.gif" srcset="/img/loading.gif" lazyload></strong></p>
+<p>将文件放到cubeide的安装目录下<img src="https://i-blog.csdnimg.cn/blog_migrate/f4bdf61a9343008e70b88fa2423fff71.png" srcset="/img/loading.gif" lazyload></p>
+<p>复制替换即可</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/d85e0ff53aedbcf0a9c1afb1b69f68fc.png" srcset="/img/loading.gif" lazyload></p>
+<p><a target="_blank" rel="noopener" href="https://www.aliyundrive.com/s/AiU8yn5GazS">阿里云盘分享</a>  这里我贴下我的网盘地址</p>
+<h3 id="6、修改主题："><a href="#6、修改主题：" class="headerlink" title="**6、修改主题： **"></a>**6、修改主题： **</h3><p><img src="https://i-blog.csdnimg.cn/blog_migrate/4d6d3a0121a2f36401f65b56968a7e1e.png" srcset="/img/loading.gif" lazyload></p>
+<p><strong>如果窗口弄乱了需要复位，选择复位透视图即可</strong></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/67c854422cd6905758c2085c18fb756c.png" srcset="/img/loading.gif" lazyload></p>
+<h3 id="7、新建文件夹的说明"><a href="#7、新建文件夹的说明" class="headerlink" title="7、新建文件夹的说明"></a>7、新建文件夹的说明</h3><p><img src="https://i-blog.csdnimg.cn/blog_migrate/995edcdd78b3c93ccd97f60a3d49d9e1.png" srcset="/img/loading.gif" lazyload></p>
+<p>可以看到选择添加到路径就会这样</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/2b988106ced966bf60d83f51ac8be57b.png" srcset="/img/loading.gif" lazyload></p>
+<h3 id="8、页面显示不正常？"><a href="#8、页面显示不正常？" class="headerlink" title="8、页面显示不正常？"></a>8、页面显示不正常？</h3><p><img src="https://i-blog.csdnimg.cn/blog_migrate/97bc806e0dd3ae9bd81186901daa3937.png" srcset="/img/loading.gif" lazyload></p>
+<p>点击后如下所示</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/5c5db07e121824f8fe5dfbf2bea88ae8.png" srcset="/img/loading.gif" lazyload></p>
+<p>如果是不小心把布局弄乱了，在这里选择复位透视图即可</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/ec07a03e208604020e3140d341e77e61.png" srcset="/img/loading.gif" lazyload></p>
+<p>还有就是大纲，如果没有打开，可以打开下</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/da6d64983f78cfe7a37ce782cecbf62d.png" srcset="/img/loading.gif" lazyload></p>
+<p>效果如下所示</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/49ad7e18957d3cd7467de37352457cf0.png" srcset="/img/loading.gif" lazyload></p>
+<h3 id="9、汉化"><a href="#9、汉化" class="headerlink" title="9、汉化"></a>9、汉化</h3><p>选择安装新软件</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/da970f7090357744d3f106d9de3afc9e.png" srcset="/img/loading.gif" lazyload></p>
+<p>然后点击添加，这里我选择本地导入，算了还是留邮箱吧，<br>              阿里云 **<br>              盘不让分享这个。<img src="https://i-blog.csdnimg.cn/blog_migrate/fdd0a5cad9b8935403928369af11d210.png" srcset="/img/loading.gif" lazyload></p>
+<p>之后就是选择中文包，然后一路下一步就OK了，这个时候会没反应，注意不是没反应，是再安装，这个是需要一点时间的，观察右下角会有安装进度，安装完后重启就OK了，效果如下</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/ff8f42b465c6ae469ade1bad0f6935e5.png" srcset="/img/loading.gif" lazyload></p>
+<h3 id="10、1-8版本的老是炸掉"><a href="#10、1-8版本的老是炸掉" class="headerlink" title="10、1.8版本的老是炸掉"></a>10、1.8版本的老是炸掉</h3><p><strong>我用了1.8版本的提示报错，然后cubeide所有功能都用不了了，不太清楚，是用了一段时间后的现象，我怀疑是那个自动提示代码的锅，是报的java的错，没看懂，搜索也没人出现过，就先这样吧！</strong></p>
+<h3 id="11、关于"><a href="#11、关于" class="headerlink" title="11、关于"></a>11、关于</h3><pre><code class="hljs">          stlink **
+          报错的问题
+</code></pre>
+<p>报错信息如下，这个其实是一个很让我头疼的问题，因为我是从2020年开始接触cubeide，然后那个时候下载的cubeide就有了这个问题，看了一些论坛说是盗版芯片什么的，但是关键是我所有的板子都有这个问题，就很奇怪，提供的解决方案是使用openocd来调试，反正我感觉支持st-link为啥要用openocd呢？</p>
+<blockquote>
+<p>Error in final launch <a target="_blank" rel="noopener" href="https://so.csdn.net/so/search?q=sequence&spm=1001.2101.3001.7020">sequence</a>:<br> Failed to start GDB server  Failed to start GDB server  ST-Link设备进行初始化时出错。</p>
+</blockquote>
+<p>然后我终于发现只要改下这个端口号就行了，这里原来是61235，修改为6123即可</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/15a2549361b7c7c71b31555e1b9b76cd.png" srcset="/img/loading.gif" lazyload></p>
+<p>下载成功，之后进入调试也是OK的了！！！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/42ad827963fb0915d26a03f672df22cf.png" srcset="/img/loading.gif" lazyload></p>
+<h3 id="12、修改库文件位置"><a href="#12、修改库文件位置" class="headerlink" title="12、修改库文件位置"></a>12、修改库文件位置</h3><blockquote>
+<p>cubeide和cubemx的文件默认是放在c盘的，这样会很不方便，因此我们可以修改位置放到其他我们想要的地方，而且也不用下两份文件</p>
+</blockquote>
+<p>cubemx的地址如下，在帮助下选择更新设置</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/544ce728e39bed4b195664dbf7ad475b.png" srcset="/img/loading.gif" lazyload></p>
+<p>这里第一个就是位置了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/2e74a5c38303fea2698f993a88922f0c.png" srcset="/img/loading.gif" lazyload></p>
+<p>cubeide的位置藏得比较深，窗口下面首选项</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/26673ac1ed3491586b927e452f819a45.png" srcset="/img/loading.gif" lazyload></p>
+<p>可以看到有个固件更新这一栏，是灰色的，他也提示了要关闭ioc，就是图形化配置的这个页面才可以更改，我们改到我们想要的位置，应用即可</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/35ebf77700cfd355ab0f6a626af7c5f3.png" srcset="/img/loading.gif" lazyload></p>
+<p>下面可以查看库</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/be6b34939c9f624aab14d38fa13a89ed.png" srcset="/img/loading.gif" lazyload></p>
+<p>可以看到我们之前的的库已经导入进去了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a57869d0efda521e370e19b78167b94d.png" srcset="/img/loading.gif" lazyload></p>
+<h3 id="13、添加"><a href="#13、添加" class="headerlink" title="13、添加"></a>13、添加</h3><pre><code class="hljs">          浮点数 **
+          打印选项
+</code></pre>
+<p>右键进入属性-&gt;设置-&gt;MCU设置-&gt;勾选浮点数打印</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/dd2215a1eba3460a17e97b9837c14bb3.png" srcset="/img/loading.gif" lazyload></p>
+<h3 id="14、修改文件编码"><a href="#14、修改文件编码" class="headerlink" title="14、修改文件编码"></a>14、修改文件编码</h3><p><img src="https://i-blog.csdnimg.cn/blog_migrate/b1c0c45962120cd35e0171ea24f2b07e.png" srcset="/img/loading.gif" lazyload></p>
+<p>在其他中输入GBK即可</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/498495075c28d9fc544d2862c2cf7f26.png" srcset="/img/loading.gif" lazyload></p>
+<h3 id="15、"><a href="#15、" class="headerlink" title="15、"></a>15、</h3><pre><code class="hljs">          keil **
+          移植工程怎么弄
+</code></pre>
+<p>很多时候我们可能需要移植一个工程，但是又不想破坏原来的工程，应该怎么弄呢</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/9b7bf3791cda12dbfb9379e14cf4efec.png" srcset="/img/loading.gif" lazyload></p>
+<p>之后我们在cubemx中进行修改即可，修改完成之后进行生成工程，这里如果直接编译会报错，报错信息如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/d76e772f8e562a600702067bc724fbe5.png" srcset="/img/loading.gif" lazyload></p>
+<p>这是因为我们缺少了启动文件，需要我们手动添加启动文件，添加的方法如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/e0bd8c66fe07d8cec4feaaa9bd039886.png" srcset="/img/loading.gif" lazyload> 从别处复制一个启动文件过来，最好是原来的工程，只要保证芯片型号一致即可，之后添加进去，如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/00f6321f3127c9047ad38feec2aaa215.png" srcset="/img/loading.gif" lazyload></p>
+<p>再次编译可以看到编译成功了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/856844c0081dbede4dfa3848047eea67.png" srcset="/img/loading.gif" lazyload></p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/" class="print-no-link">#单片机</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>cubeide常用设置（含1.8版本代码提示）</div>
+      <div>https://lx2035.github.io/2022/01/13/122419795_cubeide常用设置（含1.8版本代码提示）/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2022年1月13日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2022/01/14/122473939_ESP32-CAM%E5%9B%BE%E4%BC%A0%E8%AE%B0%E5%BD%95/" title="ESP32-CAM图传记录">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">ESP32-CAM图传记录</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2022/01/12/122388051_python%E5%B8%B8%E7%94%A8%E5%B0%8F%E6%A8%A1%E5%9D%97%EF%BC%88%E6%8C%81%E7%BB%AD%E6%9B%B4%E6%96%B0%EF%BC%89/" title="python常用小模块（持续更新）">
+                        <span class="hidden-mobile">python常用小模块（持续更新）</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

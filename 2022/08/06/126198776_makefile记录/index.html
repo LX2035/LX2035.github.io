@@ -1,0 +1,954 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="1、基本编译流程发行版linux系统都会安装gcc，可以通过下面的命令查看gcc版本，如下所示，我这里是ubuntu16.04： gcc 命令格式如下： 1gcc [选项] [文件名字]  主要选项如下：  -c： 只编译不链接为可执行文件，编译器将输入的.c 文件编译为.o 的目标文件。 -o： &lt;输出文件名&gt;用来指定编译结束以后的输出文件名，如果不使用这个选项的话 GCC 默认编译">
+<meta property="og:type" content="article">
+<meta property="og:title" content="makefile记录">
+<meta property="og:url" content="https://lx2035.github.io/2022/08/06/126198776_makefile%E8%AE%B0%E5%BD%95/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="1、基本编译流程发行版linux系统都会安装gcc，可以通过下面的命令查看gcc版本，如下所示，我这里是ubuntu16.04： gcc 命令格式如下： 1gcc [选项] [文件名字]  主要选项如下：  -c： 只编译不链接为可执行文件，编译器将输入的.c 文件编译为.o 的目标文件。 -o： &lt;输出文件名&gt;用来指定编译结束以后的输出文件名，如果不使用这个选项的话 GCC 默认编译">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d79a443a73aa20e9270e6210017f1749.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/7e1fd0497089f1de81984d6a68f72867.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8b7a50dd0cf4eb92cec65092b4653c14.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/bbd60799083ebb9360791cf17631a688.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f0991d94e448cf7f52678d09dd3cfbfd.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/5b320bf38aff2b3a80c0dfb5676c316d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/caedb0a2bcdd2ee1e56e10e7a5637e81.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/01cbabca141c585bdf19b6f3cd83a4f1.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c02d0de5621f475e10e963e1efab16ab.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/de735781ba69552f8fe42940a1483fa3.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/cfee3566235a175940de226bfd3c5d57.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/7eab0fbe52be495555a251120d97f7ea.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/347572c2c59c5f2056c4618872e68156.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c81553a78fd3500e1631c2fb888ac18b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/2c8a14fc339e011a82b0a69249c60484.png">
+<meta property="article:published_time" content="2022-08-06T15:51:04.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.851Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="linux">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/d79a443a73aa20e9270e6210017f1749.png">
+  
+  
+  
+  <title>makefile记录 - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="makefile记录"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2022-08-06 23:51" pubdate>
+          2022年8月6日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">makefile记录</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h1 id="1、基本编译流程"><a href="#1、基本编译流程" class="headerlink" title="1、基本编译流程"></a>1、基本编译流程</h1><p>发行版linux系统都会安装gcc，可以通过下面的命令查看gcc版本，如下所示，我这里是ubuntu16.04：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/d79a443a73aa20e9270e6210017f1749.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br><strong>gcc 命令格式如下：</strong></p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cpp">gcc [选项] [文件名字]<br></code></pre></td></tr></table></figure>
+
+<p>主要选项如下：</p>
+<ul>
+<li>-c： 只编译不链接为可执行文件，编译器将输入的.c 文件编译为.o 的目标文件。</li>
+<li>-o： &lt;输出文件名&gt;用来指定编译结束以后的输出文件名，如果不使用这个选项的话 GCC 默认编译出来的可执行文件名字为 a.out。</li>
+<li>-g： 添加调试信息，如果要使用调试工具(如 GDB)的话就必须加入此选项，此选项指示编译的时候生成调试所需的符号信息。</li>
+<li>-O： 对程序进行优化编译，如果使用此选项的话整个源代码在编译、链接的的时候都会进行优化，这样产生的可执行文件执行效率就高。</li>
+<li>-O2： 比-O 更幅度更大的优化，生成的可执行效率更高，但是整个编译过程会很慢。</li>
+</ul>
+<blockquote>
+<p>编译的流程：</p>
+</blockquote>
+<p>下面的图来自<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1Ug411c7Y2?spm_id_from=333.1007.top_right_bar_window_history.content.click&vd_source=f5fd730321bc0e9ca497d98869046942">从零0⃣️开始写Makefile【新手教程】</a></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/7e1fd0497089f1de81984d6a68f72867.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>因此总结一下：<strong>GCC 编译器的编译流程是：预处理、编译、汇编和链接</strong>。</p>
+<p>预处理就是展开所有的头文件、替换程序中的宏、解析条件编译并添加到文件中。编译是将经过预编译处理的代码编译成汇编代码，也就是我们常说的程序编译。汇编就是将汇编语言文件编译成二进制目标文件。链接就是将汇编出来的多个二进制目标文件链接在一起，形成最终的可执行文件，链接的时候还会涉及到静态库和动态库等问题。</p>
+<p><strong>整个流程如下所示：</strong></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/8b7a50dd0cf4eb92cec65092b4653c14.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h1 id="2、最基本的makefile"><a href="#2、最基本的makefile" class="headerlink" title="2、最基本的makefile"></a>2、最基本的makefile</h1><p>那么什么是makefile呢？通过在终端执行 gcc 命令来完成 C 文件的编译，如果我们的工程只有一两个 C 文件还好，需要输入的命令不多，<strong>当文件有几十、上百甚至上万个的时候用终端输入 GCC 命令的方法显然是不现实的。如果我们能够编写一个文件，这个文件描述了编译哪些源码文件、如何编译那就好了，每次需要编译工程的时只需要使用这个文件就行了。这个文件就是makefile文件了。</strong></p>
+<blockquote>
+<p>下面用一个最基础的例子来说明什么是makefile：</p>
+</blockquote>
+<p>下面是一个最基本的makefile文件</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/bbd60799083ebb9360791cf17631a688.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面是运行他需要的外部函数：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/f0991d94e448cf7f52678d09dd3cfbfd.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这样如果要写一个makefile来编译这个工程，（makefile需要我们创建一个名为makefile的文件，make进行编译的时候会自动寻找这个文件进行编译）写法如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/5b320bf38aff2b3a80c0dfb5676c316d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>在使用的时候，也只需要make一下即可，之后运行就可以看到结果了，如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/caedb0a2bcdd2ee1e56e10e7a5637e81.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>可以看到这个其实是跟gcc的编译好像没什么区别，那这样还不如gcc直接输入一下不是也很方便吗，的确，当文件比较少的时候无法凸显出makefile强大的功能，下面就了解一下makefile的基本规则再来看看吧。</p>
+<h1 id="3、makefile的基本规则"><a href="#3、makefile的基本规则" class="headerlink" title="3、makefile的基本规则"></a>3、makefile的基本规则</h1><h2 id="1、基本使用"><a href="#1、基本使用" class="headerlink" title="1、基本使用"></a>1、基本使用</h2><p>makefile的基本规则格式如下：</p>
+<figure class="highlight ada"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs ada">目标…... : 依赖文件集合……<br>命令 <span class="hljs-number">1</span><br>命令 <span class="hljs-number">2</span><br>……<br></code></pre></td></tr></table></figure>
+
+<p>上面的例子不是很据有代表性，下面我用一个makefile的模版来说明一下：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs cpp">main: main.o input.o calcu.o<br>	gcc -o main main.o input.o calcu.o<br>main.o: main.c<br>	gcc -c main.c<br>input.o: input.c<br>	gcc -c input.c<br>calcu.o: calcu.c<br>	gcc -c calcu.c<br><br>clean:<br>	rm *.o<br>	rm main<br></code></pre></td></tr></table></figure>
+
+<p>上面的makefile中根据最开头的语法规则来看，第一条是默认规则，就是main，main依赖于main.o，input.o，calcu.o这几个文件，然后下面三个就指明了其他main.o等这个几个的依赖，比如main.o是依赖于main.c然后需要gcc来编译这个命令，最后有一个clean的项，但是clean需要我们make clean才会执行，但是第一个main的命令则不需要，因为第一行是默认命令，没有其他干扰会首先执行第一条命令。</p>
+<blockquote>
+<p>因此来总结一下makefile的工作流程：</p>
+</blockquote>
+<ul>
+<li>1、 make 命令会在当前目录下查找以 Makefile(makefile 其实也可以)命名的文件。</li>
+<li>2、当找到 Makefile 文件以后就会按照 Makefile 中定义的规则去编译生成最终的目标文件。</li>
+<li>3、当发现目标文件不存在，或者目标所依赖的文件比目标文件新(也就是最后修改时间比目标文件晚)的话就会执行后面的命令来更新目标。</li>
+</ul>
+<h2 id="2、相关规则"><a href="#2、相关规则" class="headerlink" title="2、相关规则"></a>2、相关规则</h2><h3 id="1、变量"><a href="#1、变量" class="headerlink" title="1、变量"></a>1、变量</h3><p>跟 C 语言一样 Makefile 也支持变量的，先看一下前面的例子：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/01cbabca141c585bdf19b6f3cd83a4f1.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里例如main.o input.o calcu.o这三个变量我们输入了两遍，如果过程很复杂还有输入很多遍，因此就可以省略的写法，如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c02d0de5621f475e10e963e1efab16ab.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述">不像 C 语言中的 Makefile 中的变量都是字符串，类似 C 语言中的宏。（这里补充一点，就是makefile的注释符号是#），Makefile 中变量的引用方法是“$ (变量名)”，比如本例中的“$ (objects)”就是使用变量 objects。</p>
+<h3 id="2、赋值符"><a href="#2、赋值符" class="headerlink" title="2、赋值符"></a>2、赋值符</h3><p>Makefile变量的赋值符有“&#x3D;“，”:&#x3D;”和“?&#x3D;”这三种，他们的用法如下所示：</p>
+<p>&#x3D; 就是直接赋值的意思了，这个很容易理解，但是要注意一点就是，这个赋值符以最新的为准，就是前面赋值一次，后面修改了这个变量，以最新修改的为准：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/de735781ba69552f8fe42940a1483fa3.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>：&#x3D; 这个赋值符的区别就在于，他以第一次的赋值结果为准，不用后面修改的值</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/cfee3566235a175940de226bfd3c5d57.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>？&#x3D;直接看下面的例子吧</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cpp">name ?= zzk<br></code></pre></td></tr></table></figure>
+
+<p>如果变量 name 前面没有被赋值，那么此变量就是“zzk”，如果前面已经赋过值了，那么就使用前面赋的值。</p>
+<p>+&#x3D; 这个用于变量是字符串的时候，用于追加复制，可以理解为字符串的拼接，如下所示：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs cpp">name = main.o input.o <br>name += calcu.o<br></code></pre></td></tr></table></figure>
+
+<h3 id="3、模式规则"><a href="#3、模式规则" class="headerlink" title="3、模式规则"></a>3、模式规则</h3><blockquote>
+<p>上述 Makefile 将对应的.c 源文件编译为.o 文件，每一个 C 文件都要写一个对应的规则，如果工程中 C文件很多的话显然不能这么做。为此，我们可以使用 Makefile 中的模式规则：</p>
+</blockquote>
+<p>通过模式规则我们就可以使用一条规则来将所有的.c 文件编译为对应的.o 文件。模式规则中，至少在规则的目标定义中要包涵“%”，否则就是一般规则，<strong>目标中的“%”表示对文件名的匹配，“%”表示长度任意的非空字符串，比如“%.c”就是所有的以.c 结尾的文件，类似与通配符， a.%.c 就表示以 a.开头，以.c 结束的所有文件。</strong></p>
+<p>例如下面的命令</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs cpp">%o:%c<br>	cmd<br></code></pre></td></tr></table></figure>
+
+<h3 id="4、自动化变量"><a href="#4、自动化变量" class="headerlink" title="4、自动化变量"></a>4、自动化变量</h3><p>上面的规则都是目标和依赖都是一系列的文件，每次模式规则进行解析都是不同的目标和依赖，但是命令只有一行，如何通过一行命令从不同的依赖中生成对应的目标，需要我们使用自动化变量来实现，下面例举了常见的自动化变量：</p>
+<table>
+<thead>
+<tr>
+<th>自动化变量</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>$@</td>
+<td>规则中的目标集合，在模式规则中，如果有多个目标的话，“$@”表示匹配模式中定义的目标集合。</td>
+</tr>
+<tr>
+<td>$%</td>
+<td>当目标是函数库的时候表示规则中的目标成员名，如果目标不是函数库文件，那么其值为空。</td>
+</tr>
+<tr>
+<td>$&lt;</td>
+<td>依赖文件集合中的第一个文件，如果依赖文件是以模式(即“%” )定义的，那么“$&lt;”就是符合模式的一系列的文件集合。</td>
+</tr>
+<tr>
+<td>$?</td>
+<td>所有比目标新的依赖目标集合，以空格分开。</td>
+</tr>
+<tr>
+<td>$^</td>
+<td>所有依赖文件的集合，使用空格分开，如果在依赖文件中有多个重复的文件，</td>
+</tr>
+<tr>
+<td>$+</td>
+<td>和“$^”类似，但是当依赖文件存在重复的话不会去除重复的依赖文件。</td>
+</tr>
+<tr>
+<td>$*</td>
+<td>这个变量表示目标模式中”%”及其之前的部分，如果目标是 test&#x2F;a.test.c，目标模式为 a.%.c，那么“$*”就是 test&#x2F;a.test。</td>
+</tr>
+</tbody></table>
+<p>这样上面的代码可以修改为：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/7eab0fbe52be495555a251120d97f7ea.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里就是指定所有的依赖文件了</p>
+<h3 id="5、伪目标"><a href="#5、伪目标" class="headerlink" title="5、伪目标"></a>5、伪目标</h3><p>Makefile 有一种特殊的目标——伪目标，一般的目标名都是要生成的文件，而伪目标不代表真正的目标名，在执行 <strong>make 命令的时候通过指定这个伪目标来执行其所在规则的定义的命令。使用伪目标主要是为了避免 Makefile 中定义的执行命令的目标和工作目录下的实际文件出现名字冲突</strong>，有时候我们需要编写一个规则用来执行一些令，但是这个规则不是用来创建文件的，</p>
+<p>比如下面的，我们一般会写一个clean的目标，方便我们清理掉一些过程文件：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/347572c2c59c5f2056c4618872e68156.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>但是如果正好有一个文件名字是clean的话，那就不一样了，当执行make clean的时候，规则因为没有依赖文件，因此目标被认为是最新的，后面的命令就不会继续执行了，而是重新编译，因此我们可以把clean声明为伪目标，声明的方式如下：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cpp">.PHONY:clean<br></code></pre></td></tr></table></figure>
+
+<p>最终如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c81553a78fd3500e1631c2fb888ac18b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="6、条件判断"><a href="#6、条件判断" class="headerlink" title="6、条件判断"></a>6、条件判断</h3><p><img src="https://i-blog.csdnimg.cn/blog_migrate/2c8a14fc339e011a82b0a69249c60484.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>其中条件关键字有 4 个： ifeq、 ifneq、 ifdef 和 ifndef，这四个关键字其实分为两对、 ifeq 与 ifneq、 ifdef 与 ifndef，他们的用法如下所示：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs cpp">ifeq(&lt;参数<span class="hljs-number">1</span>&gt;,&lt;参数<span class="hljs-number">2</span>&gt;)<br>判断两个参数是否相同，相同为真，参数<span class="hljs-number">1</span>和<span class="hljs-number">2</span>可以作为函数返回值<br><br>ifneq(&lt;参数<span class="hljs-number">1</span>&gt;,&lt;参数<span class="hljs-number">2</span>&gt;)<br>判断两个参数是否不相同，不相同为真，参数<span class="hljs-number">1</span>和<span class="hljs-number">2</span>可以作为函数返回值<br><br>ifdef&lt;变量名&gt;<br>变量名的值非空表达式为真<br>ifndef&lt;变量名&gt;<br>变量名的值为空表达式为真<br></code></pre></td></tr></table></figure>
+
+<h3 id="7、函数使用"><a href="#7、函数使用" class="headerlink" title="7、函数使用"></a>7、函数使用</h3><p>Makefile 支持函数，类似 C 语言一样， Makefile 中的函数是已经定义好的，我们直接使用，不支持我们自定义函数。 make 所支持的函数不多，但是绝对够我们使用了，函数的用法如下：</p>
+<blockquote>
+<p>$(函数名 参数集合) 这里（）可以用｛｝代替</p>
+</blockquote>
+<p>1、函数subst 字符串替换函数</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cpp">$(subst &lt;from&gt;,&lt;to&gt;,&lt;text&gt;) 将test中的from换成to<br></code></pre></td></tr></table></figure>
+
+<p>2、函数patsubst 完成模式字符串替换</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs cpp">$(patsubst &lt;pattern&gt;,&lt;replacement&gt;,&lt;text&gt;)<br><br>此函数查找字符串&lt;text&gt;中的单词是否符合模式&lt;pattern&gt;，如果匹配就用&lt;replacement&gt;来替换掉， <br>&lt;pattern&gt;可以使用通配符“%”，表示任意长度的字符串，函数返回值就是替换后的字符串。如果<br>&lt;replacement&gt;中也包涵“%”，那么&lt;replacement&gt;中的“%”将是&lt;pattern&gt;中的那个“%”所代表的字符串。<br></code></pre></td></tr></table></figure>
+
+<p>3、函数dir获取目录</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cpp">$(dir &lt;names…&gt;) 这里就是获取&lt;names&gt;的目录部分<br></code></pre></td></tr></table></figure>
+
+<p>4、函数notdir 去除文件中的目录部分</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cpp">$(notdir &lt;names…&gt;) 提取文件名<br></code></pre></td></tr></table></figure>
+
+<p>5、 函数foreach 完成循环</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs cpp">$(foreach &lt;var&gt;, &lt;list&gt;,&lt;text&gt;)<br><br>此函数的意思就是把参数&lt;list&gt;中的单词逐一取出来放到参数&lt;var&gt;中，然后再执行&lt;text&gt;所<br>包含的表达式。每次&lt;text&gt;都会返回一个字符串，循环的过程中， &lt;text&gt;中所包含的每个字符串<br>会以空格隔开，最后当整个循环结束时， &lt;text&gt;所返回的每个字符串所组成的整个字符串将会是<br>函数 foreach 函数的返回值。<br></code></pre></td></tr></table></figure>
+
+<p>6、函数 wildcard ：通配符在变量定义和函数使用的时候不会自动展开，需要用到wildcard这个函数</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cpp">$(wildcard PATTERN…)<br></code></pre></td></tr></table></figure>
+
+<p>例如我们要获取当前目录下所有的.c 文件，类似“%”。</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cpp">$(wildcard *.c)<br></code></pre></td></tr></table></figure>
+
+<h1 id="4、一些好用的makefile模版"><a href="#4、一些好用的makefile模版" class="headerlink" title="4、一些好用的makefile模版"></a>4、一些好用的makefile模版</h1><p>这个算一个更新吧，等有了再说，下面是一个编译当前目录下所有.c文件的模版</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><code class="hljs cpp">SOURCE = $(wildcard *.c)<br>TARGETS = $(patsubst %.c, %, $(SOURCE))<br><br>CC = gcc<br>CFLAGS = -Wall -g -lm#如果有math.h要加上这个lm选项<br><br>all:$(TARGETS)<br><br>$(TARGETS):%:%.c<br>		$(CC) $&lt; $(CFLAGS) -o $@<br><br>.PHONY:clean all<br>clean:<br>	-rm -rf $(TARGETS)<br></code></pre></td></tr></table></figure>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/linux/" class="print-no-link">#linux</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>makefile记录</div>
+      <div>https://lx2035.github.io/2022/08/06/126198776_makefile记录/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2022年8月6日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2022/08/24/126495504_vscode%E5%B7%A5%E5%85%B7Remote-SSH%E4%BD%BF%E7%94%A8%E8%AE%B0%E5%BD%95/" title="vscode工具Remote-SSH使用记录">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">vscode工具Remote-SSH使用记录</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2022/07/23/125652020_c++%E5%AD%A6%E4%B9%A0%E8%AE%B0%E5%BD%95%EF%BC%88%E5%9B%9B%EF%BC%89/" title="c++学习记录（四）">
+                        <span class="hidden-mobile">c++学习记录（四）</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

@@ -1,0 +1,867 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="最近在做openwrt的开发，因此这里记录一下过程： 这里我用的编译环境是wsl2，虚拟机时ubuntu20.04，因为wsl可以更充分的使用电脑性能，这样编译的快点，实测我编译rk3568的openwrt固件大概就花了三个小时的样子。下面记录下步骤： 1、配置上网环境这个步骤是必须的，不然会极大概率失败，我之前失败了不知道多少次，配置完之后一次就成了，这个还是很重要，不然浪费时间不说，还编不过，">
+<meta property="og:type" content="article">
+<meta property="og:title" content="openwrt编译记录">
+<meta property="og:url" content="https://lx2035.github.io/2024/01/12/17961653_openwrt%E7%BC%96%E8%AF%91%E8%AE%B0%E5%BD%95/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="最近在做openwrt的开发，因此这里记录一下过程： 这里我用的编译环境是wsl2，虚拟机时ubuntu20.04，因为wsl可以更充分的使用电脑性能，这样编译的快点，实测我编译rk3568的openwrt固件大概就花了三个小时的样子。下面记录下步骤： 1、配置上网环境这个步骤是必须的，不然会极大概率失败，我之前失败了不知道多少次，配置完之后一次就成了，这个还是很重要，不然浪费时间不说，还编不过，">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://img2024.cnblogs.com/blog/1970175/202401/1970175-20240112211038878-1993374344.png">
+<meta property="og:image" content="https://img2024.cnblogs.com/blog/1970175/202401/1970175-20240112211139950-1752776952.png">
+<meta property="og:image" content="https://img2024.cnblogs.com/blog/1970175/202401/1970175-20240112211227911-121071645.png">
+<meta property="og:image" content="https://img2024.cnblogs.com/blog/1970175/202401/1970175-20240112211451221-1442358436.png">
+<meta property="og:image" content="https://img2024.cnblogs.com/blog/1970175/202401/1970175-20240112212018546-109563180.png">
+<meta property="og:image" content="https://img2024.cnblogs.com/blog/1970175/202401/1970175-20240112212217376-1051001750.png">
+<meta property="og:image" content="https://img2024.cnblogs.com/blog/1970175/202401/1970175-20240112212251732-612474201.png">
+<meta property="og:image" content="https://img2024.cnblogs.com/blog/1970175/202401/1970175-20240112213957148-1075335897.png">
+<meta property="og:image" content="https://img2024.cnblogs.com/blog/1970175/202401/1970175-20240112212335171-644367722.png">
+<meta property="og:image" content="https://img2024.cnblogs.com/blog/1970175/202401/1970175-20240112212351808-714445337.png">
+<meta property="og:image" content="https://img2024.cnblogs.com/blog/1970175/202401/1970175-20240112212444707-531260576.png">
+<meta property="og:image" content="https://img2024.cnblogs.com/blog/1970175/202401/1970175-20240112212534167-1808094727.png">
+<meta property="og:image" content="https://img2024.cnblogs.com/blog/1970175/202401/1970175-20240112212552813-503302358.png">
+<meta property="og:image" content="https://img2024.cnblogs.com/blog/1970175/202401/1970175-20240112212647138-56093719.png">
+<meta property="og:image" content="https://img2024.cnblogs.com/blog/1970175/202401/1970175-20240112214515581-1332602401.png">
+<meta property="og:image" content="https://img2024.cnblogs.com/blog/1970175/202401/1970175-20240112214712619-1505576632.png">
+<meta property="og:image" content="https://img2024.cnblogs.com/blog/1970175/202401/1970175-20240112214734043-1026896108.png">
+<meta property="og:image" content="https://img2024.cnblogs.com/blog/1970175/202401/1970175-20240112214814999-1245578031.png">
+<meta property="og:image" content="https://img2024.cnblogs.com/blog/1970175/202401/1970175-20240112212759326-1630914065.png">
+<meta property="og:image" content="https://img2024.cnblogs.com/blog/1970175/202401/1970175-20240112212828670-187425770.png">
+<meta property="article:published_time" content="2024-01-12T13:50:00.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.881Z">
+<meta property="article:author" content="LX2035">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://img2024.cnblogs.com/blog/1970175/202401/1970175-20240112211038878-1993374344.png">
+  
+  
+  
+  <title>openwrt编译记录 - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="openwrt编译记录"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2024-01-12 21:50" pubdate>
+          2024年1月12日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          41 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">openwrt编译记录</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>最近在做openwrt的开发，因此这里记录一下过程：</p>
+<p>这里我用的编译环境是wsl2，虚拟机时ubuntu20.04，因为wsl可以更充分的使用电脑性能，这样编译的快点，实测我编译rk3568的openwrt固件大概就花了三个小时的样子。下面记录下步骤：</p>
+<h1 id="1、配置上网环境"><a href="#1、配置上网环境" class="headerlink" title="1、配置上网环境"></a>1、配置上网环境</h1><p>这个步骤是必须的，不然会极大概率失败，我之前失败了不知道多少次，配置完之后一次就成了，这个还是很重要，不然浪费时间不说，还编不过，大家时间都是有限的，没必要浪费。</p>
+<p>进入后这两个都要打开</p>
+<p><img src="https://img2024.cnblogs.com/blog/1970175/202401/1970175-20240112211038878-1993374344.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<p>之后编译的时候建议选择relu的模式，不然有些包也下载不下来，会报openssl的错误</p>
+<p><img src="https://img2024.cnblogs.com/blog/1970175/202401/1970175-20240112211139950-1752776952.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<p>之后就是wsl的配置了，进入虚拟机，编辑环境变量.bashrc，加入下面的内容</p>
+<p><img src="https://img2024.cnblogs.com/blog/1970175/202401/1970175-20240112211227911-121071645.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<p>原内容为：(这里的端口配制成自己的)</p>
+<figure class="highlight routeros"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs routeros"><span class="hljs-attribute">host_ip</span>=$(cat /etc/resolv.conf |grep <span class="hljs-string">&quot;nameserver&quot;</span> |cut -f 2 -d <span class="hljs-string">&quot; &quot;</span>)<br><span class="hljs-built_in">export</span> <span class="hljs-attribute">http_proxy</span>=<span class="hljs-string">&quot;http://<span class="hljs-variable">$host_ip</span>:7890&quot;</span><br><span class="hljs-built_in">export</span> <span class="hljs-attribute">https_proxy</span>=<span class="hljs-string">&quot;http://<span class="hljs-variable">$host_ip</span>:7890&quot;</span><br></code></pre></td></tr></table></figure>
+
+<p>之后输入<code>source ~/.bashrc</code>保存之前的修改，然后输入<code>wget www.google.com</code>，可以看到配置成功<br><img src="https://img2024.cnblogs.com/blog/1970175/202401/1970175-20240112211451221-1442358436.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<p>这里需要注意，就是wsl因为是和windows公用的，所以他的环境变量里面有些windows的路径，这个部分需要修改，具体参考：<br><a target="_blank" rel="noopener" href="https://www.right.com.cn/FORUM/thread-8212637-1-1.html">https://www.right.com.cn/FORUM/thread-8212637-1-1.html</a></p>
+<p>如下所示：<br><img src="https://img2024.cnblogs.com/blog/1970175/202401/1970175-20240112212018546-109563180.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<p>也可以像我一样，在barsh里面加一下过滤</p>
+<figure class="highlight routeros"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs routeros"><span class="hljs-built_in">export</span> <span class="hljs-attribute">PATH</span>=$(echo <span class="hljs-variable">$PATH</span> | sed -e <span class="hljs-string">&#x27;s|:[^:]*WindowsApps[^:]*||g&#x27;</span>)<br><span class="hljs-built_in">export</span> <span class="hljs-attribute">PATH</span>=$(echo <span class="hljs-variable">$PATH</span> | tr <span class="hljs-string">&#x27;:&#x27;</span> <span class="hljs-string">&#x27;\n&#x27;</span> | grep -v NVIDIA | tr <span class="hljs-string">&#x27;\n&#x27;</span> <span class="hljs-string">&#x27;:&#x27;</span>)<br><span class="hljs-built_in">export</span> <span class="hljs-attribute">PATH</span>=$(echo <span class="hljs-variable">$PATH</span> | tr <span class="hljs-string">&#x27;:&#x27;</span> <span class="hljs-string">&#x27;\n&#x27;</span> | grep -v <span class="hljs-string">&#x27;Files&#x27;</span> | paste -sd <span class="hljs-string">&#x27;:&#x27;</span> -)<br><span class="hljs-built_in">export</span> <span class="hljs-attribute">PATH</span>=$(echo <span class="hljs-variable">$PATH</span> | tr <span class="hljs-string">&#x27;:&#x27;</span> <span class="hljs-string">&#x27;\n&#x27;</span> | grep -v <span class="hljs-string">&#x27;VS&#x27;</span> | paste -sd <span class="hljs-string">&#x27;:&#x27;</span> -)<br><span class="hljs-built_in">export</span> <span class="hljs-attribute">PATH</span>=$(echo <span class="hljs-variable">$PATH</span> | tr <span class="hljs-string">&#x27;:&#x27;</span> <span class="hljs-string">&#x27;\n&#x27;</span> | grep -v <span class="hljs-string">&#x27;/mnt/&#x27;</span> | paste -sd <span class="hljs-string">&#x27;:&#x27;</span> -)<br></code></pre></td></tr></table></figure>
+
+<p>如下所示：<br><img src="https://img2024.cnblogs.com/blog/1970175/202401/1970175-20240112212217376-1051001750.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<h1 id="2、编译Lubancat的镜像"><a href="#2、编译Lubancat的镜像" class="headerlink" title="2、编译Lubancat的镜像"></a>2、编译Lubancat的镜像</h1><p>这里我编译过鲁班猫的，也编译过树莓派的，都差不多，比较建议鲁班猫的，主要参考这个网页<br><a target="_blank" rel="noopener" href="https://doc.embedfire.com/openwrt/user_manal/zh/latest/index.html">https://doc.embedfire.com/openwrt/user_manal&#x2F;zh&#x2F;latest&#x2F;index.html</a></p>
+<p>首先还是拉代码：</p>
+<figure class="highlight crmsh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs crmsh">git <span class="hljs-keyword">clone</span> <span class="hljs-title">https</span>://github.com/LubanCat/LubanCatWrt.git<br></code></pre></td></tr></table></figure>
+
+<p>这里直接用这个默认的分支即可，下面是他的分支说明：</p>
+<p><img src="https://img2024.cnblogs.com/blog/1970175/202401/1970175-20240112212251732-612474201.png" srcset="/img/loading.gif" lazyload alt="image"><br>之后是安装一些依赖包，安装就行了（更新软件源的问题这里就不赘述了）</p>
+<figure class="highlight css"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs css">sudo apt install -<span class="hljs-attribute">y</span> subversion <span class="hljs-selector-tag">g</span>++ zlib1g-dev build-essential git python rsync man-db<br>sudo apt install -<span class="hljs-attribute">y</span> libncurses5-dev gawk gettext unzip file libssl-dev wget zip <span class="hljs-selector-tag">time</span> aria2<br></code></pre></td></tr></table></figure>
+
+<p>之后进入到openwrt的目录，执行下面的命令</p>
+<figure class="highlight vim"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs vim">./<span class="hljs-keyword">mk</span>-fire.<span class="hljs-keyword">sh</span><br></code></pre></td></tr></table></figure>
+
+<p>选择1，就是更新软件包<br><img src="https://img2024.cnblogs.com/blog/1970175/202401/1970175-20240112213957148-1075335897.png" srcset="/img/loading.gif" lazyload alt="image"><br>如果执行成功会有打印，执行不成功大概率是网络问题，请检查自己的网络环境</p>
+<p>之后开始进行编译的控制<code>make menuconfig</code>，第一次用默认的就行，改一下板卡<br><img src="https://img2024.cnblogs.com/blog/1970175/202401/1970175-20240112212335171-644367722.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<p>这里也是，选择自己的板卡<br><img src="https://img2024.cnblogs.com/blog/1970175/202401/1970175-20240112212351808-714445337.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<p>首先进行多线程编译（这样是因为可以编的快点）<br>make V&#x3D;s -j56</p>
+<p>遇到编译错误，尝试单线程编译<br>make V&#x3D;s -j1</p>
+<p>单线程编译报错软件包通过之后，Ctrl+C打断编译，继续使用多线程编译<br>make V&#x3D;s -j56</p>
+<p>最后编译好的软件就在这个路径下<br><img src="https://img2024.cnblogs.com/blog/1970175/202401/1970175-20240112212444707-531260576.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<p>之后用rk的工具进入烧录模式，准备烧固件（注意编译出来的镜像是压缩包，需要解压后在烧录）<br><img src="https://img2024.cnblogs.com/blog/1970175/202401/1970175-20240112212534167-1808094727.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<p>这里是uboot和镜像一起烧录<br><img src="https://img2024.cnblogs.com/blog/1970175/202401/1970175-20240112212552813-503302358.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<p>烧录完成就这样了<br><img src="https://img2024.cnblogs.com/blog/1970175/202401/1970175-20240112212647138-56093719.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<h1 id="3、编译树莓派openwrt镜像"><a href="#3、编译树莓派openwrt镜像" class="headerlink" title="3、编译树莓派openwrt镜像"></a>3、编译树莓派openwrt镜像</h1><p>主要参考：<br><a target="_blank" rel="noopener" href="https://blog.csdn.net/m0_52364631/article/details/117428408">https://blog.csdn.net/m0_52364631&#x2F;article&#x2F;details&#x2F;117428408</a><br><a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/661462395">https://zhuanlan.zhihu.com/p/661462395</a></p>
+<p>这里我两个都试过了，lede编出来的东西多点，但是相应的编译时间也更长<br><img src="https://img2024.cnblogs.com/blog/1970175/202401/1970175-20240112214515581-1332602401.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<p>基本上差不多，以lede为例，也是先拉代码：</p>
+<figure class="highlight crmsh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs crmsh">git <span class="hljs-keyword">clone</span> <span class="hljs-title">https</span>://github.com/coolsnowwolf/lede<br></code></pre></td></tr></table></figure>
+
+<p>之后更新dl的包</p>
+<figure class="highlight awk"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs awk">.<span class="hljs-regexp">/scripts/</span>feeds update -a &amp;&amp; .<span class="hljs-regexp">/scripts/</span>feeds install -a<br></code></pre></td></tr></table></figure>
+
+<p>开始配置信息</p>
+<figure class="highlight ebnf"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs ebnf"><span class="hljs-attribute">make menuconfig</span><br></code></pre></td></tr></table></figure>
+
+<p>改下面三个<br><img src="https://img2024.cnblogs.com/blog/1970175/202401/1970175-20240112214712619-1505576632.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<p>之后进入Target Images，再改一下分区大小<br><img src="https://img2024.cnblogs.com/blog/1970175/202401/1970175-20240112214734043-1026896108.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<p>之后设置一下USB部分<br><img src="https://img2024.cnblogs.com/blog/1970175/202401/1970175-20240112214814999-1245578031.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<p>按下esc就可以退出，之后按照提示进行保存，并输入<code>make -j8 download V=s</code>来下载需要的包</p>
+<p>之后输入<code>make -j$(($(nproc) + 1)) V=s</code>进行编译，如果编译错误，就输入<code>make -j1 V=s</code>编译这样往复，最后结果如下：</p>
+<p><img src="https://img2024.cnblogs.com/blog/1970175/202401/1970175-20240112212759326-1630914065.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<p><img src="https://img2024.cnblogs.com/blog/1970175/202401/1970175-20240112212828670-187425770.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>openwrt编译记录</div>
+      <div>https://lx2035.github.io/2024/01/12/17961653_openwrt编译记录/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2024年1月12日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2024/01/13/17961656_darknet-yolov4%E8%AE%AD%E7%BB%83%E8%87%AA%E5%B7%B1%E7%9A%84%E6%A8%A1%E5%9E%8B%E8%AE%B0%E5%BD%95/" title="darknet-yolov4训练自己的模型记录">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">darknet-yolov4训练自己的模型记录</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2023/12/03/17842969_%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E7%AC%94%E8%AE%B0-%E6%8E%92%E5%BA%8F%E7%AE%97%E6%B3%95/" title="数据结构笔记-排序算法">
+                        <span class="hidden-mobile">数据结构笔记-排序算法</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

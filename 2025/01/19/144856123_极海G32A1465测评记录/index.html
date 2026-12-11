@@ -1,0 +1,993 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="首先非常感谢芯查查平台提供的这个测评的机会，使我有机会接触到这样一块开发板。下面简单记录一些我使用这些开发板的一些记录 1、开发板开箱外包装 拆开是这样的  2、开发资料资料得去官网拿https:&#x2F;&#x2F;www.geehy.com&#x2F;design&#x2F;hardware_detail&#x2F;81 然后这个有点不太好，资料不是公开的，得你去申请才行，我申请了到现在都没发我，可能是我理由不充分吧 最后拿到资料是这样的：">
+<meta property="og:type" content="article">
+<meta property="og:title" content="极海G32A1465测评记录">
+<meta property="og:url" content="https://lx2035.github.io/2025/01/19/144856123_%E6%9E%81%E6%B5%B7G32A1465%E6%B5%8B%E8%AF%84%E8%AE%B0%E5%BD%95/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="首先非常感谢芯查查平台提供的这个测评的机会，使我有机会接触到这样一块开发板。下面简单记录一些我使用这些开发板的一些记录 1、开发板开箱外包装 拆开是这样的  2、开发资料资料得去官网拿https:&#x2F;&#x2F;www.geehy.com&#x2F;design&#x2F;hardware_detail&#x2F;81 然后这个有点不太好，资料不是公开的，得你去申请才行，我申请了到现在都没发我，可能是我理由不充分吧 最后拿到资料是这样的：">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/f4d182e5c6494cc0a87567bdc7737204.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/924a260ff5ef4488b5345b2d2f3e0108.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/df3a4e1c7ee2418ba04a3efec6ed45ca.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/c4895973336147f7a8c497856c3562ef.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/cd9137bda7694e1e89baa015ce5c3bc2.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/6f9b82ec338c4483aa87a8510cdd7e44.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/6f877f6b7b714ed4b9744e4f6fc9b2b7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/2be1fe89df9b4dd7b5987fb338b526e5.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/69dbf751820549c8ba9a3f108cf33d76.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/29f2de085169447aa943ca4c4573f1b2.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/6f9ac44045fa40b49403767984ec943f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/dfa91180c9a04dc2ab4d6f84fff406a0.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/c3387f4f41334f4588ef407d41736d6a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/ce6c194faeb548b2b3741cbe68204bd3.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/0eea74f8a2044fadad686156ba7c4ad3.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/7fec531868a243c3a2626b4e427ff522.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/b35162ac46aa45de885f913004daff53.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/0abaf787c02d43dd86458f88b77aa642.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/d6502f38e0fd40f7a3b395ef9e370803.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/028643777375484a8134cf847d8bb27a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/83c6f4e976574ffb96c4ecab8c56ac30.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/a12627bbd92c43bb89d96450401fef1e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/1effdf88726f40ca9e6b0208caddc497.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/fe9799c9dbed4411841f541462dab498.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/c85185480cd64b3fb0c3257fdd3ccc77.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/890b356104db4653a9f06f48147ed244.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/c8004b80271949128ce66d1f8f92c5b7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/b781e41606e743148caa5bb817b91712.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/c15e11a6aa8549bfb08245c5066900a5.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/354744096bc14235977d037902ab646f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/9bd59f9d6565496ab0790a168df5c417.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/6cd6c2c7b82b420684837c776a68ff4c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/2ef51168456d4f12b39803a81c629361.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/27f0239e97984d5c9ca4d1786517a6d4.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/5eb5232d77f145128b195f884aa79fdb.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/01fcbbd737f447baad5aca2cfa1617ce.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/431bb72db70f4292af16d08fce52d350.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/7b859796ce1a409a817e7ad51bba5ade.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/185fe0f9080a4fa2bc0320ceb937cfd6.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/a97ae72bad9b4689a2e1611f96d5d853.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/45d026b732dd45069ca48d7f1f72b59b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/1d22c23c9203425e99d27444886d4ea8.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/5467eccfc68b489593a35131f4f10bca.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/33e8c955c0ef4e54a3ba39397d44b956.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/bacf2d05197c43aeab04daa06a2b7baa.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/ff34a56f4d814bbf977d732f079e5318.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/3213fc5653494277b794bf6097aa5758.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/67bec0d202944a86bab951f5fcb1c0e2.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/e1ed32aee3564c70b507d4b37664e5f3.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/651b9b88692b485caa844e10a870554a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/5ad65fe3cf834d9f8fd6c3f931f93093.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/4919d28fd53245ae81c57d2c7718cae7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/b155ffb55fb548499a5f27e49fbe79ab.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/9607c1a5bd214093aaaddfab49d9497d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/d174a580266b42728328c33236a538de.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/93801f6602754455aa7832e81193cbd0.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/06cf893bb5db4d1e982337c8c7ab02b2.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/d73bef33d61a48ee8da6d081cd134926.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/ca6f5549a5c943f694c69d1e0a1a676c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/e061f8a5309749638a8068ceca09b432.png">
+<meta property="article:published_time" content="2025-01-19T03:35:21.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.871Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="单片机">
+<meta property="article:tag" content="嵌入式硬件">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/direct/f4d182e5c6494cc0a87567bdc7737204.png">
+  
+  
+  
+  <title>极海G32A1465测评记录 - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="极海G32A1465测评记录"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2025-01-19 11:35" pubdate>
+          2025年1月19日 中午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">极海G32A1465测评记录</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>首先非常感谢芯查查平台提供的这个测评的机会，使我有机会接触到这样一块开发板。下面简单记录一些我使用这些开发板的一些记录</p>
+<h1 id="1、开发板开箱"><a href="#1、开发板开箱" class="headerlink" title="1、开发板开箱"></a>1、开发板开箱</h1><p>外包装</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/f4d182e5c6494cc0a87567bdc7737204.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>拆开是这样的</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/924a260ff5ef4488b5345b2d2f3e0108.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h1 id="2、开发资料"><a href="#2、开发资料" class="headerlink" title="2、开发资料"></a>2、开发资料</h1><p>资料得去官网拿<br><a target="_blank" rel="noopener" href="https://www.geehy.com/design/hardware_detail/81">https://www.geehy.com/design/hardware_detail/81</a></p>
+<p><img src="https://i-blog.csdnimg.cn/direct/df3a4e1c7ee2418ba04a3efec6ed45ca.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>然后这个有点不太好，资料不是公开的，得你去申请才行，我申请了到现在都没发我，可能是我理由不充分吧</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/c4895973336147f7a8c497856c3562ef.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>最后拿到资料是这样的：</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/cd9137bda7694e1e89baa015ce5c3bc2.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>先去把package的包安装了再说</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/6f9b82ec338c4483aa87a8510cdd7e44.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>直接安装</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/6f877f6b7b714ed4b9744e4f6fc9b2b7.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后就可以打开一个历程编译了，选择这个例程</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/2be1fe89df9b4dd7b5987fb338b526e5.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>需要选择这个flash的工程文件，不然下载不下去</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/69dbf751820549c8ba9a3f108cf33d76.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后直接编译就OK了</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/29f2de085169447aa943ca4c4573f1b2.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>外设引脚说明：</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/6f9ac44045fa40b49403767984ec943f.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>引出来的引脚说明：</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/dfa91180c9a04dc2ab4d6f84fff406a0.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>关于设备调试的说明，设备本身有jtag接口，可以接stlink调试器</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/c3387f4f41334f4588ef407d41736d6a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>关于jtag接口的接法</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/ce6c194faeb548b2b3741cbe68204bd3.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>根据这个接口就可以接个stlink使用了</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/0eea74f8a2044fadad686156ba7c4ad3.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h1 id="2、硬件原理图"><a href="#2、硬件原理图" class="headerlink" title="2、硬件原理图"></a>2、硬件原理图</h1><p>LDO部分就是12转5，5转3.3的电路</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/7fec531868a243c3a2626b4e427ff522.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>USB接口连接CH340，这样可以接ch340调试</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/b35162ac46aa45de885f913004daff53.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>两个can接口</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/0abaf787c02d43dd86458f88b77aa642.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>一个可调电阻，两个按键，三个led</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/d6502f38e0fd40f7a3b395ef9e370803.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后其他的就是扩展的引脚引出了，硬件设计上来看中规中矩，没有向其他开发板一样引出一个调试器的子板出来，其他都比较合理，看来比较适合做最小系统用。</p>
+<h1 id="3、GPIO"><a href="#3、GPIO" class="headerlink" title="3、GPIO"></a>3、GPIO</h1><p>下面开始看一些外设的使用，首先还是经典的点灯环节，这里我用板子上的led吧，先把工程移出来，吧template拿出来之后发现缺了文件，需要把这几个文件夹拿出来</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/028643777375484a8134cf847d8bb27a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>放到下面的新的路径下</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/83c6f4e976574ffb96c4ecab8c56ac30.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后在keil的魔术棒里面指定一下路径</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/a12627bbd92c43bb89d96450401fef1e.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后就可以编译了，如下图所示成功编译。</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/1effdf88726f40ca9e6b0208caddc497.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后我还尝试了使用vscode的eide工具来实现相关的功能，直接导入功能即可</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/fe9799c9dbed4411841f541462dab498.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>最后是这样的</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/c85185480cd64b3fb0c3257fdd3ccc77.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>但是出现了一个问题，编译会有下面的报错，就是说启动文件里面有些宏不知道是啥意思</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/890b356104db4653a9f06f48147ed244.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>我发现这个宏定义在这里</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/c8004b80271949128ce66d1f8f92c5b7.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>同样的，eide上可以指定这些宏的路径</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/b781e41606e743148caa5bb817b91712.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>但还是不行，编译还是报错了，可能是eide自身的问题吧，如果有清楚的也可以在评论告知一下，非常感谢，基于这个原因，需要继续用keil来完成测评了。</p>
+<p>下面开始正式点灯了，这个板子的例程其实写的挺好的，基本没什么改动的。</p>
+<p>首先还是系统时钟设置，使用下面两个函数，进入内部可以看到主频被拉到112Mhz</p>
+<figure class="highlight scss"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs scss"><span class="hljs-built_in">SystemCoreClockConfigure</span>(); <span class="hljs-comment">/* Configure system core clock */</span><br><span class="hljs-built_in">SystemCoreClockUpdate</span>();    <span class="hljs-comment">/* Update system core clock info */</span><br></code></pre></td></tr></table></figure>
+
+<p><img src="https://i-blog.csdnimg.cn/direct/c15e11a6aa8549bfb08245c5066900a5.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>然后因为点灯嘛，就做了一些led闪烁的操作，需要用的系统嘀嗒定时器，1ms执行一次。</p>
+<figure class="highlight arduino"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs arduino"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">SysTick_Init</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span></span><br><span class="hljs-function"></span>&#123;<br>    <span class="hljs-comment">/* SystemFrequency / 1000 = 1ms */</span><br>    <span class="hljs-keyword">if</span> (<span class="hljs-built_in">SysTick_Config</span>(SystemCoreClock / <span class="hljs-number">1000</span>)) &#123;<br>        <span class="hljs-comment">/* Capture error */</span><br>        <span class="hljs-keyword">while</span> (<span class="hljs-number">1</span>);<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>他这个实现的原理就是这个值1ms减小一次，每次要用就装一下就行。</p>
+<figure class="highlight arduino"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs arduino"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">TimingDelay_Decrement</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span></span><br><span class="hljs-function"></span>&#123;<br>    <span class="hljs-keyword">if</span> (g_timingDelay != <span class="hljs-number">0</span>) &#123;<br>        g_timingDelay--;<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>但是这样这个不就是个全局变量了吗，不具有可重用性啊，后续可能会有问题，到时候看情况要不要加个函数处理一下，之后就可以使能gpio，函数如下：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">void</span> <span class="hljs-title function_">LED_Init</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>    <span class="hljs-type">uint32_t</span> n;<br><br>    <span class="hljs-comment">/* Enable Clock to Port D */</span><br>    CLOCK_SYS_ConfigModuleClock(PMD_CLK, <span class="hljs-literal">NULL</span>);<br><br>    <span class="hljs-comment">/* Port Initialization */</span><br>    <span class="hljs-keyword">for</span> (n = <span class="hljs-number">0</span>; n &lt; LED_COUNT; n++) &#123;<br>        PINS_SetMuxModeSel(ledPM[n], ledPIN[n], PM_MUX_AS_GPIO);<br>        PINS_SetPinIntSel(ledPM[n], ledPIN[n], PM_DMA_INT_DISABLED);<br>    &#125;<br><br>    <span class="hljs-comment">/* GPIO Initialization */</span><br>    <span class="hljs-keyword">for</span> (n = <span class="hljs-number">0</span>; n &lt; LED_COUNT; n++) &#123;<br>        PINS_SetPins(ledGPIO[n], <span class="hljs-number">1U</span> &lt;&lt; ledPIN[n]);<br>        PINS_SetPinDir(ledGPIO[n], ledPIN[n], <span class="hljs-number">1U</span>);<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>关于这个函数<code>PINS_SetMuxModeSel</code>，就是设置gpio的模式</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/354744096bc14235977d037902ab646f.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这个<code>PINS_SetPinIntSel</code>是设置中断&#x2F;dma的，<code>PINS_SetPins</code>设置引脚的高低电平</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/9bd59f9d6565496ab0790a168df5c417.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br><code>PINS_SetPinDir</code>设置引脚是输入还是输出</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/6cd6c2c7b82b420684837c776a68ff4c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>如上所示，要翻转引脚，使用下面几个函数就行了</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs c">PINS_ClrPins<br>PINS_SetPins<br>PINS_TogglePins<br></code></pre></td></tr></table></figure>
+
+<p>下面看下GPIO输入，也就是按键的功能，按键初始化也设置好了</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">void</span> <span class="hljs-title function_">BTN_Init</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>    <span class="hljs-comment">/* Enable PMC clock*/</span><br>    CLOCK_SYS_ConfigModuleClock(PMC_CLK, <span class="hljs-literal">NULL</span>);<br><br>    PINS_SetMuxModeSel(KEY1_PORT_BASE, KEY1_PIN, PM_MUX_AS_GPIO);<br>    PINS_SetMuxModeSel(KEY2_PORT_BASE, KEY2_PIN, PM_MUX_AS_GPIO);<br><br>    PINS_SetPinIntSel(KEY1_PORT_BASE, KEY1_PIN, PM_INT_RISING_EDGE);<br>    PINS_SetPinIntSel(KEY2_PORT_BASE, KEY2_PIN, PM_INT_RISING_EDGE);<br><br>    <span class="hljs-comment">/* Set input direction*/</span><br>    PINS_SetPinDir(KEY1_GPIO_BASE, KEY1_PIN, <span class="hljs-number">0</span>);<br>    PINS_SetPinDir(KEY2_GPIO_BASE, KEY2_PIN, <span class="hljs-number">0</span>);<br><br>    PINS_ClrPinIntFlgCmd(KEY1_PORT_BASE, KEY1_PIN);<br>    PINS_ClrPinIntFlgCmd(KEY2_PORT_BASE, KEY2_PIN);<br><br>    <span class="hljs-comment">/* Install buttons ISR */</span><br>    INT_SYS_InstallHandler(KEY_PORT_IRQn, &amp;BTN_IsrHandler, <span class="hljs-literal">NULL</span>);<br><br>    <span class="hljs-comment">/* Enable buttons interrupt */</span><br>    INT_SYS_EnableIRQ(KEY_PORT_IRQn);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>正如上面GPIO的分析来看，这个时候<code>PINS_SetPinIntSel(KEY2_PORT_BASE, KEY2_PIN, PM_INT_RISING_EDGE);</code>就起到作用了</p>
+<p>这里设置的是上升沿中断</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/2ef51168456d4f12b39803a81c629361.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后就是依次的清除中断标志位，注册中断和使能中断了</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/27f0239e97984d5c9ca4d1786517a6d4.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>可以看到这个函数可以设置中断服务函数</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">INT_SYS_InstallHandler(KEY_PORT_IRQn, &amp;BTN_IsrHandler, <span class="hljs-literal">NULL</span>);<br></code></pre></td></tr></table></figure>
+
+<p>这里指定了是<code>BTN_IsrHandler</code>函数</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">void</span> <span class="hljs-title function_">BTN_IsrHandler</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>    <span class="hljs-comment">/* Check if the KEY1 button was pressed */</span><br>    <span class="hljs-type">uint32_t</span> status        = PINS_ReadPmIntFlg(KEY1_PORT_BASE);<br>    <span class="hljs-type">uint32_t</span> buttonPressed = status &amp; (<span class="hljs-number">1</span> &lt;&lt; KEY1_PIN);<br><br>    <span class="hljs-keyword">if</span> (buttonPressed != <span class="hljs-number">0</span>) &#123;<br>        <span class="hljs-comment">/* Clear interrupt flag */</span><br>        PINS_ClrPinIntFlgCmd(KEY1_PORT_BASE, KEY1_PIN);<br><br>        <span class="hljs-keyword">if</span> (key1Callback != <span class="hljs-literal">NULL</span>) &#123;<br>            key1Callback();<br>        &#125;<br>    &#125;<br><br>    <span class="hljs-comment">/* Check if the KEY2 button was pressed */</span><br>    status        = PINS_ReadPmIntFlg(KEY2_PORT_BASE);<br>    buttonPressed = status &amp; (<span class="hljs-number">1</span> &lt;&lt; KEY2_PIN);<br>    <span class="hljs-keyword">if</span> (buttonPressed != <span class="hljs-number">0</span>) &#123;<br>        <span class="hljs-comment">/* Clear interrupt flag */</span><br>        PINS_ClrPinIntFlgCmd(KEY2_PORT_BASE, KEY2_PIN);<br><br>        <span class="hljs-keyword">if</span> (key2Callback != <span class="hljs-literal">NULL</span>) &#123;<br>            key2Callback();<br>        &#125;<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>然后这里有意思的是这个<code>key1Callback</code>，这个的定义是：</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/5eb5232d77f145128b195f884aa79fdb.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>然后定义为这样，就是说他是个函数指针，这种写法一般是用来注册回调函数的</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/01fcbbd737f447baad5aca2cfa1617ce.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>注册的函数就是这个</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/431bb72db70f4292af16d08fce52d350.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>也就是说我们用<code>BTN_InstallKey1Handler</code>来注册回调函数就行，这个函数的要求是：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">void</span> (*BTN_CALLBACK_T)(<span class="hljs-type">void</span>)<br></code></pre></td></tr></table></figure>
+
+<p>就是void类型，输入参数是void呗，就写个led翻转吧：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">void</span> <span class="hljs-title function_">led_toggle</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>    <span class="hljs-type">static</span> <span class="hljs-type">uint8_t</span> ledState = <span class="hljs-number">0U</span>;<br><br>    <span class="hljs-keyword">if</span> (ledState == <span class="hljs-number">0U</span>) &#123;<br>        LED_On(<span class="hljs-number">0</span>);<br>        ledState = <span class="hljs-number">1U</span>;<br>    &#125; <span class="hljs-keyword">else</span> &#123;<br>        LED_Off(<span class="hljs-number">0</span>);<br>        ledState = <span class="hljs-number">0U</span>;<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>之后注册一下，按下按键就翻转</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/7b859796ce1a409a817e7ad51bba5ade.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h1 id="串口"><a href="#串口" class="headerlink" title="串口"></a>串口</h1><p>串口的外设这里也写了，不得不说这个例程是真的好啊，代码如下，设置波特率115200</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">void</span> <span class="hljs-title function_">COM_Init</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>    <span class="hljs-type">const</span> MODULE_CLK_CONFIG_T uartClkCfg =<br>        &#123;<br>            .gating = <span class="hljs-literal">true</span>,<br>            .src    = LSICLK_CLK,<br>            .mul    = <span class="hljs-number">1U</span>,<br>            .div    = <span class="hljs-number">1U</span>&#125;;<br>    LPUART_CFG_T uartCfg =<br>        &#123;<br>            .transferType = LPUART_USE_INTERRUPTS,<br>            .baudrate     = <span class="hljs-number">115200U</span>,<br>            .dataBits     = LPUART_8_BITS_DATA,<br>            .stopBits     = LPUART_ONE_STOP_BIT,<br>            .parityMode   = LPUART_PARITY_DISABLED,<br>            .txDmaChannel = <span class="hljs-number">0U</span>,<br>            .rxDmaChannel = <span class="hljs-number">0U</span>&#125;;<br><br>    <span class="hljs-comment">/* Enable PMC clock */</span><br>    CLOCK_SYS_ConfigModuleClock(PMC_CLK, <span class="hljs-literal">NULL</span>);<br><br>    <span class="hljs-comment">/* Enable LPUART1 clock */</span><br>    CLOCK_SYS_ConfigModuleClock(LPUART1_CLK, &amp;uartClkCfg);<br><br>    PINS_SetMuxModeSel(COM_TX_PORT_BASE, COM_TX_PIN, PM_MUX_ALT2);<br>    PINS_SetMuxModeSel(COM_RX_PORT_BASE, COM_RX_PIN, PM_MUX_ALT2);<br>    PINS_SetPinIntSel(COM_TX_PORT_BASE, COM_TX_PIN, PM_DMA_INT_DISABLED);<br>    PINS_SetPinIntSel(COM_RX_PORT_BASE, COM_RX_PIN, PM_DMA_INT_DISABLED);<br><br>    LPUART_Init(LPUART_INSTANCE_1, &amp;g_lpuart1State, &amp;uartCfg);<br>    LPUART_HW_EnableTx(LPUART1);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>从下面的配置来看没开中断，使用的是串口1，从之前的原理图可以知道这个就是连接usb的那个串口，然后串口重定向也做了</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">int</span> <span class="hljs-title function_">fputc</span><span class="hljs-params">(<span class="hljs-type">int</span> ch, FILE* f)</span><br>&#123;<br><br>    <span class="hljs-keyword">while</span>(LPUART1-&gt;STS.bit.TXBEFLG == LPUART_STS_TXBEFLG_0)<br>    &#123;<br>    &#125;<br>    LPUART1-&gt;DATA.reg = ch;<br><br>    <span class="hljs-keyword">return</span> (ch);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>这里记得勾选一下需要的库即可</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/185fe0f9080a4fa2bc0320ceb937cfd6.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>简单加个打印看看，OK</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/a97ae72bad9b4689a2e1611f96d5d853.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h1 id="systick定时器"><a href="#systick定时器" class="headerlink" title="systick定时器"></a>systick定时器</h1><p>前面说到例程给的systick定时器用的是全局变量，不合理，用起来用竞争的风险，因此重写了一个，参考一下吧</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;systick.h&quot;</span></span><br><br><span class="hljs-type">uint64_t</span> cntUs = <span class="hljs-number">0</span>;<br><br><span class="hljs-type">void</span> <span class="hljs-title function_">DelayInit</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>    SysTick_Config(SystemCoreClock / <span class="hljs-number">1000</span>); <br>    cntUs = SystemCoreClock / <span class="hljs-number">1000000</span>; <span class="hljs-comment">//300</span><br>&#125;<br><br><span class="hljs-type">void</span> <span class="hljs-title function_">DelayUs</span><span class="hljs-params">(__IO <span class="hljs-type">uint32_t</span> nus)</span><br>&#123;<br>    <span class="hljs-type">uint32_t</span> temp;<br><br>    SysTick-&gt;LOAD = (<span class="hljs-type">uint32_t</span>)nus * cntUs;<br>    SysTick-&gt;VAL  = <span class="hljs-number">0x00</span>;<br>    SysTick-&gt;CTRL |= SysTick_CTRL_ENABLE_Msk;<br>    <span class="hljs-keyword">do</span> &#123;<br>        temp = SysTick-&gt;CTRL;<br>    &#125; <span class="hljs-keyword">while</span> ((temp &amp; <span class="hljs-number">0x01</span>) &amp;&amp; !(temp &amp; (<span class="hljs-number">1</span> &lt;&lt; <span class="hljs-number">16</span>)));<br>    SysTick-&gt;CTRL &amp;= ~SysTick_CTRL_ENABLE_Msk;<br>    SysTick-&gt;VAL = <span class="hljs-number">0x00</span>;<br>&#125;<br><br><span class="hljs-type">void</span> <span class="hljs-title function_">DelayMs</span><span class="hljs-params">(__IO <span class="hljs-type">uint32_t</span> nms)</span><br>&#123;<br>    <span class="hljs-keyword">for</span> (<span class="hljs-type">uint32_t</span> i = <span class="hljs-number">0</span>; i &lt; nms; i++) &#123;<br>        DelayUs(<span class="hljs-number">1000</span>); <span class="hljs-comment">// 调用 1000 微秒延时</span><br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>对应的.h文件</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">ifndef</span> __SYSTICK_H</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> __SYSTICK_H</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;main.h&quot;</span></span><br><br><span class="hljs-type">void</span> <span class="hljs-title function_">DelayInit</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>;<br><span class="hljs-type">void</span> <span class="hljs-title function_">DelayMs</span><span class="hljs-params">(__IO <span class="hljs-type">uint32_t</span> nms)</span>;<br><span class="hljs-type">void</span> <span class="hljs-title function_">DelayUs</span><span class="hljs-params">(__IO <span class="hljs-type">uint32_t</span> nus)</span>;<br><br><span class="hljs-meta">#<span class="hljs-keyword">endif</span> <span class="hljs-comment">// !__SYSTICK_H</span></span><br></code></pre></td></tr></table></figure>
+
+<p>使用io简单测试一下：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs c">LED_On(<span class="hljs-number">0</span>);<br>DelayMs(<span class="hljs-number">400</span>);<br>LED_Off(<span class="hljs-number">0</span>);<br>DelayMs(<span class="hljs-number">400</span>);<br></code></pre></td></tr></table></figure>
+
+<p>看起来还是比较准的</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/45d026b732dd45069ca48d7f1f72b59b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h1 id="ADC"><a href="#ADC" class="headerlink" title="ADC"></a>ADC</h1><p>adc这里主要参考这个例程</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/1d22c23c9203425e99d27444886d4ea8.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>但是实际移植过来发现跑不起来，直接卡死了，后面发现问题的关键在这里：</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/5467eccfc68b489593a35131f4f10bca.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>也就是说这部分代码设置了一些外设的时钟，不然外设就根本跑不起来</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/33e8c955c0ef4e54a3ba39397d44b956.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>因此我们也把这部分移过来</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/bacf2d05197c43aeab04daa06a2b7baa.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后完成初始化就可以了</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/ff34a56f4d814bbf977d732f079e5318.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>对应的驱动，adc.c</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br></pre></td><td class="code"><pre><code class="hljs c"><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;adc.h&quot;</span></span><br><br>ADC_CHAN_CONFIG_T adcChanCfg0 = &#123;<br>    .channel            = ADC_INPUT_CHANNEL_EXT12,<br>    .interruptEnable    = <span class="hljs-literal">false</span><br>&#125;;<br><br>ADC_CONV_CFG_T adcConvCfg0 = &#123;<br>    .resolution         = ADC_RESOLUTION_RATIO_12BIT,<br>    .voltRef            = ADC_VOLT_REF_VREF,<br>    .trigger            = ADC_SOFTWARE_TRIGGER,<br>    .selTrigger         = ADC_PDU_TRIGGER,<br>    .selPretrigger      = ADC_PDU_PRE_TRIGGER,<br>    .clockDivision      = ADC_CLK_DIVISION_4,<br>    .inputClock         = ADC_INPUT_CLK_1,<br>    .adcSampleTime      = <span class="hljs-number">255U</span>,<br>    .dmaEnable          = <span class="hljs-literal">false</span>,<br>    .supplyMonEnable    = <span class="hljs-literal">false</span>,<br>    .contConvEnable     = <span class="hljs-literal">false</span><br>&#125;;<br><br>ADC_AVG_CFG_T adcAverCfg0 = &#123;<br>    .hwAverage      = ADC_HW_AVERAGE_32,<br>    .hwAvgEnable    = <span class="hljs-literal">true</span><br>&#125;;<br><br>ADC_CALIBRATION_T adcCalibration0 = &#123;<br>    .userGain       = ADC_DEFAULT_SAMPLE_TIME,<br>    .userOffset     = <span class="hljs-number">20000u</span><br>&#125;;<br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> ADC_INSTANCE    (0U)</span><br><br><span class="hljs-type">void</span> <span class="hljs-title function_">ADC_init</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>    ADC_CONV_CFG_T tempAdcConvCfg0;<br>    ADC_AVG_CFG_T tempAdcAverCfg0;<br>    ADC_CALIBRATION_T tempAdcCalibration0;<br><br>    <span class="hljs-comment">/* Reset adc module */</span><br>    ADC_Reset(ADC_INSTANCE);<br><br>    <span class="hljs-comment">/* Call default configuration */</span><br>    ADC_ConfigConverterStruct(&amp;tempAdcConvCfg0);<br>    tempAdcConvCfg0.clockDivision = ADC_CLK_DIVISION_4;<br>    tempAdcConvCfg0.resolution = ADC_RESOLUTION_RATIO_12BIT;<br><br>    <span class="hljs-comment">/* Call default configuration */</span><br>    ADC_ConfigHwAverageStruct(&amp;tempAdcAverCfg0);<br>    tempAdcAverCfg0.hwAvgEnable = <span class="hljs-literal">true</span>;<br>    tempAdcAverCfg0.hwAverage = ADC_HW_AVERAGE_32;<br><br>    <span class="hljs-comment">/* Call default configuration */</span><br>    ADC_ConfigUserCalibrationStruct(&amp;tempAdcCalibration0);<br>    tempAdcCalibration0.userGain = ADC_DEFAULT_SAMPLE_TIME;<br>    tempAdcCalibration0.userOffset = <span class="hljs-number">20000u</span>;<br><br>    <span class="hljs-comment">/* Set software pre triggering */</span><br>    ADC_SetSwPretrigger(ADC_INSTANCE,ADC_SW_PRE_TRIGGER_0);<br><br>    <span class="hljs-comment">/* Initialize ADC based on configuration values */</span><br>    ADC_ConfigConverter(ADC_INSTANCE,&amp;tempAdcConvCfg0);<br><br>    <span class="hljs-comment">/* Initialize ADC hardware averaging function based on configuration values */</span><br>    ADC_ConfigHwAverage(ADC_INSTANCE,&amp;tempAdcAverCfg0);<br><br>    <span class="hljs-comment">/* Enable calibration function */</span><br>    ADC_ConfigUserCalibration(ADC_INSTANCE,&amp;tempAdcCalibration0);<br><br>    <span class="hljs-comment">/* Verify ADC */</span><br>    ADC_AutoCalibration(ADC_INSTANCE);<br>&#125;<br><br><span class="hljs-comment">/*!</span><br><span class="hljs-comment"> * @brief   Read ADC value</span><br><span class="hljs-comment"> *</span><br><span class="hljs-comment"> * @param   None</span><br><span class="hljs-comment"> *</span><br><span class="hljs-comment"> * @retval  ADC value</span><br><span class="hljs-comment"> */</span><br><span class="hljs-type">float</span> <span class="hljs-title function_">ADC_readValue</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>    <span class="hljs-type">uint16_t</span> partAdcValue;<br>    ADC_CHAN_CONFIG_T tempAdcChanCfg0;<br><br>    <span class="hljs-comment">/* Call default configuration */</span><br>    ADC_ConfigChanStruct(&amp;tempAdcChanCfg0);<br>    tempAdcChanCfg0.interruptEnable = <span class="hljs-literal">false</span>;<br>    tempAdcChanCfg0.channel = ADC_INPUT_CHANNEL_EXT12;<br><br>    <span class="hljs-comment">/* Trigger using software */</span><br>    ADC_ConfigChan(ADC_INSTANCE, <span class="hljs-number">0u</span>, &amp;tempAdcChanCfg0);<br><br>    <span class="hljs-comment">/* waiting for conversion to complete */</span><br>    ADC_WaitConvDone(ADC_INSTANCE);<br><br>    <span class="hljs-comment">/* Obtain conversion results */</span><br>    ADC_ReadChanResult(ADC_INSTANCE, <span class="hljs-number">0u</span>, &amp;partAdcValue);<br>    <span class="hljs-keyword">return</span> (<span class="hljs-type">float</span>)partAdcValue;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>这个对应的外设是班子上面的那个电位器，旋转电位器可以看到adc读取的值变化</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/3213fc5653494277b794bf6097aa5758.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h1 id="TIMER"><a href="#TIMER" class="headerlink" title="TIMER"></a>TIMER</h1><p>这个官方叫LPTMR</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/67bec0d202944a86bab951f5fcb1c0e2.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>定时器主要参考这个，实现一些计数和基本定时的功能</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/e1ed32aee3564c70b507d4b37664e5f3.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>对应的工程文件：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br></pre></td><td class="code"><pre><code class="hljs c"><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;tim.h&quot;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;stdio.h&quot;</span></span><br><br>LPITMR_USER_CONFIG_T g_lpitmrConfig =<br>&#123;<br>    .runInDebugEn = <span class="hljs-literal">false</span>,<br>    .runInDozeEn = <span class="hljs-literal">false</span>,<br>&#125;;<br><br>LPITMR_USER_CHANNEL_CONFIG_T g_lpitmrChannelConfig =<br>&#123;<br>    .timerMode = LPITMR_PERIODIC_COUNTER,<br>    .periodUnits = LPIT_PERIOD_UNITS_MICROSECONDS,<br>    .period = <span class="hljs-number">500000U</span>,<br>    .triggerSrc = LPITMR_TRIG_SRC_INTERNAL,<br>    .triggerSelect = <span class="hljs-number">0U</span>,<br>    .reloadOnTriggerEn = <span class="hljs-literal">true</span>,<br>    .stopOnInterruptEn = <span class="hljs-literal">true</span>,<br>    .startOnTriggerEn = <span class="hljs-literal">true</span>,<br>    .channelChainEn = <span class="hljs-literal">false</span>,<br>    .interruptEn = <span class="hljs-literal">true</span><br>&#125;;<br><br><span class="hljs-type">void</span> <span class="hljs-title function_">LPITMR_Irq</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>    <span class="hljs-keyword">if</span>(LPITMR_ReadInterruptFlagTimerChannels(LPITMR_INSTANCE, LPITMR_CHANNEL1_MASK))<br>    &#123;<br>        <span class="hljs-comment">/* Clear LPITMR channel1 interrupt flagure */</span><br>        LPITMR_ClearInterruptFlagTimerChannels(LPITMR_INSTANCE, LPITMR_CHANNEL1_MASK);<br><br>        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;timer has reached!\r\n&quot;</span>);<br>    &#125;<br>&#125;<br><br><span class="hljs-comment">/*!</span><br><span class="hljs-comment"> * @brief LPITMR instance initialize</span><br><span class="hljs-comment"> */</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">LPITMR_Initialize</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>    LPITMR_DeInit(LPITMR_INSTANCE);<br>    LPITMR_Init(LPITMR_INSTANCE, &amp;g_lpitmrConfig);<br>    LPITMR_ChannelInit(LPITMR_INSTANCE, LPITMR_CHANNEL1, &amp;g_lpitmrChannelConfig);<br><br>    LPITMR_StartTimerChannels(LPITMR_INSTANCE, LPITMR_CHANNEL1);<br><br>    INT_SYS_InstallHandler(LPITMR_Ch1_IRQn, LPITMR_Irq, <span class="hljs-literal">NULL</span>);<br>    INT_SYS_EnableIRQ(LPITMR_Ch1_IRQn);<br>&#125;<br><br></code></pre></td></tr></table></figure>
+
+<p>基本上呢个设置好属性，之后设置中断回调函数就可以了，在主程序中初始化</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/651b9b88692b485caa844e10a870554a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>可以看到回调函数打印如下</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/5ad65fe3cf834d9f8fd6c3f931f93093.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h1 id="PWM"><a href="#PWM" class="headerlink" title="PWM"></a>PWM</h1><p>pwm数据定时器的高级用法，官方叫可配置的定时器（CFGTMR）</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/4919d28fd53245ae81c57d2c7718cae7.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p><img src="https://i-blog.csdnimg.cn/direct/b155ffb55fb548499a5f27e49fbe79ab.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p><img src="https://i-blog.csdnimg.cn/direct/9607c1a5bd214093aaaddfab49d9497d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>他们的这个功能非常强大，pwm就是其中的输出比较模式，pwm的主要参考这个</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/d174a580266b42728328c33236a538de.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>关于具体的引脚，这里用的是TIM0的CH3做的测试</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/93801f6602754455aa7832e81193cbd0.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>对应这个引脚</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/06cf893bb5db4d1e982337c8c7ab02b2.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>对应的例程：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br><span class="line">141</span><br><span class="line">142</span><br><span class="line">143</span><br><span class="line">144</span><br><span class="line">145</span><br><span class="line">146</span><br><span class="line">147</span><br><span class="line">148</span><br><span class="line">149</span><br><span class="line">150</span><br><span class="line">151</span><br><span class="line">152</span><br><span class="line">153</span><br><span class="line">154</span><br><span class="line">155</span><br><span class="line">156</span><br><span class="line">157</span><br><span class="line">158</span><br><span class="line">159</span><br><span class="line">160</span><br><span class="line">161</span><br><span class="line">162</span><br><span class="line">163</span><br><span class="line">164</span><br><span class="line">165</span><br><span class="line">166</span><br><span class="line">167</span><br><span class="line">168</span><br><span class="line">169</span><br><span class="line">170</span><br><span class="line">171</span><br><span class="line">172</span><br><span class="line">173</span><br><span class="line">174</span><br><span class="line">175</span><br><span class="line">176</span><br><span class="line">177</span><br><span class="line">178</span><br><span class="line">179</span><br><span class="line">180</span><br><span class="line">181</span><br><span class="line">182</span><br><span class="line">183</span><br><span class="line">184</span><br><span class="line">185</span><br><span class="line">186</span><br><span class="line">187</span><br><span class="line">188</span><br><span class="line">189</span><br><span class="line">190</span><br><span class="line">191</span><br><span class="line">192</span><br><span class="line">193</span><br><span class="line">194</span><br><span class="line">195</span><br><span class="line">196</span><br><span class="line">197</span><br><span class="line">198</span><br><span class="line">199</span><br><span class="line">200</span><br><span class="line">201</span><br><span class="line">202</span><br><span class="line">203</span><br><span class="line">204</span><br><span class="line">205</span><br><span class="line">206</span><br><span class="line">207</span><br><span class="line">208</span><br><span class="line">209</span><br></pre></td><td class="code"><pre><code class="hljs c"><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;pwm.h&quot;</span></span><br><br>PIN_SETTINGS_CFG_T g_pinsConfig[NUM_OF_CONFIGURED_PINS0] = &#123;<br>    &#123;<br>        .base            = PMC,<br>        .pinPmIdx        = <span class="hljs-number">0U</span>,<br>        .pullCfg         = PM_INTERNAL_PULL_NOT_ENABLED,<br>        .drvSel          = PM_LOW_DRIVE_STRENGTH,<br>        .passiveFilt     = <span class="hljs-literal">false</span>,<br>        .mux             = PM_MUX_AS_GPIO,<br>        .pinLk           = <span class="hljs-literal">false</span>,<br>        .intCfg          = PM_DMA_INT_DISABLED,<br>        .clrIntFlg       = <span class="hljs-literal">false</span>,<br>        .gpioBase        = GPIOC,<br>        .dir             = GPIO_OUTPUT_DIR,<br>        .digitFilt       = <span class="hljs-literal">false</span>,<br>        .initVal         = <span class="hljs-number">0U</span>,<br>    &#125;,<br>    &#123;<br>        .base            = PMC,<br>        .pinPmIdx        = <span class="hljs-number">1U</span>,<br>        .pullCfg         = PM_INTERNAL_PULL_NOT_ENABLED,<br>        .drvSel          = PM_LOW_DRIVE_STRENGTH,<br>        .passiveFilt     = <span class="hljs-literal">false</span>,<br>        .mux             = PM_MUX_AS_GPIO,<br>        .pinLk           = <span class="hljs-literal">false</span>,<br>        .intCfg          = PM_DMA_INT_DISABLED,<br>        .clrIntFlg       = <span class="hljs-literal">false</span>,<br>        .gpioBase        = GPIOC,<br>        .dir             = GPIO_OUTPUT_DIR,<br>        .digitFilt       = <span class="hljs-literal">false</span>,<br>        .initVal         = <span class="hljs-number">0U</span>,<br>    &#125;,<br>    &#123;<br>        .base            = PMC,<br>        .pinPmIdx        = <span class="hljs-number">12U</span>,<br>        .pullCfg         = PM_INTERNAL_PULL_NOT_ENABLED,<br>        .drvSel          = PM_LOW_DRIVE_STRENGTH,<br>        .passiveFilt     = <span class="hljs-literal">false</span>,<br>        .mux             = PM_MUX_AS_GPIO,<br>        .pinLk           = <span class="hljs-literal">false</span>,<br>        .intCfg          = PM_DMA_INT_DISABLED,<br>        .clrIntFlg       = <span class="hljs-literal">false</span>,<br>        .gpioBase        = GPIOC,<br>        .dir             = GPIO_INPUT_DIR,<br>        .digitFilt       = <span class="hljs-literal">false</span>,<br>        .initVal         = <span class="hljs-number">0U</span>,<br>    &#125;,<br>    &#123;<br>        .base            = PMC,<br>        .pinPmIdx        = <span class="hljs-number">13U</span>,<br>        .pullCfg         = PM_INTERNAL_PULL_NOT_ENABLED,<br>        .drvSel          = PM_LOW_DRIVE_STRENGTH,<br>        .passiveFilt     = <span class="hljs-literal">false</span>,<br>        .mux             = PM_MUX_AS_GPIO,<br>        .pinLk           = <span class="hljs-literal">false</span>,<br>        .intCfg          = PM_DMA_INT_DISABLED,<br>        .clrIntFlg       = <span class="hljs-literal">false</span>,<br>        .gpioBase        = GPIOC,<br>        .dir             = GPIO_INPUT_DIR,<br>        .digitFilt       = <span class="hljs-literal">false</span>,<br>        .initVal         = <span class="hljs-number">0U</span>,<br>    &#125;,<br>    &#123;<br>        .base            = PMD,<br>        .pinPmIdx        = <span class="hljs-number">0U</span>,<br>        .pullCfg         = PM_INTERNAL_PULL_NOT_ENABLED,<br>        .drvSel          = PM_LOW_DRIVE_STRENGTH,<br>        .passiveFilt     = <span class="hljs-literal">false</span>,<br>        .mux             = PM_MUX_AS_GPIO,<br>        .pinLk           = <span class="hljs-literal">false</span>,<br>        .intCfg          = PM_DMA_INT_DISABLED,<br>        .clrIntFlg       = <span class="hljs-literal">false</span>,<br>        .gpioBase        = GPIOD,<br>        .dir             = GPIO_OUTPUT_DIR,<br>        .digitFilt       = <span class="hljs-literal">false</span>,<br>        .initVal         = <span class="hljs-number">1U</span>,<br>    &#125;,<br>    &#123;<br>        .base            = PMD,<br>        .pinPmIdx        = <span class="hljs-number">15U</span>,<br>        .pullCfg         = PM_INTERNAL_PULL_NOT_ENABLED,<br>        .drvSel          = PM_LOW_DRIVE_STRENGTH,<br>        .passiveFilt     = <span class="hljs-literal">false</span>,<br>        .mux             = PM_MUX_AS_GPIO,<br>        .pinLk           = <span class="hljs-literal">false</span>,<br>        .intCfg          = PM_DMA_INT_DISABLED,<br>        .clrIntFlg       = <span class="hljs-literal">false</span>,<br>        .gpioBase        = GPIOD,<br>        .dir             = GPIO_OUTPUT_DIR,<br>        .digitFilt       = <span class="hljs-literal">false</span>,<br>        .initVal         = <span class="hljs-number">1U</span>,<br>    &#125;,<br>    &#123;<br>        .base            = PMD,<br>        .pinPmIdx        = <span class="hljs-number">16U</span>,<br>        .pullCfg         = PM_INTERNAL_PULL_NOT_ENABLED,<br>        .drvSel          = PM_LOW_DRIVE_STRENGTH,<br>        .passiveFilt     = <span class="hljs-literal">false</span>,<br>        .mux             = PM_MUX_AS_GPIO,<br>        .pinLk           = <span class="hljs-literal">false</span>,<br>        .intCfg          = PM_DMA_INT_DISABLED,<br>        .clrIntFlg       = <span class="hljs-literal">false</span>,<br>        .gpioBase        = GPIOD,<br>        .dir             = GPIO_OUTPUT_DIR,<br>        .digitFilt       = <span class="hljs-literal">false</span>,<br>        .initVal         = <span class="hljs-number">1U</span>,<br>    &#125;,<br>    &#123;<br>        .base            = PMD,<br>        .pinPmIdx        = <span class="hljs-number">1U</span>,<br>        .pullCfg         = PM_INTERNAL_PULL_NOT_ENABLED,<br>        .drvSel          = PM_LOW_DRIVE_STRENGTH,<br>        .passiveFilt     = <span class="hljs-literal">false</span>,<br>        .mux             = PM_MUX_ALT2,<br>        .pinLk           = <span class="hljs-literal">false</span>,<br>        .intCfg          = PM_DMA_INT_DISABLED,<br>        .clrIntFlg       = <span class="hljs-literal">false</span>,<br>        .gpioBase        = <span class="hljs-literal">NULL</span>,<br>        .digitFilt       = <span class="hljs-literal">false</span>,<br>    &#125;,<br>&#125;;<br><br><span class="hljs-comment">/*pwm设置*/</span><br><br>CFGTMR_USER_CONFIG_T g_cfgtmr0InitConfig =<br>&#123;<br>    &#123;<br>        .softSync     = <span class="hljs-literal">true</span>,              <span class="hljs-comment">/* Software trigger state */</span><br>        .hwSync0      = <span class="hljs-literal">false</span>,             <span class="hljs-comment">/* Hardware trigger 1 state */</span><br>        .hwSync1      = <span class="hljs-literal">false</span>,             <span class="hljs-comment">/* Hardware trigger 2 state */</span><br>        .hwSync2      = <span class="hljs-literal">false</span>,             <span class="hljs-comment">/* Hardware trigger 3 state */</span><br>        .maxLoadingPoint  = <span class="hljs-literal">false</span>,             <span class="hljs-comment">/* Max loading point state */</span><br>        .minLoadingPoint  = <span class="hljs-literal">false</span>,             <span class="hljs-comment">/* Min loading point state */</span><br>        .inverterSync     = CFGTMR_PWM_SYNC,     <span class="hljs-comment">/* Update mode for ICTRL register */</span><br>        .outRegSync       = CFGTMR_PWM_SYNC,     <span class="hljs-comment">/* Update mode for SWOCTRL register */</span><br>        .maskRegSync      = CFGTMR_PWM_SYNC,     <span class="hljs-comment">/* Update mode for OMASK register */</span><br>        .initCounterSync  = CFGTMR_PWM_SYNC,     <span class="hljs-comment">/* Update mode for INITV register */</span><br>        .autoClrTrigger   = <span class="hljs-literal">true</span>,              <span class="hljs-comment">/* Automatic clear of the trigger */</span><br>        .syncPoint        = CFGTMR_UPDATE_NOW,   <span class="hljs-comment">/* Synchronization point */</span><br>    &#125;,<br>    .cfgtmrMode        = CFGTMR_MODE_EDGE_ALIGNED_PWM,  <span class="hljs-comment">/* Mode of operation for CFGTMR */</span><br>    .BDMMode         = CFGTMR_BDM_MODE_11,            <span class="hljs-comment">/* CFGTMR debug mode */</span><br>    .cfgtmrPsc         = CFGTMR_CLOCK_DIV_1,            <span class="hljs-comment">/* CFGTMR clock prescaler */</span><br>    .cfgtmrClkSrc      = CFGTMR_CLOCK_SRC_SYSTEMCLK,    <span class="hljs-comment">/* CFGTMR clock source */</span><br>    .isEnableInitTrg = <span class="hljs-literal">false</span>,                       <span class="hljs-comment">/* Initialization trigger */</span><br>    .isEnableInterrupt = <span class="hljs-literal">false</span>,                     <span class="hljs-comment">/* Interrupt state */</span><br>&#125;;<br><br><span class="hljs-comment">/* CFGTMR PWM fault parameter config */</span><br>CFGTMR_PWM_FAULT_PARAM_T g_cfgtmr0PWMFaultConfig =<br>&#123;<br>    .faultMode             = CFGTMR_FAULT_CONTROL_DISABLED, <span class="hljs-comment">/* Fault mode */</span><br>    .faultFilterVal        = <span class="hljs-number">0U</span>,    <span class="hljs-comment">/* Fault filter value */</span><br>    .outputPINStateOnFault = <span class="hljs-literal">false</span>, <span class="hljs-comment">/* Output pin state on fault (safe state or tri-state) */</span><br>    .isPWMFaultInterrupt   = <span class="hljs-literal">false</span>, <span class="hljs-comment">/* PWM fault interrupt state */</span><br>    .faultChnParam  = &#123;<br>        &#123;<br>            <span class="hljs-literal">false</span>,             <span class="hljs-comment">/* Fault channel state */</span><br>            <span class="hljs-literal">false</span>,             <span class="hljs-comment">/* Fault channel filter state */</span><br>            CFGTMR_POLARITY_LOW, <span class="hljs-comment">/* Channel output state on fault */</span><br>        &#125;,<br>        &#123;<br>            <span class="hljs-literal">false</span>,             <span class="hljs-comment">/* Fault channel state */</span><br>            <span class="hljs-literal">false</span>,             <span class="hljs-comment">/* Fault channel filter state */</span><br>            CFGTMR_POLARITY_LOW, <span class="hljs-comment">/* Channel output state on fault */</span><br>        &#125;,<br>        &#123;<br>            <span class="hljs-literal">false</span>,             <span class="hljs-comment">/* Fault channel state */</span><br>            <span class="hljs-literal">false</span>,             <span class="hljs-comment">/* Fault channel filter state */</span><br>            CFGTMR_POLARITY_LOW, <span class="hljs-comment">/* Channel output state on fault */</span><br>        &#125;,<br>        &#123;<br>            <span class="hljs-literal">false</span>,             <span class="hljs-comment">/* Fault channel state */</span><br>            <span class="hljs-literal">false</span>,             <span class="hljs-comment">/* Fault channel filter state */</span><br>            CFGTMR_POLARITY_LOW, <span class="hljs-comment">/* Channel output state on fault */</span><br>        &#125;,<br>    &#125;<br>&#125;;<br><br><span class="hljs-comment">/* CFGTMR the PWM of the independent channels config */</span><br>CFGTMR_INDEPENDENT_CHAN_PARAM_T g_cfgtmr0PWMIndependentChannelsConfig[<span class="hljs-number">1</span>] =<br>&#123;<br>    &#123;<br>        .hwChannelId = <span class="hljs-number">3</span>,                        <span class="hljs-comment">/* Hardware channel ID */</span><br>        .dutyCycle   = <span class="hljs-number">0x2000U</span>,                  <span class="hljs-comment">/* Duty cycle percent 0-0x8000 */</span><br>        .polarity    = CFGTMR_POLARITY_HIGH,       <span class="hljs-comment">/* Polarity of the PWM signal generated on MCU pin. */</span><br>        .safeState   = CFGTMR_LOW_STATE,           <span class="hljs-comment">/* Safe state of the PWM channel when faults are detected */</span><br>        .enableSecondChnOutput = <span class="hljs-literal">false</span>,          <span class="hljs-comment">/* Enabled/disabled the channel (n+1) output */</span><br>        .secondChnPolarity = CFGTMR_MAIN_INVERTED, <span class="hljs-comment">/* Select channel (n+1) output relative to channel (n) */</span><br>        .enableDeadTime = <span class="hljs-literal">false</span>,                 <span class="hljs-comment">/* Enable/disable dead time */</span><br>        .isExternalTrigger = <span class="hljs-literal">false</span>,              <span class="hljs-comment">/* Enable/disable external Trigger */</span><br>    &#125;<br>&#125;;<br><br><span class="hljs-comment">/* CFGTMR PWM initialize config */</span><br>CFGTMR_PWM_PARAM_T g_cfgtmr0PWMInitConfig =<br>&#123;<br>    .numOfIndependentPwmChns  = <span class="hljs-number">1U</span>,                         <span class="hljs-comment">/* Independent PWM channels number */</span><br>    .numOfCombinedPwmChns     = <span class="hljs-number">0U</span>,                         <span class="hljs-comment">/* cCombined PWM channels number */</span><br>    .mode                     = CFGTMR_MODE_EDGE_ALIGNED_PWM, <span class="hljs-comment">/* CFGTMR operation mode, Configured as PWM mode */</span><br>    .uFreqHZ                  = <span class="hljs-number">10000U</span>,                     <span class="hljs-comment">/* PWM frequency in HZ */</span><br>    .deadTimeVal              = <span class="hljs-number">0U</span>,                         <span class="hljs-comment">/* Dead time value */</span><br>    .deadTimePsc              = CFGTMR_DEADTIME_DIV_1,        <span class="hljs-comment">/* Dead time prescale */</span><br>    .pwmIndependentChnCfg     = g_cfgtmr0PWMIndependentChannelsConfig, <span class="hljs-comment">/* Configuration for independent PWM channels */</span><br>    .pwmCombinedChnCfg        = <span class="hljs-literal">NULL</span>,                               <span class="hljs-comment">/* Configuration for combined PWM channels */</span><br>    .pwmFaultCfg              = &amp;g_cfgtmr0PWMFaultConfig               <span class="hljs-comment">/* Configuration for PWM fault */</span><br>&#125;;<br></code></pre></td></tr></table></figure>
+
+<p>其实只要设置一些属性就好了，之后使用sdk里面的函数完成初始化就OK了</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/d73bef33d61a48ee8da6d081cd134926.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>采用逻辑分析仪抓取信号，可以看到还是比较准的</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/ca6f5549a5c943f694c69d1e0a1a676c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>如果想要修改占空比或者频率，可以使用下面的两个函数实现</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs c">CFGTMR_UpdatePwmPeriod(CFGTMR0_INSTANCE, CFGTMR_PWM_UPDATE_IN_DUTY_CYCLE, frequencyHZ, <span class="hljs-literal">true</span>);<br><br>CFGTMR_UpdatePwmChannel(<br>                      CFGTMR0_INSTANCE,<br>                      g_cfgtmr0PWMIndependentChannelsConfig[<span class="hljs-number">0</span>].hwChannelId,<br>                      CFGTMR_PWM_UPDATE_IN_DUTY_CYCLE,<br>                      dutyCycle,<br>                      <span class="hljs-number">0U</span>,<br>                      <span class="hljs-literal">true</span>);<br></code></pre></td></tr></table></figure>
+
+<p>可以看到这些打印</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/e061f8a5309749638a8068ceca09b432.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h1 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h1><p>由于时间原因，目前就测了这些功能，这块板子给我的感觉是功能很强大，很多参数都很亮眼，然后他外设的配置方式也很奇特，和之前的一些板子不一样，很多都只要配一些参数就可以用了，官方的样例也很详细，感谢给的这次的测评机会，后续会用这块板子做更多的事情。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/" class="print-no-link">#嵌入式硬件</a>
+      
+        <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/" class="print-no-link">#单片机</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>极海G32A1465测评记录</div>
+      <div>https://lx2035.github.io/2025/01/19/144856123_极海G32A1465测评记录/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2025年1月19日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2025/03/09/18760536_tls%E5%8A%A0%E5%AF%86%E9%80%9A%E4%BF%A1%E7%A4%BA%E4%BE%8B/" title="tls加密通信示例">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">tls加密通信示例</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2024/12/09/137526837_esp32%20lvgl%E8%AE%B0%E5%BD%95/" title="esp32 lvgl记录">
+                        <span class="hidden-mobile">esp32 lvgl记录</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

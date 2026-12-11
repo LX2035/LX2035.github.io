@@ -1,0 +1,887 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="1、opencv的安装1、vs2017安装这里首先是安装&#x3D;&#x3D;vs2017&#x3D;&#x3D;，这里直接去官网安装即可，下载2017时因为好像新的有的不太适应，网上一些教程也是2017的比较多，所以直接下载这个版本就好了。 网址如下：  https:&#x2F;&#x2F;my.visualstudio.com&#x2F;Downloads?q&#x3D;visual%20studio%202017&amp;wt.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="opencv(c++)学习记录">
+<meta property="og:url" content="https://lx2035.github.io/2022/05/26/124977936_opencv(c++)%E5%AD%A6%E4%B9%A0%E8%AE%B0%E5%BD%95/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="1、opencv的安装1、vs2017安装这里首先是安装&#x3D;&#x3D;vs2017&#x3D;&#x3D;，这里直接去官网安装即可，下载2017时因为好像新的有的不太适应，网上一些教程也是2017的比较多，所以直接下载这个版本就好了。 网址如下：  https:&#x2F;&#x2F;my.visualstudio.com&#x2F;Downloads?q&#x3D;visual%20studio%202017&amp;wt.">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/bb9921793ff0078fce3f50812d31bc37.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/68fbf9c6951c9a5bb9a811edc0fd04ae.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/206dc6145dba1d06dfff312f657783d5.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e1f0d6ceb54a4e48ca4956ab8baf9754.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/bbf55722287c956749c64fe1ee373ea6.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/5c5cf4b6e9883be04125706648ae7675.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/2f0b448425fa8f127489145f309c44bb.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/0e96469727fe375c55c59a49ad87872c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3493e2b0c34bc5accf62c27ffb035519.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/9ef577dbf0579bd09a37885d4a4ded97.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/6ffc92b3d4a2f95a1ca03e81c0d334c8.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ac98ff9d8175a96abae9315cf4e59b4c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a17994ed13ab25c85699a8a1160564bb.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/9f90fd76f1221a5889e8870b9908801a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a278b5f4dcd80cb73eb467efed2d9576.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c652f275880092e98a89e0087294a24e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a98d06cebdc0142cf680b927c69d64bc.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/72a93eabe940ac7794d1105b12d7b780.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3a51bd5d59b302201e2a1c9d02a366cf.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a150db7df760ebcc5b5b70e38b7fb1ab.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/90429a6af22f1a5ab54818b4610665fc.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f67c9e32b37e3a29e41fce09ef92958e.png">
+<meta property="article:published_time" content="2022-05-26T02:28:28.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.842Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="c++">
+<meta property="article:tag" content="opencv">
+<meta property="article:tag" content="学习">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/bb9921793ff0078fce3f50812d31bc37.png">
+  
+  
+  
+  <title>opencv(c++)学习记录 - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="opencv(c++)学习记录"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2022-05-26 10:28" pubdate>
+          2022年5月26日 上午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">opencv(c++)学习记录</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h1 id="1、opencv的安装"><a href="#1、opencv的安装" class="headerlink" title="1、opencv的安装"></a>1、opencv的安装</h1><h2 id="1、vs2017安装"><a href="#1、vs2017安装" class="headerlink" title="1、vs2017安装"></a>1、vs2017安装</h2><p>这里首先是安装&#x3D;&#x3D;vs2017&#x3D;&#x3D;，这里直接去官网安装即可，下载2017时因为好像新的有的不太适应，网上一些教程也是2017的比较多，所以直接下载这个版本就好了。</p>
+<p><strong>网址如下：</strong></p>
+<blockquote>
+<p><a target="_blank" rel="noopener" href="https://my.visualstudio.com/Downloads?q=visual%20studio%202017&wt.mc_id=o~msft~vscom~older-downloads">https://my.visualstudio.com/Downloads?q=visual%20studio%202017&amp;wt.mc_id=o~msft~vscom~older-downloads</a></p>
+</blockquote>
+<p>下载下面的社区版，社区版是免费的，就和pycharm一样的，直接下载就行，这里是下载的一个安装工具，点击安装工具然后选择一个c++的开发就行了（&#x3D;&#x3D;也可以多选，但是会多很多东西，就是下载的东西变得更多了&#x3D;&#x3D;）</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/bb9921793ff0078fce3f50812d31bc37.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>安装好之后可以新建一个工程看看：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span><br><br><span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;<br><br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>	std::cout &lt;&lt; <span class="hljs-string">&quot;Hello World!\n&quot;</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>效果如下</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/68fbf9c6951c9a5bb9a811edc0fd04ae.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="2、opencv的下载和配置"><a href="#2、opencv的下载和配置" class="headerlink" title="2、opencv的下载和配置"></a>2、opencv的下载和配置</h2><p><strong>OPENCV的下载位置如下：</strong></p>
+<blockquote>
+<p> opencv&#x2F;opencv at 4.1.0 (github.com)</p>
+</blockquote>
+<p>在github上选择releases，进入就可以看到每个版本的发布</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/206dc6145dba1d06dfff312f657783d5.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>也不用选太新的，稍微新一点的就行，这里我选的是4.10（&#x3D;&#x3D;这里好像vs2017是针对vc15都是可以的，所以如果他有vc15这个就可以用了。&#x3D;&#x3D;）</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/e1f0d6ceb54a4e48ca4956ab8baf9754.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后这个下载下来就是个exe，好像就是个解压的东西，点击选择一个位置进行解压就行了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/bbf55722287c956749c64fe1ee373ea6.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>把解压后的东西添加到环境变量，之后最好是重启一下电脑。</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/5c5cf4b6e9883be04125706648ae7675.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面是VS2017配置opencv的步骤，这里我参考了，感谢大佬的奉献！</p>
+<blockquote>
+<p><a target="_blank" rel="noopener" href="https://blog.csdn.net/qq_43391670/article/details/117550880">https://blog.csdn.net/qq_43391670/article/details/117550880</a></p>
+</blockquote>
+<p>任意新建一个空项目（&#x3D;&#x3D;其实是不是空项目我感觉无所谓，这里主要是配置两个包的路径而已&#x3D;&#x3D;）</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/2f0b448425fa8f127489145f309c44bb.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>把属性管理器调出来</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/0e96469727fe375c55c59a49ad87872c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后在debug|64和release|64下面添加新项目属性表，两个属性表自己指定目录，然后指定文件名，只要文件不重名即可，位置最好在同一个位置这样方便后续查找（&#x3D;&#x3D;下面的opencv4_debug和opencv4都是我自己新建的，名字任取即可&#x3D;&#x3D;）。</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/3493e2b0c34bc5accf62c27ffb035519.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后分别对他们右击进入属性表配置页面</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/9ef577dbf0579bd09a37885d4a4ded97.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>在VC++目录下面里面的包含目录还有库目录把opencv的路径添加进去</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/6ffc92b3d4a2f95a1ca03e81c0d334c8.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>包含目录添加的内容为：（&#x3D;&#x3D;需要替换为自己的路径&#x3D;&#x3D;）</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/ac98ff9d8175a96abae9315cf4e59b4c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>库目录添加的内容为：（&#x3D;&#x3D;需要替换为自己的路径&#x3D;&#x3D;）</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a17994ed13ab25c85699a8a1160564bb.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>上面两个部分添加的内容相同，下面一个部分有一点点差别（&#x3D;&#x3D;两个部分指debug|64和release|64两个部分进行添加&#x3D;&#x3D;）</p>
+<blockquote>
+<p>下面是debug|64添加的内容</p>
+</blockquote>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/9f90fd76f1221a5889e8870b9908801a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<blockquote>
+<p>下面是release|64添加的内容，就是在结尾少了一个d</p>
+</blockquote>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a278b5f4dcd80cb73eb467efed2d9576.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后再对他们进行分别保存即可</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c652f275880092e98a89e0087294a24e.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面新建一个c++文件来进行测试，进入解决方案管理器然后在源文件目录下面新建一个cpp文件</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a98d06cebdc0142cf680b927c69d64bc.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>插入如下代码：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;opencv2/opencv.hpp&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span><br><br><span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;<br><span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> cv;<br><br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span><br><span class="hljs-function"></span>&#123;<br>	Mat img = <span class="hljs-built_in">imread</span>(<span class="hljs-string">&quot;E://证件//2.jpg&quot;</span>);<br><br>	<span class="hljs-built_in">imshow</span>(<span class="hljs-string">&quot;img&quot;</span>, img);<br>	<span class="hljs-built_in">waitKey</span>(<span class="hljs-number">0</span>);<br>	<span class="hljs-built_in">destroyAllWindows</span>();<br>	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>效果如下（<strong>这里这个图片就是我在电脑上截的一张图</strong>）</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/72a93eabe940ac7794d1105b12d7b780.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h1 id="2、基本函数学习"><a href="#2、基本函数学习" class="headerlink" title="2、基本函数学习"></a>2、基本函数学习</h1><h2 id="1、读取图片"><a href="#1、读取图片" class="headerlink" title="1、读取图片"></a>1、读取图片</h2><p>这个前面已经演示过了，不再赘述</p>
+<h2 id="2、读取视频"><a href="#2、读取视频" class="headerlink" title="2、读取视频"></a>2、读取视频</h2><p>代码如下</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span><br><span class="hljs-function"></span>&#123;<br>	VideoCapture capture;<br>	capture.<span class="hljs-built_in">open</span>(<span class="hljs-string">&quot;G://OPENCV//learn_opencv//my_work//1.mp4&quot;</span>);<br>	<span class="hljs-keyword">if</span> (!capture.<span class="hljs-built_in">isOpened</span>()) &#123;<br>		cout &lt;&lt; <span class="hljs-string">&quot;视频读取失败!&quot;</span> &lt;&lt; endl;<br>		<span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;<br>	&#125;<br><br>	Mat frame;<br>	<span class="hljs-keyword">while</span> (capture.<span class="hljs-built_in">read</span>(frame)) <span class="hljs-comment">//这样不会读取到最后一帧的时候报错</span><br>	&#123;<br>		<span class="hljs-built_in">imshow</span>(<span class="hljs-string">&quot;camera-demo&quot;</span>, frame);<br>		<span class="hljs-built_in">waitKey</span>(<span class="hljs-number">30</span>);<br>	&#125;<br>	capture.<span class="hljs-built_in">release</span>();<br>	<span class="hljs-built_in">waitKey</span>(<span class="hljs-number">0</span>);<br>	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>最终效果如下，可以看到视频成功读取</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/3a51bd5d59b302201e2a1c9d02a366cf.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>如果要按键退出的话，对waitkey进行判断，加入下面的代码</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a150db7df760ebcc5b5b70e38b7fb1ab.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="3、读取摄像头"><a href="#3、读取摄像头" class="headerlink" title="3、读取摄像头"></a>3、读取摄像头</h2><p>代码如下</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>	VideoCapture cap;<br>	cap.<span class="hljs-built_in">open</span>(<span class="hljs-number">0</span>);<br>	<span class="hljs-keyword">if</span> (!cap.<span class="hljs-built_in">isOpened</span>())                         <br>	&#123;<br>		cout &lt;&lt; <span class="hljs-string">&quot;摄像头打开失败!&quot;</span> &lt;&lt; endl;<br>		<span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;<br>	&#125;<br>	<span class="hljs-keyword">while</span>(<span class="hljs-literal">true</span>)<br>	&#123;<br>		Mat frame;<br>		cap &gt;&gt; frame;<br>		<span class="hljs-built_in">imshow</span>(<span class="hljs-string">&quot;读取视频&quot;</span>, frame);<br>		<span class="hljs-built_in">waitKey</span>(<span class="hljs-number">30</span>);<br>	&#125;<br>	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>效果如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/90429a6af22f1a5ab54818b4610665fc.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="4、图片转换"><a href="#4、图片转换" class="headerlink" title="4、图片转换"></a>4、图片转换</h2><p>加入cvtColor函数</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> <span class="hljs-comment">//打开文件</span></span><br><span class="hljs-function"></span><br><span class="hljs-function"></span>&#123;<br>	Mat img = <span class="hljs-built_in">imread</span>(<span class="hljs-string">&quot;G://OPENCV//learn_opencv//Resources//le.jpg&quot;</span>);<br>	Mat img_gray;<br>	<span class="hljs-built_in">cvtColor</span>(img, img_gray, COLOR_BGR2GRAY);<br><br>	<span class="hljs-built_in">imshow</span>(<span class="hljs-string">&quot;img&quot;</span>, img);<br>	<span class="hljs-built_in">imshow</span>(<span class="hljs-string">&quot;img_gray&quot;</span>, img_gray);<br><br>	<span class="hljs-built_in">waitKey</span>(<span class="hljs-number">0</span>);<br>	<span class="hljs-built_in">destroyAllWindows</span>();<br>	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>运行结果如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/f67c9e32b37e3a29e41fce09ef92958e.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/c/" class="print-no-link">#c++</a>
+      
+        <a href="/tags/opencv/" class="print-no-link">#opencv</a>
+      
+        <a href="/tags/%E5%AD%A6%E4%B9%A0/" class="print-no-link">#学习</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>opencv(c++)学习记录</div>
+      <div>https://lx2035.github.io/2022/05/26/124977936_opencv(c++)学习记录/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2022年5月26日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2022/05/26/124952929_51%E5%8D%95%E7%89%87%E6%9C%BA%E5%AD%A6%E4%B9%A0%E8%AE%B0%E5%BD%95%EF%BC%88EIDE%E5%BC%80%E5%8F%91%EF%BC%89/" title="51单片机学习记录（EIDE开发）">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">51单片机学习记录（EIDE开发）</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2022/05/25/124966851_MSP432%E5%8D%95%E7%89%87%E6%9C%BA%E5%AD%A6%E4%B9%A0%E8%AE%B0%E5%BD%95%EF%BC%88%E4%BA%8C%EF%BC%89/" title="MSP432单片机学习记录（二）">
+                        <span class="hidden-mobile">MSP432单片机学习记录（二）</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

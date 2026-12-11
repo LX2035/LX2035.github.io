@@ -1,0 +1,928 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="最近移植了大佬的SD卡驱动，这里做下记录  1、spi驱动移植需求来源：  需要将数据发送出来，就是在掉电后还能对数据进行保存： 使用eeprom的方案，但是这个东西他本身数据量就很小 使用sd卡的方案，我感觉是不错的，或者我还想过使用串行flah的方案，但是flah不是掉电还能保存的  本文用到的实验平台：  野火MINI-stm32开发板 STM32CUBE-IDE开发工具   所以这里优先">
+<meta property="og:type" content="article">
+<meta property="og:title" content="sd卡读写移植记录">
+<meta property="og:url" content="https://lx2035.github.io/2022/03/17/123549327_sd%E5%8D%A1%E8%AF%BB%E5%86%99%E7%A7%BB%E6%A4%8D%E8%AE%B0%E5%BD%95/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="最近移植了大佬的SD卡驱动，这里做下记录  1、spi驱动移植需求来源：  需要将数据发送出来，就是在掉电后还能对数据进行保存： 使用eeprom的方案，但是这个东西他本身数据量就很小 使用sd卡的方案，我感觉是不错的，或者我还想过使用串行flah的方案，但是flah不是掉电还能保存的  本文用到的实验平台：  野火MINI-stm32开发板 STM32CUBE-IDE开发工具   所以这里优先">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/00613154d081f625625dc18d943a5097.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ece788119f930deb825d9fcc33d3961b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d46fd5dc48031513e15180d2ebd4d2b8.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8d77c80a7c2cbbb66725e539ef452bde.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/fa320884bab533c741bfe534aa49ad3e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/5013f6f1f649ec0cbc8fa22a8e9fab61.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/09c389dd3da0df8a262f643297dfe147.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/940f717fe59ff903bad6ac40b8a7888f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/7e65ab635a9aec61c111e3714d97d26c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/72aca8af531f19d57fdd51a9379d22fd.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/5bd1b8bebcdee2a031dd52c59e127293.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b4f09466d634dac8ef64a7a2daebecb8.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/9f86bc31513e7dba12afc6b937014644.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/34add12c1daf84dd96370609b5219c4e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/447d8177b18df3ca59046455ea0e2db5.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f6ced3c491c22b535a3fede44cec0b39.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/7b41af427649f3f980111ea30c7fe5c1.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/97069e18699a165e7183edbfc19ab8a0.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/96a066883cebc6da4cdbac0df0c7a774.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/91faaa9f4106525b1d9552c96e4e112c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b6b0d8480f62653f912e05f75898de25.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/7bd89a31ba9770cefa40acfadade40c4.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c931436ecf5e4f0bdb57073f804f8580.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/22a93449c95074674296f09477fe6a9d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3bd9bae4b9a005fba6bcc093f76fe180.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b189c327791f3dd999c66cb8f63c973c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/1ffc8bc978d83304138b589e151a28ef.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/cf8cb9cb144c9df9397853137590c70b.png">
+<meta property="article:published_time" content="2022-03-17T12:25:42.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.812Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="c语言">
+<meta property="article:tag" content="stm32">
+<meta property="article:tag" content="单片机">
+<meta property="article:tag" content="嵌入式硬件">
+<meta property="article:tag" content="驱动开发">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/00613154d081f625625dc18d943a5097.png">
+  
+  
+  
+  <title>sd卡读写移植记录 - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="sd卡读写移植记录"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2022-03-17 20:25" pubdate>
+          2022年3月17日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">sd卡读写移植记录</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <blockquote>
+<p>最近移植了大佬的SD卡驱动，这里做下记录</p>
+</blockquote>
+<h2 id="1、spi驱动移植"><a href="#1、spi驱动移植" class="headerlink" title="1、spi驱动移植"></a>1、spi驱动移植</h2><p><strong>需求来源：</strong></p>
+<ul>
+<li>需要将数据发送出来，就是在掉电后还能对数据进行保存：</li>
+<li>使用eeprom的方案，但是这个东西他本身数据量就很小</li>
+<li>使用sd卡的方案，我感觉是不错的，或者我还想过使用串行flah的方案，但是flah不是掉电还能保存的</li>
+</ul>
+<p><strong>本文用到的实验平台：</strong></p>
+<ul>
+<li>野火MINI-stm32开发板</li>
+<li>STM32CUBE-IDE开发工具</li>
+</ul>
+<blockquote>
+<p>所以这里优先考虑sd卡的方案，野火开发板上的sd卡接口采用的是spi的驱动方式：</p>
+</blockquote>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/00613154d081f625625dc18d943a5097.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>可以看到除了一个CS的片选引脚，其他就是spi的引脚了，这里我们只需要额外设置片选引脚即可</p>
+<blockquote>
+<p>关于上面说到的驱动方式，野火的教程也有说明，描述如下所示：</p>
+</blockquote>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/ece788119f930deb825d9fcc33d3961b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>根据原理图上对应的引脚使能spi</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/d46fd5dc48031513e15180d2ebd4d2b8.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>在中间件中开启fatfs的功能，参数设置为默认即可</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/8d77c80a7c2cbbb66725e539ef452bde.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>对片选信号的编辑如下所示</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/fa320884bab533c741bfe534aa49ad3e.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面来添加驱动程序</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/5013f6f1f649ec0cbc8fa22a8e9fab61.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<blockquote>
+<p>添加的驱动程序如下所示：</p>
+</blockquote>
+<p>SDdriver.c</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br><span class="line">141</span><br><span class="line">142</span><br><span class="line">143</span><br><span class="line">144</span><br><span class="line">145</span><br><span class="line">146</span><br><span class="line">147</span><br><span class="line">148</span><br><span class="line">149</span><br><span class="line">150</span><br><span class="line">151</span><br><span class="line">152</span><br><span class="line">153</span><br><span class="line">154</span><br><span class="line">155</span><br><span class="line">156</span><br><span class="line">157</span><br><span class="line">158</span><br><span class="line">159</span><br><span class="line">160</span><br><span class="line">161</span><br><span class="line">162</span><br><span class="line">163</span><br><span class="line">164</span><br><span class="line">165</span><br><span class="line">166</span><br><span class="line">167</span><br><span class="line">168</span><br><span class="line">169</span><br><span class="line">170</span><br><span class="line">171</span><br><span class="line">172</span><br><span class="line">173</span><br><span class="line">174</span><br><span class="line">175</span><br><span class="line">176</span><br><span class="line">177</span><br><span class="line">178</span><br><span class="line">179</span><br><span class="line">180</span><br><span class="line">181</span><br><span class="line">182</span><br><span class="line">183</span><br><span class="line">184</span><br><span class="line">185</span><br><span class="line">186</span><br><span class="line">187</span><br><span class="line">188</span><br><span class="line">189</span><br><span class="line">190</span><br><span class="line">191</span><br><span class="line">192</span><br><span class="line">193</span><br><span class="line">194</span><br><span class="line">195</span><br><span class="line">196</span><br><span class="line">197</span><br><span class="line">198</span><br><span class="line">199</span><br><span class="line">200</span><br><span class="line">201</span><br><span class="line">202</span><br><span class="line">203</span><br><span class="line">204</span><br><span class="line">205</span><br><span class="line">206</span><br><span class="line">207</span><br><span class="line">208</span><br><span class="line">209</span><br><span class="line">210</span><br><span class="line">211</span><br><span class="line">212</span><br><span class="line">213</span><br><span class="line">214</span><br><span class="line">215</span><br><span class="line">216</span><br><span class="line">217</span><br><span class="line">218</span><br><span class="line">219</span><br><span class="line">220</span><br><span class="line">221</span><br><span class="line">222</span><br><span class="line">223</span><br><span class="line">224</span><br><span class="line">225</span><br><span class="line">226</span><br><span class="line">227</span><br><span class="line">228</span><br><span class="line">229</span><br><span class="line">230</span><br><span class="line">231</span><br><span class="line">232</span><br><span class="line">233</span><br><span class="line">234</span><br><span class="line">235</span><br><span class="line">236</span><br><span class="line">237</span><br><span class="line">238</span><br><span class="line">239</span><br><span class="line">240</span><br><span class="line">241</span><br><span class="line">242</span><br><span class="line">243</span><br><span class="line">244</span><br><span class="line">245</span><br><span class="line">246</span><br><span class="line">247</span><br><span class="line">248</span><br><span class="line">249</span><br><span class="line">250</span><br><span class="line">251</span><br><span class="line">252</span><br><span class="line">253</span><br><span class="line">254</span><br><span class="line">255</span><br><span class="line">256</span><br><span class="line">257</span><br><span class="line">258</span><br><span class="line">259</span><br><span class="line">260</span><br><span class="line">261</span><br><span class="line">262</span><br><span class="line">263</span><br><span class="line">264</span><br><span class="line">265</span><br><span class="line">266</span><br><span class="line">267</span><br><span class="line">268</span><br><span class="line">269</span><br><span class="line">270</span><br><span class="line">271</span><br><span class="line">272</span><br><span class="line">273</span><br><span class="line">274</span><br><span class="line">275</span><br><span class="line">276</span><br><span class="line">277</span><br><span class="line">278</span><br><span class="line">279</span><br><span class="line">280</span><br><span class="line">281</span><br><span class="line">282</span><br><span class="line">283</span><br><span class="line">284</span><br><span class="line">285</span><br><span class="line">286</span><br><span class="line">287</span><br><span class="line">288</span><br><span class="line">289</span><br><span class="line">290</span><br><span class="line">291</span><br><span class="line">292</span><br><span class="line">293</span><br><span class="line">294</span><br><span class="line">295</span><br><span class="line">296</span><br><span class="line">297</span><br><span class="line">298</span><br><span class="line">299</span><br><span class="line">300</span><br><span class="line">301</span><br><span class="line">302</span><br><span class="line">303</span><br><span class="line">304</span><br><span class="line">305</span><br><span class="line">306</span><br><span class="line">307</span><br><span class="line">308</span><br><span class="line">309</span><br><span class="line">310</span><br><span class="line">311</span><br><span class="line">312</span><br><span class="line">313</span><br><span class="line">314</span><br><span class="line">315</span><br><span class="line">316</span><br><span class="line">317</span><br><span class="line">318</span><br><span class="line">319</span><br><span class="line">320</span><br><span class="line">321</span><br><span class="line">322</span><br><span class="line">323</span><br><span class="line">324</span><br><span class="line">325</span><br><span class="line">326</span><br><span class="line">327</span><br><span class="line">328</span><br><span class="line">329</span><br><span class="line">330</span><br><span class="line">331</span><br><span class="line">332</span><br><span class="line">333</span><br><span class="line">334</span><br><span class="line">335</span><br><span class="line">336</span><br><span class="line">337</span><br><span class="line">338</span><br><span class="line">339</span><br><span class="line">340</span><br><span class="line">341</span><br><span class="line">342</span><br><span class="line">343</span><br><span class="line">344</span><br><span class="line">345</span><br><span class="line">346</span><br><span class="line">347</span><br><span class="line">348</span><br><span class="line">349</span><br><span class="line">350</span><br><span class="line">351</span><br><span class="line">352</span><br><span class="line">353</span><br><span class="line">354</span><br><span class="line">355</span><br><span class="line">356</span><br><span class="line">357</span><br><span class="line">358</span><br><span class="line">359</span><br><span class="line">360</span><br><span class="line">361</span><br><span class="line">362</span><br><span class="line">363</span><br><span class="line">364</span><br><span class="line">365</span><br><span class="line">366</span><br><span class="line">367</span><br><span class="line">368</span><br><span class="line">369</span><br><span class="line">370</span><br><span class="line">371</span><br><span class="line">372</span><br><span class="line">373</span><br><span class="line">374</span><br><span class="line">375</span><br><span class="line">376</span><br><span class="line">377</span><br><span class="line">378</span><br><span class="line">379</span><br><span class="line">380</span><br><span class="line">381</span><br><span class="line">382</span><br><span class="line">383</span><br><span class="line">384</span><br><span class="line">385</span><br><span class="line">386</span><br><span class="line">387</span><br><span class="line">388</span><br><span class="line">389</span><br><span class="line">390</span><br><span class="line">391</span><br><span class="line">392</span><br><span class="line">393</span><br><span class="line">394</span><br><span class="line">395</span><br><span class="line">396</span><br><span class="line">397</span><br><span class="line">398</span><br><span class="line">399</span><br><span class="line">400</span><br><span class="line">401</span><br><span class="line">402</span><br><span class="line">403</span><br><span class="line">404</span><br><span class="line">405</span><br><span class="line">406</span><br><span class="line">407</span><br><span class="line">408</span><br><span class="line">409</span><br><span class="line">410</span><br></pre></td><td class="code"><pre><code class="hljs c"><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;SDdriver.h&quot;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;ff.h&quot;</span></span><br><br><span class="hljs-type">uint8_t</span> DFF = <span class="hljs-number">0xFF</span>;<br><span class="hljs-type">uint8_t</span> test;<br><span class="hljs-type">uint8_t</span> SD_TYPE = <span class="hljs-number">0x00</span>;<br><br>MSD_CARDINFO SD0_CardInfo;<br><span class="hljs-keyword">extern</span> SPI_HandleTypeDef hspi1;<br><br><span class="hljs-type">void</span> <span class="hljs-title function_">SD_CS</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> p)</span> &#123;<br>	<span class="hljs-keyword">if</span> (p == <span class="hljs-number">0</span>) &#123;<br>		HAL_GPIO_WritePin(SD_CS_GPIO_Port, SD_CS_Pin, GPIO_PIN_SET);<br>	&#125; <span class="hljs-keyword">else</span> &#123;<br>		HAL_GPIO_WritePin(SD_CS_GPIO_Port, SD_CS_Pin, GPIO_PIN_RESET);<br>	&#125;<br>&#125;<br><span class="hljs-comment">//发送命令，发送完成释放</span><br><span class="hljs-type">int</span> <span class="hljs-title function_">SD_sendcmd</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> cmd, <span class="hljs-type">uint32_t</span> arg, <span class="hljs-type">uint8_t</span> crc)</span> &#123;<br>	<span class="hljs-type">uint8_t</span> r1;<br>	<span class="hljs-type">uint8_t</span> retry;<br><br>	SD_CS(<span class="hljs-number">0</span>);<br>	HAL_Delay(<span class="hljs-number">20</span>);<br>	SD_CS(<span class="hljs-number">1</span>);<br>	<span class="hljs-keyword">do</span> &#123;<br>		retry = spi_readwrite(DFF);<br>	&#125; <span class="hljs-keyword">while</span> (retry != <span class="hljs-number">0xFF</span>);<br><br>	spi_readwrite(cmd | <span class="hljs-number">0x40</span>);<br>	spi_readwrite(arg &gt;&gt; <span class="hljs-number">24</span>);<br>	spi_readwrite(arg &gt;&gt; <span class="hljs-number">16</span>);<br>	spi_readwrite(arg &gt;&gt; <span class="hljs-number">8</span>);<br>	spi_readwrite(arg);<br>	spi_readwrite(crc);<br>	<span class="hljs-keyword">if</span> (cmd == CMD12)<br>		spi_readwrite(DFF);<br>	<span class="hljs-keyword">do</span> &#123;<br>		r1 = spi_readwrite(<span class="hljs-number">0xFF</span>);<br>	&#125; <span class="hljs-keyword">while</span> (r1 &amp; <span class="hljs-number">0X80</span>);<br><br>	<span class="hljs-keyword">return</span> r1;<br>&#125;<br><span class="hljs-comment">//sd卡初始化</span><br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">SD_init</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span> &#123;<br>	<span class="hljs-type">uint8_t</span> r1;<br>	<span class="hljs-type">uint8_t</span> buff[<span class="hljs-number">6</span>] = &#123; <span class="hljs-number">0</span> &#125;;<br>	<span class="hljs-type">uint16_t</span> retry;<br>	<span class="hljs-type">uint8_t</span> i;<br><br>	SPI_setspeed(SPI_BAUDRATEPRESCALER_256); <span class="hljs-comment">//这里是内存卡的特点，一开始的时候不能给太高的速度，降下来</span><br>	SD_CS(<span class="hljs-number">0</span>);<br>	<span class="hljs-keyword">for</span> (retry = <span class="hljs-number">0</span>; retry &lt; <span class="hljs-number">10</span>; retry++) &#123;<br>		spi_readwrite(DFF);<br>	&#125;<br>	<span class="hljs-comment">//sd卡进入IDLE的状态</span><br>	<span class="hljs-keyword">do</span> &#123;<br>		r1 = SD_sendcmd(CMD0, <span class="hljs-number">0</span>, <span class="hljs-number">0x95</span>);<br>	&#125; <span class="hljs-keyword">while</span> (r1 != <span class="hljs-number">0x01</span>);<br><br>	<span class="hljs-comment">//查看SD卡类型</span><br>	SD_TYPE = <span class="hljs-number">0</span>;<br>	r1 = SD_sendcmd(CMD8, <span class="hljs-number">0x1AA</span>, <span class="hljs-number">0x87</span>);<br>	<span class="hljs-keyword">if</span> (r1 == <span class="hljs-number">0x01</span>) &#123;<br>		<span class="hljs-keyword">for</span> (i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">4</span>; i++)<br>			buff[i] = spi_readwrite(DFF);<br>		<span class="hljs-keyword">if</span> (buff[<span class="hljs-number">2</span>] == <span class="hljs-number">0X01</span> &amp;&amp; buff[<span class="hljs-number">3</span>] == <span class="hljs-number">0XAA</span>)<br>				&#123;<br>			retry = <span class="hljs-number">0XFFFE</span>;<br>			<span class="hljs-keyword">do</span> &#123;<br>				SD_sendcmd(CMD55, <span class="hljs-number">0</span>, <span class="hljs-number">0X01</span>);<br>				r1 = SD_sendcmd(CMD41, <span class="hljs-number">0x40000000</span>, <span class="hljs-number">0X01</span>);<br>			&#125; <span class="hljs-keyword">while</span> (r1 &amp;&amp; retry--);<br>			<span class="hljs-keyword">if</span> (retry &amp;&amp; SD_sendcmd(CMD58, <span class="hljs-number">0</span>, <span class="hljs-number">0X01</span>) == <span class="hljs-number">0</span>)<br>					&#123;<br>				<span class="hljs-keyword">for</span> (i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">4</span>; i++)<br>					buff[i] = spi_readwrite(<span class="hljs-number">0XFF</span>);<br>				<span class="hljs-keyword">if</span> (buff[<span class="hljs-number">0</span>] &amp; <span class="hljs-number">0x40</span>) &#123;<br>					SD_TYPE = V2HC;<br>				&#125; <span class="hljs-keyword">else</span> &#123;<br>					SD_TYPE = V2;<br>				&#125;<br>			&#125;<br>		&#125; <span class="hljs-keyword">else</span> &#123;<br>			SD_sendcmd(CMD55, <span class="hljs-number">0</span>, <span class="hljs-number">0X01</span>);<br>			r1 = SD_sendcmd(CMD41, <span class="hljs-number">0</span>, <span class="hljs-number">0X01</span>);<br>			<span class="hljs-keyword">if</span> (r1 &lt;= <span class="hljs-number">1</span>) &#123;<br>				SD_TYPE = V1;<br>				retry = <span class="hljs-number">0XFFFE</span>;<br>				<span class="hljs-keyword">do</span><br>				&#123;<br>					SD_sendcmd(CMD55, <span class="hljs-number">0</span>, <span class="hljs-number">0X01</span>);<br>					r1 = SD_sendcmd(CMD41, <span class="hljs-number">0</span>, <span class="hljs-number">0X01</span>);<br>				&#125; <span class="hljs-keyword">while</span> (r1 &amp;&amp; retry--);<br>			&#125; <span class="hljs-keyword">else</span><br>			&#123;<br>				SD_TYPE = MMC;<br>				retry = <span class="hljs-number">0XFFFE</span>;<br>				<span class="hljs-keyword">do</span><br>				&#123;<br>					r1 = SD_sendcmd(CMD1, <span class="hljs-number">0</span>, <span class="hljs-number">0X01</span>);<br>				&#125; <span class="hljs-keyword">while</span> (r1 &amp;&amp; retry--);<br>			&#125;<br>			<span class="hljs-keyword">if</span> (retry == <span class="hljs-number">0</span> || SD_sendcmd(CMD16, <span class="hljs-number">512</span>, <span class="hljs-number">0X01</span>) != <span class="hljs-number">0</span>)<br>				SD_TYPE = ERR;<br>		&#125;<br>	&#125;<br>	SD_CS(<span class="hljs-number">0</span>);<br>	SPI_setspeed(SPI_BAUDRATEPRESCALER_2);<br>	<span class="hljs-keyword">if</span> (SD_TYPE)<br>		<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>	<span class="hljs-keyword">else</span><br>		<span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;<br>&#125;<br><br><span class="hljs-comment">//读取指定数据长度</span><br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">SD_ReceiveData</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> *data, <span class="hljs-type">uint16_t</span> len)</span> &#123;<br><br>	<span class="hljs-type">uint8_t</span> r1;<br>	SD_CS(<span class="hljs-number">1</span>);<br>	<span class="hljs-keyword">do</span> &#123;<br>		r1 = spi_readwrite(<span class="hljs-number">0xFF</span>);<br>		HAL_Delay(<span class="hljs-number">100</span>);<br>	&#125; <span class="hljs-keyword">while</span> (r1 != <span class="hljs-number">0xFE</span>);<br>	<span class="hljs-keyword">while</span> (len--) &#123;<br>		*data = spi_readwrite(<span class="hljs-number">0xFF</span>);<br>		data++;<br>	&#125;<br>	spi_readwrite(<span class="hljs-number">0xFF</span>);<br>	spi_readwrite(<span class="hljs-number">0xFF</span>);<br>	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br><span class="hljs-comment">//向SD卡写入一个数据包的内容：512字节</span><br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">SD_SendBlock</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> *buf, <span class="hljs-type">uint8_t</span> cmd)</span> &#123;<br>	<span class="hljs-type">uint16_t</span> t;<br>	<span class="hljs-type">uint8_t</span> r1;<br>	<span class="hljs-keyword">do</span> &#123;<br>		r1 = spi_readwrite(<span class="hljs-number">0xFF</span>);<br>	&#125; <span class="hljs-keyword">while</span> (r1 != <span class="hljs-number">0xFF</span>);<br><br>	spi_readwrite(cmd);<br>	<span class="hljs-keyword">if</span> (cmd != <span class="hljs-number">0XFD</span>)<br>			&#123;<br>		<span class="hljs-keyword">for</span> (t = <span class="hljs-number">0</span>; t &lt; <span class="hljs-number">512</span>; t++)<br>			spi_readwrite(buf[t]);<br>		spi_readwrite(<span class="hljs-number">0xFF</span>);<br>		spi_readwrite(<span class="hljs-number">0xFF</span>);<br>		t = spi_readwrite(<span class="hljs-number">0xFF</span>);<br>		<span class="hljs-keyword">if</span> ((t &amp; <span class="hljs-number">0x1F</span>) != <span class="hljs-number">0x05</span>)<br>			<span class="hljs-keyword">return</span> <span class="hljs-number">2</span>;<br>	&#125;<br>	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br><br><span class="hljs-comment">//获取CID信息</span><br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">SD_GETCID</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> *cid_data)</span> &#123;<br>	<span class="hljs-type">uint8_t</span> r1;<br>	r1 = SD_sendcmd(CMD10, <span class="hljs-number">0</span>, <span class="hljs-number">0x01</span>);<br>	<span class="hljs-keyword">if</span> (r1 == <span class="hljs-number">0x00</span>) &#123;<br>		r1 = SD_ReceiveData(cid_data, <span class="hljs-number">16</span>);<br>	&#125;<br>	SD_CS(<span class="hljs-number">0</span>);<br>	<span class="hljs-keyword">if</span> (r1)<br>		<span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;<br>	<span class="hljs-keyword">else</span><br>		<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br><span class="hljs-comment">//获取CSD信息</span><br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">SD_GETCSD</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> *csd_data)</span> &#123;<br>	<span class="hljs-type">uint8_t</span> r1;<br>	r1 = SD_sendcmd(CMD9, <span class="hljs-number">0</span>, <span class="hljs-number">0x01</span>);<br>	<span class="hljs-keyword">if</span> (r1 == <span class="hljs-number">0</span>) &#123;<br>		r1 = SD_ReceiveData(csd_data, <span class="hljs-number">16</span>);<br>	&#125;<br>	SD_CS(<span class="hljs-number">0</span>);<br>	<span class="hljs-keyword">if</span> (r1)<br>		<span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;<br>	<span class="hljs-keyword">else</span><br>		<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br><span class="hljs-comment">//获取SD卡的总扇区数</span><br><span class="hljs-type">uint32_t</span> <span class="hljs-title function_">SD_GetSectorCount</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span> &#123;<br>	<span class="hljs-type">uint8_t</span> csd[<span class="hljs-number">16</span>];<br>	<span class="hljs-type">uint32_t</span> Capacity;<br>	<span class="hljs-type">uint8_t</span> n;<br>	<span class="hljs-type">uint16_t</span> csize;<br><br>	<span class="hljs-keyword">if</span> (SD_GETCSD(csd) != <span class="hljs-number">0</span>)<br>		<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br><br>	<span class="hljs-keyword">if</span> ((csd[<span class="hljs-number">0</span>] &amp; <span class="hljs-number">0xC0</span>) == <span class="hljs-number">0x40</span>)<br>			&#123;<br>		csize = csd[<span class="hljs-number">9</span>] + ((<span class="hljs-type">uint16_t</span>) csd[<span class="hljs-number">8</span>] &lt;&lt; <span class="hljs-number">8</span>) + <span class="hljs-number">1</span>;<br>		Capacity = (<span class="hljs-type">uint32_t</span>) csize &lt;&lt; <span class="hljs-number">10</span>;<br>	&#125; <span class="hljs-keyword">else</span><br>	&#123;<br>		n = (csd[<span class="hljs-number">5</span>] &amp; <span class="hljs-number">15</span>) + ((csd[<span class="hljs-number">10</span>] &amp; <span class="hljs-number">128</span>) &gt;&gt; <span class="hljs-number">7</span>) + ((csd[<span class="hljs-number">9</span>] &amp; <span class="hljs-number">3</span>) &lt;&lt; <span class="hljs-number">1</span>) + <span class="hljs-number">2</span>;<br>		csize = (csd[<span class="hljs-number">8</span>] &gt;&gt; <span class="hljs-number">6</span>) + ((<span class="hljs-type">uint16_t</span>) csd[<span class="hljs-number">7</span>] &lt;&lt; <span class="hljs-number">2</span>)<br>				+ ((<span class="hljs-type">uint16_t</span>) (csd[<span class="hljs-number">6</span>] &amp; <span class="hljs-number">3</span>) &lt;&lt; <span class="hljs-number">10</span>) + <span class="hljs-number">1</span>;<br>		Capacity = (<span class="hljs-type">uint32_t</span>) csize &lt;&lt; (n - <span class="hljs-number">9</span>);<br>	&#125;<br>	<span class="hljs-keyword">return</span> Capacity;<br>&#125;<br><span class="hljs-type">int</span> <span class="hljs-title function_">MSD0_GetCardInfo</span><span class="hljs-params">(PMSD_CARDINFO SD0_CardInfo)</span> &#123;<br>	<span class="hljs-type">uint8_t</span> r1;<br>	<span class="hljs-type">uint8_t</span> CSD_Tab[<span class="hljs-number">16</span>];<br>	<span class="hljs-type">uint8_t</span> CID_Tab[<span class="hljs-number">16</span>];<br><br>	r1 = SD_sendcmd(CMD9, <span class="hljs-number">0</span>, <span class="hljs-number">0xFF</span>);<br>	<span class="hljs-keyword">if</span> (r1 != <span class="hljs-number">0x00</span>) &#123;<br>		<span class="hljs-keyword">return</span> r1;<br>	&#125;<br><br>	<span class="hljs-keyword">if</span> (SD_ReceiveData(CSD_Tab, <span class="hljs-number">16</span>)) &#123;<br>		<span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;<br>	&#125;<br><br>	r1 = SD_sendcmd(CMD10, <span class="hljs-number">0</span>, <span class="hljs-number">0xFF</span>);<br>	<span class="hljs-keyword">if</span> (r1 != <span class="hljs-number">0x00</span>) &#123;<br>		<span class="hljs-keyword">return</span> r1;<br>	&#125;<br><br>	<span class="hljs-keyword">if</span> (SD_ReceiveData(CID_Tab, <span class="hljs-number">16</span>)) &#123;<br>		<span class="hljs-keyword">return</span> <span class="hljs-number">2</span>;<br>	&#125;<br><br>	<span class="hljs-comment">/* Byte 0 */</span><br>	SD0_CardInfo-&gt;CSD.CSDStruct = (CSD_Tab[<span class="hljs-number">0</span>] &amp; <span class="hljs-number">0xC0</span>) &gt;&gt; <span class="hljs-number">6</span>;<br>	SD0_CardInfo-&gt;CSD.SysSpecVersion = (CSD_Tab[<span class="hljs-number">0</span>] &amp; <span class="hljs-number">0x3C</span>) &gt;&gt; <span class="hljs-number">2</span>;<br>	SD0_CardInfo-&gt;CSD.Reserved1 = CSD_Tab[<span class="hljs-number">0</span>] &amp; <span class="hljs-number">0x03</span>;<br>	<span class="hljs-comment">/* Byte 1 */</span><br>	SD0_CardInfo-&gt;CSD.TAAC = CSD_Tab[<span class="hljs-number">1</span>];<br>	<span class="hljs-comment">/* Byte 2 */</span><br>	SD0_CardInfo-&gt;CSD.NSAC = CSD_Tab[<span class="hljs-number">2</span>];<br>	<span class="hljs-comment">/* Byte 3 */</span><br>	SD0_CardInfo-&gt;CSD.MaxBusClkFrec = CSD_Tab[<span class="hljs-number">3</span>];<br>	<span class="hljs-comment">/* Byte 4 */</span><br>	SD0_CardInfo-&gt;CSD.CardComdClasses = CSD_Tab[<span class="hljs-number">4</span>] &lt;&lt; <span class="hljs-number">4</span>;<br>	<span class="hljs-comment">/* Byte 5 */</span><br>	SD0_CardInfo-&gt;CSD.CardComdClasses |= (CSD_Tab[<span class="hljs-number">5</span>] &amp; <span class="hljs-number">0xF0</span>) &gt;&gt; <span class="hljs-number">4</span>;<br>	SD0_CardInfo-&gt;CSD.RdBlockLen = CSD_Tab[<span class="hljs-number">5</span>] &amp; <span class="hljs-number">0x0F</span>;<br>	<span class="hljs-comment">/* Byte 6 */</span><br>	SD0_CardInfo-&gt;CSD.PartBlockRead = (CSD_Tab[<span class="hljs-number">6</span>] &amp; <span class="hljs-number">0x80</span>) &gt;&gt; <span class="hljs-number">7</span>;<br>	SD0_CardInfo-&gt;CSD.WrBlockMisalign = (CSD_Tab[<span class="hljs-number">6</span>] &amp; <span class="hljs-number">0x40</span>) &gt;&gt; <span class="hljs-number">6</span>;<br>	SD0_CardInfo-&gt;CSD.RdBlockMisalign = (CSD_Tab[<span class="hljs-number">6</span>] &amp; <span class="hljs-number">0x20</span>) &gt;&gt; <span class="hljs-number">5</span>;<br>	SD0_CardInfo-&gt;CSD.DSRImpl = (CSD_Tab[<span class="hljs-number">6</span>] &amp; <span class="hljs-number">0x10</span>) &gt;&gt; <span class="hljs-number">4</span>;<br>	SD0_CardInfo-&gt;CSD.Reserved2 = <span class="hljs-number">0</span>; <span class="hljs-comment">/* Reserved */</span><br>	SD0_CardInfo-&gt;CSD.DeviceSize = (CSD_Tab[<span class="hljs-number">6</span>] &amp; <span class="hljs-number">0x03</span>) &lt;&lt; <span class="hljs-number">10</span>;<br>	<span class="hljs-comment">/* Byte 7 */</span><br>	SD0_CardInfo-&gt;CSD.DeviceSize |= (CSD_Tab[<span class="hljs-number">7</span>]) &lt;&lt; <span class="hljs-number">2</span>;<br>	<span class="hljs-comment">/* Byte 8 */</span><br>	SD0_CardInfo-&gt;CSD.DeviceSize |= (CSD_Tab[<span class="hljs-number">8</span>] &amp; <span class="hljs-number">0xC0</span>) &gt;&gt; <span class="hljs-number">6</span>;<br>	SD0_CardInfo-&gt;CSD.MaxRdCurrentVDDMin = (CSD_Tab[<span class="hljs-number">8</span>] &amp; <span class="hljs-number">0x38</span>) &gt;&gt; <span class="hljs-number">3</span>;<br>	SD0_CardInfo-&gt;CSD.MaxRdCurrentVDDMax = (CSD_Tab[<span class="hljs-number">8</span>] &amp; <span class="hljs-number">0x07</span>);<br>	<span class="hljs-comment">/* Byte 9 */</span><br>	SD0_CardInfo-&gt;CSD.MaxWrCurrentVDDMin = (CSD_Tab[<span class="hljs-number">9</span>] &amp; <span class="hljs-number">0xE0</span>) &gt;&gt; <span class="hljs-number">5</span>;<br>	SD0_CardInfo-&gt;CSD.MaxWrCurrentVDDMax = (CSD_Tab[<span class="hljs-number">9</span>] &amp; <span class="hljs-number">0x1C</span>) &gt;&gt; <span class="hljs-number">2</span>;<br>	SD0_CardInfo-&gt;CSD.DeviceSizeMul = (CSD_Tab[<span class="hljs-number">9</span>] &amp; <span class="hljs-number">0x03</span>) &lt;&lt; <span class="hljs-number">1</span>;<br>	<span class="hljs-comment">/* Byte 10 */</span><br>	SD0_CardInfo-&gt;CSD.DeviceSizeMul |= (CSD_Tab[<span class="hljs-number">10</span>] &amp; <span class="hljs-number">0x80</span>) &gt;&gt; <span class="hljs-number">7</span>;<br>	SD0_CardInfo-&gt;CSD.EraseGrSize = (CSD_Tab[<span class="hljs-number">10</span>] &amp; <span class="hljs-number">0x7C</span>) &gt;&gt; <span class="hljs-number">2</span>;<br>	SD0_CardInfo-&gt;CSD.EraseGrMul = (CSD_Tab[<span class="hljs-number">10</span>] &amp; <span class="hljs-number">0x03</span>) &lt;&lt; <span class="hljs-number">3</span>;<br>	<span class="hljs-comment">/* Byte 11 */</span><br>	SD0_CardInfo-&gt;CSD.EraseGrMul |= (CSD_Tab[<span class="hljs-number">11</span>] &amp; <span class="hljs-number">0xE0</span>) &gt;&gt; <span class="hljs-number">5</span>;<br>	SD0_CardInfo-&gt;CSD.WrProtectGrSize = (CSD_Tab[<span class="hljs-number">11</span>] &amp; <span class="hljs-number">0x1F</span>);<br>	<span class="hljs-comment">/* Byte 12 */</span><br>	SD0_CardInfo-&gt;CSD.WrProtectGrEnable = (CSD_Tab[<span class="hljs-number">12</span>] &amp; <span class="hljs-number">0x80</span>) &gt;&gt; <span class="hljs-number">7</span>;<br>	SD0_CardInfo-&gt;CSD.ManDeflECC = (CSD_Tab[<span class="hljs-number">12</span>] &amp; <span class="hljs-number">0x60</span>) &gt;&gt; <span class="hljs-number">5</span>;<br>	SD0_CardInfo-&gt;CSD.WrSpeedFact = (CSD_Tab[<span class="hljs-number">12</span>] &amp; <span class="hljs-number">0x1C</span>) &gt;&gt; <span class="hljs-number">2</span>;<br>	SD0_CardInfo-&gt;CSD.MaxWrBlockLen = (CSD_Tab[<span class="hljs-number">12</span>] &amp; <span class="hljs-number">0x03</span>) &lt;&lt; <span class="hljs-number">2</span>;<br>	<span class="hljs-comment">/* Byte 13 */</span><br>	SD0_CardInfo-&gt;CSD.MaxWrBlockLen |= (CSD_Tab[<span class="hljs-number">13</span>] &amp; <span class="hljs-number">0xc0</span>) &gt;&gt; <span class="hljs-number">6</span>;<br>	SD0_CardInfo-&gt;CSD.WriteBlockPaPartial = (CSD_Tab[<span class="hljs-number">13</span>] &amp; <span class="hljs-number">0x20</span>) &gt;&gt; <span class="hljs-number">5</span>;<br>	SD0_CardInfo-&gt;CSD.Reserved3 = <span class="hljs-number">0</span>;<br>	SD0_CardInfo-&gt;CSD.ContentProtectAppli = (CSD_Tab[<span class="hljs-number">13</span>] &amp; <span class="hljs-number">0x01</span>);<br>	<span class="hljs-comment">/* Byte 14 */</span><br>	SD0_CardInfo-&gt;CSD.FileFormatGrouop = (CSD_Tab[<span class="hljs-number">14</span>] &amp; <span class="hljs-number">0x80</span>) &gt;&gt; <span class="hljs-number">7</span>;<br>	SD0_CardInfo-&gt;CSD.CopyFlag = (CSD_Tab[<span class="hljs-number">14</span>] &amp; <span class="hljs-number">0x40</span>) &gt;&gt; <span class="hljs-number">6</span>;<br>	SD0_CardInfo-&gt;CSD.PermWrProtect = (CSD_Tab[<span class="hljs-number">14</span>] &amp; <span class="hljs-number">0x20</span>) &gt;&gt; <span class="hljs-number">5</span>;<br>	SD0_CardInfo-&gt;CSD.TempWrProtect = (CSD_Tab[<span class="hljs-number">14</span>] &amp; <span class="hljs-number">0x10</span>) &gt;&gt; <span class="hljs-number">4</span>;<br>	SD0_CardInfo-&gt;CSD.FileFormat = (CSD_Tab[<span class="hljs-number">14</span>] &amp; <span class="hljs-number">0x0C</span>) &gt;&gt; <span class="hljs-number">2</span>;<br>	SD0_CardInfo-&gt;CSD.ECC = (CSD_Tab[<span class="hljs-number">14</span>] &amp; <span class="hljs-number">0x03</span>);<br>	<span class="hljs-comment">/* Byte 15 */</span><br>	SD0_CardInfo-&gt;CSD.CSD_CRC = (CSD_Tab[<span class="hljs-number">15</span>] &amp; <span class="hljs-number">0xFE</span>) &gt;&gt; <span class="hljs-number">1</span>;<br>	SD0_CardInfo-&gt;CSD.Reserved4 = <span class="hljs-number">1</span>;<br><br>	<span class="hljs-keyword">if</span> (SD0_CardInfo-&gt;CardType == V2HC) &#123;<br>		<span class="hljs-comment">/* Byte 7 */</span><br>		SD0_CardInfo-&gt;CSD.DeviceSize = (<span class="hljs-type">uint16_t</span>) (CSD_Tab[<span class="hljs-number">8</span>]) * <span class="hljs-number">256</span>;<br>		<span class="hljs-comment">/* Byte 8 */</span><br>		SD0_CardInfo-&gt;CSD.DeviceSize += CSD_Tab[<span class="hljs-number">9</span>];<br>	&#125;<br><br>	SD0_CardInfo-&gt;Capacity = SD0_CardInfo-&gt;CSD.DeviceSize * MSD_BLOCKSIZE<br>			* <span class="hljs-number">1024</span>;<br>	SD0_CardInfo-&gt;BlockSize = MSD_BLOCKSIZE;<br><br>	<span class="hljs-comment">/* Byte 0 */</span><br>	SD0_CardInfo-&gt;CID.ManufacturerID = CID_Tab[<span class="hljs-number">0</span>];<br>	<span class="hljs-comment">/* Byte 1 */</span><br>	SD0_CardInfo-&gt;CID.OEM_AppliID = CID_Tab[<span class="hljs-number">1</span>] &lt;&lt; <span class="hljs-number">8</span>;<br>	<span class="hljs-comment">/* Byte 2 */</span><br>	SD0_CardInfo-&gt;CID.OEM_AppliID |= CID_Tab[<span class="hljs-number">2</span>];<br>	<span class="hljs-comment">/* Byte 3 */</span><br>	SD0_CardInfo-&gt;CID.ProdName1 = CID_Tab[<span class="hljs-number">3</span>] &lt;&lt; <span class="hljs-number">24</span>;<br>	<span class="hljs-comment">/* Byte 4 */</span><br>	SD0_CardInfo-&gt;CID.ProdName1 |= CID_Tab[<span class="hljs-number">4</span>] &lt;&lt; <span class="hljs-number">16</span>;<br>	<span class="hljs-comment">/* Byte 5 */</span><br>	SD0_CardInfo-&gt;CID.ProdName1 |= CID_Tab[<span class="hljs-number">5</span>] &lt;&lt; <span class="hljs-number">8</span>;<br>	<span class="hljs-comment">/* Byte 6 */</span><br>	SD0_CardInfo-&gt;CID.ProdName1 |= CID_Tab[<span class="hljs-number">6</span>];<br>	<span class="hljs-comment">/* Byte 7 */</span><br>	SD0_CardInfo-&gt;CID.ProdName2 = CID_Tab[<span class="hljs-number">7</span>];<br>	<span class="hljs-comment">/* Byte 8 */</span><br>	SD0_CardInfo-&gt;CID.ProdRev = CID_Tab[<span class="hljs-number">8</span>];<br>	<span class="hljs-comment">/* Byte 9 */</span><br>	SD0_CardInfo-&gt;CID.ProdSN = CID_Tab[<span class="hljs-number">9</span>] &lt;&lt; <span class="hljs-number">24</span>;<br>	<span class="hljs-comment">/* Byte 10 */</span><br>	SD0_CardInfo-&gt;CID.ProdSN |= CID_Tab[<span class="hljs-number">10</span>] &lt;&lt; <span class="hljs-number">16</span>;<br>	<span class="hljs-comment">/* Byte 11 */</span><br>	SD0_CardInfo-&gt;CID.ProdSN |= CID_Tab[<span class="hljs-number">11</span>] &lt;&lt; <span class="hljs-number">8</span>;<br>	<span class="hljs-comment">/* Byte 12 */</span><br>	SD0_CardInfo-&gt;CID.ProdSN |= CID_Tab[<span class="hljs-number">12</span>];<br>	<span class="hljs-comment">/* Byte 13 */</span><br>	SD0_CardInfo-&gt;CID.Reserved1 |= (CID_Tab[<span class="hljs-number">13</span>] &amp; <span class="hljs-number">0xF0</span>) &gt;&gt; <span class="hljs-number">4</span>;<br>	<span class="hljs-comment">/* Byte 14 */</span><br>	SD0_CardInfo-&gt;CID.ManufactDate = (CID_Tab[<span class="hljs-number">13</span>] &amp; <span class="hljs-number">0x0F</span>) &lt;&lt; <span class="hljs-number">8</span>;<br>	<span class="hljs-comment">/* Byte 15 */</span><br>	SD0_CardInfo-&gt;CID.ManufactDate |= CID_Tab[<span class="hljs-number">14</span>];<br>	<span class="hljs-comment">/* Byte 16 */</span><br>	SD0_CardInfo-&gt;CID.CID_CRC = (CID_Tab[<span class="hljs-number">15</span>] &amp; <span class="hljs-number">0xFE</span>) &gt;&gt; <span class="hljs-number">1</span>;<br>	SD0_CardInfo-&gt;CID.Reserved2 = <span class="hljs-number">1</span>;<br><br>	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br><span class="hljs-comment">/*******************************</span><br><span class="hljs-comment"> * 函数名 写SD卡</span><br><span class="hljs-comment"> * 参数1 数据缓存区</span><br><span class="hljs-comment"> * 参数2 起始扇区</span><br><span class="hljs-comment"> * 参数3 扇区数</span><br><span class="hljs-comment"> *</span><br><span class="hljs-comment"> * 返回值 0成功 其他失败</span><br><span class="hljs-comment">*******************************/</span><br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">SD_WriteDisk</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> *buf, <span class="hljs-type">uint32_t</span> sector, <span class="hljs-type">uint8_t</span> cnt)</span> &#123;<br>	<span class="hljs-type">uint8_t</span> r1;<br>	<span class="hljs-keyword">if</span> (SD_TYPE != V2HC)<br>		sector *= <span class="hljs-number">512</span>;<br>	<span class="hljs-keyword">if</span> (cnt == <span class="hljs-number">1</span>) &#123;<br>		r1 = SD_sendcmd(CMD24, sector, <span class="hljs-number">0X01</span>);<br>		<span class="hljs-keyword">if</span> (r1 == <span class="hljs-number">0</span>)<br>				&#123;<br>			r1 = SD_SendBlock(buf, <span class="hljs-number">0xFE</span>);<br>		&#125;<br>	&#125; <span class="hljs-keyword">else</span> &#123;<br>		<span class="hljs-keyword">if</span> (SD_TYPE != MMC) &#123;<br>			SD_sendcmd(CMD55, <span class="hljs-number">0</span>, <span class="hljs-number">0X01</span>);<br>			SD_sendcmd(CMD23, cnt, <span class="hljs-number">0X01</span>);<br>		&#125;<br>		r1 = SD_sendcmd(CMD25, sector, <span class="hljs-number">0X01</span>);<br>		<span class="hljs-keyword">if</span> (r1 == <span class="hljs-number">0</span>) &#123;<br>			<span class="hljs-keyword">do</span> &#123;<br>				r1 = SD_SendBlock(buf, <span class="hljs-number">0xFC</span>);<br>				buf += <span class="hljs-number">512</span>;<br>			&#125; <span class="hljs-keyword">while</span> (--cnt &amp;&amp; r1 == <span class="hljs-number">0</span>);<br>			r1 = SD_SendBlock(<span class="hljs-number">0</span>, <span class="hljs-number">0xFD</span>);<br>		&#125;<br>	&#125;<br>	SD_CS(<span class="hljs-number">0</span>);<br>	<span class="hljs-keyword">return</span> r1;<br>&#125;<br><span class="hljs-comment">/*******************************</span><br><span class="hljs-comment"> * 函数名 读SD卡</span><br><span class="hljs-comment"> * 参数1 数据缓存区</span><br><span class="hljs-comment"> * 参数2 起始扇区</span><br><span class="hljs-comment"> * 参数3 扇区数</span><br><span class="hljs-comment"> *</span><br><span class="hljs-comment"> * 返回值 0成功 其他失败</span><br><span class="hljs-comment">*******************************/</span><br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">SD_ReadDisk</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> *buf, <span class="hljs-type">uint32_t</span> sector, <span class="hljs-type">uint8_t</span> cnt)</span> &#123;<br>	<span class="hljs-type">uint8_t</span> r1;<br>	<span class="hljs-keyword">if</span> (SD_TYPE != V2HC)<br>		sector &lt;&lt;= <span class="hljs-number">9</span>;<br>	<span class="hljs-keyword">if</span> (cnt == <span class="hljs-number">1</span>) &#123;<br>		r1 = SD_sendcmd(CMD17, sector, <span class="hljs-number">0X01</span>);<br>		<span class="hljs-keyword">if</span> (r1 == <span class="hljs-number">0</span>)<br>				&#123;<br>			r1 = SD_ReceiveData(buf, <span class="hljs-number">512</span>);<br>		&#125;<br>	&#125; <span class="hljs-keyword">else</span> &#123;<br>		r1 = SD_sendcmd(CMD18, sector, <span class="hljs-number">0X01</span>);<br>		<span class="hljs-keyword">do</span> &#123;<br>			r1 = SD_ReceiveData(buf, <span class="hljs-number">512</span>);<br>			buf += <span class="hljs-number">512</span>;<br>		&#125; <span class="hljs-keyword">while</span> (--cnt &amp;&amp; r1 == <span class="hljs-number">0</span>);<br>		SD_sendcmd(CMD12, <span class="hljs-number">0</span>, <span class="hljs-number">0X01</span>);<br>	&#125;<br>	SD_CS(<span class="hljs-number">0</span>);<br>	<span class="hljs-keyword">return</span> r1;<br>&#125;<br><br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">spi_readwrite</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> Txdata)</span> &#123;<span class="hljs-comment">//spi读数据</span><br>	<span class="hljs-type">uint8_t</span> Rxdata;<br>	HAL_SPI_TransmitReceive(&amp;hspi1, &amp;Txdata, &amp;Rxdata, <span class="hljs-number">1</span>, <span class="hljs-number">100</span>);<br>	<span class="hljs-keyword">return</span> Rxdata;<br>&#125;<br><br><span class="hljs-type">void</span> <span class="hljs-title function_">SPI_setspeed</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> speed)</span> &#123;<span class="hljs-comment">//spi写数据</span><br>	hspi1.Init.BaudRatePrescaler = speed;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>SDdriver.h</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br></pre></td><td class="code"><pre><code class="hljs c"><br><span class="hljs-meta">#<span class="hljs-keyword">ifndef</span> __SDDRIVER_H</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> __SDDRIVER_H</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;main.h&quot;</span></span><br><br><span class="hljs-keyword">extern</span> <span class="hljs-type">uint8_t</span> SD_TYPE;<br><br><span class="hljs-comment">//SD卡类型</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> ERR     	0x00</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MMC				0x01</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> V1				0x02</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> V2				0x04</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> V2HC			0x06</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> DUMMY_BYTE				 0xFF </span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MSD_BLOCKSIZE			 512</span><br><br><span class="hljs-comment">//CMD定义</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> CMD0    0       <span class="hljs-comment">//卡复位</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> CMD1    1</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> CMD8    8       <span class="hljs-comment">//命令8 ，SEND_IF_COND</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> CMD9    9       <span class="hljs-comment">//命令9 ，读CSD数据</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> CMD10   10      <span class="hljs-comment">//命令10，读CID数据</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> CMD12   12      <span class="hljs-comment">//命令12，停止数据传输</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> CMD16   16      <span class="hljs-comment">//命令16，设置SectorSize 应返回0x00</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> CMD17   17      <span class="hljs-comment">//命令17，读sector</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> CMD18   18      <span class="hljs-comment">//命令18，读Multi sector</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> CMD23   23      <span class="hljs-comment">//命令23，设置多sector写入前预先擦除N个block</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> CMD24   24      <span class="hljs-comment">//命令24，写sector</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> CMD25   25      <span class="hljs-comment">//命令25，写Multi sector</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> CMD41   41      <span class="hljs-comment">//命令41，应返回0x00</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> CMD55   55      <span class="hljs-comment">//命令55，应返回0x01</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> CMD58   58      <span class="hljs-comment">//命令58，读OCR信息</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> CMD59   59      <span class="hljs-comment">//命令59，使能/禁止CRC，应返回0x00</span></span><br><br><span class="hljs-comment">//数据写入回应字意义</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MSD_DATA_OK                0x05</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MSD_DATA_CRC_ERROR         0x0B</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MSD_DATA_WRITE_ERROR       0x0D</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MSD_DATA_OTHER_ERROR       0xFF</span><br><span class="hljs-comment">//SD卡回应标记字</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MSD_RESPONSE_NO_ERROR      0x00</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MSD_IN_IDLE_STATE          0x01</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MSD_ERASE_RESET            0x02</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MSD_ILLEGAL_COMMAND        0x04</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MSD_COM_CRC_ERROR          0x08</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MSD_ERASE_SEQUENCE_ERROR   0x10</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MSD_ADDRESS_ERROR          0x20</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MSD_PARAMETER_ERROR        0x40</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MSD_RESPONSE_FAILURE       0xFF</span><br><br><span class="hljs-class"><span class="hljs-keyword">enum</span> _<span class="hljs-title">CD_HOLD</span> &#123;</span><br>	HOLD = <span class="hljs-number">0</span>, RELEASE = <span class="hljs-number">1</span>,<br>&#125;;<br><br><span class="hljs-keyword">typedef</span> <span class="hljs-class"><span class="hljs-keyword">struct</span> /* <span class="hljs-title">Card</span> <span class="hljs-title">Specific</span> <span class="hljs-title">Data</span> */</span><br><span class="hljs-class">&#123;</span><br>	<span class="hljs-type">uint8_t</span> CSDStruct; <span class="hljs-comment">/* CSD structure */</span><br>	<span class="hljs-type">uint8_t</span> SysSpecVersion; <span class="hljs-comment">/* System specification version */</span><br>	<span class="hljs-type">uint8_t</span> Reserved1; <span class="hljs-comment">/* Reserved */</span><br>	<span class="hljs-type">uint8_t</span> TAAC; <span class="hljs-comment">/* Data read access-time 1 */</span><br>	<span class="hljs-type">uint8_t</span> NSAC; <span class="hljs-comment">/* Data read access-time 2 in CLK cycles */</span><br>	<span class="hljs-type">uint8_t</span> MaxBusClkFrec; <span class="hljs-comment">/* Max. bus clock frequency */</span><br>	<span class="hljs-type">uint16_t</span> CardComdClasses; <span class="hljs-comment">/* Card command classes */</span><br>	<span class="hljs-type">uint8_t</span> RdBlockLen; <span class="hljs-comment">/* Max. read data block length */</span><br>	<span class="hljs-type">uint8_t</span> PartBlockRead; <span class="hljs-comment">/* Partial blocks for read allowed */</span><br>	<span class="hljs-type">uint8_t</span> WrBlockMisalign; <span class="hljs-comment">/* Write block misalignment */</span><br>	<span class="hljs-type">uint8_t</span> RdBlockMisalign; <span class="hljs-comment">/* Read block misalignment */</span><br>	<span class="hljs-type">uint8_t</span> DSRImpl; <span class="hljs-comment">/* DSR implemented */</span><br>	<span class="hljs-type">uint8_t</span> Reserved2; <span class="hljs-comment">/* Reserved */</span><br>	<span class="hljs-type">uint32_t</span> DeviceSize; <span class="hljs-comment">/* Device Size */</span><br>	<span class="hljs-type">uint8_t</span> MaxRdCurrentVDDMin; <span class="hljs-comment">/* Max. read current @ VDD min */</span><br>	<span class="hljs-type">uint8_t</span> MaxRdCurrentVDDMax; <span class="hljs-comment">/* Max. read current @ VDD max */</span><br>	<span class="hljs-type">uint8_t</span> MaxWrCurrentVDDMin; <span class="hljs-comment">/* Max. write current @ VDD min */</span><br>	<span class="hljs-type">uint8_t</span> MaxWrCurrentVDDMax; <span class="hljs-comment">/* Max. write current @ VDD max */</span><br>	<span class="hljs-type">uint8_t</span> DeviceSizeMul; <span class="hljs-comment">/* Device size multiplier */</span><br>	<span class="hljs-type">uint8_t</span> EraseGrSize; <span class="hljs-comment">/* Erase group size */</span><br>	<span class="hljs-type">uint8_t</span> EraseGrMul; <span class="hljs-comment">/* Erase group size multiplier */</span><br>	<span class="hljs-type">uint8_t</span> WrProtectGrSize; <span class="hljs-comment">/* Write protect group size */</span><br>	<span class="hljs-type">uint8_t</span> WrProtectGrEnable; <span class="hljs-comment">/* Write protect group enable */</span><br>	<span class="hljs-type">uint8_t</span> ManDeflECC; <span class="hljs-comment">/* Manufacturer default ECC */</span><br>	<span class="hljs-type">uint8_t</span> WrSpeedFact; <span class="hljs-comment">/* Write speed factor */</span><br>	<span class="hljs-type">uint8_t</span> MaxWrBlockLen; <span class="hljs-comment">/* Max. write data block length */</span><br>	<span class="hljs-type">uint8_t</span> WriteBlockPaPartial; <span class="hljs-comment">/* Partial blocks for write allowed */</span><br>	<span class="hljs-type">uint8_t</span> Reserved3; <span class="hljs-comment">/* Reserded */</span><br>	<span class="hljs-type">uint8_t</span> ContentProtectAppli; <span class="hljs-comment">/* Content protection application */</span><br>	<span class="hljs-type">uint8_t</span> FileFormatGrouop; <span class="hljs-comment">/* File format group */</span><br>	<span class="hljs-type">uint8_t</span> CopyFlag; <span class="hljs-comment">/* Copy flag (OTP) */</span><br>	<span class="hljs-type">uint8_t</span> PermWrProtect; <span class="hljs-comment">/* Permanent write protection */</span><br>	<span class="hljs-type">uint8_t</span> TempWrProtect; <span class="hljs-comment">/* Temporary write protection */</span><br>	<span class="hljs-type">uint8_t</span> FileFormat; <span class="hljs-comment">/* File Format */</span><br>	<span class="hljs-type">uint8_t</span> ECC; <span class="hljs-comment">/* ECC code */</span><br>	<span class="hljs-type">uint8_t</span> CSD_CRC; <span class="hljs-comment">/* CSD CRC */</span><br>	<span class="hljs-type">uint8_t</span> Reserved4; <span class="hljs-comment">/* always 1*/</span><br>&#125; MSD_CSD;<br><br><span class="hljs-keyword">typedef</span> <span class="hljs-class"><span class="hljs-keyword">struct</span> /*<span class="hljs-title">Card</span> <span class="hljs-title">Identification</span> <span class="hljs-title">Data</span>*/</span><br><span class="hljs-class">&#123;</span><br>	<span class="hljs-type">uint8_t</span> ManufacturerID; <span class="hljs-comment">/* ManufacturerID */</span><br>	<span class="hljs-type">uint16_t</span> OEM_AppliID; <span class="hljs-comment">/* OEM/Application ID */</span><br>	<span class="hljs-type">uint32_t</span> ProdName1; <span class="hljs-comment">/* Product Name part1 */</span><br>	<span class="hljs-type">uint8_t</span> ProdName2; <span class="hljs-comment">/* Product Name part2*/</span><br>	<span class="hljs-type">uint8_t</span> ProdRev; <span class="hljs-comment">/* Product Revision */</span><br>	<span class="hljs-type">uint32_t</span> ProdSN; <span class="hljs-comment">/* Product Serial Number */</span><br>	<span class="hljs-type">uint8_t</span> Reserved1; <span class="hljs-comment">/* Reserved1 */</span><br>	<span class="hljs-type">uint16_t</span> ManufactDate; <span class="hljs-comment">/* Manufacturing Date */</span><br>	<span class="hljs-type">uint8_t</span> CID_CRC; <span class="hljs-comment">/* CID CRC */</span><br>	<span class="hljs-type">uint8_t</span> Reserved2; <span class="hljs-comment">/* always 1 */</span><br>&#125; MSD_CID;<br><br><span class="hljs-keyword">typedef</span> <span class="hljs-class"><span class="hljs-keyword">struct</span> &#123;</span><br>	MSD_CSD CSD;<br>	MSD_CID CID;<br>	<span class="hljs-type">uint32_t</span> Capacity; <span class="hljs-comment">/* Card Capacity */</span><br>	<span class="hljs-type">uint32_t</span> BlockSize; <span class="hljs-comment">/* Card Block Size */</span><br>	<span class="hljs-type">uint16_t</span> RCA;<br>	<span class="hljs-type">uint8_t</span> CardType;<br>	<span class="hljs-type">uint32_t</span> SpaceTotal; <span class="hljs-comment">/* Total space size in file system */</span><br>	<span class="hljs-type">uint32_t</span> SpaceFree; <span class="hljs-comment">/* Free space size in file system */</span><br>&#125; MSD_CARDINFO, *PMSD_CARDINFO;<br><br><span class="hljs-keyword">extern</span> MSD_CARDINFO SD0_CardInfo;<br><br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">SD_init</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>;<br><span class="hljs-type">void</span> <span class="hljs-title function_">SD_CS</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> p)</span>;<br><span class="hljs-type">uint32_t</span> <span class="hljs-title function_">SD_GetSectorCount</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>;<br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">SD_GETCID</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> *cid_data)</span>;<br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">SD_GETCSD</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> *csd_data)</span>;<br><span class="hljs-type">int</span> <span class="hljs-title function_">MSD0_GetCardInfo</span><span class="hljs-params">(PMSD_CARDINFO SD0_CardInfo)</span>;<br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">SD_ReceiveData</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> *data, <span class="hljs-type">uint16_t</span> len)</span>;<br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">SD_SendBlock</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> *buf, <span class="hljs-type">uint8_t</span> cmd)</span>;<br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">SD_ReadDisk</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> *buf, <span class="hljs-type">uint32_t</span> sector, <span class="hljs-type">uint8_t</span> cnt)</span>;<br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">SD_WriteDisk</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> *buf, <span class="hljs-type">uint32_t</span> sector, <span class="hljs-type">uint8_t</span> cnt)</span>;<br><br><span class="hljs-type">void</span> <span class="hljs-title function_">SPI_setspeed</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> speed)</span>;<br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">spi_readwrite</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> Txdata)</span>;<br><br><span class="hljs-meta">#<span class="hljs-keyword">endif</span></span><br></code></pre></td></tr></table></figure>
+
+<p>之后需要我们去绑定spi的驱动和文件系统</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/09c389dd3da0df8a262f643297dfe147.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>里面都预留了接口，需要我们来编写，完整代码如下所示：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br><span class="line">141</span><br><span class="line">142</span><br><span class="line">143</span><br><span class="line">144</span><br><span class="line">145</span><br><span class="line">146</span><br><span class="line">147</span><br><span class="line">148</span><br><span class="line">149</span><br><span class="line">150</span><br><span class="line">151</span><br><span class="line">152</span><br><span class="line">153</span><br><span class="line">154</span><br><span class="line">155</span><br><span class="line">156</span><br><span class="line">157</span><br><span class="line">158</span><br><span class="line">159</span><br><span class="line">160</span><br><span class="line">161</span><br><span class="line">162</span><br><span class="line">163</span><br><span class="line">164</span><br><span class="line">165</span><br><span class="line">166</span><br><span class="line">167</span><br><span class="line">168</span><br><span class="line">169</span><br><span class="line">170</span><br><span class="line">171</span><br><span class="line">172</span><br><span class="line">173</span><br><span class="line">174</span><br><span class="line">175</span><br><span class="line">176</span><br><span class="line">177</span><br><span class="line">178</span><br><span class="line">179</span><br><span class="line">180</span><br><span class="line">181</span><br><span class="line">182</span><br><span class="line">183</span><br><span class="line">184</span><br><span class="line">185</span><br><span class="line">186</span><br><span class="line">187</span><br><span class="line">188</span><br><span class="line">189</span><br><span class="line">190</span><br><span class="line">191</span><br><span class="line">192</span><br><span class="line">193</span><br><span class="line">194</span><br><span class="line">195</span><br><span class="line">196</span><br><span class="line">197</span><br><span class="line">198</span><br><span class="line">199</span><br><span class="line">200</span><br><span class="line">201</span><br><span class="line">202</span><br><span class="line">203</span><br><span class="line">204</span><br><span class="line">205</span><br><span class="line">206</span><br><span class="line">207</span><br><span class="line">208</span><br><span class="line">209</span><br><span class="line">210</span><br><span class="line">211</span><br><span class="line">212</span><br><span class="line">213</span><br><span class="line">214</span><br><span class="line">215</span><br><span class="line">216</span><br><span class="line">217</span><br><span class="line">218</span><br><span class="line">219</span><br><span class="line">220</span><br><span class="line">221</span><br><span class="line">222</span><br><span class="line">223</span><br><span class="line">224</span><br><span class="line">225</span><br><span class="line">226</span><br><span class="line">227</span><br><span class="line">228</span><br><span class="line">229</span><br><span class="line">230</span><br><span class="line">231</span><br><span class="line">232</span><br><span class="line">233</span><br><span class="line">234</span><br><span class="line">235</span><br><span class="line">236</span><br><span class="line">237</span><br><span class="line">238</span><br><span class="line">239</span><br><span class="line">240</span><br><span class="line">241</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-comment">/* USER CODE BEGIN Header */</span><br><span class="hljs-comment">/**</span><br><span class="hljs-comment"> ******************************************************************************</span><br><span class="hljs-comment">  * @file    user_diskio.c</span><br><span class="hljs-comment">  * @brief   This file includes a diskio driver skeleton to be completed by the user.</span><br><span class="hljs-comment">  ******************************************************************************</span><br><span class="hljs-comment">  * @attention</span><br><span class="hljs-comment">  *</span><br><span class="hljs-comment">  * &lt;h2&gt;&lt;center&gt;&amp;copy; Copyright (c) 2022 STMicroelectronics.</span><br><span class="hljs-comment">  * All rights reserved.&lt;/center&gt;&lt;/h2&gt;</span><br><span class="hljs-comment">  *</span><br><span class="hljs-comment">  * This software component is licensed by ST under Ultimate Liberty license</span><br><span class="hljs-comment">  * SLA0044, the &quot;License&quot;; You may not use this file except in compliance with</span><br><span class="hljs-comment">  * the License. You may obtain a copy of the License at:</span><br><span class="hljs-comment">  *                             www.st.com/SLA0044</span><br><span class="hljs-comment">  *</span><br><span class="hljs-comment">  ******************************************************************************</span><br><span class="hljs-comment">  */</span><br> <span class="hljs-comment">/* USER CODE END Header */</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">ifdef</span> USE_OBSOLETE_USER_CODE_SECTION_0</span><br><span class="hljs-comment">/*</span><br><span class="hljs-comment"> * Warning: the user section 0 is no more in use (starting from CubeMx version 4.16.0)</span><br><span class="hljs-comment"> * To be suppressed in the future.</span><br><span class="hljs-comment"> * Kept to ensure backward compatibility with previous CubeMx versions when</span><br><span class="hljs-comment"> * migrating projects.</span><br><span class="hljs-comment"> * User code previously added there should be copied in the new user sections before</span><br><span class="hljs-comment"> * the section contents can be deleted.</span><br><span class="hljs-comment"> */</span><br><span class="hljs-comment">/* USER CODE BEGIN 0 */</span><br><span class="hljs-comment">/* USER CODE END 0 */</span><br><span class="hljs-meta">#<span class="hljs-keyword">endif</span></span><br><br><span class="hljs-comment">/* USER CODE BEGIN DECL */</span><br><br><span class="hljs-comment">/* Includes ------------------------------------------------------------------*/</span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;ff_gen_drv.h&quot;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;../../BSP/SDdriver.h&quot;</span></span><br><br><span class="hljs-comment">/* Private typedef -----------------------------------------------------------*/</span><br><span class="hljs-comment">/* Private define ------------------------------------------------------------*/</span><br><br><span class="hljs-comment">/* Private variables ---------------------------------------------------------*/</span><br><span class="hljs-comment">/* Disk status */</span><br><span class="hljs-type">static</span> <span class="hljs-keyword">volatile</span> DSTATUS Stat = STA_NOINIT;<br><br><span class="hljs-comment">/* USER CODE END DECL */</span><br><br><span class="hljs-comment">/* Private function prototypes -----------------------------------------------*/</span><br>DSTATUS <span class="hljs-title function_">USER_initialize</span> <span class="hljs-params">(BYTE pdrv)</span>;<br>DSTATUS <span class="hljs-title function_">USER_status</span> <span class="hljs-params">(BYTE pdrv)</span>;<br>DRESULT <span class="hljs-title function_">USER_read</span> <span class="hljs-params">(BYTE pdrv, BYTE *buff, DWORD sector, UINT count)</span>;<br><span class="hljs-meta">#<span class="hljs-keyword">if</span> _USE_WRITE == 1</span><br>  DRESULT <span class="hljs-title function_">USER_write</span> <span class="hljs-params">(BYTE pdrv, <span class="hljs-type">const</span> BYTE *buff, DWORD sector, UINT count)</span>;<br><span class="hljs-meta">#<span class="hljs-keyword">endif</span> <span class="hljs-comment">/* _USE_WRITE == 1 */</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">if</span> _USE_IOCTL == 1</span><br>  DRESULT <span class="hljs-title function_">USER_ioctl</span> <span class="hljs-params">(BYTE pdrv, BYTE cmd, <span class="hljs-type">void</span> *buff)</span>;<br><span class="hljs-meta">#<span class="hljs-keyword">endif</span> <span class="hljs-comment">/* _USE_IOCTL == 1 */</span></span><br><br>Diskio_drvTypeDef  USER_Driver =<br>&#123;<br>  USER_initialize,<br>  USER_status,<br>  USER_read,<br><span class="hljs-meta">#<span class="hljs-keyword">if</span>  _USE_WRITE</span><br>  USER_write,<br><span class="hljs-meta">#<span class="hljs-keyword">endif</span>  <span class="hljs-comment">/* _USE_WRITE == 1 */</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">if</span>  _USE_IOCTL == 1</span><br>  USER_ioctl,<br><span class="hljs-meta">#<span class="hljs-keyword">endif</span> <span class="hljs-comment">/* _USE_IOCTL == 1 */</span></span><br>&#125;;<br><br><span class="hljs-comment">/* Private functions ---------------------------------------------------------*/</span><br><br><span class="hljs-comment">/**</span><br><span class="hljs-comment">  * @brief  Initializes a Drive</span><br><span class="hljs-comment">  * @param  pdrv: Physical drive number (0..)</span><br><span class="hljs-comment">  * @retval DSTATUS: Operation status</span><br><span class="hljs-comment">  */</span><br>DSTATUS <span class="hljs-title function_">USER_initialize</span> <span class="hljs-params">(</span><br><span class="hljs-params">	BYTE pdrv           <span class="hljs-comment">/* Physical drive nmuber to identify the drive */</span></span><br><span class="hljs-params">)</span><br>&#123;<br>  <span class="hljs-comment">/* USER CODE BEGIN INIT */</span><br>	<span class="hljs-type">uint8_t</span> res;<br>	res = SD_init(); <span class="hljs-comment">//sd卡初始化</span><br>	<span class="hljs-keyword">if</span> (res)<br>	&#123;<br>		SPI_setspeed(SPI_BAUDRATEPRESCALER_256);<br>		spi_readwrite(<span class="hljs-number">0xff</span>);<br>		SPI_setspeed(SPI_BAUDRATEPRESCALER_2);<br>	&#125;<br>	<span class="hljs-keyword">if</span> (res)<br>		<span class="hljs-keyword">return</span> STA_NOINIT;<br>	<span class="hljs-keyword">else</span><br>		<span class="hljs-keyword">return</span> RES_OK;<br>  <span class="hljs-comment">/* USER CODE END INIT */</span><br>&#125;<br><br><span class="hljs-comment">/**</span><br><span class="hljs-comment">  * @brief  Gets Disk Status</span><br><span class="hljs-comment">  * @param  pdrv: Physical drive number (0..)</span><br><span class="hljs-comment">  * @retval DSTATUS: Operation status</span><br><span class="hljs-comment">  */</span><br>DSTATUS <span class="hljs-title function_">USER_status</span> <span class="hljs-params">(</span><br><span class="hljs-params">	BYTE pdrv       <span class="hljs-comment">/* Physical drive number to identify the drive */</span></span><br><span class="hljs-params">)</span><br>&#123;<br>  <span class="hljs-comment">/* USER CODE BEGIN STATUS */</span><br>	<span class="hljs-keyword">switch</span> (pdrv) &#123;<br>	<span class="hljs-keyword">case</span> <span class="hljs-number">0</span>:<br>		<span class="hljs-keyword">return</span> RES_OK;<br>	<span class="hljs-keyword">case</span> <span class="hljs-number">1</span>:<br>		<span class="hljs-keyword">return</span> RES_OK;<br>	<span class="hljs-keyword">case</span> <span class="hljs-number">2</span>:<br>		<span class="hljs-keyword">return</span> RES_OK;<br>	<span class="hljs-keyword">default</span>:<br>		<span class="hljs-keyword">return</span> STA_NOINIT;<br>	&#125;<br>  <span class="hljs-comment">/* USER CODE END STATUS */</span><br>&#125;<br><br><span class="hljs-comment">/**</span><br><span class="hljs-comment">  * @brief  Reads Sector(s)</span><br><span class="hljs-comment">  * @param  pdrv: Physical drive number (0..)</span><br><span class="hljs-comment">  * @param  *buff: Data buffer to store read data</span><br><span class="hljs-comment">  * @param  sector: Sector address (LBA)</span><br><span class="hljs-comment">  * @param  count: Number of sectors to read (1..128)</span><br><span class="hljs-comment">  * @retval DRESULT: Operation result</span><br><span class="hljs-comment">  */</span><br>DRESULT <span class="hljs-title function_">USER_read</span> <span class="hljs-params">(</span><br><span class="hljs-params">	BYTE pdrv,      <span class="hljs-comment">/* Physical drive nmuber to identify the drive */</span></span><br><span class="hljs-params">	BYTE *buff,     <span class="hljs-comment">/* Data buffer to store read data */</span></span><br><span class="hljs-params">	DWORD sector,   <span class="hljs-comment">/* Sector address in LBA */</span></span><br><span class="hljs-params">	UINT count      <span class="hljs-comment">/* Number of sectors to read */</span></span><br><span class="hljs-params">)</span><br>&#123;<br>  <span class="hljs-comment">/* USER CODE BEGIN READ */</span><br>	<span class="hljs-type">uint8_t</span> res;<br>	<span class="hljs-keyword">if</span> (!count) &#123;<br>		<span class="hljs-keyword">return</span> RES_PARERR; <br>	&#125;<br>	<span class="hljs-keyword">switch</span> (pdrv) &#123;<br>	<span class="hljs-keyword">case</span> <span class="hljs-number">0</span>:<br>		res = SD_ReadDisk(buff, sector, count);<br>		<span class="hljs-keyword">if</span> (res == <span class="hljs-number">0</span>) &#123;<br>			<span class="hljs-keyword">return</span> RES_OK;<br>		&#125; <span class="hljs-keyword">else</span> &#123;<br>			<span class="hljs-keyword">return</span> RES_ERROR;<br>		&#125;<br>	<span class="hljs-keyword">default</span>:<br>		<span class="hljs-keyword">return</span> RES_ERROR;<br>	&#125;<br>  <span class="hljs-comment">/* USER CODE END READ */</span><br>&#125;<br><br><span class="hljs-comment">/**</span><br><span class="hljs-comment">  * @brief  Writes Sector(s)</span><br><span class="hljs-comment">  * @param  pdrv: Physical drive number (0..)</span><br><span class="hljs-comment">  * @param  *buff: Data to be written</span><br><span class="hljs-comment">  * @param  sector: Sector address (LBA)</span><br><span class="hljs-comment">  * @param  count: Number of sectors to write (1..128)</span><br><span class="hljs-comment">  * @retval DRESULT: Operation result</span><br><span class="hljs-comment">  */</span><br><span class="hljs-meta">#<span class="hljs-keyword">if</span> _USE_WRITE == 1</span><br>DRESULT <span class="hljs-title function_">USER_write</span> <span class="hljs-params">(</span><br><span class="hljs-params">	BYTE pdrv,          <span class="hljs-comment">/* Physical drive nmuber to identify the drive */</span></span><br><span class="hljs-params">	<span class="hljs-type">const</span> BYTE *buff,   <span class="hljs-comment">/* Data to be written */</span></span><br><span class="hljs-params">	DWORD sector,       <span class="hljs-comment">/* Sector address in LBA */</span></span><br><span class="hljs-params">	UINT count          <span class="hljs-comment">/* Number of sectors to write */</span></span><br><span class="hljs-params">)</span><br>&#123;<br>  <span class="hljs-comment">/* USER CODE BEGIN WRITE */</span><br>	<span class="hljs-type">uint8_t</span> res;<br>	<span class="hljs-keyword">if</span> (!count) &#123;<br>		<span class="hljs-keyword">return</span> RES_PARERR; <br>	&#125;<br>	<span class="hljs-keyword">switch</span> (pdrv) &#123;<br>	<span class="hljs-keyword">case</span> <span class="hljs-number">0</span>:<br>		res = SD_WriteDisk((<span class="hljs-type">uint8_t</span>*) buff, sector, count);<br>		<span class="hljs-keyword">if</span> (res == <span class="hljs-number">0</span>) &#123;<br>			<span class="hljs-keyword">return</span> RES_OK;<br>		&#125; <span class="hljs-keyword">else</span> &#123;<br>			<span class="hljs-keyword">return</span> RES_ERROR;<br>		&#125;<br>	<span class="hljs-keyword">default</span>:<br>		<span class="hljs-keyword">return</span> RES_ERROR;<br>	&#125;<br>  <span class="hljs-comment">/* USER CODE END WRITE */</span><br>&#125;<br><span class="hljs-meta">#<span class="hljs-keyword">endif</span> <span class="hljs-comment">/* _USE_WRITE == 1 */</span></span><br><br><span class="hljs-comment">/**</span><br><span class="hljs-comment">  * @brief  I/O control operation</span><br><span class="hljs-comment">  * @param  pdrv: Physical drive number (0..)</span><br><span class="hljs-comment">  * @param  cmd: Control code</span><br><span class="hljs-comment">  * @param  *buff: Buffer to send/receive control data</span><br><span class="hljs-comment">  * @retval DRESULT: Operation result</span><br><span class="hljs-comment">  */</span><br><span class="hljs-meta">#<span class="hljs-keyword">if</span> _USE_IOCTL == 1</span><br>DRESULT <span class="hljs-title function_">USER_ioctl</span> <span class="hljs-params">(</span><br><span class="hljs-params">	BYTE pdrv,      <span class="hljs-comment">/* Physical drive nmuber (0..) */</span></span><br><span class="hljs-params">	BYTE cmd,       <span class="hljs-comment">/* Control code */</span></span><br><span class="hljs-params">	<span class="hljs-type">void</span> *buff      <span class="hljs-comment">/* Buffer to send/receive control data */</span></span><br><span class="hljs-params">)</span><br>&#123;<br>  <span class="hljs-comment">/* USER CODE BEGIN IOCTL */</span><br>	DRESULT res;<br>	<span class="hljs-keyword">switch</span> (cmd) &#123;<br>	<span class="hljs-keyword">case</span> CTRL_SYNC:<br>		SD_CS(<span class="hljs-number">1</span>);<br>		<span class="hljs-keyword">do</span> &#123;<br>			HAL_Delay(<span class="hljs-number">20</span>);<br>		&#125; <span class="hljs-keyword">while</span> (spi_readwrite(<span class="hljs-number">0xFF</span>) != <span class="hljs-number">0xFF</span>);<br>		res = RES_OK;<br>		SD_CS(<span class="hljs-number">0</span>);<br>		<span class="hljs-keyword">break</span>;<br>	<span class="hljs-keyword">case</span> GET_SECTOR_SIZE:<br>		*(WORD*) buff = <span class="hljs-number">512</span>;<br>		res = RES_OK;<br>		<span class="hljs-keyword">break</span>;<br>	<span class="hljs-keyword">case</span> GET_BLOCK_SIZE:<br>		*(WORD*) buff = <span class="hljs-number">8</span>;<br>		res = RES_OK;<br>		<span class="hljs-keyword">break</span>;<br>	<span class="hljs-keyword">case</span> GET_SECTOR_COUNT:<br>		*(DWORD*) buff = SD_GetSectorCount();<br>		res = RES_OK;<br>		<span class="hljs-keyword">break</span>;<br>	<span class="hljs-keyword">default</span>:<br>		res = RES_PARERR;<br>		<span class="hljs-keyword">break</span>;<br>	&#125;<br>	<span class="hljs-keyword">return</span> res;<br>  <span class="hljs-comment">/* USER CODE END IOCTL */</span><br>&#125;<br><span class="hljs-meta">#<span class="hljs-keyword">endif</span> <span class="hljs-comment">/* _USE_IOCTL == 1 */</span></span><br><br><span class="hljs-comment">/************************ (C) COPYRIGHT STMicroelectronics *****END OF FILE****/</span><br><br></code></pre></td></tr></table></figure>
+
+<blockquote>
+<p>之后就可以在主函数中测试读写了：</p>
+</blockquote>
+<p>定义读写缓冲区：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/940f717fe59ff903bad6ac40b8a7888f.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>初始化结束后进行读写测试</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/7e65ab635a9aec61c111e3714d97d26c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>将程序下载到开发板，可以看到效果如下，成功读入和写入</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/72aca8af531f19d57fdd51a9379d22fd.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>拔出sd卡，并接上电脑，也可以看到正确的数据</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/5bd1b8bebcdee2a031dd52c59e127293.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>最后一点就是关于这里堆栈的问题，我这里还没有扩大，这个测试是正常的，如果做大量读取的话建议还是设置的大一点</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b4f09466d634dac8ef64a7a2daebecb8.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="2、sdio驱动移植"><a href="#2、sdio驱动移植" class="headerlink" title="2、sdio驱动移植"></a>2、sdio驱动移植</h2><blockquote>
+<p>上面讲到读写SD卡是有两种方式的，我寻思上面都看了这个spi的方式，不如干脆就把这个sdio的方式也来弄下，这样也方便以后使用</p>
+</blockquote>
+<p>先说下我个人的感觉，SDIO确实是官方的方法，非常方便好用，自己移植的话代码量很小，用起来也确实就很方便，但是好像他在单片机里面的代码量很大，比较吃内存。</p>
+<p><strong>下面我统计了两种方式下移植的代码量大小</strong></p>
+<ul>
+<li>使用SPI驱动</li>
+</ul>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/9f86bc31513e7dba12afc6b937014644.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<ul>
+<li>使用SDIO驱动</li>
+</ul>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/34add12c1daf84dd96370609b5219c4e.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br><strong>通过上面两张图可以看到区别还是很大的，所以建议具体使用那种方式还是根据实际情况考虑！！！</strong></p>
+<blockquote>
+<p>下面就是正式开始移植程序了，因为野火mini开发板没有对应的SDIO的接口，所以这里平台我用的是正点原子精英开发板</p>
+</blockquote>
+<p><strong>本文用到的实验平台：</strong></p>
+<ul>
+<li>正点原子精英开发板</li>
+<li>STM32CUBE-IDE开发工具</li>
+</ul>
+<p>SD卡接口如下所示</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/447d8177b18df3ca59046455ea0e2db5.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>在CUBEMX中使能SDIO借口（<strong>从这些外设接口所在的引脚也能知道，就是一些引脚比较少的ST的芯片应该就没有这个SDIO的外设了</strong>）</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/f6ced3c491c22b535a3fede44cec0b39.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>然后这里关注下这个部分，这个部分就决定了我们SD卡读写的速度，这里可以认为是一个分频系数，他计算的方法在下面的部分也已经给出了（<strong>这里给一个参考值，一般读写速度不会大于24mhz，然后有的卡比较垃圾，所以速度设置的越慢越好</strong>）</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/7b41af427649f3f980111ea30c7fe5c1.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后是FATFS的中间件配置，这里我们勾选SD卡还有用户定义（<strong>用户定义这里可选可不选，因为没用到就是</strong>）</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/97069e18699a165e7183edbfc19ab8a0.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>开启SDIO的中断</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/96a066883cebc6da4cdbac0df0c7a774.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>之后就可以生成代码了，保险起见我们也可以适当调大栈的大小</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/91faaa9f4106525b1d9552c96e4e112c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面是关于这个硬件部分，因为这个开发板他没有做这个接口，所以是需要我们用这个打卡对小卡的卡套的</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b6b0d8480f62653f912e05f75898de25.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br><strong>然后关于这个卡套有一个特别神奇的地方，就是这个LOCK这里，可以看到这个是可以上下滑动的，就是你按照lock的方向滑动的话，他就锁住了，这个时候里面的文件是只读的，这个不是我们需要的，有不知道的可以注意下这里：</strong></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/7bd89a31ba9770cefa40acfadade40c4.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面是对只读模式下进行格式化时候windows的报错信息！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c931436ecf5e4f0bdb57073f804f8580.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后我们就可以编辑代码了，就是跟上面的SPI的过程差不多，挂载文件系统，读写操作然后注销，下面我对代码也进行了相关注释：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/22a93449c95074674296f09477fe6a9d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>源代码如下：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;SD卡测试\r\n&quot;</span>);<br><br><span class="hljs-keyword">if</span> (FATFS_LinkDriver(&amp;SD_Driver, SDPath) == <span class="hljs-number">0</span>) <span class="hljs-comment">//注册一个设备</span><br>&#123;<br> f_res = f_mount(&amp;fs, (TCHAR <span class="hljs-type">const</span>*) SDPath, <span class="hljs-number">1</span>); <span class="hljs-comment">//挂载文件系统</span><br> printf_fatfs_error(f_res);<br> <span class="hljs-keyword">if</span>(f_res == FR_NO_FILESYSTEM) <span class="hljs-comment">//没有挂载文件系统</span><br> &#123;<br>  f_res = f_mkfs((TCHAR <span class="hljs-type">const</span>*) SDPath, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>); <span class="hljs-comment">//格式化</span><br>  <span class="hljs-keyword">if</span>(f_res == FR_OK)<br>  &#123;<span class="hljs-comment">//格式化后先取消在重新挂载</span><br>	  f_res = f_mount(<span class="hljs-literal">NULL</span>, (TCHAR <span class="hljs-type">const</span>*) SDPath, <span class="hljs-number">1</span>);<br>	  f_res = f_mount(&amp;fs, (TCHAR <span class="hljs-type">const</span>*) SDPath, <span class="hljs-number">1</span>);<br>  &#125;<br> &#125;<br>&#125;<br><br>f_res = f_open(&amp;file, <span class="hljs-string">&quot;test.txt&quot;</span>,FA_CREATE_ALWAYS | FA_WRITE); <span class="hljs-comment">// 打开文件</span><br>f_write(&amp;file, WriteBuffer, <span class="hljs-keyword">sizeof</span>(WriteBuffer), &amp;fnum);<span class="hljs-comment">// 写入内容</span><br>f_close(&amp;file);<span class="hljs-comment">// 写结束，关闭文件</span><br><br><span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;写入内容为%s\r\n&quot;</span>,WriteBuffer);<br><br>f_res = f_open(&amp;file, <span class="hljs-string">&quot;test.txt&quot;</span>,FA_OPEN_EXISTING | FA_READ); <span class="hljs-comment">//打开文件</span><br>f_read(&amp;file, ReadBuffer, <span class="hljs-keyword">sizeof</span>(ReadBuffer), &amp;fnum); <span class="hljs-comment">// 读取内容</span><br>f_close(&amp;file); <span class="hljs-comment">// 读结束，关闭文件</span><br><br><span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;读取内容为%s\r\n&quot;</span>,ReadBuffer);<br><br>f_mount(<span class="hljs-literal">NULL</span>, (TCHAR <span class="hljs-type">const</span>*) SDPath, <span class="hljs-number">1</span>); <span class="hljs-comment">// 取消挂载</span><br>FATFS_UnLinkDriver(SDPath); <span class="hljs-comment">// 注销设备</span><br></code></pre></td></tr></table></figure>
+
+<p>然后一些变量参数，还有不同返回值下对应的报错信息，有了这些信息可以帮助我们判断到底是出了什么问题！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/3bd9bae4b9a005fba6bcc093f76fe180.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>源代码如下</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">define</span> printf printf</span><br> <span class="hljs-type">void</span> <span class="hljs-title function_">printf_fatfs_error</span><span class="hljs-params">(FRESULT fresult)</span><br>&#123;<br>  <span class="hljs-keyword">switch</span>(fresult)<br>  &#123;<br>    <span class="hljs-keyword">case</span> FR_OK:<br>      <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;!!The operation was successful.\r\n&quot;</span>);<br>    <span class="hljs-keyword">break</span>;<br>    <span class="hljs-keyword">case</span> FR_DISK_ERR:<br>    	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;!!Hardware I / O driver error.\r\n&quot;</span>);<br>    <span class="hljs-keyword">break</span>;<br>    <span class="hljs-keyword">case</span> FR_INT_ERR:<br>    	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;!!Assertion error.\r\n&quot;</span>);<br>    <span class="hljs-keyword">break</span>;<br>    <span class="hljs-keyword">case</span> FR_NOT_READY:<br>    	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;!!The physical device is not working.\r\n&quot;</span>);<br>    <span class="hljs-keyword">break</span>;<br>    <span class="hljs-keyword">case</span> FR_NO_FILE:<br>    	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;!!Unable to find file.\r\n&quot;</span>);<br>    <span class="hljs-keyword">break</span>;<br>    <span class="hljs-keyword">case</span> FR_NO_PATH:<br>    	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;!!The path could not be found.\r\n&quot;</span>);<br>    <span class="hljs-keyword">break</span>;<br>    <span class="hljs-keyword">case</span> FR_INVALID_NAME:<br>    	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;!!Invalid pathname.\r\n&quot;</span>);<br>    <span class="hljs-keyword">break</span>;<br>    <span class="hljs-keyword">case</span> FR_DENIED:<br>    <span class="hljs-keyword">case</span> FR_EXIST:<br>    	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;!!Access denied.\r\n&quot;</span>);<br>    <span class="hljs-keyword">break</span>;<br>    <span class="hljs-keyword">case</span> FR_INVALID_OBJECT:<br>    	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;!!Invalid file or path.\r\n&quot;</span>);<br>    <span class="hljs-keyword">break</span>;<br>    <span class="hljs-keyword">case</span> FR_WRITE_PROTECTED:<br>    	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;!!Logical device write protection.\r\n&quot;</span>);<br>    <span class="hljs-keyword">break</span>;<br>    <span class="hljs-keyword">case</span> FR_INVALID_DRIVE:<br>    	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;!!Invalid logical device.\r\n&quot;</span>);<br>    <span class="hljs-keyword">break</span>;<br>    <span class="hljs-keyword">case</span> FR_NOT_ENABLED:<br>    	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;!!Invalid workspace.\r\n&quot;</span>);<br>    <span class="hljs-keyword">break</span>;<br>    <span class="hljs-keyword">case</span> FR_NO_FILESYSTEM:<br>    	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;!!Invalid file system.\r\n&quot;</span>);<br>    <span class="hljs-keyword">break</span>;<br>    <span class="hljs-keyword">case</span> FR_MKFS_ABORTED:<br>    	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;!!Fmkfs function operation failed due to function parameter problem.\r\n&quot;</span>);<br>    <span class="hljs-keyword">break</span>;<br>    <span class="hljs-keyword">case</span> FR_TIMEOUT:<br>    	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;!!The operation timed out.\r\n&quot;</span>);<br>    <span class="hljs-keyword">break</span>;<br>    <span class="hljs-keyword">case</span> FR_LOCKED:<br>    	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;!!The file is protected.\r\n&quot;</span>);<br>    <span class="hljs-keyword">break</span>;<br>    <span class="hljs-keyword">case</span> FR_NOT_ENOUGH_CORE:<br>    	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;!!Long file name support failed to get heap space.\r\n&quot;</span>);<br>    <span class="hljs-keyword">break</span>;<br>    <span class="hljs-keyword">case</span> FR_TOO_MANY_OPEN_FILES:<br>    	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;!!Too many files open.\r\n&quot;</span>);<br>    <span class="hljs-keyword">break</span>;<br>    <span class="hljs-keyword">case</span> FR_INVALID_PARAMETER:<br>    	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;!!Invalid parameter.\r\n&quot;</span>);<br>    <span class="hljs-keyword">break</span>;<br>  &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>将程序下载到开发板，效果如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b189c327791f3dd999c66cb8f63c973c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>拔掉SD卡，插入电脑可以看到我们刚刚写的文件</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/1ffc8bc978d83304138b589e151a28ef.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>文件信息完全符合！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/cf8cb9cb144c9df9397853137590c70b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/c%E8%AF%AD%E8%A8%80/" class="print-no-link">#c语言</a>
+      
+        <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/" class="print-no-link">#嵌入式硬件</a>
+      
+        <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/" class="print-no-link">#单片机</a>
+      
+        <a href="/tags/stm32/" class="print-no-link">#stm32</a>
+      
+        <a href="/tags/%E9%A9%B1%E5%8A%A8%E5%BC%80%E5%8F%91/" class="print-no-link">#驱动开发</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>sd卡读写移植记录</div>
+      <div>https://lx2035.github.io/2022/03/17/123549327_sd卡读写移植记录/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2022年3月17日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2022/03/17/123498479_stm32%E5%A4%96%E8%AE%BE%E7%AC%94%E8%AE%B0-freertos%E9%85%8D%E7%BD%AE%EF%BC%88%E4%BA%8C%EF%BC%89/" title="stm32外设笔记-freertos配置（二）">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">stm32外设笔记-freertos配置（二）</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2022/03/16/123493457_stm32%E5%A4%96%E8%AE%BE%E7%AC%94%E8%AE%B0-freertos%E9%85%8D%E7%BD%AE%EF%BC%88%E4%B8%80%EF%BC%89/" title="stm32外设笔记-freertos配置（一）">
+                        <span class="hidden-mobile">stm32外设笔记-freertos配置（一）</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

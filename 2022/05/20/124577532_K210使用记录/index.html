@@ -1,0 +1,964 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="本文算是对K210使用的一个记录吧，这样以后方便后面的学弟学妹快速学习了解K210的基本知识和入门使用  1、基本资料来源官网（嘉楠堪智）  https:&#x2F;&#x2F;canaan-creative.com&#x2F;product&#x2F;kendryteai  常用的使用一般有两种，这里从适用性的角度优先使用第一种，资料齐全，上手会快很多 1、使用micro python进行开发  官方文章https:&#x2F;&#x2F;wiki.s">
+<meta property="og:type" content="article">
+<meta property="og:title" content="K210使用记录">
+<meta property="og:url" content="https://lx2035.github.io/2022/05/20/124577532_K210%E4%BD%BF%E7%94%A8%E8%AE%B0%E5%BD%95/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="本文算是对K210使用的一个记录吧，这样以后方便后面的学弟学妹快速学习了解K210的基本知识和入门使用  1、基本资料来源官网（嘉楠堪智）  https:&#x2F;&#x2F;canaan-creative.com&#x2F;product&#x2F;kendryteai  常用的使用一般有两种，这里从适用性的角度优先使用第一种，资料齐全，上手会快很多 1、使用micro python进行开发  官方文章https:&#x2F;&#x2F;wiki.s">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/5c1e96fc74bd8ee31d79f61e71b4edaf.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c39236d1e2b20a2aa5b84fe639c8983d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/5529c91c8561b38dc42646a7d7114592.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/5b235834c55f9ae98586705335b919df.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a0fe366be785c2933373e6a5b1790ce3.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e7bb9ff3470519bee299eb649a718e3a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/68fd7582ce1a14b25d481e38f929694a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3d2fd80b53e7a3f2aac5ce074d0cac67.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/1d2fa20c938e331bcd2aeb0da6903a29.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a1aed8de6b07706c1c124d58554dd959.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8417077d6c50f674b819907cc066f9d6.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3939ee393a502dd697b96c131e4efa2c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d2e6fd98ec48c25a4c8441f4d707010f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f1821a8a48ee85c519cd29f8066bd716.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/392aaddda57bf8a7b994d5f01364af6b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/9a27f25fef8b18376a352ca50c299c2a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/82a44b67892cc14a23c70b0a8520383b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b565761c90a7528c616fd2df22c28f5c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/7cb1315aca54a30c2bb4f66f7d7d792a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/2bd8ab89030c8a4fd476416f0380271e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/41d9d0fe73dad79aea0b6f5fcc16aece.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/0b0d0c0de54907f27469e7d806e72564.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/17bc63afea55c18b9331d070f13c8f51.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/aa5bb21f50df57e85055a0c95560d8cc.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ee9b0ef45a8b70bc6b86bf9834aebc97.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8cffe6e4aeef8dd2b3d0aa865993817f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/1895af8b25c598af9928a3c01232fad7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/dca71c145557500da5d545f8366154c5.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/107ed1049d24a0c7fabe0b922a122c68.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a4b0ea902b40cd3e39ac8df7d741c898.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/fc04a874d204ba33b21e1e6b570b932f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e736105f869dfbc458cd603800f29dd1.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/1c74d03d71381d6ccc6b978fdd93627c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/0418f6a9c70f388139c4ac97ac95dafa.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b0f09da24d1f21b245c2a136eb4e8df1.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c80ed09dd549aebf1110ff5211227ab1.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b835be91a767846408341261290762b2.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/eb0d29f382878ef387c87bb066919e1d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/18f06231939a1aadd82162186c4c598d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/dbaf8fb41f595b2fb9e9b4bd3fa463e1.jpeg">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/15e1a4a2121f4d0bb60ab3e6752b2d6b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e6c57307af4446c99db0171b0edc245a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/556f15fe5786b94d35ad5002cf67d196.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/48458c18baaa96f96852086c55088bdc.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b47dbd7eb6cd37568fc055a2a4515072.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/1be6064aca968218e5e4919a88de489b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/dc61c35734ad7af16487e3257164d270.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/80c9060aa7a4a9b66649ca85cfd33461.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/45126bbcec304f92c96b4017dfed0cea.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/fe3fbba598abd52b8a06de2b233b1fe0.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e60a08bf3bc6d1cbf9401a5776f4143c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3c823a7567cc1f5ade0846bb93627c82.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e44e25a2afc9d3e7e69b0fd481e6f9f8.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b73c7de63c182f398fd3454378992083.png">
+<meta property="article:published_time" content="2022-05-20T09:25:34.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.836Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="单片机">
+<meta property="article:tag" content="目标检测">
+<meta property="article:tag" content="目标跟踪">
+<meta property="article:tag" content="计算机视觉">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/5c1e96fc74bd8ee31d79f61e71b4edaf.png">
+  
+  
+  
+  <title>K210使用记录 - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="K210使用记录"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2022-05-20 17:25" pubdate>
+          2022年5月20日 下午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">K210使用记录</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <blockquote>
+<p>本文算是对K210使用的一个记录吧，这样以后方便后面的学弟学妹快速学习了解K210的基本知识和入门使用</p>
+</blockquote>
+<h1 id="1、基本资料来源"><a href="#1、基本资料来源" class="headerlink" title="1、基本资料来源"></a>1、基本资料来源</h1><p>官网（嘉楠堪智）</p>
+<blockquote>
+<p><a target="_blank" rel="noopener" href="https://canaan-creative.com/product/kendryteai">https://canaan-creative.com/product/kendryteai</a></p>
+</blockquote>
+<p>常用的使用一般有两种，这里从适用性的角度优先使用第一种，资料齐全，上手会快很多</p>
+<p>1、使用micro python进行开发</p>
+<blockquote>
+<p><strong>官方文章</strong><br><a target="_blank" rel="noopener" href="https://wiki.sipeed.com/soft/maixpy/zh/index.html">https://wiki.sipeed.com/soft/maixpy/zh/index.html</a><br><strong>模型训练平台</strong><br><a target="_blank" rel="noopener" href="https://www.maixhub.com/ModelTraining">https://www.maixhub.com/ModelTraining</a><br><strong>官方淘宝店</strong><br><a target="_blank" rel="noopener" href="https://sipeed.taobao.com/shop/view_shop.htm?spm=a230r.1.14.4.681570a1T5WoCg&user_number_id=2200606237318">https://sipeed.taobao.com/shop/view_shop.htm?spm=a230r.1.14.4.681570a1T5WoCg&amp;user_number_id=2200606237318</a></p>
+</blockquote>
+<p>了解K210（单指sipeed家的）基本可以从以上几个链接看到比较详细的资料，一般使用K210都是当成openmv来使用，外加使用k210的Kpu进行部分神经网络的计算，当成一个轻量级的目标检测平台使用，可以做的事情比较多，不过因为自身算力的原因也比较有限。</p>
+<p>2、裸机开发，建议参考下面大佬的教程</p>
+<blockquote>
+<p><a target="_blank" rel="noopener" href="https://blog.csdn.net/jwdeng1995/category_10302376.html">https://blog.csdn.net/jwdeng1995/category_10302376.html</a></p>
+</blockquote>
+<p>官方提供了堪智IDE，和vscode比较像，可以进行裸机开发，类似satm32一样进行c语言编程。</p>
+<h1 id="2、基本视觉功能"><a href="#2、基本视觉功能" class="headerlink" title="2、基本视觉功能"></a>2、基本视觉功能</h1><h2 id="1、固件定制"><a href="#1、固件定制" class="headerlink" title="1、固件定制"></a>1、固件定制</h2><p>使用sipeed家的方法进行开发需要事先进行固件定制，固件下载链接如下所示：</p>
+<blockquote>
+<p><a target="_blank" rel="noopener" href="https://dl.sipeed.com/MAIX/MaixPy/release/master/">https://dl.sipeed.com/MAIX/MaixPy/release/master/</a></p>
+</blockquote>
+<p>下面固件及其版本</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/5c1e96fc74bd8ee31d79f61e71b4edaf.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>打开就能看到里面的几种版本的固件，推荐用下面的这种，同时支持openmv还有读取kmodel的，当然最大的那个应该是最全的，也可以试试</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c39236d1e2b20a2aa5b84fe639c8983d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>固件的刷写可以看官方的一个视频，官方提供了一个串口的工具进行固件擦除和写入</p>
+<blockquote>
+<p><a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV144411J72P?spm_id_from=333.337.search-card.all.click">https://www.bilibili.com/video/BV144411J72P?spm_id_from=333.337.search-card.all.click</a></p>
+</blockquote>
+<p>视频打开是这样的，b站的一个视频，作者是他们官方群的群主</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/5529c91c8561b38dc42646a7d7114592.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="2、程序移植"><a href="#2、程序移植" class="headerlink" title="2、程序移植"></a>2、程序移植</h2><blockquote>
+<p>如果已经刷了k210的固件，那么就可以开始进行进行开发了</p>
+</blockquote>
+<p>在前面给的资料参考网站可以看到sipeed提供的一些传统图像的实现方案，这部分基本和openmv是一样的</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/5b235834c55f9ae98586705335b919df.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p><strong>k210移植了openmv的函数库，openmv能干的基本上k210都可以</strong>，（&#x3D;&#x3D;不过openmv在不断更新，相关函数库也在不断更新，所以openmv新的一些东西k210都是没有的&#x3D;&#x3D;），不过基本的视觉功能都还在，可以直接使用，我之前写过一篇关于openmv基本使用的文章，根据这篇文章来即可，基本上都可以在k210上进行实现。</p>
+<p><a target="_blank" rel="noopener" href="https://blog.csdn.net/m0_51220742/article/details/122758970?spm=1001.2014.3001.5501">OPENMV配置记录（一）</a></p>
+<p>老实说openmv这个硬件卖的确实贵，不过他本身的教程还有例程更新的也确实勤快，这些部分sipeed后面都没有移植了，可以自行一直或者当作一种思路来看看吧</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a0fe366be785c2933373e6a5b1790ce3.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>还有一个很重要的地方就是openm的文档做的很详细，有啥不清楚的都可以来这边查，是在属于一边用，另一边查了！</p>
+<blockquote>
+<p><a target="_blank" rel="noopener" href="https://docs.singtown.com/micropython/zh/latest/openmvcam/index.html">https://docs.singtown.com/micropython/zh/latest/openmvcam/index.html</a></p>
+</blockquote>
+<p>比如想了解最常见的寻找色块的函数，在这里输入即可进行查询</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/e7bb9ff3470519bee299eb649a718e3a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>点击进去可以看到比较详细的介绍，这不比在sipeed上看详细多了，也方便我们进行参数的修改</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/68fd7582ce1a14b25d481e38f929694a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>基本openmv的部分就不继续介绍了，可以直接参考我之前写的openmv的记录文章，本文主要还是介绍有关k210进行目标检测的部分内容。</p>
+<h1 id="3、训练K210环境搭建"><a href="#3、训练K210环境搭建" class="headerlink" title="3、训练K210环境搭建"></a>3、训练K210环境搭建</h1><h2 id="1、CUDA和CUDNN的安装配置"><a href="#1、CUDA和CUDNN的安装配置" class="headerlink" title="1、CUDA和CUDNN的安装配置"></a>1、CUDA和CUDNN的安装配置</h2><p>需要配置这两个才能成功调用电脑的GPU来训练，不然这个训练速度简直就不是一个速度级别的，差距有很大，所以电脑有GPU还是尽量要给他配置上</p>
+<p><a target="_blank" rel="noopener" href="https://tensorflow.google.cn/install/source_windows?hl=en#gpu">tensorflow的两个包的对应关系</a></p>
+<blockquote>
+<p>打开可以查看对应关系，就是这两个包的版本要对应上来安装</p>
+</blockquote>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/3d2fd80b53e7a3f2aac5ce074d0cac67.png" srcset="/img/loading.gif" lazyload>还可以看到针对linux的设备匹配情况，这里就是多了GCC的版本对应</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/1d2fa20c938e331bcd2aeb0da6903a29.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<blockquote>
+<p>下面是cudnn的下载地址</p>
+</blockquote>
+<p><a target="_blank" rel="noopener" href="https://developer.nvidia.com/rdp/cudnn-archive">https://developer.nvidia.com/rdp/cudnn-archive</a></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a1aed8de6b07706c1c124d58554dd959.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<blockquote>
+<p>下面是cuda的下载地址</p>
+</blockquote>
+<p><a target="_blank" rel="noopener" href="https://developer.nvidia.com/cuda-10.1-download-archive-base?target_os=Windows&target_arch=x86_64&target_version=10">https://developer.nvidia.com/cuda-10.1-download-archive-base?target_os=Windows&amp;target_arch=x86_64&amp;target_version=10</a></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/8417077d6c50f674b819907cc066f9d6.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br><strong>这里针对版本匹配，需要下载CUDA10.0.1，CUDNN为7.6.4版本的，如下所示</strong></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/3939ee393a502dd697b96c131e4efa2c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="2、开始安装"><a href="#2、开始安装" class="headerlink" title="2、开始安装"></a>2、开始安装</h2><p>安装上先安装CUDA，这里就比较基本直接上了，双击就可以开始<br><img src="https://i-blog.csdnimg.cn/blog_migrate/d2e6fd98ec48c25a4c8441f4d707010f.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面也是一路next，选自定义<br><img src="https://i-blog.csdnimg.cn/blog_migrate/f1821a8a48ee85c519cd29f8066bd716.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里选一个就行，之后就一路安装即可<br><img src="https://i-blog.csdnimg.cn/blog_migrate/392aaddda57bf8a7b994d5f01364af6b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面就又到了环境变量部分了<br><img src="https://i-blog.csdnimg.cn/blog_migrate/9a27f25fef8b18376a352ca50c299c2a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>新建这两个变脸，下面是第一个</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/82a44b67892cc14a23c70b0a8520383b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>第二个如下所示<br><img src="https://i-blog.csdnimg.cn/blog_migrate/b565761c90a7528c616fd2df22c28f5c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后在进行下面的操作<br><img src="https://i-blog.csdnimg.cn/blog_migrate/7cb1315aca54a30c2bb4f66f7d7d792a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述">·<br>打开命令行，输入，看到信息就成功<br><img src="https://i-blog.csdnimg.cn/blog_migrate/2bd8ab89030c8a4fd476416f0380271e.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后解压下载的cudnn工具包，解压出来这样的<br><img src="https://i-blog.csdnimg.cn/blog_migrate/41d9d0fe73dad79aea0b6f5fcc16aece.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>打开里面的文件，打开bin文件，把bin文件里面的.dll文件复制到我们的CUDA的目录下，位置如图所示<br><img src="https://i-blog.csdnimg.cn/blog_migrate/0b0d0c0de54907f27469e7d806e72564.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后是include文件夹也进行复制<br><img src="https://i-blog.csdnimg.cn/blog_migrate/17bc63afea55c18b9331d070f13c8f51.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后是lib文件夹的内容进行复制<br><img src="https://i-blog.csdnimg.cn/blog_migrate/aa5bb21f50df57e85055a0c95560d8cc.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这样我们就安装好了CUDA还有CUDNN了</p>
+<h2 id="3、anaconda环境配置"><a href="#3、anaconda环境配置" class="headerlink" title="3、anaconda环境配置"></a>3、anaconda环境配置</h2><p>conda这里环境配置就不多说了，网上教程很多，版本也是很多种的，可以参考我之前的博客来进行配置 <a target="_blank" rel="noopener" href="https://blog.csdn.net/m0_51220742/article/details/122650762?ops_request_misc=%257B%2522request%255Fid%2522%253A%2522165167409116782390559428%2522%252C%2522scm%2522%253A%252220140713.130102334.pc%255Fblog.%2522%257D&request_id=165167409116782390559428&biz_id=0&utm_medium=distribute.pc_search_result.none-task-blog-2~blog~first_rank_ecpm_v1~rank_v31_ecpm-1-122650762.nonecase&utm_term=pycharm&spm=1018.2226.3001.4450">pycharm配置conda记录</a></p>
+<p>这里进入命令行，配置如下，因为官方比较推荐3.7的，所以这里就给他配置一个3.7的环境吧</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">conda create -n Mx_yolov3 python=3.7<br></code></pre></td></tr></table></figure>
+
+<p>之后把我们刚才配置的python加入到环境变量里面去<br><img src="https://i-blog.csdnimg.cn/blog_migrate/ee9b0ef45a8b70bc6b86bf9834aebc97.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后使用conda安装下面的内容，这里可以用新建一个txt的方法也可以直接一句一句的方法都可以的</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><code class="hljs bash">imgaug==0.2.6<br>opencv-python==4.0.0.21<br>Pillow==6.2.0<br>requests==2.24.0<br>tqdm==4.48.2<br>sklearn==0.0<br>pytest-cov==2.10.0<br>codecov==2.1.8<br>matplotlib==3.0.3<br>Tensorflow==1.15.0<br>Tensorflow_gpu==1.15.0<br>pascal_voc_writer==0.1.4<br>PyQt5==5.15.0<br>numpy==1.16.2<br>keras==2.3.1<br>scikit-learn==0.22.2<br>seaborn==0.11.0<br>alive-progress==1.6.1<br>h5py==2.10.0<br>pyecharts==1.9.0<br>matplotlib==3.0.3<br></code></pre></td></tr></table></figure>
+
+<p>这样我们就配置好需要的环境了，下面就是下载源码跑起来了</p>
+<h1 id="4、训练神经网络模型"><a href="#4、训练神经网络模型" class="headerlink" title="4、训练神经网络模型"></a>4、训练神经网络模型</h1><h2 id="1、使用官方训练模型训练"><a href="#1、使用官方训练模型训练" class="headerlink" title="1、使用官方训练模型训练"></a>1、使用官方训练模型训练</h2><p>官方模型地址，把这个项目克隆下来就行，官方推荐是使用linux平台，这里我电脑装了另一个ubuntu系统，电脑装双系统的教程很多，可以参考b站相关教程，也比较多。</p>
+<blockquote>
+<p><a target="_blank" rel="noopener" href="https://github.com/sipeed/maix_train.git">https://github.com/sipeed/maix_train.git</a></p>
+</blockquote>
+<p>首先还是把这个项目克隆下来，打开是这样的，这里新建一个conda环境，安装下面的需要的东西即可<br><img src="https://i-blog.csdnimg.cn/blog_migrate/8cffe6e4aeef8dd2b3d0aa865993817f.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>输入下面的命令即可</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">pip install -r requiremnets.txt<br></code></pre></td></tr></table></figure>
+
+<p>之后还需要下载一个ncc的模型转换工具，这个在官方的代码李说明了<br><img src="https://i-blog.csdnimg.cn/blog_migrate/1895af8b25c598af9928a3c01232fad7.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>点开链接即可进行下载，下载第一个即可<br><img src="https://i-blog.csdnimg.cn/blog_migrate/dca71c145557500da5d545f8366154c5.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后把他放到指定的文件夹之后解压这里我解压完成之后就把压缩包删除了，看个人情况吧（&#x3D;&#x3D;解压的目录为tools&#x2F;ncc&#x2F;ncc_v0.1，这里需要自己新建这个目录，如果没有的话要新建&#x3D;&#x3D;）<br><img src="https://i-blog.csdnimg.cn/blog_migrate/107ed1049d24a0c7fabe0b922a122c68.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后就可以开始训练了，首先生成训练参数</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">python train.py init<br></code></pre></td></tr></table></figure>
+
+<p>会生成这样的一个文件夹<br><img src="https://i-blog.csdnimg.cn/blog_migrate/a4b0ea902b40cd3e39ac8df7d741c898.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里面的就是训练参数了，不需要修改，直接用就行，要改可能就改改训练次数还是最小精度之类的，下面都挺清楚的，可以自行查看，根据需要修改。<br><img src="https://i-blog.csdnimg.cn/blog_migrate/fc04a874d204ba33b21e1e6b570b932f.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面就可以开始训练了，其实官方的readme都已经写过了，按照他的来就行<br><img src="https://i-blog.csdnimg.cn/blog_migrate/e736105f869dfbc458cd603800f29dd1.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下载的git文件里面已经有了数据集，我们要用的话，按照这个数据集格式其实就行<br><img src="https://i-blog.csdnimg.cn/blog_migrate/1c74d03d71381d6ccc6b978fdd93627c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>查看压缩文件是这样的<br><img src="https://i-blog.csdnimg.cn/blog_migrate/0418f6a9c70f388139c4ac97ac95dafa.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>最后其实就这样的一个格式<br><img src="https://i-blog.csdnimg.cn/blog_migrate/b0f09da24d1f21b245c2a136eb4e8df1.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>因此如果使用检测模型的话就是如下命令（&#x3D;&#x3D;这里数据集可以换成自己的&#x3D;&#x3D;）</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">python3 train.py -t detector -z datasets/test_detector_xml_format.zip train<br></code></pre></td></tr></table></figure>
+
+<p>开始训练<br><img src="https://i-blog.csdnimg.cn/blog_migrate/c80ed09dd549aebf1110ff5211227ab1.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>训练完成<br><img src="https://i-blog.csdnimg.cn/blog_migrate/b835be91a767846408341261290762b2.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>训练完成之后就都在out目录下面<br><img src="https://i-blog.csdnimg.cn/blog_migrate/eb0d29f382878ef387c87bb066919e1d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>结果可以在这里查看<br><img src="https://i-blog.csdnimg.cn/blog_migrate/18f06231939a1aadd82162186c4c598d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>loss曲线查看<br><img src="https://i-blog.csdnimg.cn/blog_migrate/dbaf8fb41f595b2fb9e9b4bd3fa463e1.jpeg" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后就可以把训练好的模型放到sd卡里面运行了，官方提供了boot.py文件供我们进行测试<br><img src="https://i-blog.csdnimg.cn/blog_migrate/15e1a4a2121f4d0bb60ab3e6752b2d6b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="2、使用maixhub在线训练"><a href="#2、使用maixhub在线训练" class="headerlink" title="2、使用maixhub在线训练"></a>2、使用maixhub在线训练</h2><p>首先是训练说明，这里主要是前期一些数据集的制作等部分需要我们注意下（&#x3D;&#x3D;特别注意最后打包的格式不要做了&#x3D;&#x3D;）</p>
+<blockquote>
+<p><a target="_blank" rel="noopener" href="https://www.maixhub.com/ModelTrainingHelp_zh.html">https://www.maixhub.com/ModelTrainingHelp_zh.html</a></p>
+</blockquote>
+<p>下面模型训练的网站</p>
+<blockquote>
+<p><a target="_blank" rel="noopener" href="https://www.maixhub.com/ModelTraining">https://www.maixhub.com/ModelTraining</a></p>
+</blockquote>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/e6c57307af4446c99db0171b0edc245a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里注意下获取机器码，经过我验证这个机器码就算你用的不是sipeed家的板子也是可以的，按照它上面的提示烧录固件然后查看串口打印的信息就可以查看机器码了，训练完成之后可以下载我们训练的文件，基本和之前的下载的差不多，相关的文件也都提供了。<br><img src="https://i-blog.csdnimg.cn/blog_migrate/556f15fe5786b94d35ad5002cf67d196.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="3、使用mx-yolov3训练"><a href="#3、使用mx-yolov3训练" class="headerlink" title="3、使用mx-yolov3训练"></a>3、使用mx-yolov3训练</h2><p>详情查看，这个是一个大佬做的可视化训练工具，非常方便，大佬收发应该是公众号，名称为<strong>import创客</strong>，进入后回复mx3就可以获取下载链接</p>
+<blockquote>
+<p><a target="_blank" rel="noopener" href="https://mc.dfrobot.com.cn/thread-307554-1-1.html">https://mc.dfrobot.com.cn/thread-307554-1-1.html</a></p>
+</blockquote>
+<p>打开后是这样的</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/48458c18baaa96f96852086c55088bdc.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>首先是环境配置，这里不建议安装，因为经常会有各种各样的问题，而且这还是采用的直接安装在c盘，不如使用conda虚拟环境来安装方便，直接参考我第三章k210训练环境搭建即可。<br><img src="https://i-blog.csdnimg.cn/blog_migrate/b47dbd7eb6cd37568fc055a2a4515072.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>工具打开后是这样的<br><img src="https://i-blog.csdnimg.cn/blog_migrate/1be6064aca968218e5e4919a88de489b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>一般常用的例如标注工具（&#x3D;&#x3D;标注工具强烈建议了解下快捷键的使用，效率飙升&#x3D;&#x3D;）<br><img src="https://i-blog.csdnimg.cn/blog_migrate/dc61c35734ad7af16487e3257164d270.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下载固件的工具，这里都做了集成<br><img src="https://i-blog.csdnimg.cn/blog_migrate/80c9060aa7a4a9b66649ca85cfd33461.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面是两种训练的方式，一种是检测模型一种是分类模型<br><img src="https://i-blog.csdnimg.cn/blog_migrate/45126bbcec304f92c96b4017dfed0cea.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>引入数据集<br><img src="https://i-blog.csdnimg.cn/blog_migrate/fe3fbba598abd52b8a06de2b233b1fe0.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>作者还引入了描点计算，可以自己计算几次，获取最佳的锚点，之后就可以开始训练了<br><img src="https://i-blog.csdnimg.cn/blog_migrate/e60a08bf3bc6d1cbf9401a5776f4143c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>训练情况<br><img src="https://i-blog.csdnimg.cn/blog_migrate/3c823a7567cc1f5ade0846bb93627c82.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>之后是使用ncc工具将模型转为kmodel格式，这样就可以生成我们需要的模型文件了<br><img src="https://i-blog.csdnimg.cn/blog_migrate/e44e25a2afc9d3e7e69b0fd481e6f9f8.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>引入的相关文件夹如下所示<br><img src="https://i-blog.csdnimg.cn/blog_migrate/b73c7de63c182f398fd3454378992083.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这样就完成了一个训练流程了，不得不说这个工具还是很方便的！</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E7%9B%AE%E6%A0%87%E6%A3%80%E6%B5%8B/" class="print-no-link">#目标检测</a>
+      
+        <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/" class="print-no-link">#单片机</a>
+      
+        <a href="/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89/" class="print-no-link">#计算机视觉</a>
+      
+        <a href="/tags/%E7%9B%AE%E6%A0%87%E8%B7%9F%E8%B8%AA/" class="print-no-link">#目标跟踪</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>K210使用记录</div>
+      <div>https://lx2035.github.io/2022/05/20/124577532_K210使用记录/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2022年5月20日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2022/05/21/124891666_ROS%E5%AD%A6%E4%B9%A0%E8%AE%B0%E5%BD%95%EF%BC%88%E4%B8%80%EF%BC%89/" title="ROS学习记录（一）">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">ROS学习记录（一）</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2022/05/19/124869371_%E5%9C%A8STM32%E5%8D%95%E7%89%87%E6%9C%BA%E4%B8%8A%E4%BD%BF%E7%94%A8%E5%82%85%E9%87%8C%E5%8F%B6%E8%A7%A3%E6%9E%90%E4%BF%A1%E5%8F%B7/" title="在STM32单片机上使用傅里叶解析信号">
+                        <span class="hidden-mobile">在STM32单片机上使用傅里叶解析信号</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

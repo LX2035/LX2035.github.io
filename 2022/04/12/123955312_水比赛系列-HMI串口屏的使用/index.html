@@ -1,0 +1,897 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="感觉屏幕基本上算是展示类比赛比较常用的控件了，然后是像电赛这样的，需要就是题目有很多步，需要我们一步步的去设置模式，传统的方式是按照按键等方式进行响应，当然使用触摸屏等也是可以的，一般现在也有很多项目会采用屏幕来做一些信息的展示之类的，但是做成一个好看的GUI未免太过麻烦了，所以不如直接就二次开发GUI，使用别人已经做好的GUI，使用上位机进行编程呢个，就会相对而言方便很多！ 所以做个比赛，如果单">
+<meta property="og:type" content="article">
+<meta property="og:title" content="水比赛系列-HMI串口屏的使用">
+<meta property="og:url" content="https://lx2035.github.io/2022/04/12/123955312_%E6%B0%B4%E6%AF%94%E8%B5%9B%E7%B3%BB%E5%88%97-HMI%E4%B8%B2%E5%8F%A3%E5%B1%8F%E7%9A%84%E4%BD%BF%E7%94%A8/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="感觉屏幕基本上算是展示类比赛比较常用的控件了，然后是像电赛这样的，需要就是题目有很多步，需要我们一步步的去设置模式，传统的方式是按照按键等方式进行响应，当然使用触摸屏等也是可以的，一般现在也有很多项目会采用屏幕来做一些信息的展示之类的，但是做成一个好看的GUI未免太过麻烦了，所以不如直接就二次开发GUI，使用别人已经做好的GUI，使用上位机进行编程呢个，就会相对而言方便很多！ 所以做个比赛，如果单">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/772452e246c281ae90b0097871aa08c3.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/0c8c06ab61d477f4d4e88f4c8edfb502.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3cf64d85344dea4845c0e9f4aa55f55f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/707004aba1defee7302c4dde50acd02d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a1e6b61c9c252303497e8ce526c8722c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c304c8a2083746b6a6bb8cdaf035377c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3a2c8908336be9ded97d1b40c8ad60e4.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/5a9a08105567977a32c35e953f05875c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e2c38cf3d25e7180536bfc6abddef117.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/9b97c0d685bfb38e4840ae65eb7ea2c3.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e3e9ca30eb74c81076b74234efc6deea.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/0993c3f20dfb3d60f56430911cb8b157.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/11368d1c921386169a6e814ae9ea8d65.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/62ba7fc2a385522d52cf13dff4638387.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c02fcb29e8eb4f95410c4354c975b8f8.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/40e867e0f5eb614dbb03eb6311741036.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/695770b725ec6e5539b06223d474b3ef.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/bb37a793e5a71509a3c0803400a384e2.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/681bde96d909e7759f8adf1850487b5a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d562ed8f739bb6236182f41402e65c6d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b4f47415d2dfae884485dd02f731ef4f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ce7fd9600a1cc9484c95b8411ed30975.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c760c4dc9bc6f72463ebfec20a1d4147.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/7d5e78a0a1d714993fe8b91dcd6062b7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/4c97d60389e1e52e245cc21021a14a4b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/56a18c4a8a8014fa647dbf57e28c080f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/6d5279b06939d744f953cbdfdd1558f6.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c1fe9529b154db36cd6f9f14241ca733.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/81ba6cca1626e1da01de488fa0d14b02.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/9acff2b58c4fb30d93d4b7fe798f8478.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/871cac2cde6b80a5bf0aec2bb679455b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e3f964ddaf7137f91f3b2a086853e77c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/08ecdc09251c1408e00ac6cc4241dcfd.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/10f153876b336ad33b9d2581b9f4eb71.png">
+<meta property="article:published_time" content="2022-04-12T11:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.826Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="arm">
+<meta property="article:tag" content="mcu">
+<meta property="article:tag" content="stm32">
+<meta property="article:tag" content="单片机">
+<meta property="article:tag" content="嵌入式硬件">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/772452e246c281ae90b0097871aa08c3.png">
+  
+  
+  
+  <title>水比赛系列-HMI串口屏的使用 - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="水比赛系列-HMI串口屏的使用"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2022-04-12 19:00" pubdate>
+          2022年4月12日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">水比赛系列-HMI串口屏的使用</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>感觉屏幕基本上算是展示类比赛比较常用的控件了，然<strong>后是像电赛这样的，需要就是题目有很多步，需要我们一步步的去设置模式，传统的方式是按照按键等方式进行响应</strong>，当然使用触摸屏等也是可以的，一般现在也有很多项目会采用屏幕来做一些信息的展示之类的，但是做成一个好看的GUI未免太过麻烦了，所以不如<strong>直接就二次开发GUI，使用别人已经做好的GUI，使用上位机进行编程呢个，就会相对而言方便很多！</strong></p>
+<p>所以做个比赛，如果单纯是为了拿个奖，拿到证书，建议还是可以怎么方便怎么来，怎么快怎么来，时间越多，迭代的速度就越快啊！</p>
+<p>当然使用按键和触摸屏也可以参考我之前的博客：</p>
+<h2 id="1、HMI串口屏介绍"><a href="#1、HMI串口屏介绍" class="headerlink" title="1、HMI串口屏介绍"></a>1、HMI串口屏介绍</h2><p>大概两年前我开始从学长那边接触到串口屏，后面就一直用串口屏了，比较推荐就是陶晶驰的串口屏，开发起来比较方便！</p>
+<h3 id="1、选型介绍"><a href="#1、选型介绍" class="headerlink" title="1、选型介绍"></a>1、选型介绍</h3><p>官方宣传图给串口屏做的页面还是不错的，毕竟东西效果好才方便卖出去对吧，串口屏页面如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/772452e246c281ae90b0097871aa08c3.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>然后目前陶晶驰的串口屏有几个系列，我们打开官方上位机然后新建设备就能看到：<br><img src="https://i-blog.csdnimg.cn/blog_migrate/0c8c06ab61d477f4d4e88f4c8edfb502.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br><strong>这里注意就是T0的好像快停产了，尽量不要用了吧，不过也是最便宜的</strong>，记得当时买的时候大概也就30来块钱一块的样子，最近受疫情影响好像是涨价了一点的。</p>
+<p>&#x3D;&#x3D;另外就是这个触摸屏有电容和电阻屏两种，电容屏的价格比电阻屏是要稍贵一点的，但是同样的就是电容屏触摸的时候是可以就是多点触摸，但是电阻屏需要单点触摸&#x3D;&#x3D;，就是像我们操作以前那些旧机器的时候要用指甲去按下才行的，比较容易的区分就是电阻屏的屏幕引出的线这里有较明显的四根线，如下所示：<br><img src="https://i-blog.csdnimg.cn/blog_migrate/3cf64d85344dea4845c0e9f4aa55f55f.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="2、开发工具"><a href="#2、开发工具" class="headerlink" title="2、开发工具"></a>2、开发工具</h3><p><strong>使用串口屏有几个网站还是必不可少的，可以帮助我们查资料用别人的模版</strong></p>
+<p>首先是官方的一个资料网站，官方固件的升级更新都会在这里：<a target="_blank" rel="noopener" href="http://wiki.tjc1688.com/doku.php?id=2.%E4%B8%8A%E4%BD%8D%E8%BD%AF%E4%BB%B6%E4%B8%8B%E8%BD%BD:1.%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC%E4%B8%8B%E8%BD%BD">USART HMI资料中心</a></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/707004aba1defee7302c4dde50acd02d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>我们可以在上面获取我们开发串口屏需要的上位机，上位机就是一个官方写的上位机工具，还是很方便的：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a1e6b61c9c252303497e8ce526c8722c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述">关于这里屏幕型号的选择，一方面是可以就是通过我们直接查看我们购买的淘宝介绍，另一方面也可以直接就是看屏幕背面的白色丝印，只要能对应的上就行了，下图展示了丝印所在的位置：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c304c8a2083746b6a6bb8cdaf035377c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="3、新建工程"><a href="#3、新建工程" class="headerlink" title="3、新建工程"></a>3、新建工程</h3><p>这里我们新建工程的话不会像官方展示的工程那样炫酷的哈，如果什么都不做就的确会是一片空白，就什么都没有的那种：<br><img src="https://i-blog.csdnimg.cn/blog_migrate/3a2c8908336be9ded97d1b40c8ad60e4.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>所以这里我就比较推荐这个了：<a target="_blank" rel="noopener" href="https://ps.gaoding.com/#/">在线PS</a>，因为我们要做的也不是特别大的海报什么的比较牛皮的工程，只是给自己页面做个背景罢了，所以随意一点就行了，不用管太多了，直接上吧，这里我直接用的官方给的模版，因此第一步就是修改图像大小</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/5a9a08105567977a32c35e953f05875c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>取消图像的这个横纵比的链接关系，输入我们想要设置的值，当然这里就是指我们屏幕的分辨率了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/e2c38cf3d25e7180536bfc6abddef117.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>接下来就可以导入图片到我们屏幕里面了！</p>
+<h2 id="2、HMI串口屏常用控件"><a href="#2、HMI串口屏常用控件" class="headerlink" title="2、HMI串口屏常用控件"></a>2、HMI串口屏常用控件</h2><p>&#x3D;&#x3D;开发串口屏其实最多的就是开发他的屏幕控件了，这里采用的是比较常见的GUI布局的方式来进行的开发，常见的GUI如下所示：（这里注意就是不是所有的控件都可以用的，我这里用的是X3版本的，基本上除了视频用不了都是可以用的&#x3D;&#x3D;，<strong>但是T0系列不能用的控件就比较多了，但是最基本的一些控件还是有的），最让我吐槽的还是T0系列背面明明放了一个SD卡的插槽却无法使用文件流的插件，等于这个SD卡只能用来升级固件</strong></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/9b97c0d685bfb38e4840ae65eb7ea2c3.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里控件我就不详细的一个个介绍了，因为官方教程里面都写过了，官方对每一个控件都写过比较详细的说明，这里我只是挑几个觉得比较常见的功能做个介绍！<br><img src="https://i-blog.csdnimg.cn/blog_migrate/e3e9ca30eb74c81076b74234efc6deea.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="1、字库图片"><a href="#1、字库图片" class="headerlink" title="1、字库图片"></a>1、字库图片</h3><p>其实对于串口屏开发而言，第一步应该是准备素材还有字库，当然这两部其实都不怎么耗费时间罢了，他们都在左上方的工具里面可以找到</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/0993c3f20dfb3d60f56430911cb8b157.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面就可以开始制作字库了这里如果不是常用的字库就完全可以用这个范围，因为可以节约内存嘛<br><img src="https://i-blog.csdnimg.cn/blog_migrate/11368d1c921386169a6e814ae9ea8d65.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>选用指定字符的时候就可以输入我们需要的字符了，为啥要这样呢，因为这个屏幕其实本身也是单片机来控制的，单片机的FLASH一直都是稀缺资源，所以肯定就是能省一点就是一点嘛，尽量不要浪费资源</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/62ba7fc2a385522d52cf13dff4638387.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="2、页面切换"><a href="#2、页面切换" class="headerlink" title="2、页面切换"></a>2、页面切换</h3><p>这里我们在右上角可以看到页面新增的指令，点击加号就可以切换页面</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c02fcb29e8eb4f95410c4354c975b8f8.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>页面也换的逻辑也是只需要我们就是稍微编写下逻辑性的代码即可，比如下面按钮的弹起事件设置为page page1就是页面切换到page1了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/40e867e0f5eb614dbb03eb6311741036.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="3、字符最大长度"><a href="#3、字符最大长度" class="headerlink" title="3、字符最大长度"></a>3、字符最大长度</h3><p>这里我们经常要给变量设置一些初始值或者是一些预设的值，这里要注意的的就是这里的这个字符最大长度，这里字符最大长度决定了能写多大的变量，这里还是很常规的就是中文两个字节，然后字母数字都是一个字节，字符串长度不够会设置失败</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/695770b725ec6e5539b06223d474b3ef.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="4、全局还是私有"><a href="#4、全局还是私有" class="headerlink" title="4、全局还是私有"></a>4、全局还是私有</h3><p>全局还是私有变量决定了以下两种情况：</p>
+<ul>
+<li>1、刷新页面这个变量会不会清零</li>
+<li>2.是不是能在其他页面改变这个变量</li>
+</ul>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/bb37a793e5a71509a3c0803400a384e2.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="5、亮度调节和波特率"><a href="#5、亮度调节和波特率" class="headerlink" title="5、亮度调节和波特率"></a>5、亮度调节和波特率</h3><p>这个基本上是比较常见的功能了，因为一个是常见外观，然后一个是通信上很常见的设置，这里我们可以在上电的时候设置好，当然就是也可以在后面对他们进行修改</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/681bde96d909e7759f8adf1850487b5a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面是我使用滑块来对他进行修改的示例</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/d562ed8f739bb6236182f41402e65c6d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="6、变量"><a href="#6、变量" class="headerlink" title="6、变量"></a>6、变量</h3><p>这里官方还提供了一个变量的控件，这个控件的话就我个人理解主要是做一些标志位的处理，然后一些数据的暂存这样的功能类似的</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b4f47415d2dfae884485dd02f731ef4f.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="7、定时器"><a href="#7、定时器" class="headerlink" title="7、定时器"></a>7、定时器</h3><p>通过设置定时器可以设置一些定时事件，比如更新页面这样的，定时器有个比较常见的就是开启和关闭，可以通过按钮来打开或者关闭定时器，这样可以玩的花样就多了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/ce7fd9600a1cc9484c95b8411ed30975.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="8、初始化事件"><a href="#8、初始化事件" class="headerlink" title="8、初始化事件"></a>8、初始化事件</h3><p>在屏幕的右边一侧可以看到这个初始化，这个部分的代码只会执行一次，里面有一些注释，主要是一些全局变量然后还有上电刷新的页面，当然就是波特率还有背光亮度也可以在这里设置</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c760c4dc9bc6f72463ebfec20a1d4147.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="3、串口屏数据交互"><a href="#3、串口屏数据交互" class="headerlink" title="3、串口屏数据交互"></a>3、串口屏数据交互</h2><h3 id="1、串口发送数据"><a href="#1、串口发送数据" class="headerlink" title="1、串口发送数据"></a>1、串口发送数据</h3><p>屏幕提供了两种方式进行串口的数据收发，分别是printh这个一般是用来发送hex的。</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/7d5e78a0a1d714993fe8b91dcd6062b7.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>然后就是prints，这个就可以发送变量或者常量了，当然就是这个后面还要说明长度大小，具体的打出来都会有官方提示的</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/4c97d60389e1e52e245cc21021a14a4b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="2、模拟器仿真"><a href="#2、模拟器仿真" class="headerlink" title="2、模拟器仿真"></a>2、模拟器仿真</h3><p>这里我们可以就是点击调试进入模拟器仿真</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/56a18c4a8a8014fa647dbf57e28c080f.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>模拟器页面如下，可以发送指令和查看我们模拟器返回的数据，这个应该是比较真实的</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/6d5279b06939d744f953cbdfdd1558f6.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>提现比较真实的就在这里了，他这里还提供了这个虚拟SD卡文件，就是说比如我们要操作这个虚拟SD卡的时候，按理说没有真的SD卡就很难操作对吧，但是他这里的虚拟SD文件就可以查看我们SD卡到底写入了什么，基本和实际情况是一致的！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c1fe9529b154db36cd6f9f14241ca733.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>卡伊打开这个虚拟SD卡文件看到我们写入的信息如下</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/81ba6cca1626e1da01de488fa0d14b02.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="3、发送指令改变控件的值"><a href="#3、发送指令改变控件的值" class="headerlink" title="3、发送指令改变控件的值"></a>3、发送指令改变控件的值</h3><p>这里发送指令和我们在上位机里面的操作是一样的，比如我们要修改n0控件的值，发送n0.val&#x3D;100就可以了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/9acff2b58c4fb30d93d4b7fe798f8478.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>但是使用单片机来发送的话我们要加上一个介绍标志，没发送结束标志就认为没有修改，结束指令就是0xff，0xff，0xff，这样连续发送三个就可以了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/871cac2cde6b80a5bf0aec2bb679455b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里官方还给了这个发送函数，可以看到也是这样的一个逻辑<br><img src="https://i-blog.csdnimg.cn/blog_migrate/e3f964ddaf7137f91f3b2a086853e77c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面是改变字符串的内容的<img src="https://i-blog.csdnimg.cn/blog_migrate/08ecdc09251c1408e00ac6cc4241dcfd.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>当然这个并不复杂我们也可以就是用字符串拼接的方法来实现我们的目的！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/10f153876b336ad33b9d2581b9f4eb71.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="4、源码"><a href="#4、源码" class="headerlink" title="4、源码"></a>4、源码</h2><p>hmi.c</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-comment">/********************************</span><br><span class="hljs-comment">hmi部分</span><br><span class="hljs-comment">********************************/</span><br><br><span class="hljs-comment">//10的乘方函数，用于判断位数</span><br><span class="hljs-type">uint32_t</span> <span class="hljs-title function_">HMI_Pow</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> n)</span><br>&#123;<br>  <span class="hljs-type">uint32_t</span> result = <span class="hljs-number">1</span>;<br>  <span class="hljs-keyword">while</span>(n--)result *= <span class="hljs-number">10</span>;<br>  <span class="hljs-keyword">return</span> result;<br>&#125;<br><span class="hljs-comment">//数值发送函数</span><br><span class="hljs-comment">//USART_TypeDef* USARTx： 选择串口输出，注意必须先初始化、使能串口</span><br><span class="hljs-comment">//u16 *data：上位机上数字位相应的改变数值代码</span><br><span class="hljs-comment">//u8 len：*data代码的长度。</span><br><span class="hljs-comment">//u16 Num：需要显示的数值，注意开头0不显示</span><br><span class="hljs-comment">//u8 len2：需要显示的数值的位数</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">HMI_SendNum</span><span class="hljs-params">(UART_HandleTypeDef *USARTx, <span class="hljs-type">uint8_t</span> *data, <span class="hljs-type">uint8_t</span> len, <span class="hljs-type">uint16_t</span> Num, <span class="hljs-type">uint8_t</span> len2)</span><br>&#123;<br>  <span class="hljs-type">uint8_t</span> t;<br>  <span class="hljs-keyword">for</span>(t = <span class="hljs-number">0</span>; t &lt; len; t++)<br>  &#123;<br>    <span class="hljs-keyword">while</span>(__HAL_UART_GET_FLAG(USARTx, UART_FLAG_TC) != SET);<br>		USARTx-&gt;Instance-&gt;DR = (data[t] &amp; (<span class="hljs-type">uint16_t</span>)<span class="hljs-number">0x01FF</span>);<br>  &#125;<br>  <span class="hljs-keyword">for</span>(t = <span class="hljs-number">0</span>; t &lt; len2; t++)<br>  &#123;<br>    <span class="hljs-keyword">while</span>(__HAL_UART_GET_FLAG(USARTx, UART_FLAG_TC) != SET);<br>		USARTx-&gt;Instance-&gt;DR = ((<span class="hljs-string">&#x27;0&#x27;</span> + (Num / HMI_Pow(len2 - t - <span class="hljs-number">1</span>)) % <span class="hljs-number">10</span>) &amp; (<span class="hljs-type">uint16_t</span>)<span class="hljs-number">0x01FF</span>);<br>  &#125;<br>  <span class="hljs-keyword">while</span>(__HAL_UART_GET_FLAG(USARTx, UART_FLAG_TC) != SET);<br>	USARTx-&gt;Instance-&gt;DR = (<span class="hljs-number">0XFF</span> &amp; (<span class="hljs-type">uint16_t</span>)<span class="hljs-number">0x01FF</span>);<br><br>  <span class="hljs-keyword">while</span>(__HAL_UART_GET_FLAG(USARTx, UART_FLAG_TC) != SET);<br>  USARTx-&gt;Instance-&gt;DR = (<span class="hljs-number">0XFF</span> &amp; (<span class="hljs-type">uint16_t</span>)<span class="hljs-number">0x01FF</span>);<br><br>  <span class="hljs-keyword">while</span>(__HAL_UART_GET_FLAG(USARTx, UART_FLAG_TC) != SET);<br>  USARTx-&gt;Instance-&gt;DR = (<span class="hljs-number">0XFF</span> &amp; (<span class="hljs-type">uint16_t</span>)<span class="hljs-number">0x01FF</span>);<br>&#125;<br><span class="hljs-comment">//字符串发送函数：HMI_SendText(USART_TypeDef* USARTx,u8 *data,u8 len,u8 *text,u8 len2)</span><br><span class="hljs-comment">//            USART_TypeDef* USARTx： 选择串口输出，注意必须先初始化、使能该串口</span><br><span class="hljs-comment">//            u16 *data：上位机上文本位相应的改变数值代码，如&quot;t0.txt=&quot;、&quot;t1.txt=&quot;</span><br><span class="hljs-comment">//          	u8 len：*data代码的长度。如&quot;t0.txt=&quot;长度为7。</span><br><span class="hljs-comment">//            u8 *text：需要串口输出显示的文本</span><br><span class="hljs-comment">//            u8 len2：需要显示的文本的长度，英文一个字符一字节、汉字一个字两个字节</span><br><br><span class="hljs-type">void</span> <span class="hljs-title function_">HMI_SendText</span><span class="hljs-params">(UART_HandleTypeDef *USARTx, <span class="hljs-type">uint8_t</span> *data, <span class="hljs-type">uint8_t</span> len, <span class="hljs-type">uint8_t</span> *text, <span class="hljs-type">uint8_t</span> len2)</span><br>&#123;<br>  <span class="hljs-type">uint8_t</span> t;<br>  <span class="hljs-keyword">for</span>(t = <span class="hljs-number">0</span>; t &lt; len; t++)<br>  &#123;<br>    <span class="hljs-keyword">while</span>(__HAL_UART_GET_FLAG(USARTx, UART_FLAG_TC) != SET);<br>    USARTx-&gt;Instance-&gt;DR = (data[t] &amp; (<span class="hljs-type">uint16_t</span>)<span class="hljs-number">0x01FF</span>);<br>  &#125;<br>  <span class="hljs-keyword">while</span>(__HAL_UART_GET_FLAG(USARTx, UART_FLAG_TC) != SET);<br>  USARTx-&gt;Instance-&gt;DR = (<span class="hljs-number">0X22</span> &amp; (<span class="hljs-type">uint16_t</span>)<span class="hljs-number">0x01FF</span>);<br>  <span class="hljs-keyword">for</span>(t = <span class="hljs-number">0</span>; t &lt; len2; t++)<br>  &#123;<br>    <span class="hljs-keyword">while</span>(__HAL_UART_GET_FLAG(USARTx, UART_FLAG_TC) != SET);<br>    USARTx-&gt;Instance-&gt;DR = (text[t] &amp; (<span class="hljs-type">uint16_t</span>)<span class="hljs-number">0x01FF</span>);<br>  &#125;<br>  <span class="hljs-keyword">while</span>(__HAL_UART_GET_FLAG(USARTx, UART_FLAG_TC) != SET);<br>  USARTx-&gt;Instance-&gt;DR = (<span class="hljs-number">0X22</span> &amp; (<span class="hljs-type">uint16_t</span>)<span class="hljs-number">0x01FF</span>);<br><br>  <span class="hljs-keyword">while</span>(__HAL_UART_GET_FLAG(USARTx, UART_FLAG_TC) != SET);<br>  USARTx-&gt;Instance-&gt;DR = (<span class="hljs-number">0XFF</span> &amp; (<span class="hljs-type">uint16_t</span>)<span class="hljs-number">0x01FF</span>);<br><br>  <span class="hljs-keyword">while</span>(__HAL_UART_GET_FLAG(USARTx, UART_FLAG_TC) != SET);<br>  USARTx-&gt;Instance-&gt;DR = (<span class="hljs-number">0XFF</span> &amp; (<span class="hljs-type">uint16_t</span>)<span class="hljs-number">0x01FF</span>);<br><br>  <span class="hljs-keyword">while</span>(__HAL_UART_GET_FLAG(USARTx, UART_FLAG_TC) != SET);<br>  USARTx-&gt;Instance-&gt;DR = (<span class="hljs-number">0XFF</span> &amp; (<span class="hljs-type">uint16_t</span>)<span class="hljs-number">0x01FF</span>);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/arm/" class="print-no-link">#arm</a>
+      
+        <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/" class="print-no-link">#嵌入式硬件</a>
+      
+        <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/" class="print-no-link">#单片机</a>
+      
+        <a href="/tags/stm32/" class="print-no-link">#stm32</a>
+      
+        <a href="/tags/mcu/" class="print-no-link">#mcu</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>水比赛系列-HMI串口屏的使用</div>
+      <div>https://lx2035.github.io/2022/04/12/123955312_水比赛系列-HMI串口屏的使用/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2022年4月12日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2022/04/13/123865182_stm32-USB%E4%BD%BF%E7%94%A8%E8%AE%B0%E5%BD%95%EF%BC%88%E4%B8%80%EF%BC%89/" title="stm32-USB使用记录（一）">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">stm32-USB使用记录（一）</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2022/04/11/123999563_mnist%E6%89%8B%E5%86%99%E6%95%B0%E5%AD%97%E8%AF%86%E5%88%AB%E8%AE%B0%E5%BD%95-%E4%BD%BF%E7%94%A8keras%E5%88%86%E7%B1%BB/" title="mnist手写数字识别记录-使用keras分类">
+                        <span class="hidden-mobile">mnist手写数字识别记录-使用keras分类</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

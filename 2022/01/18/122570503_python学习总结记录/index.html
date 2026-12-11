@@ -1,0 +1,1726 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="python阶段学习总结1、序列类型（列表 元组 字典 集合）      列表 元组 字典 集合    名称 list tuple dict set   符号 [] () {} {}   是否可变 是 否 否 否   是否有序 是 是 否 否   支持下标 序号为下标 序号为下标 键为下标 不支持   内部元素分隔 逗号 逗号 逗号 逗号   元素形式要求 都可 都可 键值对 元素值不可改变">
+<meta property="og:type" content="article">
+<meta property="og:title" content="python学习总结记录">
+<meta property="og:url" content="https://lx2035.github.io/2022/01/18/122570503_python%E5%AD%A6%E4%B9%A0%E6%80%BB%E7%BB%93%E8%AE%B0%E5%BD%95/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="python阶段学习总结1、序列类型（列表 元组 字典 集合）      列表 元组 字典 集合    名称 list tuple dict set   符号 [] () {} {}   是否可变 是 否 否 否   是否有序 是 是 否 否   支持下标 序号为下标 序号为下标 键为下标 不支持   内部元素分隔 逗号 逗号 逗号 逗号   元素形式要求 都可 都可 键值对 元素值不可改变">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/249d08c134d37b4e07c44cd13777b6a7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/5810bd722fe636ea04aa0eb0d4578fa0.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8d3e45cdb8c5ed12febdc8625672cc99.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/4f7b13347f6a7de66d99d3e368651fa7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/7fe465c2f61ee568985f905a8ee2e424.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8f091aa67e52cd08621c5068a8a43a4b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a722802ef5dcc06cd8480413e9220ea2.png">
+<meta property="article:published_time" content="2022-01-18T14:43:15.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.793Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="python">
+<meta property="article:tag" content="开发语言">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/249d08c134d37b4e07c44cd13777b6a7.png">
+  
+  
+  
+  <title>python学习总结记录 - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="python学习总结记录"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2022-01-18 22:43" pubdate>
+          2022年1月18日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">python学习总结记录</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h1 id="python阶段学习总结"><a href="#python阶段学习总结" class="headerlink" title="python阶段学习总结"></a>python阶段学习总结</h1><h2 id="1、序列类型（列表-元组-字典-集合）"><a href="#1、序列类型（列表-元组-字典-集合）" class="headerlink" title="1、序列类型（列表 元组 字典 集合）"></a>1、序列类型（列表 元组 字典 集合）</h2><font color=#0000FF >
+
+<table>
+<thead>
+<tr>
+<th></th>
+<th>列表</th>
+<th>元组</th>
+<th>字典</th>
+<th>集合</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>名称</td>
+<td>list</td>
+<td>tuple</td>
+<td>dict</td>
+<td>set</td>
+</tr>
+<tr>
+<td>符号</td>
+<td>[]</td>
+<td>()</td>
+<td>{}</td>
+<td>{}</td>
+</tr>
+<tr>
+<td>是否可变</td>
+<td>是</td>
+<td>否</td>
+<td>否</td>
+<td>否</td>
+</tr>
+<tr>
+<td>是否有序</td>
+<td>是</td>
+<td>是</td>
+<td>否</td>
+<td>否</td>
+</tr>
+<tr>
+<td>支持下标</td>
+<td>序号为下标</td>
+<td>序号为下标</td>
+<td>键为下标</td>
+<td>不支持</td>
+</tr>
+<tr>
+<td>内部元素分隔</td>
+<td>逗号</td>
+<td>逗号</td>
+<td>逗号</td>
+<td>逗号</td>
+</tr>
+<tr>
+<td>元素形式要求</td>
+<td>都可</td>
+<td>都可</td>
+<td>键值对</td>
+<td>元素值不可改变</td>
+</tr>
+<tr>
+<td>元素值的要求</td>
+<td>都可</td>
+<td>都可</td>
+<td>键的值不可变</td>
+<td>元素值不可变</td>
+</tr>
+<tr>
+<td>元素是否可重复</td>
+<td>可以</td>
+<td>可以</td>
+<td>键不可以重复</td>
+<td>不可以</td>
+</tr>
+<tr>
+<td>元素查找速度</td>
+<td>非常慢</td>
+<td>很慢</td>
+<td>非常快</td>
+<td>非常快</td>
+</tr>
+<tr>
+<td>新增和删除元素速度</td>
+<td>尾部操作快</td>
+<td>不可增删</td>
+<td>快</td>
+<td>快</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>列表</p>
+</blockquote>
+<ul>
+<li>Python中内置有序、可变序列，列表的所有元素放在一对中括号“[]”中，并使用逗号分隔开</li>
+<li>列表元素增加或删除时，列表对象自动进行扩展或收缩内存，保证元素之间没有缝隙</li>
+<li>创建一个列表，只要把逗号分隔的不同的数据项使用方括号括起来即可</li>
+</ul>
+<p><strong>常用方法</strong></p>
+<table>
+<thead>
+<tr>
+<th align="center">方法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">lst *&#x3D; n</td>
+<td>更新列表lst, 其元素重复n次</td>
+</tr>
+<tr>
+<td align="center">lst.append(x)</td>
+<td>将元素x添加至列表lst尾部</td>
+</tr>
+<tr>
+<td align="center">lst.extend(L) 或lst +&#x3D; L</td>
+<td>将列表L中所有元素添加至列表lst尾部</td>
+</tr>
+<tr>
+<td align="center">lst.insert(index, x)</td>
+<td>在列表lst指定位置index处添加元素x，该位置后面的所有元</td>
+</tr>
+<tr>
+<td align="center">lst.remove(x)</td>
+<td>在列表lst中删除首次出现的指定元素，该元素之后的所有元素前移一个位置</td>
+</tr>
+<tr>
+<td align="center">lst.pop([index])</td>
+<td>删除并返回列表lst中下标为index（默认为-1）的元素</td>
+</tr>
+<tr>
+<td align="center">lst.clear()</td>
+<td>删除列表lst中所有元素，但保留列表对象</td>
+</tr>
+<tr>
+<td align="center">lst.index(x)</td>
+<td>返回列表lst中第一个值为x的元素的下标，若不存在值为x的元素则抛出异常</td>
+</tr>
+<tr>
+<td align="center">lst.count(x)</td>
+<td>返回指定元素x在列表lst中的出现次数</td>
+</tr>
+<tr>
+<td align="center">lst.reverse()</td>
+<td>对列表lst所有元素进行逆序</td>
+</tr>
+<tr>
+<td align="center">lst.sort(key&#x3D;None, reverse&#x3D;False)</td>
+<td>对列表lst中的元素进行排序，key用来指定排序依据，reverse决定升序（False）还是降序（True）</td>
+</tr>
+<tr>
+<td align="center">lst.copy()</td>
+<td>返回列表lst的浅复制</td>
+</tr>
+</tbody></table>
+<ul>
+<li>扩展列表</li>
+</ul>
+<p>使用类似复制的方法</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs c">lst = [<span class="hljs-string">&#x27;mi&#x27;</span>, <span class="hljs-string">&#x27;huawei&#x27;</span>, <span class="hljs-string">&#x27;vivo&#x27;</span>, <span class="hljs-string">&#x27;oppo&#x27;</span>]<br>print(lst*<span class="hljs-number">3</span>) #变为三个字符串<br></code></pre></td></tr></table></figure>
+
+<ul>
+<li>给列表添加元素</li>
+</ul>
+<p><strong>直接使用+操作</strong></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs c">lst = [<span class="hljs-string">&#x27;mi&#x27;</span>, <span class="hljs-string">&#x27;huawei&#x27;</span>, <span class="hljs-string">&#x27;vivo&#x27;</span>, <span class="hljs-string">&#x27;oppo&#x27;</span>]<br>print(lst+[<span class="hljs-string">&#x27;hfut&#x27;</span>]) #添加一个列表进入<br></code></pre></td></tr></table></figure>
+
+<blockquote>
+<p>这并不是真的为列表添加元素，而是创建了一个新列表，并将原列表中的元素和新元素依次复制到新列表的内存空间。如果列表很大的话，这个操作很花时间。</p>
+</blockquote>
+<p>新增单个元素</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs c">lst = [<span class="hljs-string">&#x27;mi&#x27;</span>, <span class="hljs-string">&#x27;huawei&#x27;</span>, <span class="hljs-string">&#x27;vivo&#x27;</span>, <span class="hljs-string">&#x27;oppo&#x27;</span>]<br><span class="hljs-meta"># print(lst.append(<span class="hljs-string">&#x27;hfut&#x27;</span>)) #这种写法是错的，返回none</span><br>lst.append(<span class="hljs-string">&#x27;hfut&#x27;</span>) # 这个不能被赋值，因为他是自己操作自己，单独一条语句即可<br>print(lst)<br></code></pre></td></tr></table></figure>
+
+<p>新增至少一个元素</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs c">lst = [<span class="hljs-string">&#x27;mi&#x27;</span>, <span class="hljs-string">&#x27;huawei&#x27;</span>, <span class="hljs-string">&#x27;vivo&#x27;</span>, <span class="hljs-string">&#x27;oppo&#x27;</span>]<br><span class="hljs-meta"># print(lst.append(<span class="hljs-string">&#x27;hfut&#x27;</span>)) #这种写法是错的，返回none</span><br>lst.extend([<span class="hljs-string">&#x27;hfut&#x27;</span>,<span class="hljs-string">&#x27;lx2035&#x27;</span>]) # 注意，多个元素的时候要用括号抱起来<br>print(lst)<br></code></pre></td></tr></table></figure>
+
+<ul>
+<li>插入元素到列表</li>
+</ul>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs c">lst = [<span class="hljs-string">&#x27;mi&#x27;</span>, <span class="hljs-string">&#x27;huawei&#x27;</span>, <span class="hljs-string">&#x27;vivo&#x27;</span>, <span class="hljs-string">&#x27;oppo&#x27;</span>]<br><span class="hljs-meta"># print(lst.append(<span class="hljs-string">&#x27;hfut&#x27;</span>)) #这种写法是错的，返回none</span><br>lst.insert(<span class="hljs-number">2</span>,<span class="hljs-string">&#x27;lx2035&#x27;</span>) # 注意是从<span class="hljs-number">0</span>开始<br>print(lst)<br></code></pre></td></tr></table></figure>
+
+<ul>
+<li>下标操作</li>
+</ul>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs c">lst = [<span class="hljs-string">&#x27;mi&#x27;</span>, <span class="hljs-string">&#x27;huawei&#x27;</span>, <span class="hljs-string">&#x27;vivo&#x27;</span>, <span class="hljs-string">&#x27;oppo&#x27;</span>,<span class="hljs-string">&#x27;huawei&#x27;</span>]<br>print(lst[<span class="hljs-number">1</span>]) #下标索引，注意是需要中括号<br></code></pre></td></tr></table></figure>
+
+<p><strong>使用下标进行索引</strong></p>
+<blockquote>
+<p>正向索引</p>
+</blockquote>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/249d08c134d37b4e07c44cd13777b6a7.png" srcset="/img/loading.gif" lazyload></p>
+<blockquote>
+<p>反向索引</p>
+</blockquote>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/5810bd722fe636ea04aa0eb0d4578fa0.png" srcset="/img/loading.gif" lazyload></p>
+<blockquote>
+<p>截取索引</p>
+</blockquote>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/8d3e45cdb8c5ed12febdc8625672cc99.png" srcset="/img/loading.gif" lazyload></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs c">lst = [<span class="hljs-string">&#x27;mi&#x27;</span>, <span class="hljs-string">&#x27;huawei&#x27;</span>, <span class="hljs-string">&#x27;vivo&#x27;</span>, <span class="hljs-string">&#x27;oppo&#x27;</span>,<span class="hljs-string">&#x27;huawei&#x27;</span>]<br>print(lst[<span class="hljs-number">1</span>]) #下标索引，注意是需要中括号<br>print(lst[<span class="hljs-number">-4</span>])<br>print(lst[<span class="hljs-number">1</span>:<span class="hljs-number">2</span>]) #注意截取是个列表，我这样是一个元素的列表<br></code></pre></td></tr></table></figure>
+
+<p><strong>使用下标进行各种切片 list[start_index: stop_index: step] 起始位置 结束位置 步长</strong></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs c">lst = [<span class="hljs-string">&#x27;mi&#x27;</span>, <span class="hljs-string">&#x27;huawei&#x27;</span>, <span class="hljs-string">&#x27;vivo&#x27;</span>, <span class="hljs-string">&#x27;oppo&#x27;</span>,<span class="hljs-string">&#x27;huawei&#x27;</span>]<br>print(lst[::]) # 全部缺省，等于没切<br>print(lst[<span class="hljs-number">1</span>:]) #从<span class="hljs-number">1</span>开始<br>print(lst[::<span class="hljs-number">-1</span>]) #等效逆序<br>print(lst[::<span class="hljs-number">2</span>]) #偶数位置<br>print(lst[<span class="hljs-number">1</span>::<span class="hljs-number">2</span>]) #奇数位置<br>lst[:<span class="hljs-number">2</span>] = [<span class="hljs-string">&#x27;lx2035&#x27;</span>,<span class="hljs-string">&#x27;lx2035&#x27;</span>] #替换前两个<br>print(lst)<br></code></pre></td></tr></table></figure>
+
+<ul>
+<li>删除指定元素</li>
+</ul>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs c">lst = [<span class="hljs-string">&#x27;mi&#x27;</span>, <span class="hljs-string">&#x27;huawei&#x27;</span>, <span class="hljs-string">&#x27;vivo&#x27;</span>, <span class="hljs-string">&#x27;oppo&#x27;</span>,<span class="hljs-string">&#x27;huawei&#x27;</span>]<br>del lst[<span class="hljs-number">0</span>] #使用del命令删除<br>print(lst)<br>lst.remove(<span class="hljs-string">&#x27;huawei&#x27;</span>) #使用remove移除，移除这个值的第一个匹配项<br>print(lst)<br>lst.pop(<span class="hljs-number">-2</span>) #使用pop移除， 按照索引来移除项,默认是<span class="hljs-number">-1</span><br>print(lst)<br></code></pre></td></tr></table></figure>
+
+<ul>
+<li>删除所有元素</li>
+</ul>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs c">lst = [<span class="hljs-string">&#x27;mi&#x27;</span>, <span class="hljs-string">&#x27;huawei&#x27;</span>, <span class="hljs-string">&#x27;vivo&#x27;</span>, <span class="hljs-string">&#x27;oppo&#x27;</span>,<span class="hljs-string">&#x27;huawei&#x27;</span>]<br>del lst #列表都没了，从内存消失<br>print(lst)<br><br>lst = [<span class="hljs-string">&#x27;mi&#x27;</span>, <span class="hljs-string">&#x27;huawei&#x27;</span>, <span class="hljs-string">&#x27;vivo&#x27;</span>, <span class="hljs-string">&#x27;oppo&#x27;</span>,<span class="hljs-string">&#x27;huawei&#x27;</span>]<br>lst.clear() #变为空列表<br>print(lst)<br></code></pre></td></tr></table></figure>
+
+<ul>
+<li>元素出现次数</li>
+</ul>
+<p>列表是可重复的，故而这样就是没啥问题，操作如下</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs c">lst = [<span class="hljs-string">&#x27;mi&#x27;</span>, <span class="hljs-string">&#x27;huawei&#x27;</span>, <span class="hljs-string">&#x27;vivo&#x27;</span>, <span class="hljs-string">&#x27;oppo&#x27;</span>,<span class="hljs-string">&#x27;huawei&#x27;</span>]<br>print(lst.count(<span class="hljs-string">&#x27;huawei&#x27;</span>)) #出现两次<br></code></pre></td></tr></table></figure>
+
+<ul>
+<li>逆序</li>
+</ul>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs c">lst = [<span class="hljs-string">&#x27;mi&#x27;</span>, <span class="hljs-string">&#x27;huawei&#x27;</span>, <span class="hljs-string">&#x27;vivo&#x27;</span>, <span class="hljs-string">&#x27;oppo&#x27;</span>,<span class="hljs-string">&#x27;huawei&#x27;</span>]<br>lst.reverse()<br>print(lst) <br></code></pre></td></tr></table></figure>
+
+<ul>
+<li>排序</li>
+</ul>
+<p><strong>下面有专门说排序的。这里略过（sort和sorted函数）</strong></p>
+<ul>
+<li>浅复制</li>
+</ul>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs c">lst = [<span class="hljs-string">&#x27;mi&#x27;</span>, <span class="hljs-string">&#x27;huawei&#x27;</span>, <span class="hljs-string">&#x27;vivo&#x27;</span>, <span class="hljs-string">&#x27;oppo&#x27;</span>,<span class="hljs-string">&#x27;huawei&#x27;</span>]<br>lst1 = lst.copy()<br>print(lst1) <br></code></pre></td></tr></table></figure>
+
+<p><strong>列表平铺</strong><br><strong>[[[1,2,3], [4,5,6]]] -&gt; [1, 2, 3, 4, 5, 6]</strong></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs c">lst = [[<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>],[<span class="hljs-number">4</span>,<span class="hljs-number">5</span>,<span class="hljs-number">6</span>]]<br>result = []<br><span class="hljs-keyword">for</span> item in lst:<br>    <span class="hljs-keyword">for</span> num in item:<br>        result.append(num)<br><br>print(result)<br></code></pre></td></tr></table></figure>
+
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs c"># 使用sum函数<br>lst = [[<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>],[<span class="hljs-number">4</span>,<span class="hljs-number">5</span>,<span class="hljs-number">6</span>]]<br>lst_new = sum(lst,[]) #不会改变原列表<br>print(lst_new)<br></code></pre></td></tr></table></figure>
+
+<p>sum是用来对序列求和的，这样就相当于每个元素都加0，就保持了自己的原样</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs c"># 使用<br>lst = [[<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>],[<span class="hljs-number">4</span>,<span class="hljs-number">5</span>,<span class="hljs-number">6</span>]]<br>lst_new = [num <span class="hljs-keyword">for</span> item in lst <span class="hljs-keyword">for</span> num in item] <br>print(lst_new)<br></code></pre></td></tr></table></figure>
+
+<blockquote>
+<p>元组</p>
+</blockquote>
+<ul>
+<li>元组一旦定义就不允许更改</li>
+<li>不可进行增删改等操作</li>
+<li>使用tuple函数变其他为元组（列表集合什么的）</li>
+<li></li>
+</ul>
+<p><strong>zip函数：将可迭代的对象作为参数打包为元组,然后形成这些元祖组成的列表</strong></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs c">a = [<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>]<br>b = [<span class="hljs-number">4</span>,<span class="hljs-number">5</span>,<span class="hljs-number">6</span>]<br>c = [<span class="hljs-number">2</span>,<span class="hljs-number">5</span>,<span class="hljs-number">7</span>]<br><br>new = zip(a,b,c)<br>print(<span class="hljs-built_in">list</span>(new)) #注意这个返回的是一个对象，如果要变成列表，要lst转换<br></code></pre></td></tr></table></figure>
+
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs c">a = [<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>]<br>b = [<span class="hljs-number">4</span>,<span class="hljs-number">5</span>,<span class="hljs-number">6</span>]<br>c = [<span class="hljs-number">2</span>,<span class="hljs-number">5</span>,<span class="hljs-number">7</span>]<br><br>new = zip(a,b)<br>lst1 = zip(*new)<br>print(<span class="hljs-built_in">list</span>(lst1)) #逆操作<br></code></pre></td></tr></table></figure>
+
+<p>这里注意是每个可变序列的元素一一匹配，就是第一个和第一个，第二个和第二个这种的，匹配次数很据短的来定<br><strong>直接使用tuple函数</strong></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs c">a = tuple() #空元祖<br><br>print(tuple(<span class="hljs-string">&#x27;abcdefg&#x27;</span>)) #字符串转为元祖<br></code></pre></td></tr></table></figure>
+
+<p>只有一个元素的时候，要在元素后面添加,不然当成一个数据</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs c">tup = (<span class="hljs-number">50</span>) #<span class="hljs-number">50</span>就是一个整形数据<br>tup1 = (<span class="hljs-number">50</span>,) #是只有一个元素的元祖<br></code></pre></td></tr></table></figure>
+
+<p><strong>访问元祖</strong><br>还是下标索引</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs c">tup1 = (<span class="hljs-number">12</span>, <span class="hljs-number">34</span> ,<span class="hljs-number">56</span>)<br>tup2 = (<span class="hljs-string">&#x27;abc&#x27;</span>, <span class="hljs-string">&#x27;xyz&#x27;</span>)<br><br>#注意不能修改下标，元祖是不能修改的<br><br>print(tup1[<span class="hljs-number">0</span>],tup1[<span class="hljs-number">1</span>:<span class="hljs-number">2</span>]) #注意后面一个返回的是一个新的元祖<br></code></pre></td></tr></table></figure>
+
+<p>注意，元祖不可修改是元素不可增删改，但是可以进行拼接</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs c">tup1 = (<span class="hljs-number">12</span>, <span class="hljs-number">34</span> ,<span class="hljs-number">56</span>)<br>tup2 = (<span class="hljs-string">&#x27;abc&#x27;</span>, <span class="hljs-string">&#x27;xyz&#x27;</span>)<br><br>#注意不能修改下标，元祖是不能修改的<br><br>print(tup1+tup2) #拼接<br></code></pre></td></tr></table></figure>
+
+<p>最值查找</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs c">tup = (<span class="hljs-number">12</span>, <span class="hljs-number">34</span> ,<span class="hljs-number">56</span>)<br>lst = (<span class="hljs-number">12</span>,<span class="hljs-number">45</span>,<span class="hljs-number">85</span>)<br><br>#注意不能修改下标，元祖是不能修改的<br><br>print(max(tup),max(lst)) #拼接<br>print(min(tup),min(lst)) #拼接<br></code></pre></td></tr></table></figure>
+
+<blockquote>
+<p>字典</p>
+</blockquote>
+<ul>
+<li>字典是无序的，打印就知道不会按照你写的那样排</li>
+<li>键值对，写的时候要规范</li>
+</ul>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/4f7b13347f6a7de66d99d3e368651fa7.png" srcset="/img/loading.gif" lazyload><br><strong>创建字典</strong></p>
+<p><strong>访问字典里的值</strong><br><strong>修改字典</strong></p>
+<blockquote>
+<p>集合</p>
+</blockquote>
+<ul>
+<li>无序不可变序列，不可重复，每个元素都是唯一的</li>
+<li>集合中不能有可变的数据</li>
+<li></li>
+</ul>
+<p>创建空集合必须用set而不是{},因为这会和字典冲突</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs c">set0 = <span class="hljs-built_in">set</span>() #创建了一个空集合<br>set1 = &#123;<span class="hljs-string">&#x27;mi&#x27;</span>,<span class="hljs-string">&#x27;huawei&#x27;</span>,<span class="hljs-string">&#x27;oppo&#x27;</span>,<span class="hljs-string">&#x27;vivo&#x27;</span>&#125; #创建集合，和列表非常像<br>set2 = <span class="hljs-built_in">set</span>(<span class="hljs-string">&#x27;asffasfagasd&#x27;</span>)<br>print(set2)<br></code></pre></td></tr></table></figure>
+
+<p>集合之间的运算（<strong>跟数学好像是一样的</strong>）</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs c">a = <span class="hljs-built_in">set</span>(<span class="hljs-string">&#x27;asffasfagasd&#x27;</span>)<br>b = <span class="hljs-built_in">set</span>(<span class="hljs-string">&#x27;fsafasfsd&#x27;</span>)<br>print(a-b) <span class="hljs-meta"># a有b没有</span><br>print(a|b) <span class="hljs-meta"># ab中的所有</span><br>print(a&amp;b) <span class="hljs-meta"># ab都有的</span><br>print(a^b) # 不同时在ab之中的<br></code></pre></td></tr></table></figure>
+
+<p>集合添加元素</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs c">set1 = &#123;<span class="hljs-string">&#x27;mi&#x27;</span>,<span class="hljs-string">&#x27;huawei&#x27;</span>,<span class="hljs-string">&#x27;oppo&#x27;</span>,<span class="hljs-string">&#x27;vivo&#x27;</span>&#125; #创建集合，和列表非常像<br>set1.add(<span class="hljs-string">&#x27;lx2035&#x27;</span>)<br>print(set1)<br></code></pre></td></tr></table></figure>
+
+<p>添加可变序列</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs c">set1 = &#123;<span class="hljs-string">&#x27;mi&#x27;</span>,<span class="hljs-string">&#x27;huawei&#x27;</span>,<span class="hljs-string">&#x27;oppo&#x27;</span>,<span class="hljs-string">&#x27;vivo&#x27;</span>&#125; #创建集合，和列表非常像<br>set1.add(<span class="hljs-string">&#x27;lx2035&#x27;</span>) #注意不能是已经有了的，不然没意义<br>print(set1)<br>set1.update([<span class="hljs-string">&#x27;fsfd&#x27;</span>,<span class="hljs-string">&#x27;fsadfd&#x27;</span>]) #添加可变序列<br>print(set1)<br></code></pre></td></tr></table></figure>
+
+<p>删除元素</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs c">set1 = &#123;<span class="hljs-string">&#x27;mi&#x27;</span>,<span class="hljs-string">&#x27;huawei&#x27;</span>,<span class="hljs-string">&#x27;oppo&#x27;</span>,<span class="hljs-string">&#x27;vivo&#x27;</span>&#125; #创建集合，和列表非常像<br>set1.remove(<span class="hljs-string">&#x27;mi&#x27;</span>) #元素不存在会报错<br>print(set1)<br>set1.discard(<span class="hljs-string">&#x27;mi&#x27;</span>) #元素不存在不会报错<br>print(set1)<br>set1.pop() #因为集合是无序的，所以是随机删除<br>print(set1)<br></code></pre></td></tr></table></figure>
+
+<h2 id="2、常见函数"><a href="#2、常见函数" class="headerlink" title="2、常见函数"></a>2、常见函数</h2><ul>
+<li>map函数<br>会根据提供的函数对指定序列做映射，类似遍历</li>
+</ul>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs c">def <span class="hljs-title function_">square</span><span class="hljs-params">(x)</span>:<br>    <span class="hljs-keyword">return</span> x**2<br><br><span class="hljs-title function_">print</span><span class="hljs-params">(<span class="hljs-built_in">map</span>(square,[<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>,<span class="hljs-number">4</span>]))</span> # 返回迭代器地址<br><span class="hljs-title function_">print</span><span class="hljs-params">(<span class="hljs-built_in">list</span>(<span class="hljs-built_in">map</span>(square,[<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>,<span class="hljs-number">4</span>])))</span><br><br><span class="hljs-title function_">print</span><span class="hljs-params">(<span class="hljs-built_in">list</span>(<span class="hljs-built_in">map</span>(lambda x:x**<span class="hljs-number">2</span>,[<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>,<span class="hljs-number">4</span>])))</span> #使用匿名函数，结果相同<br></code></pre></td></tr></table></figure>
+
+<p>有多个参数的时候，按照元素数目最少的来算</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs c">listx = [<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>,<span class="hljs-number">4</span>,<span class="hljs-number">5</span>,<span class="hljs-number">6</span>,<span class="hljs-number">7</span>]       # <span class="hljs-number">7</span> 个元素<br>listy = [<span class="hljs-number">2</span>,<span class="hljs-number">3</span>,<span class="hljs-number">4</span>,<span class="hljs-number">5</span>,<span class="hljs-number">6</span>,<span class="hljs-number">7</span>]         # <span class="hljs-number">6</span> 个元素 <br>listz = [<span class="hljs-number">100</span>,<span class="hljs-number">100</span>,<span class="hljs-number">100</span>,<span class="hljs-number">100</span>]     # <span class="hljs-number">4</span> 个元素<br>list_result = <span class="hljs-built_in">map</span>(lambda x,y,z : x**<span class="hljs-number">2</span> + y + z,listx, listy, listz)<br>print(<span class="hljs-built_in">list</span>(list_result))<br></code></pre></td></tr></table></figure>
+
+<p>还可用于批量对列表字符串处理</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs c">name_list=&#123;<span class="hljs-string">&#x27;tony&#x27;</span>,<span class="hljs-string">&#x27;cHarLIE&#x27;</span>,<span class="hljs-string">&#x27;rachAEl&#x27;</span>&#125;<br>def format_name(s):<br>    ss=s[<span class="hljs-number">0</span>:<span class="hljs-number">1</span>].upper()+s[<span class="hljs-number">1</span>:].lower();<br>    <span class="hljs-keyword">return</span> ss;<br>print (<span class="hljs-built_in">list</span>(<span class="hljs-built_in">map</span>(format_name,name_list)))<br></code></pre></td></tr></table></figure>
+
+<p>可以看出函数是对字符串的第一个大写，最后一个变小写，使用map函数对其中所有字符串一起操作</p>
+<ul>
+<li>eval函数<br>执行一个字符串表达式，并返回表达式的值,相当与计算字符串里的式子</li>
+</ul>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs c">x = <span class="hljs-number">7</span><br>print(eval(<span class="hljs-string">&#x27;x*3&#x27;</span>)) # 直接计算<br>print(eval(<span class="hljs-string">&#x27;pow(2,2)&#x27;</span>)) # 内置函数计算<br></code></pre></td></tr></table></figure>
+
+<p>就是返回他自己认为正确的值，比较有意思的是可以从输入返回数字</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-number">45</span><br>a,b = eval(input())<br>print(a,b,type(a),type(b))<br><br>这里我输入<span class="hljs-number">45</span>,<span class="hljs-number">56.7</span> 就能自动给ab，并且用<span class="hljs-type">int</span>和<span class="hljs-type">float</span>的形式保存<br></code></pre></td></tr></table></figure>
+
+<p>输入的是数字才行，这样直接转化为数字计算，不然字符串什么的计算不了，会报错</p>
+<p><strong>但是int(input()) 输入小数的话小数直接没有,因为就算是强制类型转换也会丢掉小数</strong><br><strong>比如</strong></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">print(<span class="hljs-type">int</span>(<span class="hljs-number">5.65</span>)) #输出５<br></code></pre></td></tr></table></figure>
+
+<blockquote>
+<p>保留小数的方法：内置函数round</p>
+</blockquote>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs c"># 保留指定位数的小数<br>print(round(<span class="hljs-number">3.1415926</span>,<span class="hljs-number">1</span>))<br>print(round(<span class="hljs-number">3.1415926</span>,<span class="hljs-number">2</span>))<br>print(round(<span class="hljs-number">3.1415926</span>,<span class="hljs-number">3</span>)) #遵循四舍五入<br>print(round(<span class="hljs-number">3.1415926</span>)) #小数位数不填就是整数<br></code></pre></td></tr></table></figure>
+
+<p>这里在补充一下计算不精确的问题，描述如下</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs c">print(<span class="hljs-number">0.1</span>+<span class="hljs-number">0.2</span>) #结果不是<span class="hljs-number">0.3</span><br>print((<span class="hljs-number">0.1</span>+<span class="hljs-number">0.2</span>) == <span class="hljs-number">0.3</span>) #显然结果为False<br></code></pre></td></tr></table></figure>
+
+<p>原因好像是计算机用二进制计算，计算后有返回，中间有数据省略，就像我们做大计算的时候，结果是多个结果的累加的时候不要一个个算出来四舍五入在相加，这样累计四舍五人几次的误差也就挺大。</p>
+<p><strong>要解决这样的问题</strong></p>
+<ul>
+<li>使用范围，就是两者误差小于一定值就认为相等</li>
+<li>使用decimal函数，具体如下：</li>
+</ul>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs c">from decimal import Decimal<br><span class="hljs-title function_">print</span><span class="hljs-params">(Decimal(<span class="hljs-number">0.125</span>)+Decimal(<span class="hljs-number">0.125</span>))</span> #结果为0.250<br></code></pre></td></tr></table></figure>
+
+<ul>
+<li>使用格式化字符串的方法</li>
+</ul>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">print(<span class="hljs-string">&#x27;&#123;0:.2f&#125;&#x27;</span>.format(<span class="hljs-number">0.125</span>)) #直接保留，没有四舍五入,这里是两位小数<br></code></pre></td></tr></table></figure>
+
+<ul>
+<li>divmod函数</li>
+</ul>
+<p>把除数和余数运算结果结合起来，返回一个包含商和余数的元组(a &#x2F;&#x2F; b, a % b)</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">print(divmod(<span class="hljs-number">7</span>,<span class="hljs-number">2</span>)) #返回<span class="hljs-number">7</span>、<span class="hljs-number">2</span>的商和余数<br></code></pre></td></tr></table></figure>
+
+<ul>
+<li>sort sorted函数</li>
+</ul>
+<p>对原列表进行排序，如果指定参数，则使用比较函数指定的比较函数</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs c">aList = [<span class="hljs-string">&#x27;mi&#x27;</span>, <span class="hljs-string">&#x27;huawei&#x27;</span>, <span class="hljs-string">&#x27;vivo&#x27;</span>, <span class="hljs-string">&#x27;oppo&#x27;</span>]<br> <br>aList.sort()<br>print (aList) #注意这里是源列表重新排，改变源列表了已经<br></code></pre></td></tr></table></figure>
+
+<p>对列表元素直接排，是按照首字母排序</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs c">aList = [<span class="hljs-string">&#x27;mi&#x27;</span>, <span class="hljs-string">&#x27;huawei&#x27;</span>, <span class="hljs-string">&#x27;vivo&#x27;</span>, <span class="hljs-string">&#x27;oppo&#x27;</span>]<br> <br>aList.sort(reverse=True) #指定降序排列<br>print (aList)<br></code></pre></td></tr></table></figure>
+
+<p>下面进行指定元素排列</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs c">def <span class="hljs-title function_">getsecond</span><span class="hljs-params">(lst)</span>:<br>    <span class="hljs-keyword">return</span> lst[1]<br><br>aList = [<span class="hljs-string">&#x27;mi&#x27;</span>, <span class="hljs-string">&#x27;huawei&#x27;</span>, <span class="hljs-string">&#x27;vivo&#x27;</span>, <span class="hljs-string">&#x27;oppo&#x27;</span>]<br> <br>aList.sort(key=getsecond,reverse=True)<br>print (aList)<br></code></pre></td></tr></table></figure>
+
+<p>有点意思的数字和字符串一起排序</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs c">lst = [<span class="hljs-number">-1</span>, <span class="hljs-number">-3</span>, <span class="hljs-number">1</span>, <span class="hljs-number">0</span>, <span class="hljs-number">3</span>, <span class="hljs-string">&#x27;a&#x27;</span>, <span class="hljs-string">&#x27;b&#x27;</span>, <span class="hljs-string">&#x27;c&#x27;</span>]<br>lst.sort(key = str) #全部转成字符串<br>print(lst) #先排数字，字符串后面排<br></code></pre></td></tr></table></figure>
+
+<p><strong>与sort相比，sorted函数会产生一个新的排序列表，不会改变原来的列表</strong></p>
+<p><strong>递归函数</strong></p>
+<p><font color=#B22222 >函数体内部调用函数本身，就是递归，优点是思路和代码简单，缺点是占用内存多，效率低（调用一次函数就会创建一个堆栈）<br><font color=#23238E ></p>
+<blockquote>
+<p><strong>使用递归计算阶乘</strong></p>
+</blockquote>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs c">def <span class="hljs-title function_">fac</span><span class="hljs-params">(n)</span>:<br>    <span class="hljs-keyword">if</span> n==<span class="hljs-number">1</span>:<br>        <span class="hljs-keyword">return</span> <span class="hljs-number">1</span><br>    <span class="hljs-keyword">else</span>:<br>        <span class="hljs-keyword">return</span> n*fac(n<span class="hljs-number">-1</span>)<br>print(fac(<span class="hljs-number">6</span>))<br></code></pre></td></tr></table></figure>
+
+<blockquote>
+<p><strong>斐波那契数列</strong></p>
+</blockquote>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs c">def <span class="hljs-title function_">fib</span><span class="hljs-params">(n)</span>:<br>    <span class="hljs-keyword">if</span> n==<span class="hljs-number">1</span>:<br>        <span class="hljs-keyword">return</span> <span class="hljs-number">1</span><br>    elif n==<span class="hljs-number">2</span>:<br>        <span class="hljs-keyword">return</span> <span class="hljs-number">1</span><br>    <span class="hljs-keyword">else</span>:<br>        <span class="hljs-keyword">return</span> fib(n<span class="hljs-number">-1</span>)+fib(n<span class="hljs-number">-2</span>)<br><br><span class="hljs-keyword">for</span> i in range(<span class="hljs-number">1</span>,<span class="hljs-number">7</span>):<br>    print(fib(i)) <br></code></pre></td></tr></table></figure>
+
+<p><strong>try-except尝试</strong></p>
+<blockquote>
+<p><strong>try没问题就是else的内容，不然就是except的内容</strong></p>
+</blockquote>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs c">try:<br>    a = <span class="hljs-type">int</span>(input(<span class="hljs-string">&#x27;输入第一个数&#x27;</span>))<br>    a = <span class="hljs-type">int</span>(input(<span class="hljs-string">&#x27;输入第二个数&#x27;</span>))<br>    result = n1/n2<br>except BaseException as e:<br>    print(<span class="hljs-string">&#x27;出错了&#x27;</span>)<br>    print(e)<br><span class="hljs-keyword">else</span>:<br>    print(<span class="hljs-string">&#x27;结果为&#x27;</span>,result)<br>finally:<br>    print(<span class="hljs-string">&#x27;无论如何都执行&#x27;</span>)<br></code></pre></td></tr></table></figure>
+
+<blockquote>
+<p><strong>常见异常</strong></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>异常</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Zero Division Error</td>
+<td>除0</td>
+</tr>
+<tr>
+<td>IndexError</td>
+<td>序列中没有这个索引</td>
+</tr>
+<tr>
+<td>KeyError</td>
+<td>映射中没有这个键</td>
+</tr>
+<tr>
+<td>Name Error</td>
+<td>未声明对象</td>
+</tr>
+<tr>
+<td>SyntaxError</td>
+<td>语法错误</td>
+</tr>
+<tr>
+<td>Value Error</td>
+<td>传入无效参数</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>打印异常信息</strong></p>
+</blockquote>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs c">import traceback<br>try:<br>    print(<span class="hljs-number">1</span>/<span class="hljs-number">0</span>)<br>except:<br>    traceback.print_exc()<br></code></pre></td></tr></table></figure>
+
+<h2 id="3、运算符"><a href="#3、运算符" class="headerlink" title="3、运算符"></a>3、运算符</h2><table>
+<thead>
+<tr>
+<th>运算符</th>
+<th align="center">表示</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>算术运算符</td>
+<td align="center">+、-、<em>、&#x2F;、&#x2F;&#x2F;、%、</em>*</td>
+</tr>
+<tr>
+<td>关系运算符</td>
+<td align="center">&gt;、&lt;、&#x3D;&#x3D;、&lt;&#x3D;、&gt;&#x3D;、!&#x3D;</td>
+</tr>
+<tr>
+<td>测试运算符</td>
+<td align="center">in、not in、is、is not</td>
+</tr>
+<tr>
+<td>逻辑运算符</td>
+<td align="center">and、or、not</td>
+</tr>
+<tr>
+<td>位运算符</td>
+<td align="center">~、&amp;、</td>
+</tr>
+<tr>
+<td>矩阵乘法运算符</td>
+<td align="center">@</td>
+</tr>
+</tbody></table>
+<h2 id="4、字符串和正则表达式"><a href="#4、字符串和正则表达式" class="headerlink" title="4、字符串和正则表达式"></a>4、字符串和正则表达式</h2><p>Python 3完全支持中文字符，默认使用UTF8编码格式，无论是一个数字、英文字母，还是一个汉字，在统计字符串长度时都按一个字符对待和处理</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs c">str = <span class="hljs-string">&#x27;字符串&#x27;</span><br>str1= <span class="hljs-string">&#x27;字符串2020&#x27;</span><br>姓名 = <span class="hljs-string">&#x27;lx2035&#x27;</span><br><br>print(str,str1,姓名)<br></code></pre></td></tr></table></figure>
+
+<p>字符串常用操作</p>
+<table>
+<thead>
+<tr>
+<th align="center">操作</th>
+<th align="center">含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">+</td>
+<td align="center">连接</td>
+</tr>
+<tr>
+<td align="center">*</td>
+<td align="center">重复</td>
+</tr>
+<tr>
+<td align="center">[],index(),rindex()</td>
+<td align="center">索引</td>
+</tr>
+<tr>
+<td align="center">[::]</td>
+<td align="center">剪切</td>
+</tr>
+<tr>
+<td align="center">len</td>
+<td align="center">长度</td>
+</tr>
+<tr>
+<td align="center">upper(),lower()</td>
+<td align="center">字符串字母大小写</td>
+</tr>
+<tr>
+<td align="center">capitalize(),title(),swapcase()</td>
+<td align="center">首字母大写</td>
+</tr>
+<tr>
+<td align="center">strip()</td>
+<td align="center">去两边空格及指定字符</td>
+</tr>
+<tr>
+<td align="center">spilt(),rsplit(),lstrip()</td>
+<td align="center">按照指定自负分割</td>
+</tr>
+<tr>
+<td align="center">join()</td>
+<td align="center">连接</td>
+</tr>
+<tr>
+<td align="center">find(),rfind()</td>
+<td align="center">搜素</td>
+</tr>
+<tr>
+<td align="center">replace()</td>
+<td align="center">替换</td>
+</tr>
+<tr>
+<td align="center">for in</td>
+<td align="center">迭代</td>
+</tr>
+<tr>
+<td align="center">startswitch(),endswitch(),···</td>
+<td align="center">对齐</td>
+</tr>
+<tr>
+<td align="center"><strong>访问字符串</strong></td>
+<td align="center"></td>
+</tr>
+</tbody></table>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/7fe465c2f61ee568985f905a8ee2e424.png" srcset="/img/loading.gif" lazyload></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs c"># 引号来创建字符串<br>str1 = <span class="hljs-string">&#x27;lx2035-helloworld&#x27;</span><br><br>#访问字符串<br>print(str1[<span class="hljs-number">0</span>],str1[<span class="hljs-number">1</span>:<span class="hljs-number">5</span>])<br></code></pre></td></tr></table></figure>
+
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs c"># 引号来创建字符串<br>str1 = <span class="hljs-string">&#x27;lx2035-helloworld&#x27;</span><br><br># 修改字符串<br>str1 = str1[<span class="hljs-number">1</span>:<span class="hljs-number">5</span>]+<span class="hljs-string">&#x27;aaa&#x27;</span><br>print(str1)<br></code></pre></td></tr></table></figure>
+
+<p><strong>字符串格式化</strong></p>
+<table>
+<thead>
+<tr>
+<th align="center">%c</th>
+<th align="center">格式化字符及其ASCII码</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">%s</td>
+<td align="center">格式化字符串</td>
+</tr>
+<tr>
+<td align="center">%d</td>
+<td align="center">格式化整数</td>
+</tr>
+<tr>
+<td align="center">%u</td>
+<td align="center">格式化无符号整型</td>
+</tr>
+<tr>
+<td align="center">%o</td>
+<td align="center">格式化无符号八进制数</td>
+</tr>
+<tr>
+<td align="center">%x</td>
+<td align="center">格式化无符号十六进制数</td>
+</tr>
+<tr>
+<td align="center">%X</td>
+<td align="center">格式化无符号十六进制数（大写）</td>
+</tr>
+<tr>
+<td align="center">%f</td>
+<td align="center">格式化浮点数字，可指定小数点后的精度</td>
+</tr>
+<tr>
+<td align="center">%e</td>
+<td align="center">用科学计数法格式化浮点数</td>
+</tr>
+<tr>
+<td align="center">%E</td>
+<td align="center">作用同%e，用科学计数法格式化浮点数</td>
+</tr>
+<tr>
+<td align="center">%g</td>
+<td align="center">%f和%e的简写</td>
+</tr>
+<tr>
+<td align="center">%G</td>
+<td align="center">%f 和 %E 的简写</td>
+</tr>
+<tr>
+<td align="center">%p</td>
+<td align="center">用十六进制数格式化变量的地址</td>
+</tr>
+<tr>
+<td align="center"><strong>辅助指令</strong></td>
+<td align="center"></td>
+</tr>
+<tr>
+<td align="center">*</td>
+<td align="center">定义宽度或者小数点精度</td>
+</tr>
+<tr>
+<td align="center">:—:</td>
+<td align="center">:——————————————————————————-:</td>
+</tr>
+<tr>
+<td align="center">-</td>
+<td align="center">用做左对齐</td>
+</tr>
+<tr>
+<td align="center">+</td>
+<td align="center">在正数前面显示加号( + )</td>
+</tr>
+<tr>
+<td align="center">sp</td>
+<td align="center">在正数前面显示空格</td>
+</tr>
+<tr>
+<td align="center">#</td>
+<td align="center">在八进制数前面显示零(‘0’)，在十六进制前面显示’0x’或者’0X’(取决于用的是’x’还是’X’)</td>
+</tr>
+<tr>
+<td align="center">0</td>
+<td align="center">显示的数字前面填充’0’而不是默认的空格</td>
+</tr>
+<tr>
+<td align="center">%</td>
+<td align="center">‘%%’输出一个单一的’%’</td>
+</tr>
+<tr>
+<td align="center">(var)</td>
+<td align="center">映射变量(字典参数)</td>
+</tr>
+<tr>
+<td align="center">m.n.</td>
+<td align="center">m 是显示的最小总宽度,n 是小数点后的位数(如果可用的话)</td>
+</tr>
+</tbody></table>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">print (<span class="hljs-string">&quot;我叫 %s 今年 %d 岁!&quot;</span> % (<span class="hljs-string">&#x27;小明&#x27;</span>, <span class="hljs-number">10</span>))<br></code></pre></td></tr></table></figure>
+
+<p>使用format函数<strong>基本语法是{}和：来代替%</strong></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs c"><br>print(<span class="hljs-string">&#x27;&#123;&#125;&#123;&#125;&#x27;</span>.format(<span class="hljs-string">&#x27;hello&#x27;</span>,<span class="hljs-string">&#x27;world&#x27;</span>))<br>print(<span class="hljs-string">&#x27;&#123;1&#125;&#123;0&#125;&#x27;</span>.format(<span class="hljs-string">&#x27;hello&#x27;</span>,<span class="hljs-string">&#x27;world&#x27;</span>)) #指定位置<br>print(<span class="hljs-string">&#x27;&#123;:.2f&#125;&#x27;</span>.format(<span class="hljs-number">3.1415926</span>)) #格式化字符串<br></code></pre></td></tr></table></figure>
+
+<h2 id="5、面向对象"><a href="#5、面向对象" class="headerlink" title="5、面向对象"></a>5、面向对象</h2><blockquote>
+<p>面向对象-类</p>
+<font color=#0000FF ></blockquote>
+<ul>
+<li>多个类似事物的统称，具有一些共性（帮助人们快速理解事物）</li>
+<li>不同的数据类型属于不同的类（整形，浮点，字符等）</li>
+</ul>
+<blockquote>
+<p>　面向对象-对象</p>
+</blockquote>
+<ul>
+<li>int对象为例，9，100，65都是一个个对象，##1、面向对象-类</li>
+</ul>
+<blockquote>
+<p>编写对象</p>
+</blockquote>
+<blockquote>
+<p><strong>class开头，对象名大写</strong></p>
+</blockquote>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">Student</span>:</span><br>    pass<br><span class="hljs-title function_">print</span><span class="hljs-params">(id(Student))</span> #内存空间<br><span class="hljs-title function_">print</span><span class="hljs-params">(type(Student))</span> # 类型<br><span class="hljs-title function_">print</span><span class="hljs-params">(Student)</span># 内容<br></code></pre></td></tr></table></figure>
+
+<blockquote>
+<p><strong>类方法</strong></p>
+</blockquote>
+<p>注意，类之内的是方法，之外的叫函数</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">Student</span>:</span><br>    native_pace = <span class="hljs-string">&#x27;吉林&#x27;</span> #类属性<br><br>    def __init__(self,name,age): # 初始化方法<br>        self.name=name #实例属性<br>        self.age=age<br><br>    def eat(self): # 类的实例方法<br>        print(<span class="hljs-string">&#x27;在吃饭&#x27;</span>)<br><br>    @staticmethod # 静态方法<br>    def method():<br>        print(<span class="hljs-string">&#x27;静态方法&#x27;</span>)<br><br>    @classmethod # 动态方法<br>    def cm(cls):<br>        print(<span class="hljs-string">&#x27;动态方法&#x27;</span>)<br></code></pre></td></tr></table></figure>
+
+<blockquote>
+<p><strong>使用类</strong></p>
+</blockquote>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs c">stu1 = Student(<span class="hljs-string">&#x27;张三&#x27;</span>,<span class="hljs-number">20</span>)<br>stu1.eat()<br>print(stu1.name)<br>print(stu1.age)<br><br>Student.eat(stu1) # 这个和上面的是等效的<br></code></pre></td></tr></table></figure>
+
+<p>修改</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs c">stu1 = Student(<span class="hljs-string">&#x27;张三&#x27;</span>,<span class="hljs-number">20</span>)<br>stu2 = Student(<span class="hljs-string">&#x27;李四&#x27;</span>,<span class="hljs-number">30</span>)<br><br>print(Student.native_pace)<br>print(stu1.native_pace)<br>print(stu2.native_pace)<br>Student.native_pace = <span class="hljs-string">&#x27;天津&#x27;</span><br>print(stu1.native_pace)<br>print(stu2.native_pace)<br></code></pre></td></tr></table></figure>
+
+<p>修改为天津后，两个都修改了（两个student的实例对象都修改了，类指针指向原类别，所以一个变两个都变）</p>
+<blockquote>
+<p><strong>静动态方法使用</strong></p>
+</blockquote>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs c">stu1 = Student(<span class="hljs-string">&#x27;张三&#x27;</span>,<span class="hljs-number">20</span>)<br>stu2 = Student(<span class="hljs-string">&#x27;李四&#x27;</span>,<span class="hljs-number">30</span>)<br><br>print(stu1.method())<br>print(stu1.cm())<br></code></pre></td></tr></table></figure>
+
+<p>直接使用方法名进行访问</p>
+<blockquote>
+<p><strong>动态绑定属性和方法</strong></p>
+</blockquote>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">Student</span>:</span><br>    def __init__(self,name,age):<br>        self.name = name<br>        self.age = age<br>    def eat(self):<br>        print(self.name+<span class="hljs-string">&#x27;在吃饭&#x27;</span>)<br><br>stu1=Student(<span class="hljs-string">&#x27;张三&#x27;</span>,<span class="hljs-number">20</span>)<br>stu1=Student(<span class="hljs-string">&#x27;李四&#x27;</span>,<span class="hljs-number">20</span>)<br><br>stu1.gender = <span class="hljs-string">&#x27;女&#x27;</span><br>print(stu1.gender) #给对象绑定属性<br>stu1.eat() # 本身的方法<br><br>def show():<br>    print(<span class="hljs-string">&#x27;我是要添加的方法&#x27;</span>)<br>stu1.show = show<br>stu1.show()<br></code></pre></td></tr></table></figure>
+
+<p>注意哦，函数和方法不一眼的，而且这两个是只对stu1操作的，与stu2无关</p>
+<blockquote>
+<p>4、面向对象的三大特征</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>特征</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>封装</td>
+<td>提高程序的安全性，就是把属性和行为封装到类里面</td>
+</tr>
+<tr>
+<td>继承</td>
+<td>提高代码的复用性</td>
+</tr>
+<tr>
+<td>多态</td>
+<td>提高程序的可扩展和可移植性</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>封装</strong></p>
+</blockquote>
+<p>封装一个汽车对象</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">Car</span>:</span><br>    def __init__(self,brand):<br>        self.brand = brand<br>    def start(self):<br>        print(<span class="hljs-string">&#x27;汽车已启动。。。&#x27;</span>)<br><br>car = Car(<span class="hljs-string">&#x27;宝马x5&#x27;</span>)<br>car.start()<br>print(car.brand)<br></code></pre></td></tr></table></figure>
+
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">Student</span>:</span><br>    def __init__(self,name,age):<br>        self.name = name<br>        self.__age = age #加两杆就是让不容易被外面使用<br>    def show(self):<br>        print(self.name,self.__age)<br><br>stu=Student(<span class="hljs-string">&quot;张三&quot;</span>,<span class="hljs-number">20</span>)<br>stu.show()<br>print(stu.name)<br>print(stu.age) # 这个会报错，原因见上文<br><br>print(dir(stu)) # 查看所有属性<br>print(stu._Student__age) #从所有属性里面看来的，这样可以实现<br></code></pre></td></tr></table></figure>
+
+<blockquote>
+<p><strong>继承</strong></p>
+</blockquote>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><code class="hljs c">class <span class="hljs-title function_">Person</span><span class="hljs-params">(object)</span>:<br>    def __<span class="hljs-title function_">init__</span><span class="hljs-params">(self,name,age)</span>:<br>        self.name = name<br>        self.age = age<br>    def info(self):<br>        print(self.name,self.age)<br><br>class Student(Person): # 继承<br>    def __init__(self,name,age,stu_no):<br>        super().__init__(name,age)<br>        self.stu_no = stu_no<br><br>class teachofyear(Person): # 继承<br>    def __init__(self,name,age,teachofyear):<br>        super().__init__(name,age)<br>        self.teachofyear = teachofyear<br></code></pre></td></tr></table></figure>
+
+<p>多继承</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs c">class <span class="hljs-title function_">A</span><span class="hljs-params">(object)</span>:<br>    pass<br><br>class <span class="hljs-title function_">B</span><span class="hljs-params">(object)</span>:<br>    pass<br><br>class <span class="hljs-title function_">C</span> <span class="hljs-params">(A,B)</span>:<br>    pass<br></code></pre></td></tr></table></figure>
+
+<blockquote>
+<p><strong>方法重写</strong></p>
+</blockquote>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><code class="hljs c">class <span class="hljs-title function_">Person</span><span class="hljs-params">(object)</span>:<br>    def __<span class="hljs-title function_">init__</span><span class="hljs-params">(self,name,age)</span>:<br>        self.name = name<br>        self.age = age<br>    def info(self):<br>        print(self.name,self.age)<br><br>class Student(Person): # 继承<br>    def __init__(self,name,age,score):<br>        super().__init__(name,age)<br>        self.score = score<br>    def info(self):<br>        super().info()<br>        print(<span class="hljs-string">&#x27;学号：&#123;0&#125;&#x27;</span>.format(self.score))<br><br>class Teacher(Person): # 继承<br>    def __init__(self,name,age,teachofyear):<br>        super().__init__(name,age)<br>        self.teachofyear = teachofyear<br>    def info(self):<br>        super().info() #继承了父类的方法<br>        print(<span class="hljs-string">&#x27;教龄&#x27;</span>,self.teachofyear)<br><br>stu = Student(<span class="hljs-string">&#x27;张三&#x27;</span>,<span class="hljs-number">20</span>,<span class="hljs-string">&#x27;1001&#x27;</span>)<br>teacher = Teacher(<span class="hljs-string">&#x27;李四&#x27;</span>,<span class="hljs-number">50</span>,<span class="hljs-string">&#x27;10&#x27;</span>)<br><br>stu.info()<br>teacher.info()<br></code></pre></td></tr></table></figure>
+
+<blockquote>
+<p><strong>obiect类</strong></p>
+</blockquote>
+<p>是创建一个类时候默认的方法</p>
+<blockquote>
+<p><strong>多态</strong></p>
+</blockquote>
+<p>动态语言的多态，不关心对象是什么类型，只关心对象的行为</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><code class="hljs c">class <span class="hljs-title function_">Animal</span><span class="hljs-params">(object)</span>:<br>    def <span class="hljs-title function_">eat</span><span class="hljs-params">(self)</span>:<br>        <span class="hljs-title function_">print</span><span class="hljs-params">(<span class="hljs-string">&#x27;动物要吃东西&#x27;</span>)</span><br>class <span class="hljs-title function_">Dog</span><span class="hljs-params">(object)</span>:<br>    def <span class="hljs-title function_">eat</span><span class="hljs-params">(self)</span>:<br>        <span class="hljs-title function_">print</span><span class="hljs-params">(<span class="hljs-string">&#x27;狗吃肉&#x27;</span>)</span><br>class <span class="hljs-title function_">Cat</span><span class="hljs-params">(object)</span>:<br>    def <span class="hljs-title function_">eat</span><span class="hljs-params">(self)</span>:<br>        <span class="hljs-title function_">print</span><span class="hljs-params">(<span class="hljs-string">&#x27;猫吃鱼&#x27;</span>)</span><br>class <span class="hljs-title function_">Person</span><span class="hljs-params">(object)</span>:<br>    def <span class="hljs-title function_">eat</span><span class="hljs-params">(self)</span>:<br>        <span class="hljs-title function_">print</span><span class="hljs-params">(<span class="hljs-string">&#x27;人吃五谷杂粮&#x27;</span>)</span><br><br>def <span class="hljs-title function_">fun</span><span class="hljs-params">(obj)</span>:<br>    obj.<span class="hljs-title function_">eat</span><span class="hljs-params">()</span><br><br><span class="hljs-title function_">fun</span><span class="hljs-params">(Cat())</span><br><span class="hljs-title function_">fun</span><span class="hljs-params">(Dog())</span><br><span class="hljs-title function_">fun</span><span class="hljs-params">(Person())</span><br></code></pre></td></tr></table></figure>
+
+<blockquote>
+<p>5、特殊属性</p>
+</blockquote>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><code class="hljs C">class <span class="hljs-title function_">A</span><span class="hljs-params">(object)</span>:<br>    pass<br><br>class <span class="hljs-title function_">B</span><span class="hljs-params">(object)</span>:<br>    pass<br><br>class <span class="hljs-title function_">C</span> <span class="hljs-params">(A,B)</span>:<br>    def __<span class="hljs-title function_">init__</span><span class="hljs-params">(self,name,age)</span>:<br>        self.name = name<br>        self.age = age<br>x = C(<span class="hljs-string">&#x27;Jack&#x27;</span>,<span class="hljs-number">20</span>)<br>print(x.__dict__) #实例对象的属性字典<br>print(C.__dict__) # 这里打印了一个类对象的属性字典<br>print(x.__class__) #输出对象所属的类<br>print(C.__base__) #输出父类<br>print(C.__bases__)<br>print(C.__mro__) #类的层次结构<br></code></pre></td></tr></table></figure>
+
+<blockquote>
+<p>6、特殊方法</p>
+</blockquote>
+<blockquote>
+<p><strong>add len new init</strong></p>
+</blockquote>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><code class="hljs c">a = <span class="hljs-number">20</span><br>b = <span class="hljs-number">100</span><br>c = a+b #两个整数类型的对象相加<br>d = a.__add__(b) #和上面等效<br><br>print(c)<br>print(d)<br><br>class Student:<br>    def __init__(self,name):<br>        self.name=name<br>    def __add__(self,other):<br>        <span class="hljs-keyword">return</span> self.name+other.name<br><br>stu1 = Student(<span class="hljs-string">&#x27;张三&#x27;</span>)<br>stu2 = Student(<span class="hljs-string">&#x27;李四&#x27;</span>)<br><br>s = stu1+stu2 # 在student类中编写了加的操作，必须是__add__<br>s = stu1.__add__(stu2) # 或者用这种方法<br>print(s)<br><br># 类似的还有len __len__(表示对象长度)<br></code></pre></td></tr></table></figure>
+
+<ul>
+<li>new和init</li>
+</ul>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><code class="hljs c">class <span class="hljs-title function_">Person</span><span class="hljs-params">(object)</span>:<br>    def __<span class="hljs-title function_">new__</span><span class="hljs-params">(cls,*args,**kwargs)</span>:<br>        <span class="hljs-title function_">print</span><span class="hljs-params">(<span class="hljs-string">&#x27;__new__败掉用了，self的id为：&#123;0&#125;&#x27;</span>.format(id(self)))</span><br>        obj = super().__new__(cls)<br>        print(<span class="hljs-string">&#x27;创建的对象id为：&#123;0&#125;&#x27;</span>.format(id(obj)))<br>        <span class="hljs-keyword">return</span> obj<br><br>    def __init__(self,name,age):<br>        print(<span class="hljs-string">&#x27;__init__败掉用了，self的id为：&#123;0&#125;&#x27;</span>.format(id(self)))<br>        self.name=name<br>        self.age=age<br><br>print(<span class="hljs-string">&#x27;object类对象的id为：&#123;0&#125;&#x27;</span>.format(id(object)))<br>print(<span class="hljs-string">&#x27;Person类对象的id为：&#123;0&#125;&#x27;</span>.format(id(Person)))<br></code></pre></td></tr></table></figure>
+
+<h2 id="6、编码与文件操作"><a href="#6、编码与文件操作" class="headerlink" title="6、编码与文件操作"></a>6、编码与文件操作</h2><p><strong>编码</strong><br><font color=#0000FF ></p>
+<blockquote>
+<p>python解释器上使用的编码是Unicode编码（内存）</p>
+</blockquote>
+<blockquote>
+<p>.py文件在磁盘上使用的是utf-8的储存方式（外存）</p>
+</blockquote>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/8f091aa67e52cd08621c5068a8a43a4b.png" srcset="/img/loading.gif" lazyload></p>
+<p>如果要修改文件默认编码，在代码最上面添加</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#encoding=gbk</span><br></code></pre></td></tr></table></figure>
+
+<p><strong>注意，使用不同编码占用的磁盘空间（字节数不一样）</strong></p>
+<p><strong>文件读写（io）</strong></p>
+<p>内置函数open（）创建文件对象，这个是对磁盘中真实存在的文件的映射</p>
+<p>语法规则 <strong>file &#x3D; open(filename,[,mode,encoding])</strong> 默认只读，文本编写格式默认gbk</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs c">file = open(<span class="hljs-string">&#x27;1.txt&#x27;</span>,<span class="hljs-string">&#x27;r&#x27;</span>,encoding=<span class="hljs-string">&#x27;utf-8&#x27;</span>)#这里注意，我是用vscode创建的，默认是utf<span class="hljs-number">-8</span><br>print(file.readlines())<br>file.close()<br></code></pre></td></tr></table></figure>
+
+<p>如果是win创建，就是默认是gbk什么的，就不需要加上这个编码选定<br>注意这里读取每行返回的是列表</p>
+<blockquote>
+<p><strong>常用的文件打开方式</strong></p>
+</blockquote>
+<ul>
+<li>写模式</li>
+</ul>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs c">file = open(<span class="hljs-string">&#x27;b.txt&#x27;</span>,<span class="hljs-string">&#x27;w&#x27;</span>,encoding=<span class="hljs-string">&#x27;utf-8&#x27;</span>)#这里注意，我是用vscode创建的，默认是utf<span class="hljs-number">-8</span><br># 使用w，就是写，如果原来没有就创建<br>file.write(<span class="hljs-string">&#x27;我爱你！！！&#x27;</span>)<br>file.close()<br></code></pre></td></tr></table></figure>
+
+<ul>
+<li>追加模式</li>
+</ul>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs c">file = open(<span class="hljs-string">&#x27;b.txt&#x27;</span>,<span class="hljs-string">&#x27;a&#x27;</span>,encoding=<span class="hljs-string">&#x27;utf-8&#x27;</span>)#这里注意，我是用vscode创建的，默认是utf<span class="hljs-number">-8</span><br># 使用w，就是写，如果原来没有就创建<br>file.write(<span class="hljs-string">&#x27;我爱你！！！&#x27;</span>)<br>file.close()<br></code></pre></td></tr></table></figure>
+
+<p>在后面接着写</p>
+<p><strong>二进制文件：数据用字节储存，只能用二进制的方式读写</strong></p>
+<blockquote>
+<p><strong>用法总结</strong></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>函数名</th>
+<th>用法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>read([size])</td>
+<td>读取size个字节，若省略，全部读取</td>
+</tr>
+<tr>
+<td>readline()</td>
+<td>读取一行内容</td>
+</tr>
+<tr>
+<td>readlines()</td>
+<td>每一行都作为独立的字符串对象，并放入列表返回</td>
+</tr>
+<tr>
+<td>wirte(str)</td>
+<td>字符串写入文本文件</td>
+</tr>
+<tr>
+<td>writelines(s_list)</td>
+<td>字符串列表写入文本文件，不加换行</td>
+</tr>
+<tr>
+<td>seek(offset[,whence])</td>
+<td>文件指针移动位置</td>
+</tr>
+<tr>
+<td>tell</td>
+<td>返回文件指针当前位置</td>
+</tr>
+<tr>
+<td>flush</td>
+<td>缓冲区内容写入文件，但不关闭文件</td>
+</tr>
+<tr>
+<td>close</td>
+<td>缓冲区的内容写入文件，同时关闭文件，释放文件对象的资源</td>
+</tr>
+</tbody></table>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs c">file=open(<span class="hljs-string">&#x27;b.txt&#x27;</span>,<span class="hljs-string">&#x27;r&#x27;</span>,encoding=<span class="hljs-string">&#x27;utf-8&#x27;</span>)<br>file.seek(<span class="hljs-number">2</span>)<br>print(file.read())<br>file.close()<br></code></pre></td></tr></table></figure>
+
+<blockquote>
+<p><strong>with语句</strong></p>
+</blockquote>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs c">with <span class="hljs-title function_">open</span><span class="hljs-params">(<span class="hljs-string">&#x27;a.txt&#x27;</span>,<span class="hljs-string">&#x27;r&#x27;</span>,encoding=<span class="hljs-string">&#x27;utf-8&#x27;</span>)</span> as file:<br>    <span class="hljs-title function_">print</span><span class="hljs-params">(file.read())</span><br></code></pre></td></tr></table></figure>
+
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs c">class <span class="hljs-title function_">MY_TEST</span><span class="hljs-params">(object)</span>:<br>    def __<span class="hljs-title function_">enter__</span><span class="hljs-params">(self)</span>:<br>        <span class="hljs-title function_">print</span><span class="hljs-params">(<span class="hljs-string">&#x27;enter被调用了&#x27;</span>)</span><br>        <span class="hljs-keyword">return</span> self<br>    def __<span class="hljs-title function_">exit__</span><span class="hljs-params">(self,exc_type,exc_val,ext_tb)</span>:<br>        <span class="hljs-title function_">print</span><span class="hljs-params">(<span class="hljs-string">&#x27;exit被调用了&#x27;</span>)</span><br>    def <span class="hljs-title function_">show</span><span class="hljs-params">(self)</span>:<br>        <span class="hljs-title function_">print</span><span class="hljs-params">(<span class="hljs-string">&#x27;show方法被调用了&#x27;</span>)</span><br><br>with <span class="hljs-title function_">MY_TEST</span><span class="hljs-params">()</span> as file:<br>    file.<span class="hljs-title function_">show</span><span class="hljs-params">()</span><br></code></pre></td></tr></table></figure>
+
+<p>不管怎样，exit都会被执行</p>
+<p><strong>输出</strong></p>
+<blockquote>
+<p>　使用printf进行输出</p>
+</blockquote>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs c">fp = open(<span class="hljs-string">&#x27;test.txt&#x27;</span>,<span class="hljs-string">&#x27;w&#x27;</span>)<br>print(<span class="hljs-string">&#x27;奋斗成就更好的你&#x27;</span>,file=fp)<br>fp.close()<br></code></pre></td></tr></table></figure>
+
+<blockquote>
+<p>　使用file读写</p>
+</blockquote>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs c">with <span class="hljs-title function_">open</span><span class="hljs-params">(<span class="hljs-string">&#x27;test.txt&#x27;</span>,<span class="hljs-string">&#x27;w&#x27;</span>)</span> as file:<br>    file.<span class="hljs-title function_">write</span><span class="hljs-params">(<span class="hljs-string">&#x27;奋斗成就更好的你&#x27;</span>)</span><br></code></pre></td></tr></table></figure>
+
+<blockquote>
+<p><strong>目录操作</strong></p>
+</blockquote>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs c">import os<br>path=os.getcwd() # 获取当前目录<br>lst=os.listdir(path) # 获取目录下所有文件<br><span class="hljs-keyword">for</span> filename in lst:<br>    <span class="hljs-keyword">if</span> filename.endswith(<span class="hljs-string">&#x27;.py&#x27;</span>): # 判断是不是python文件<br>        print(filename)<br></code></pre></td></tr></table></figure>
+
+<h2 id="7、变量作用域"><a href="#7、变量作用域" class="headerlink" title="7、变量作用域"></a>7、变量作用域</h2><blockquote>
+<p><strong>局部变量</strong></p>
+<font color=#23238E ></blockquote>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs c">def <span class="hljs-title function_">fun</span><span class="hljs-params">(a,b)</span>:<br>    c = a+b<br>    <span class="hljs-title function_">print</span><span class="hljs-params">(c)</span><br>    <br><span class="hljs-title function_">print</span><span class="hljs-params">(a)</span><br><span class="hljs-title function_">print</span><span class="hljs-params">(c)</span><br></code></pre></td></tr></table></figure>
+
+<p>只在函数内部有效，作用范围函数内部，在外部调用都是错的</p>
+<blockquote>
+<p><strong>全局变量</strong></p>
+</blockquote>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs c">name = <span class="hljs-string">&#x27;lx2035&#x27;</span><br>print(name)<br>def fun2():<br>    print(name)<br>    <br>fun2()<br></code></pre></td></tr></table></figure>
+
+<p>name在内部和外部都可以使用，是全局变量</p>
+<blockquote>
+<p><strong>使用global，变局部为全局</strong></p>
+</blockquote>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs c">def <span class="hljs-title function_">fun</span><span class="hljs-params">(a,b)</span>:<br>    global c<br>    c = a+b<br>    <span class="hljs-title function_">print</span><span class="hljs-params">(c)</span><br><span class="hljs-title function_">fun</span><span class="hljs-params">(<span class="hljs-number">2</span>,<span class="hljs-number">3</span>)</span> # 这里要执行下，不然还是没有c<br><span class="hljs-title function_">print</span><span class="hljs-params">(c)</span><br></code></pre></td></tr></table></figure>
+
+<h2 id="8、浅拷贝与深拷贝"><a href="#8、浅拷贝与深拷贝" class="headerlink" title="8、浅拷贝与深拷贝"></a>8、浅拷贝与深拷贝</h2><font color=#0000FF >
+一般是浅拷贝，没有特别说明就都是浅拷贝
+
+<ul>
+<li>浅拷贝不拷贝子对象，只拷贝原对象</li>
+<li>深拷贝则都拷贝，递推拷贝源对象的子对象，就是把基于这个原对象的所有子对象都拷贝掉</li>
+</ul>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">CPU</span>:</span><br>    pass<br><span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">Disk</span>:</span><br>    pass<br><span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">Computer</span>:</span><br>    def __init__(self,cpu,disk):<br>        self.cpu = cpu<br>        self.disk = disk<br><br>cpu1 = CPU()<br>cpu2 = cpu1 #复制<br><br>print(cpu1)<br>print(cpu2) # 结果相同<br><br>disk=Disk()<br>computer = Computer(cpu1,disk)<br><br>import copy<br><br>computer2=copy.copy(computer)#浅拷贝，结果还是相同<br><br>print(computer,computer.cpu,computer.disk)<br>print(computer2,computer2.cpu,computer2.disk)<br></code></pre></td></tr></table></figure>
+
+<h2 id="9、模块"><a href="#9、模块" class="headerlink" title="9、模块"></a>9、模块</h2><p>模块包含</p>
+<ul>
+<li>函数</li>
+<li>类</li>
+<li>语句</li>
+</ul>
+<blockquote>
+<p><strong>将一个项目分成多个模块有不同的人去开发，提高效率，第二是模块可以被多个项目复用</strong></p>
+</blockquote>
+<font color=#FF0000 >
+
+<blockquote>
+<p><strong>两个模块可以使用相同名称的变量，避免名称冲突，但是注意不要和系统的默认模块名字相同</strong></p>
+</blockquote>
+<font color=#0000FF >
+
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs c">def <span class="hljs-title function_">add</span><span class="hljs-params">(a,b)</span>:<br>    <span class="hljs-keyword">return</span> a+b<br><br><span class="hljs-title function_">print</span><span class="hljs-params">(add(<span class="hljs-number">10</span>,<span class="hljs-number">20</span>))</span> # 这个只要你调用了calc就会执行<br><br><span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&#x27;__main__&#x27;</span>: #这个意思是，只有在执行calc的才会执行<br>    print(add(<span class="hljs-number">10</span>,<span class="hljs-number">20</span>))<br></code></pre></td></tr></table></figure>
+
+<h2 id="10、包-可以理解为文件夹，文件夹里面放了很多py文件，就是一个个模块"><a href="#10、包-可以理解为文件夹，文件夹里面放了很多py文件，就是一个个模块" class="headerlink" title="10、包(可以理解为文件夹，文件夹里面放了很多py文件，就是一个个模块)"></a>10、包(可以理解为文件夹，文件夹里面放了很多py文件，就是一个个模块)</h2><p>是一个分层次的目录结构，将一组功能相近的模块组织在一起</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a722802ef5dcc06cd8480413e9220ea2.png" srcset="/img/loading.gif" lazyload></p>
+<blockquote>
+<p><strong>区别：</strong></p>
+</blockquote>
+<p><strong>import 导入包名，模块名<br>from 导入包，模块，函数等</strong></p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/python/" class="print-no-link">#python</a>
+      
+        <a href="/tags/%E5%BC%80%E5%8F%91%E8%AF%AD%E8%A8%80/" class="print-no-link">#开发语言</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>python学习总结记录</div>
+      <div>https://lx2035.github.io/2022/01/18/122570503_python学习总结记录/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2022年1月18日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2022/01/19/122590847_vscode%E8%BF%90%E8%A1%8Cc%E8%AF%AD%E8%A8%80%E7%BB%88%E7%AB%AF%E4%B9%B1%E7%A0%81%E9%97%AE%E9%A2%98%E8%AE%B0%E5%BD%95%E5%8F%8A%E8%A7%A3%E5%86%B3/" title="vscode运行c语言终端乱码问题记录及解决">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">vscode运行c语言终端乱码问题记录及解决</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2022/01/16/122524273_Cubeide%E6%96%B0%E5%BB%BART-thread%EF%BC%883.1.5%EF%BC%89%E5%B7%A5%E7%A8%8B%E8%AE%B0%E5%BD%95/" title="Cubeide新建RT-thread（3.1.5）工程记录">
+                        <span class="hidden-mobile">Cubeide新建RT-thread（3.1.5）工程记录</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

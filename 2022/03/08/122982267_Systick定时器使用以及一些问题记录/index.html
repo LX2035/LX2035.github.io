@@ -1,0 +1,901 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="系统嘀嗒定时器是存在于所有m3内核中的一个外设，但是m3内核的其他定时器数量却不一，因此一般使用系统嘀嗒定时器作为系统时基，这样也方便在不同芯片中RTOS的移植。  1、配置嘀嗒定时器在cubemx的图形页面可以很方便的找到滴答定时器的入口，并进行配置，直接选择嘀嗒定时器即可。 同时滴答定时器是一个向下递减的计数器，每计数一次的时间为1&#x2F;时钟，对于stm32f1而言，就是 时钟可以根据">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Systick定时器使用以及一些问题记录">
+<meta property="og:url" content="https://lx2035.github.io/2022/03/08/122982267_Systick%E5%AE%9A%E6%97%B6%E5%99%A8%E4%BD%BF%E7%94%A8%E4%BB%A5%E5%8F%8A%E4%B8%80%E4%BA%9B%E9%97%AE%E9%A2%98%E8%AE%B0%E5%BD%95/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="系统嘀嗒定时器是存在于所有m3内核中的一个外设，但是m3内核的其他定时器数量却不一，因此一般使用系统嘀嗒定时器作为系统时基，这样也方便在不同芯片中RTOS的移植。  1、配置嘀嗒定时器在cubemx的图形页面可以很方便的找到滴答定时器的入口，并进行配置，直接选择嘀嗒定时器即可。 同时滴答定时器是一个向下递减的计数器，每计数一次的时间为1&#x2F;时钟，对于stm32f1而言，就是 时钟可以根据">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/4d1d132b359285f6195dba8330301c8f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/9d9f5ed9da2dc015e8e54bdefd47284f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/5d7859ba5116a3fc49cee32b3c6cf7c2.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/dde954b35b76e11c65a57c08f789996d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/1deb0cb7f537c46dfbe597d76ceb0bbc.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/25f43936505f6ee2c1f775531d719188.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/22492c0501da4c69d5ff7bd328fc3eb3.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a91eb6a8d2aeab6b38f4ed9f813a21dd.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/7cbc0da5e53d7712036f9321f107204d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ee301d691fd2e72a08c6d19354884d1b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a828ab148c247450467662349400d965.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/82300a56203ef6f749fd84ed8db63340.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d1021a6bdd1b42f911af78fd94723a12.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/263b8aa823fea7cd3788c2bad824d5ca.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3c3f78c80a7510582d1a50c62d43896d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/cf5cadd999598496e7181f01b54b7c56.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/307702945692a24f2b7609c01f571e5b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/4e9e115fe3c6f5dec221962a7fcc22c8.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/30cf8159d49a98b32499fa5fa99d9311.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f768a9995593202db8f9e6734c0ae1b3.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3a093787f9dd88afa39a42a430e57958.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/af7281dabc94e365e46c785beaad8c1e.png">
+<meta property="article:published_time" content="2022-03-08T15:30:00.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.805Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="arm">
+<meta property="article:tag" content="stm32">
+<meta property="article:tag" content="单片机">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/4d1d132b359285f6195dba8330301c8f.png">
+  
+  
+  
+  <title>Systick定时器使用以及一些问题记录 - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="Systick定时器使用以及一些问题记录"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2022-03-08 23:30" pubdate>
+          2022年3月8日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">Systick定时器使用以及一些问题记录</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <blockquote>
+<p>系统嘀嗒定时器是存在于所有m3内核中的一个外设，但是m3内核的其他定时器数量却不一，因此一般使用系统嘀嗒定时器作为系统时基，这样也方便在不同芯片中RTOS的移植。</p>
+</blockquote>
+<h2 id="1、配置嘀嗒定时器"><a href="#1、配置嘀嗒定时器" class="headerlink" title="1、配置嘀嗒定时器"></a>1、配置嘀嗒定时器</h2><p>在cubemx的图形页面可以很方便的找到滴答定时器的入口，并进行配置，直接选择嘀嗒定时器即可。</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/4d1d132b359285f6195dba8330301c8f.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>同时滴答定时器是一个向下递减的计数器，每计数一次的时间为1&#x2F;时钟，对于stm32f1而言，就是</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/9d9f5ed9da2dc015e8e54bdefd47284f.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>时钟可以根据我们在图形化的配置中查到，如下所示，为72Mhz</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/5d7859ba5116a3fc49cee32b3c6cf7c2.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>一般我们使用SysTick定时器主要使用他的四个定时器，下面我也会展示他们的用法</p>
+<table>
+<thead>
+<tr>
+<th>寄存器名称</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CTRL</td>
+<td>SysTick 控制及状态寄存器</td>
+</tr>
+<tr>
+<td>LOAD</td>
+<td>SysTick 重装载数值寄存器</td>
+</tr>
+<tr>
+<td>VAL</td>
+<td>SysTick 当前数值寄存器</td>
+</tr>
+<tr>
+<td>CALIB</td>
+<td>SysTick 校准数值寄存器</td>
+</tr>
+</tbody></table>
+<h2 id="2、hal库中的延时函数"><a href="#2、hal库中的延时函数" class="headerlink" title="2、hal库中的延时函数"></a>2、hal库中的延时函数</h2><blockquote>
+<p>一般我们用到hal库最常用的延时函数就是hal_delay了，这个是官方提供的，用起来十分方便，下面来看下它到底是如何使用的</p>
+</blockquote>
+<p>我们首先通过溯源的方法来查找这个函数的源头，右键选择打开声明进行查看</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/dde954b35b76e11c65a57c08f789996d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>可以看到这个函数是一个弱定义的函数，这样我们可以在任意位置使用它，再看就是她其实就是来判断两次HAL_GetTick()的时间差来进行延迟的</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/1deb0cb7f537c46dfbe597d76ceb0bbc.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>我们可以通过查询这个时间戳来看它表达的意思</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/25f43936505f6ee2c1f775531d719188.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>结果如下，可以看到有三个选项，然而这个结果对我们其实没什么用处</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/22492c0501da4c69d5ff7bd328fc3eb3.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>所以重点还是要放到HAL_GetTick()这个函数上面来，我们来查这个函数</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a91eb6a8d2aeab6b38f4ed9f813a21dd.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>果然就有大收获</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/7cbc0da5e53d7712036f9321f107204d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>但其不仅如此，它其实在中断函数中也有，所以这个延时其实是依靠中断来实现的，所以找到这个中断是怎么进行的就变得特别重要了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/ee301d691fd2e72a08c6d19354884d1b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>通过查看这个时基相关的函数他的目的是配置为1ms一次的中断（读翻译知道的），说实话这里具体是怎么计算的我还没弄明白，有知道的可以评论留言给我非常感谢！！！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a828ab148c247450467662349400d965.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这样就比较明显了，再联系我们上面看到的几个参数：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-keyword">typedef</span> <span class="hljs-class"><span class="hljs-keyword">enum</span></span><br><span class="hljs-class">&#123;</span><br>  HAL_TICK_FREQ_10HZ         = <span class="hljs-number">100U</span>,<br>  HAL_TICK_FREQ_100HZ        = <span class="hljs-number">10U</span>,<br>  HAL_TICK_FREQ_1KHZ         = <span class="hljs-number">1U</span>,<br>  HAL_TICK_FREQ_DEFAULT      = HAL_TICK_FREQ_1KHZ<br>&#125; HAL_TickFreqTypeDef;<br></code></pre></td></tr></table></figure>
+
+<p>默认是1ms，就是计数到1就停止就是1ms的时间，那我们修改这个参数就可以达到修改延时函数的效果，修改这个参数就能实现效果</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/82300a56203ef6f749fd84ed8db63340.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>最后在整个过程中还有一段很有意思的经历</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/d1021a6bdd1b42f911af78fd94723a12.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>其实通过查看cubemx中的中断表也能查到优先级</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/263b8aa823fea7cd3788c2bad824d5ca.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<blockquote>
+<p>另外关于一些参数的说明：</p>
+</blockquote>
+<p>&#x3D;&#x3D;比如出现的数字结尾后面一个u，这个就是无符号形数据的意思，相对应的还有l，表示长整型，还有f，表示这个数是浮点数&#x3D;&#x3D;</p>
+<h2 id="3、使用SysTick来实现us延时"><a href="#3、使用SysTick来实现us延时" class="headerlink" title="3、使用SysTick来实现us延时"></a>3、使用SysTick来实现us延时</h2><p>正点原子例程中采用延时函数写法，它里面其实就是注释都已经写好了，比较容易看懂，这里就不做解释，详情可见下面的代码说明</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;delay.h&quot;</span></span><br><br><span class="hljs-type">static</span> u8  fac_us=<span class="hljs-number">0</span>;							<span class="hljs-comment">//us延时倍乘数			   </span><br><span class="hljs-type">static</span> u16 fac_ms=<span class="hljs-number">0</span>;							<span class="hljs-comment">//ms延时倍乘数,在ucos下,代表每个节拍的ms数</span><br>	<br>	<br><span class="hljs-type">void</span> <span class="hljs-title function_">delay_init</span><span class="hljs-params">()</span><br>&#123;<br>	SysTick_CLKSourceConfig(SysTick_CLKSource_HCLK_Div8);	<span class="hljs-comment">//选择外部时钟  HCLK/8</span><br>	fac_us=SystemCoreClock/<span class="hljs-number">8000000</span>;				                <span class="hljs-comment">//为系统时钟的1/8  </span><br>	fac_ms=(u16)fac_us*<span class="hljs-number">1000</span>;					                    <span class="hljs-comment">//非OS下,代表每个ms需要的systick时钟数   </span><br>&#125;								    <br>		    								   <br><span class="hljs-type">void</span> <span class="hljs-title function_">delay_us</span><span class="hljs-params">(u32 nus)</span><br>&#123;		<br>	u32 temp;	    	 <br>	SysTick-&gt;LOAD=nus*fac_us; 					     <span class="hljs-comment">//时间加载	  		 </span><br>	SysTick-&gt;VAL=<span class="hljs-number">0x00</span>;        					     <span class="hljs-comment">//清空计数器</span><br>	SysTick-&gt;CTRL|=SysTick_CTRL_ENABLE_Msk ; <span class="hljs-comment">//开始倒数	  </span><br>	<span class="hljs-keyword">do</span><br>	&#123;<br>		temp=SysTick-&gt;CTRL;<br>	&#125;<span class="hljs-keyword">while</span>((temp&amp;<span class="hljs-number">0x01</span>)&amp;&amp;!(temp&amp;(<span class="hljs-number">1</span>&lt;&lt;<span class="hljs-number">16</span>)));		<span class="hljs-comment">//等待时间到达   </span><br>	SysTick-&gt;CTRL&amp;=~SysTick_CTRL_ENABLE_Msk;<span class="hljs-comment">//关闭计数器</span><br>	SysTick-&gt;VAL =<span class="hljs-number">0X00</span>;      					      <span class="hljs-comment">//清空计数器	 </span><br>&#125;<br><br><span class="hljs-type">void</span> <span class="hljs-title function_">delay_ms</span><span class="hljs-params">(u16 nms)</span><br>&#123;	 		  	  <br>	u32 temp;		   <br>	SysTick-&gt;LOAD=(u32)nms*fac_ms;				    <span class="hljs-comment">//时间加载(SysTick-&gt;LOAD为24bit)</span><br>	SysTick-&gt;VAL =<span class="hljs-number">0x00</span>;							          <span class="hljs-comment">//清空计数器</span><br>	SysTick-&gt;CTRL|=SysTick_CTRL_ENABLE_Msk ;	<span class="hljs-comment">//开始倒数  </span><br>	<span class="hljs-keyword">do</span><br>	&#123;<br>		temp=SysTick-&gt;CTRL;<br>	&#125;<span class="hljs-keyword">while</span>((temp&amp;<span class="hljs-number">0x01</span>)&amp;&amp;!(temp&amp;(<span class="hljs-number">1</span>&lt;&lt;<span class="hljs-number">16</span>)));		  <span class="hljs-comment">//等待时间到达   </span><br>	SysTick-&gt;CTRL&amp;=~SysTick_CTRL_ENABLE_Msk;	<span class="hljs-comment">//关闭计数器</span><br>	SysTick-&gt;VAL =<span class="hljs-number">0X00</span>;       					      <span class="hljs-comment">//清空计数器	  	    </span><br>&#125; <br></code></pre></td></tr></table></figure>
+
+<p>这里将相关函数移植到hal库里面，相关注释我也写清楚了</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">static</span> <span class="hljs-type">uint8_t</span> us = <span class="hljs-number">0</span>; <span class="hljs-comment">//定义变量</span><br><span class="hljs-type">static</span> <span class="hljs-type">uint16_t</span> ms = <span class="hljs-number">0</span>;<br><br><span class="hljs-type">void</span> <span class="hljs-title function_">delay_init</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> Mhz)</span><br>&#123;<br>	 HAL_SYSTICK_CLKSourceConfig(SYSTICK_CLKSOURCE_HCLK_DIV8); <span class="hljs-comment">//8分频，9mhz</span><br><br>	us = Mhz/<span class="hljs-number">8</span>; <span class="hljs-comment">//9mhz再除以9就是1us的时间</span><br>	ms = (<span class="hljs-type">uint16_t</span>)us*<span class="hljs-number">1000</span>; <span class="hljs-comment">//避免超值，需要强制类型转换</span><br>&#125;<br><br><span class="hljs-type">void</span> <span class="hljs-title function_">delay_ms</span><span class="hljs-params">(<span class="hljs-type">uint16_t</span> num)</span><br>&#123;<br>	<span class="hljs-type">uint32_t</span> temp;<br>	SysTick-&gt;LOAD = (<span class="hljs-type">uint32_t</span>)num*ms; <span class="hljs-comment">//24位寄存器，这样的时间为2^24/9000 ms,时间大约在1.864s</span><br>	SysTick-&gt;VAL = <span class="hljs-number">0</span>; <span class="hljs-comment">//设置初值为0</span><br>	SysTick-&gt;CTRL |= SysTick_CTRL_ENABLE_Msk; <span class="hljs-comment">//使能计数器，或者SysTick-&gt;CTRL = 0x01</span><br>	<span class="hljs-keyword">do</span><br>	&#123;<br>		temp = SysTick-&gt;CTRL;<br>	&#125;<span class="hljs-keyword">while</span>((temp&amp;<span class="hljs-number">0x01</span>) &amp;&amp;!(temp&amp;(<span class="hljs-number">1</span>&lt;&lt;<span class="hljs-number">16</span>))); <span class="hljs-comment">//只要没结束就一直循环</span><br><br>	SysTick-&gt;CTRL&amp;=~SysTick_CTRL_ENABLE_Msk; <span class="hljs-comment">//关闭计数器</span><br>	SysTick-&gt;VAL = <span class="hljs-number">0</span>; <span class="hljs-comment">//时间到了溢出后要记得清空</span><br>&#125;<br><br><span class="hljs-type">void</span> <span class="hljs-title function_">delay_us</span><span class="hljs-params">(<span class="hljs-type">uint32_t</span> num)</span><br>&#123;<br>	<span class="hljs-type">uint32_t</span> temp;<br>	SysTick-&gt;LOAD = num*us;<br>	SysTick-&gt;VAL = <span class="hljs-number">0</span>; <span class="hljs-comment">//设置初值为0</span><br>	SysTick-&gt;CTRL |= SysTick_CTRL_ENABLE_Msk; <span class="hljs-comment">//使能计数器，或者SysTick-&gt;CTRL = 0x01</span><br>	<span class="hljs-keyword">do</span><br>	&#123;<br>		temp = SysTick-&gt;CTRL;<br>	&#125;<span class="hljs-keyword">while</span>((temp&amp;<span class="hljs-number">0x01</span>) &amp;&amp; !(temp&amp;(<span class="hljs-number">1</span>&lt;&lt;<span class="hljs-number">16</span>))); <span class="hljs-comment">//只要没结束就一直循环</span><br><br>	SysTick-&gt;CTRL &amp;= ~SysTick_CTRL_ENABLE_Msk; <span class="hljs-comment">//关闭计数器</span><br>	SysTick-&gt;VAL = <span class="hljs-number">0</span>; <span class="hljs-comment">//时间到了溢出后要记得清空</span><br>&#125;<br></code></pre></td></tr></table></figure>
+
+<h2 id="4、测试延时效果"><a href="#4、测试延时效果" class="headerlink" title="4、测试延时效果"></a>4、测试延时效果</h2><p>编写延时代码使用逻辑分析仪测试，这里采用100ms延时一次</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/3c3f78c80a7510582d1a50c62d43896d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>查看逻辑分析仪采集的波形效果如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/cf5cadd999598496e7181f01b54b7c56.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>还有另一种写法如下所示，这种调用比较方便</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">define</span> fac_us 72   <span class="hljs-comment">//时钟频率，单位MHZ</span></span><br><br><span class="hljs-comment">/*微秒级延时函数*/</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">delay_us</span><span class="hljs-params">(<span class="hljs-type">uint32_t</span> nus)</span><br>&#123;<br>	<span class="hljs-type">uint32_t</span> ticks;<br>	<span class="hljs-type">uint32_t</span> told,tnow,tcnt=<span class="hljs-number">0</span>;<br>	<span class="hljs-type">uint32_t</span> reload=SysTick-&gt;LOAD;			<span class="hljs-comment">//LOAD的值</span><br>	ticks=nus*fac_us; 						<span class="hljs-comment">//需要的节拍数</span><br>	told=SysTick-&gt;VAL;        				<span class="hljs-comment">//刚进入时的计数器值</span><br>	<span class="hljs-keyword">while</span>(<span class="hljs-number">1</span>)<br>	&#123;<br>		tnow=SysTick-&gt;VAL;<br>		<span class="hljs-keyword">if</span>(tnow!=told)<br>		&#123;<br>			<span class="hljs-keyword">if</span>(tnow&lt;told)tcnt+=told-tnow;	<span class="hljs-comment">//这里注意一下SYSTICK是一个递减的计数器就可以了.</span><br>			<span class="hljs-keyword">else</span> tcnt+=reload-tnow+told;<br>			told=tnow;<br>			<span class="hljs-keyword">if</span>(tcnt&gt;=ticks)<span class="hljs-keyword">break</span>;			<span class="hljs-comment">//时间超过/等于要延迟的时间,则退出.</span><br>		&#125;<br>	&#125;<br>&#125;<br><span class="hljs-comment">/*毫秒级延时函数*/</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">delay_ms</span><span class="hljs-params">(<span class="hljs-type">uint16_t</span> nms)</span><br>&#123;<br>	<span class="hljs-keyword">while</span>(nms--)<br>	&#123;<br>		delay_us(<span class="hljs-number">1000</span>);<br>	&#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<h2 id="5、cubemx版本问题不同中断优先级变化"><a href="#5、cubemx版本问题不同中断优先级变化" class="headerlink" title="5、cubemx版本问题不同中断优先级变化"></a>5、cubemx版本问题不同中断优先级变化</h2><p>这里中断优先级其实还挺有意思的，打开正点原子的HAL库教程，可以看到就是他提到systick定时器的优先级中断是最低的，如下图所示</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/307702945692a24f2b7609c01f571e5b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>好家伙但是我打开cubemx并不是这样的，怎么是0啊，这不就是最高的优先级吗</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/4e9e115fe3c6f5dec221962a7fcc22c8.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>然后我又打开了我的另一个版本的cubemx（版本是6.4），居然是15了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/30cf8159d49a98b32499fa5fa99d9311.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br><strong>所以cubemx这里的坑还是比较多的，一定要注意，比如高版本的使用DMA的时候DMA初始化放到了外设初始化后面，导致外设无法正常使用DMA，这里使用的时候一定要特别注意</strong></p>
+<h2 id="7、中断优先级的问题"><a href="#7、中断优先级的问题" class="headerlink" title="7、中断优先级的问题"></a>7、中断优先级的问题</h2><p>这里我们打开HAL库的函数手册，找到我们的HAL_Delay函数</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/f768a9995593202db8f9e6734c0ae1b3.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>上面我都翻译过了，大致就是如果在中断里面用，systick定时器的优先级要设置的比外部中断的优先级高一点才行，就比如我下面设置的情况</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/3a093787f9dd88afa39a42a430e57958.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>使用的具体实例如下所示</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/af7281dabc94e365e46c785beaad8c1e.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>那么原因是啥的，就是如果嘀嗒定时器的优先级比较低的话，当我们进入中断的时候，他触发不了这个中断，因为优先级比较低嘛，所以就一直在这边等着，就会让系统卡死，所以就需要吧嘀嗒定时器优先级提高，提高了话就会被嘀嗒定时器抢占，之后就会执行嘀嗒定时器的内容了。</p>
+<h2 id="8、嘀嗒定时器的执行"><a href="#8、嘀嗒定时器的执行" class="headerlink" title="8、嘀嗒定时器的执行"></a>8、嘀嗒定时器的执行</h2><p>最后是关于嘀嗒定时器的执行，延时函数不是一直在中断中的，他是1ms产生一次中断，其他时间都在阻塞状态的，所以等于就是<strong>hal_Delay(100)就是执行了100次中断，但是不是100都在中断里面，就是他本身其实是个阻塞的函数</strong>，所以主函数里面的hal_Delay可以看似被打断，但其实不是，但是这样在中断里面写延时会是的延时函数精度受损，自己想想也明白，所以就尽量不要用吧！！</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/arm/" class="print-no-link">#arm</a>
+      
+        <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/" class="print-no-link">#单片机</a>
+      
+        <a href="/tags/stm32/" class="print-no-link">#stm32</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>Systick定时器使用以及一些问题记录</div>
+      <div>https://lx2035.github.io/2022/03/08/122982267_Systick定时器使用以及一些问题记录/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2022年3月8日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2022/03/09/123054244_stm32%E9%85%8D%E7%BD%AE%E6%80%BB%E7%BB%93-iic%E7%9A%84%E4%BD%BF%E7%94%A8/" title="stm32配置总结-iic的使用">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">stm32配置总结-iic的使用</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2022/03/07/122869300_stm32%E5%A4%96%E8%AE%BE%E4%B9%8BADC_DAC%E6%80%BB%E7%BB%93/" title="stm32外设之ADC|DAC总结">
+                        <span class="hidden-mobile">stm32外设之ADC|DAC总结</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

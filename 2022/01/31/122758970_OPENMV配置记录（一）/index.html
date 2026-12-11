@@ -1,0 +1,990 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="正好回家带了一篇H7的板子，想着先把openmv部分配置完再来整h7的开发，这个板子支持openmv的刷写，固件刷写提供内部flash和外部flah的方式，挺方便的。  板子如下，是weact家的，淘宝搜weact就能找到：  1、刷写固件资料下载： 1https:&#x2F;&#x2F;gitee.com&#x2F;WeAct-TC    步骤如下：   让板子进入dfu模式准备烧写，连接typec端口，按住boot键上电">
+<meta property="og:type" content="article">
+<meta property="og:title" content="OPENMV配置记录（一）">
+<meta property="og:url" content="https://lx2035.github.io/2022/01/31/122758970_OPENMV%E9%85%8D%E7%BD%AE%E8%AE%B0%E5%BD%95%EF%BC%88%E4%B8%80%EF%BC%89/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="正好回家带了一篇H7的板子，想着先把openmv部分配置完再来整h7的开发，这个板子支持openmv的刷写，固件刷写提供内部flash和外部flah的方式，挺方便的。  板子如下，是weact家的，淘宝搜weact就能找到：  1、刷写固件资料下载： 1https:&#x2F;&#x2F;gitee.com&#x2F;WeAct-TC    步骤如下：   让板子进入dfu模式准备烧写，连接typec端口，按住boot键上电">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b30c6397fb80d48591d815b650bac02b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/36cf9d0fbbd5f2f3adf291e46ed9e529.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/cc3e9c9ed238869bf8bddb868c982d26.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/292b55e278ab33219ea4c5f729d150aa.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/592663d489f6e668661b0c3f564a22cf.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/69ef50c12bee24683fff4244f6235d17.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/78c843f7372e8fda2e9eccea1511c0cb.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3f536320886af413302ea6e231c7b367.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e5bd471754fde2e5fb968f1faab01b17.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/1239a09800c4194b3b34091160749f51.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3f3da92498beba258b4afff0f5a70684.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/63a47dbde92aae070b40741a6ff95e01.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/63369c07f427f5e3a9e74bd8248187a4.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/9efcaac83e1b9f7e243b1736b33b6955.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/1f89afd207ff4573451ab64f8116e3b6.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/af481fef810737332f82aa0f927aba92.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/cbf82fd04b16309a3ac43cd2201146b2.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/7b8cdd60437346b660efc9244416ae66.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f78c739cf2e68ec47fbbc6ce41c8af56.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b0722b531fe263cba2bf3fabc0e190a8.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/6f4820f2f8f1601ec3079eefcec15fbb.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/03e97da5c714e4ec6d04b63458d3994c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/dc8617a146579efb0dd76933a7ecf8e0.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/4f83c3bf52f7941e4f564c0dc37a4de7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c759d6fab07f835fcadef1aa8a5e2a97.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e46a001a97e58c89a411caab15c43fc7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/430c1432cc0ec927c64a107f1a7a89e3.png">
+<meta property="article:published_time" content="2022-01-31T15:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.798Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="c语言">
+<meta property="article:tag" content="stm32">
+<meta property="article:tag" content="单片机">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/b30c6397fb80d48591d815b650bac02b.png">
+  
+  
+  
+  <title>OPENMV配置记录（一） - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="OPENMV配置记录（一）"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2022-01-31 23:00" pubdate>
+          2022年1月31日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">OPENMV配置记录（一）</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <blockquote>
+<p>正好回家带了一篇H7的板子，想着先把openmv部分配置完再来整h7的开发，这个板子支持openmv的刷写，固件刷写提供内部flash和外部flah的方式，挺方便的。</p>
+</blockquote>
+<p><strong>板子如下，是weact家的，淘宝搜weact就能找到：</strong></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b30c6397fb80d48591d815b650bac02b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="1、刷写固件"><a href="#1、刷写固件" class="headerlink" title="1、刷写固件"></a>1、刷写固件</h2><p>资料下载：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">https:<span class="hljs-comment">//gitee.com/WeAct-TC</span><br></code></pre></td></tr></table></figure>
+
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/36cf9d0fbbd5f2f3adf291e46ed9e529.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<blockquote>
+<p><strong>步骤如下：</strong></p>
+</blockquote>
+<ul>
+<li>让板子进入dfu模式准备烧写，连接typec端口，按住boot键上电，进入dfu模式，查看电脑是否检测到dfu的接口，如果检测到则一切顺利（如果没有检测到dfu的接口就安装dfu的驱动，多试几次）</li>
+<li>使用官方批处理工具清楚flash（不知道是不是必须的反正我做了）</li>
+</ul>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/cc3e9c9ed238869bf8bddb868c982d26.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<ul>
+<li>使用下载工具进行下载，将openmv.bin拖进下载框即可，这里说明，openmv.bin是结合引导文件和flash文件一起的，不用分别下载，直接在默认地址0x8000000处下载即可</li>
+<li>下载完成可以看到绿灯闪烁，这个是openmv的自检的灯，打开串口助手，可以看到串口多出一个带openmv的串口</li>
+</ul>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/292b55e278ab33219ea4c5f729d150aa.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<ul>
+<li>打开ide进行连接</li>
+</ul>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/592663d489f6e668661b0c3f564a22cf.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<ul>
+<li>运行helloword例程，一切顺利！</li>
+</ul>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/69ef50c12bee24683fff4244f6235d17.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="2、开始配置openmv"><a href="#2、开始配置openmv" class="headerlink" title="2、开始配置openmv"></a>2、开始配置openmv</h2><p><strong>参考文档：</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">https://book.openmv.cc/<br></code></pre></td></tr></table></figure>
+
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/78c843f7372e8fda2e9eccea1511c0cb.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">https://docs.singtown.com/micropython/zh/latest/openmvcam/index.html<br></code></pre></td></tr></table></figure>
+
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/3f536320886af413302ea6e231c7b367.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="3、图像获取与显示"><a href="#3、图像获取与显示" class="headerlink" title="3、图像获取与显示"></a>3、图像获取与显示</h2><p><strong>使用摄像头获取图像并使用time获取帧率</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><code class="hljs bash">import sensor,image,<span class="hljs-keyword">time</span><br><br>sensor.reset() <span class="hljs-comment"># 复位摄像头</span><br>sensor.set_pixformat(sensor.RGB565) <span class="hljs-comment"># 设置颜色格式为RGB565</span><br>sensor.set_framesize(sensor.QVGA) <span class="hljs-comment"># 设置图像大小</span><br>sensor.skip_frames(<span class="hljs-keyword">time</span> = 2000) <span class="hljs-comment"># 开头跳一些帧</span><br><span class="hljs-comment"># sensor.skip_frames(10) # 直接指定跳过的帧数</span><br>clock = time.clock() <span class="hljs-comment"># 主要是用来记录帧率</span><br><br><span class="hljs-keyword">while</span>(True):<br>    clock.tick() <span class="hljs-comment"># 这个可以记录帧率</span><br>    img = sensor.snapshot() <span class="hljs-comment"># 拍照+获取图像</span><br>    <span class="hljs-built_in">print</span>(clock.fps())<br></code></pre></td></tr></table></figure>
+
+<p><strong>效果如下：</strong></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/e5bd471754fde2e5fb968f1faab01b17.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<blockquote>
+<p><strong>上面的函数总结</strong></p>
+</blockquote>
+<p>图像格式：</p>
+<ul>
+<li>GRAYSCALE</li>
+<li>RGB565</li>
+</ul>
+<p>图像大小：(每次是向下除2)</p>
+<ul>
+<li>QVGA 320*240</li>
+<li>QQVGA 460*120</li>
+<li>QQQVGA 80*60</li>
+</ul>
+<p><strong>白平衡和自动增益</strong></p>
+<p>注意这两个都是为了使得图像更加真实，就是通过一些手段增强图像，其实没有改变了原始图像，结果是增强了视觉效果，就是给图像上增加了一些参数</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs bash">sensor.set_auto_gain(True) <span class="hljs-comment"># 自动增益</span><br>sensor.set_auto_whitebal(True) <span class="hljs-comment"># 白平衡</span><br>sensor.set_auto_exposure(True) <span class="hljs-comment"># 自动曝光</span><br></code></pre></td></tr></table></figure>
+
+<p><strong>截取一段区域</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs bash">import sensor,image,<span class="hljs-keyword">time</span><br><br>sensor.reset() <span class="hljs-comment"># 复位摄像头</span><br>sensor.set_pixformat(sensor.RGB565) <span class="hljs-comment"># 设置颜色格式为RGB565</span><br>sensor.set_framesize(sensor.VGA)<br>sensor.set_windowing((<span class="hljs-number">320</span>, <span class="hljs-number">240</span>)) <span class="hljs-comment">#取中间的320*240区域</span><br><br>sensor.skip_frames(<span class="hljs-keyword">time</span> = 2000) <span class="hljs-comment"># 开头跳一些帧</span><br>clock = time.clock() <span class="hljs-comment"># 主要是用来记录帧率</span><br><br><span class="hljs-keyword">while</span>(True):<br>    clock.tick() <span class="hljs-comment"># 这个可以记录帧率</span><br>    img = sensor.snapshot() <span class="hljs-comment"># 拍照+获取图像</span><br>    <span class="hljs-built_in">print</span>(clock.fps())<br><br></code></pre></td></tr></table></figure>
+
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/1239a09800c4194b3b34091160749f51.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>镜头翻转</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs bash">import sensor,image,<span class="hljs-keyword">time</span><br><br>sensor.reset() <span class="hljs-comment"># 复位摄像头</span><br>sensor.set_pixformat(sensor.RGB565) <span class="hljs-comment"># 设置颜色格式为RGB565</span><br>sensor.set_framesize(sensor.QVGA)<br><br>sensor.set_hmirror(True) <span class="hljs-comment"># 水平翻转</span><br>sensor.set_vflip(True) <span class="hljs-comment"># 垂直翻转</span><br>sensor.skip_frames(<span class="hljs-keyword">time</span> = 2000) <span class="hljs-comment"># 开头跳一些帧</span><br>clock = time.clock() <span class="hljs-comment"># 主要是用来记录帧率</span><br><br><span class="hljs-keyword">while</span>(True):<br>    clock.tick() <span class="hljs-comment"># 这个可以记录帧率</span><br>    img = sensor.snapshot() <span class="hljs-comment"># 拍照+获取图像</span><br>    <span class="hljs-built_in">print</span>(clock.fps())<br></code></pre></td></tr></table></figure>
+
+<p>这里是针对摄像头的翻转，特别是对于有些摄像头结构设计不合理的地方而言，特别重要！！！！</p>
+<h2 id="4、修改图像，获取像素，添加元素"><a href="#4、修改图像，获取像素，添加元素" class="headerlink" title="4、修改图像，获取像素，添加元素"></a>4、修改图像，获取像素，添加元素</h2><p>获取某个点的像素值并修改某个点的像素值</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs bash">import sensor,image,<span class="hljs-keyword">time</span><br><br>sensor.reset() <span class="hljs-comment"># 复位摄像头</span><br>sensor.set_pixformat(sensor.RGB565) <span class="hljs-comment"># 设置颜色格式为RGB565</span><br>sensor.set_framesize(sensor.QVGA)<br><br>sensor.set_hmirror(True) <span class="hljs-comment"># 水平翻转</span><br>sensor.set_vflip(True) <span class="hljs-comment"># 垂直翻转</span><br>sensor.skip_frames(<span class="hljs-keyword">time</span> = 2000) <span class="hljs-comment"># 开头跳一些帧</span><br>clock = time.clock() <span class="hljs-comment"># 主要是用来记录帧率</span><br><br>img = sensor.snapshot()<br><span class="hljs-built_in">print</span>(img.get_pixel(10,10)) <span class="hljs-comment"># 获取该点像素值</span><br>img.set_pixel(10,10,(255,0,0)) <span class="hljs-comment"># 修改</span><br><span class="hljs-built_in">print</span>(img.get_pixel(10,10) <span class="hljs-comment"># 再次打印，像素值改变</span><br></code></pre></td></tr></table></figure>
+
+<p>获取区域像素值</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs bash">ROI = (10,10,20,20)<br><br><span class="hljs-keyword">while</span>(True):<br>    clock.tick() <span class="hljs-comment"># 这个可以记录帧率</span><br>    img = sensor.snapshot() <span class="hljs-comment"># 拍照+获取图像</span><br>    <span class="hljs-built_in">print</span>(img.get_statistics(roi=ROI)) <span class="hljs-comment"># 打印区域平均颜色值</span><br>    <span class="hljs-built_in">print</span>(clock.fps())<br></code></pre></td></tr></table></figure>
+
+<p>可以看出这个获取的区域像素值包含了很多东西，相比某个点的丰富了很多<br><img src="https://i-blog.csdnimg.cn/blog_migrate/3f3da92498beba258b4afff0f5a70684.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>返回的主要是灰度的一些值，然后还有lab的一些值，这里重点关注LAB的值，因为LAB在颜色追踪等方面有很大优势，关于颜色空间的介绍可以参见我的另一篇文章：<a target="_blank" rel="noopener" href="https://blog.csdn.net/m0_51220742/article/details/122610764?spm=1001.2014.3001.5501">opecv答题树记录</a></p>
+<p><strong>获取ROI区域的LAB值</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment">#设置ROI区域大小</span><br>ROI = (10,10,20,20)<br><br><span class="hljs-keyword">while</span>(True):<br>    clock.tick() <span class="hljs-comment"># 这个可以记录帧率</span><br>    img = sensor.snapshot() <span class="hljs-comment"># 拍照+获取图像</span><br><br>    <span class="hljs-comment"># 获取三个区域的lab值（众数）</span><br>    color_l= img.get_statistics(roi=ROI) .l_mode()<br>    color_a= img.get_statistics(roi=ROI) .a_mode()<br>    color_b= img.get_statistics(roi=ROI) .b_mode()<br>    <span class="hljs-built_in">print</span>(color_l,color_a,color_b)<br>    img.draw_rectangle(ROI)<br>    <span class="hljs-comment">#print(clock.fps())</span><br></code></pre></td></tr></table></figure>
+
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/63a47dbde92aae070b40741a6ff95e01.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>上面已经接触到了绘图函数，绘图函数其实在可视化中有很重要的作用，一般来说，代码的结果需要推敲下才能理清，使用绘图函数可以很好的可视化出来结果。</p>
+<p>下面开始使用常见的绘图函数</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-keyword">while</span>(True):<br>    clock.tick() <span class="hljs-comment"># 这个可以记录帧率</span><br>    img = sensor.snapshot() <span class="hljs-comment"># 拍照+获取图像</span><br><br>    img.draw_line((<span class="hljs-number">100</span>, <span class="hljs-number">100</span>, <span class="hljs-number">200</span>, <span class="hljs-number">200</span>), color=(<span class="hljs-number">255</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>),thickness=<span class="hljs-number">3</span>)<br>    img.draw_rectangle((<span class="hljs-number">200</span>, <span class="hljs-number">30</span>, <span class="hljs-number">41</span>, <span class="hljs-number">51</span>), color=(<span class="hljs-number">255</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>),fill = True)<br>    img.draw_circle(<span class="hljs-number">50</span>, <span class="hljs-number">200</span>, <span class="hljs-number">30</span>,color=(<span class="hljs-number">0</span>,<span class="hljs-number">255</span>,<span class="hljs-number">0</span>))<br>    img.draw_cross(90,60,size=10,color=(0,0,255))<br>    img.draw_arrow((<span class="hljs-number">80</span>,<span class="hljs-number">100</span>,<span class="hljs-number">120</span>,<span class="hljs-number">50</span>))<br>    <span class="hljs-comment">#img.draw_string(10,10, &quot;hello world!&quot;,scale = 2,color=(0,0,255))</span><br>    img.draw_string(10,10, <span class="hljs-string">&quot;fps&quot;</span>+str(clock.fps()),mono_space = False,scale = 2,color=(0,0,255))<br><br>    <span class="hljs-built_in">print</span>(clock.fps())<br></code></pre></td></tr></table></figure>
+
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/63369c07f427f5e3a9e74bd8248187a4.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>更多的绘图函数及用法可以参考：<a target="_blank" rel="noopener" href="https://docs.singtown.com/micropython/zh/latest/openmvcam/library/omv.image.html?highlight=draw_line#image.Image.image.draw_line">image — 机器视觉 — MicroPython 1.9.2 文档 (singtown.com)</a><br>里面讲的非常详细，需要了解更多建议多多参考，主要是里面的一些缺省参数，很重要，可以实现很多想要的效果，<strong>特别注意</strong>：</p>
+<ul>
+<li>这个图像的改变不会对原图有什么影响，他的颜色也不会对原图有什么影像</li>
+<li>很多东西都只要一个很基本的参数，比如起点终点就OK，其他东西查文档基本都能很快获取</li>
+</ul>
+<h2 id="5、使用图像进行基本操作-颜色追踪"><a href="#5、使用图像进行基本操作-颜色追踪" class="headerlink" title="5、使用图像进行基本操作-颜色追踪"></a>5、使用图像进行基本操作-颜色追踪</h2><p>寻找色块，openmv提供了find—blob函数来寻找色块，这个原理是基于阈值的原理实现的，就是对符合阈值区域的搜寻，找到色块</p>
+<ul>
+<li>暂停图像，对需要的区域框选</li>
+</ul>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/9efcaac83e1b9f7e243b1736b33b6955.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<ul>
+<li>根据上面图中的LAB大致的区域范围找到图像<br><img src="https://i-blog.csdnimg.cn/blog_migrate/1f89afd207ff4573451ab64f8116e3b6.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br><strong>使用find_blobs函数来搜寻色块，文档描述如下：</strong></li>
+</ul>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/af481fef810737332f82aa0f927aba92.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>寻找代码如下：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 寻找色块阈值区域</span><br>red = (32, 43, 43, 55, 36, 51)<br>yellow = (45, 68, -14, -1, 42, 56)<br>blue = (18, 39, 2, 32, -58, -32)<br>green = (18, 39, -40, -20, 8, 21)<br><br><span class="hljs-keyword">while</span>(True):<br>    clock.tick() <span class="hljs-comment"># 这个可以记录帧率</span><br>    img = sensor.snapshot() <span class="hljs-comment"># 拍照+获取图像</span><br>    blobs = img.find_blobs([red,yellow,blue,green],area_threshold = 80) <span class="hljs-comment"># 添加了一个面积过滤，小于面积的值被过滤掉</span><br>    <span class="hljs-keyword">for</span> blob <span class="hljs-keyword">in</span> blobs:<br>        img.draw_rectangle(blob.rect())<br>    <span class="hljs-built_in">print</span>(clock.fps())<br></code></pre></td></tr></table></figure>
+
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/cbf82fd04b16309a3ac43cd2201146b2.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面开始对找到的色块进行标注：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 寻找色块阈值区域</span><br>red = (32, 43, 43, 55, 36, 51)<br>yellow = (45, 68, -14, -1, 42, 56)<br>blue = (18, 39, 2, 32, -58, -32)<br>green = (18, 39, -40, -20, 8, 21)<br><br><span class="hljs-keyword">while</span>(True):<br>    clock.tick() <span class="hljs-comment"># 这个可以记录帧率</span><br>    img = sensor.snapshot() <span class="hljs-comment"># 拍照+获取图像</span><br>    blobs = img.find_blobs([red,yellow,blue,green],area_threshold = 80)<br>    <span class="hljs-keyword">for</span> blob <span class="hljs-keyword">in</span> blobs:<br>        <span class="hljs-comment">#print(blob.code())</span><br>        <span class="hljs-comment">#print(blob.x,blob.y)</span><br>        <span class="hljs-keyword">if</span> blob.code() == 1:<br>            img.draw_string(blob.x(),blob.y(), <span class="hljs-string">&#x27;red&#x27;</span>,mono_space = False,scale = 2,color=(0,0,255))<br>        <span class="hljs-keyword">elif</span> blob.code() == 2:<br>            img.draw_string(blob.x(),blob.y(), <span class="hljs-string">&#x27;yellow&#x27;</span>,mono_space = False,scale = 2,color=(0,0,255))<br>        <span class="hljs-keyword">elif</span> blob.code() == 3:<br>            img.draw_string(blob.x(),blob.y(), <span class="hljs-string">&#x27;blue&#x27;</span>,mono_space = False,scale = 2,color=(255,0,0))<br>        <span class="hljs-keyword">else</span>:<br>            img.draw_string(blob.x(),blob.y(), <span class="hljs-string">&#x27;green&#x27;</span>,mono_space = False,scale = 2,color=(0,0,255))<br>        img.draw_rectangle(blob.rect())<br>    <span class="hljs-built_in">print</span>(clock.fps())<br></code></pre></td></tr></table></figure>
+
+<p>就是使用遍历的方法，使用预先准备好的标识进行匹配然后使用绘图函数进行标识：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/7b8cdd60437346b660efc9244416ae66.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br><strong>还有一些其他比较常用的比如面积，中心坐标什么的，也都还行，详情见参考文档使用</strong></p>
+<h2 id="6，识别码"><a href="#6，识别码" class="headerlink" title="6，识别码"></a>6，识别码</h2><blockquote>
+<p><strong>AprilTag码</strong></p>
+</blockquote>
+<p><strong>下面开始AprilTag部分的追踪，这里不做介绍，直接使用</strong></p>
+<ul>
+<li>首先，AprilTag不是一个码，是一系列码，不同的码属于不同的家族</li>
+<li>不同家族的码区别在于有效区域的不同，随着有效区域的变化，识别的准确率会变化</li>
+<li>这里openmv推荐使用TAG36H11家族的</li>
+<li>使用ide中的机器视觉工具可以直接生成AprilTag码</li>
+<li>使用的时候要注意关闭白平衡和自动增益</li>
+</ul>
+<p>寻找AprilTag和寻找小球有点像，也是有专门的函数来寻找</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><code class="hljs bash">import sensor,image,<span class="hljs-keyword">time</span><br><br>sensor.reset() <span class="hljs-comment"># 复位摄像头</span><br>sensor.set_pixformat(sensor.RGB565) <span class="hljs-comment"># 设置颜色格式为RGB565</span><br>sensor.set_framesize(sensor.QQVGA)<br><br>sensor.set_auto_gain(False)<br>sensor.set_auto_whitebal(False)<br>sensor.skip_frames(<span class="hljs-keyword">time</span> = 2000) <span class="hljs-comment"># 开头跳一些帧</span><br>clock = time.clock() <span class="hljs-comment"># 主要是用来记录帧率</span><br><br><span class="hljs-keyword">while</span>(True):<br>    clock.tick() <span class="hljs-comment"># 这个可以记录帧率</span><br>    img = sensor.snapshot() <span class="hljs-comment"># 拍照+获取图像</span><br>    <span class="hljs-comment"># 寻找标志</span><br>    <span class="hljs-keyword">for</span> tag <span class="hljs-keyword">in</span> img.find_apriltags():<br>        img.draw_rectangle(tag.rect(),color = (0,0,255))<br>        img.draw_cross(tag.cx(),tag.cy(),color = (0,0,255))<br>        degress = 180 * tag.rotation() / math.pi <span class="hljs-comment"># 旋转角度</span><br>        <span class="hljs-built_in">print</span>(tag.id(),degrees())<br>    <span class="hljs-comment">#print(clock.fps())</span><br></code></pre></td></tr></table></figure>
+
+<p>可以看出这里除了识别出id之外，还可以识别出旋转角度其中角度是弧度值，使用数学函数进行了转换</p>
+<blockquote>
+<p><strong>二维码</strong><br>获取图像后使用下面的代码：</p>
+</blockquote>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs bash">img = sensor.snapshot()<br><span class="hljs-keyword">for</span> code <span class="hljs-keyword">in</span> img.find_qrcodes():<br>    <span class="hljs-built_in">print</span>(code)<br></code></pre></td></tr></table></figure>
+
+<h2 id="7、模版匹配"><a href="#7、模版匹配" class="headerlink" title="7、模版匹配"></a>7、模版匹配</h2><p>这里使用的是一种叫ncc模版匹配的方法，官方描述如下：<br><img src="https://i-blog.csdnimg.cn/blog_migrate/f78c739cf2e68ec47fbbc6ce41c8af56.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里总结下我用的时候的感受：</p>
+<ul>
+<li>使用需要灰度图，就是原来的rgb565要变为灰度输入，当然转成灰度给模版匹配用，然后原来的彩色图保留肯定也是可以的</li>
+<li>要添加两个包,在image里面</li>
+<li>模版选用pgm的图，官方不带这个图，需要自己转换</li>
+<li>模版可以选择从flash或者sd卡中获取，不过不建议从flash，因为内存不够</li>
+</ul>
+<p>框选获取模版，默认保存是bmp的无损格式<br><img src="https://i-blog.csdnimg.cn/blog_migrate/b0722b531fe263cba2bf3fabc0e190a8.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p><a target="_blank" rel="noopener" href="https://convertio.co/zh/">转换网站</a></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">from image import SEARCH_EX, SEARCH_DS<br></code></pre></td></tr></table></figure>
+
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><code class="hljs bash">import sensor,image,<span class="hljs-keyword">time</span><br>from image import SEARCH_EX, SEARCH_DS<br><br>sensor.reset() <span class="hljs-comment"># 复位摄像头</span><br>sensor.set_pixformat(sensor.GRAYSCALE) <span class="hljs-comment"># 设置颜色格式为灰度</span><br>sensor.set_framesize(sensor.QQVGA)<br><br><span class="hljs-comment">#sensor.set_auto_gain(False)</span><br><span class="hljs-comment">#sensor.set_auto_whitebal(False)</span><br>sensor.skip_frames(<span class="hljs-keyword">time</span> = 2000) <span class="hljs-comment"># 开头跳一些帧</span><br>template = image.Image(<span class="hljs-string">&quot;/1.pgm&quot;</span>)<br>clock = time.clock() <span class="hljs-comment"># 主要是用来记录帧率</span><br><br><span class="hljs-keyword">while</span>(True):<br>    img = sensor.snapshot()<br>    r = img.find_template(template, 0.70, step=4, search=SEARCH_EX)<br>    <span class="hljs-keyword">if</span> r:<br>        img.draw_rectangle(r)<br></code></pre></td></tr></table></figure>
+
+<p>效果如下：<br><img src="https://i-blog.csdnimg.cn/blog_migrate/6f4820f2f8f1601ec3079eefcec15fbb.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>对多个模版进行匹配，先实地选取多个模版：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/03e97da5c714e4ec6d04b63458d3994c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>对模版进行检索</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><code class="hljs bash">import sensor,image,<span class="hljs-keyword">time</span><br>from image import SEARCH_EX, SEARCH_DS<br><br>sensor.reset() <span class="hljs-comment"># 复位摄像头</span><br>sensor.set_pixformat(sensor.GRAYSCALE) <span class="hljs-comment"># 设置颜色格式为RGB565</span><br>sensor.set_framesize(sensor.QQVGA)<br><br><span class="hljs-comment">#sensor.set_auto_gain(False)</span><br><span class="hljs-comment">#sensor.set_auto_whitebal(False)</span><br>sensor.skip_frames(<span class="hljs-keyword">time</span> = 2000) <span class="hljs-comment"># 开头跳一些帧</span><br>templates = [<span class="hljs-string">&quot;00.pgm&quot;</span>,<span class="hljs-string">&quot;01.pgm&quot;</span>,<span class="hljs-string">&quot;02.pgm&quot;</span>,<span class="hljs-string">&quot;03.pgm&quot;</span>]<br>clock = time.clock() <span class="hljs-comment"># 主要是用来记录帧率</span><br><br><span class="hljs-keyword">while</span>(True):<br>    img = sensor.snapshot()<br>    <span class="hljs-keyword">for</span> t <span class="hljs-keyword">in</span> templates:<br>        template = image.Image(t)<br>        r = img.find_template(template, 0.70, step=4, search=SEARCH_EX) <span class="hljs-comment">#, roi=(10, 0, 60, 60))</span><br>        <span class="hljs-keyword">if</span> r:<br>            img.draw_rectangle(r)<br>            <span class="hljs-built_in">print</span>(t)<br></code></pre></td></tr></table></figure>
+
+<p>经过我实测，效果不是很好<br><img src="https://i-blog.csdnimg.cn/blog_migrate/dc8617a146579efb0dd76933a7ecf8e0.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="8、通过比例的方法来求解距离"><a href="#8、通过比例的方法来求解距离" class="headerlink" title="8、通过比例的方法来求解距离"></a>8、通过比例的方法来求解距离</h2><p>这个其实挺简单的，基本都知道近大远小的原理，那么大小就是区域面积了，所有根据区域面积就可以比较出物体的距离，当然这个误差很大，只能作为一个感性的认识，结果会受很多因素影响</p>
+<ul>
+<li>首先用之前的色块方法获取一个像素区域的面积</li>
+</ul>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><code class="hljs bash">import sensor,image,<span class="hljs-keyword">time</span><br><br>sensor.reset() <span class="hljs-comment"># 复位摄像头</span><br>sensor.set_pixformat(sensor.RGB565) <span class="hljs-comment"># 设置颜色格式为RGB565</span><br>sensor.set_framesize(sensor.QVGA)<br><br><span class="hljs-comment">#sensor.set_auto_gain(False)</span><br><span class="hljs-comment">#sensor.set_auto_whitebal(False)</span><br>sensor.skip_frames(<span class="hljs-keyword">time</span> = 2000) <span class="hljs-comment"># 开头跳一些帧</span><br><br>clock = time.clock() <span class="hljs-comment"># 主要是用来记录帧率</span><br><br><span class="hljs-comment">#red = (32, 43, 43, 55, 36, 51)</span><br><span class="hljs-comment">#yellow = (45, 68, -14, -1, 42, 56)</span><br>blue = (18, 39, 2, 32, -58, -32)<br><span class="hljs-comment">#green = (18, 39, -40, -20, 8, 21)</span><br><br><span class="hljs-keyword">while</span>(True):<br>    clock.tick() <span class="hljs-comment"># 这个可以记录帧率</span><br>    img = sensor.snapshot() <span class="hljs-comment"># 拍照+获取图像</span><br>    blobs = img.find_blobs([blue],area_threshold = 80) <span class="hljs-comment"># 添加了一个面积过滤，小于面积的值被过滤掉</span><br>    <span class="hljs-keyword">for</span> blob <span class="hljs-keyword">in</span> blobs:<br>        img.draw_rectangle(blob.rect())<br>        <span class="hljs-built_in">print</span>(blob.area())<br></code></pre></td></tr></table></figure>
+
+<p>可以看出打印像素值如下，这个就是最基本的比例系数了<br><img src="https://i-blog.csdnimg.cn/blog_migrate/4f83c3bf52f7941e4f564c0dc37a4de7.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<ul>
+<li>使用比例来计算距离</li>
+</ul>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br></pre></td><td class="code"><pre><code class="hljs bash">import sensor,image,<span class="hljs-keyword">time</span><br><br>sensor.reset() <span class="hljs-comment"># 复位摄像头</span><br>sensor.set_pixformat(sensor.RGB565) <span class="hljs-comment"># 设置颜色格式为RGB565</span><br>sensor.set_framesize(sensor.QVGA)<br><br><span class="hljs-comment">#sensor.set_auto_gain(False)</span><br><span class="hljs-comment">#sensor.set_auto_whitebal(False)</span><br>sensor.skip_frames(<span class="hljs-keyword">time</span> = 2000) <span class="hljs-comment"># 开头跳一些帧</span><br><br>clock = time.clock() <span class="hljs-comment"># 主要是用来记录帧率</span><br><br><span class="hljs-comment">#red = (32, 43, 43, 55, 36, 51)</span><br><span class="hljs-comment">#yellow = (45, 68, -14, -1, 42, 56)</span><br>blue = (18, 39, 2, 32, -58, -32)<br><span class="hljs-comment">#green = (18, 39, -40, -20, 8, 21)</span><br><br>k = 600<br><br><span class="hljs-keyword">while</span>(True):<br>    clock.tick() <span class="hljs-comment"># 这个可以记录帧率</span><br>    img = sensor.snapshot() <span class="hljs-comment"># 拍照+获取图像</span><br>    blobs = img.find_blobs([blue],area_threshold = 80) <span class="hljs-comment"># 添加了一个面积过滤，小于面积的值被过滤掉</span><br>    <span class="hljs-keyword">if</span> len(blobs) == 1: <span class="hljs-comment"># 只有一个框的时候进行过寻找</span><br>        b = blobs[0] <span class="hljs-comment"># 就是获取这个框</span><br>        img.draw_rectangle(b[0:4]) <span class="hljs-comment"># 画矩形</span><br>        img.draw_cross(b[5],b[6]) <span class="hljs-comment"># 画十字中心</span><br>        lm = (b[2]+b[3])/2 <span class="hljs-comment"># 面积=宽*高</span><br>        length = k/lm <span class="hljs-comment"># 使用比例，因为最开始是10厘米，整数的原因</span><br>        img.draw_string(0, 0,<span class="hljs-string">&quot;length :%.2f&quot;</span>%(length),mono_space = False,scale = 2)<br></code></pre></td></tr></table></figure>
+
+<p>运行结果如下：<br><img src="https://i-blog.csdnimg.cn/blog_migrate/c759d6fab07f835fcadef1aa8a5e2a97.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="9、组合使用"><a href="#9、组合使用" class="headerlink" title="9、组合使用"></a>9、组合使用</h2><p>这里主要是颜色和色块组合使用，使用就是先找到圆的区域然后在圆的区域里面寻找颜色阈值符合要求的</p>
+<p>其中的寻找圆的函数参数如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/e46a001a97e58c89a411caab15c43fc7.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>代码如下：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td><td class="code"><pre><code class="hljs bash">import sensor,image,<span class="hljs-keyword">time</span><br><br>sensor.reset() <span class="hljs-comment"># 复位摄像头</span><br>sensor.set_pixformat(sensor.RGB565) <span class="hljs-comment"># 设置颜色格式为RGB565</span><br>sensor.set_framesize(sensor.QQVGA)<br><br><span class="hljs-comment">#sensor.set_auto_gain(False)</span><br><span class="hljs-comment">#sensor.set_auto_whitebal(False)</span><br>sensor.skip_frames(<span class="hljs-keyword">time</span> = 2000) <span class="hljs-comment"># 开头跳一些帧</span><br><br>clock = time.clock() <span class="hljs-comment"># 主要是用来记录帧率</span><br><br><span class="hljs-comment">#red = (32, 43, 43, 55, 36, 51)</span><br><span class="hljs-comment">#yellow = (45, 68, -14, -1, 42, 56)</span><br>blue = (18, 39, 2, 32, -58, -32)<br><span class="hljs-comment">#green = (18, 39, -40, -20, 8, 21)</span><br><br><span class="hljs-keyword">while</span>(True):<br>    clock.tick() <span class="hljs-comment"># 这个可以记录帧率</span><br>    img = sensor.snapshot() <span class="hljs-comment"># 拍照+获取图像</span><br>    <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> img.find_circles(r_min = 10):<br>        area = (c.x()-c.r(), c.y()-c.r(), 2*c.r(), 2*c.r())<br>        statistics = img.get_statistics(roi=area)<br>        <span class="hljs-keyword">if</span> 18&lt;statistics.l_mode()&lt;50 and 2&lt;statistics.a_mode()&lt;38 and -60&lt;statistics.b_mode()&lt;-22:<br>            img.draw_circle(c.x(), c.y(), c.r(), color = (255, 0, 0),thickness=3)<br>        <span class="hljs-keyword">else</span>:<br>            img.draw_rectangle(area, color = (255, 255, 255))<br>        img.draw_string(0, 0,<span class="hljs-string">&quot;FPS :%.2f&quot;</span>%(clock.fps()),mono_space = False,scale = 2)<br><br></code></pre></td></tr></table></figure>
+
+<p>效果如下：<br><img src="https://i-blog.csdnimg.cn/blog_migrate/430c1432cc0ec927c64a107f1a7a89e3.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/c%E8%AF%AD%E8%A8%80/" class="print-no-link">#c语言</a>
+      
+        <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/" class="print-no-link">#单片机</a>
+      
+        <a href="/tags/stm32/" class="print-no-link">#stm32</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>OPENMV配置记录（一）</div>
+      <div>https://lx2035.github.io/2022/01/31/122758970_OPENMV配置记录（一）/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2022年1月31日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2022/02/02/122772467_lua%E5%AD%A6%E4%B9%A0%E8%AE%B0%E5%BD%95_CSDN%E5%88%9B%E4%BD%9C%E6%89%93%E5%8D%A1/" title="lua学习记录">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">lua学习记录</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2022/01/29/122747635_PYQT%E5%9F%BA%E6%9C%AC%E9%85%8D%E7%BD%AE%E8%AE%B0%E5%BD%95%EF%BC%88%E4%B8%80%EF%BC%89/" title="PYQT基本配置记录（一）">
+                        <span class="hidden-mobile">PYQT基本配置记录（一）</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

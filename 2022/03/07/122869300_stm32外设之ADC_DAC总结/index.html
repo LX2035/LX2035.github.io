@@ -1,0 +1,993 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="最近看了一张图觉得很有意思，可以看看我们目前的阶段hhh    adc是很重要的外部设备，使用adc可以进行很多方面的测量等，但是基本的教程如正点原子，野火等这方面都讲的比较单一，只是知道怎么用就够了，而没有让我们更好的去了解这样的一个设备，因此这里我来将我的理解做一个总结。  其实at官方也有一本很好的资料讲了这些东西，概述了st的adc的一些功能，如下所示： 我上传到gitee了，链接：ST">
+<meta property="og:type" content="article">
+<meta property="og:title" content="stm32外设之ADC|DAC总结">
+<meta property="og:url" content="https://lx2035.github.io/2022/03/07/122869300_stm32%E5%A4%96%E8%AE%BE%E4%B9%8BADC_DAC%E6%80%BB%E7%BB%93/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="最近看了一张图觉得很有意思，可以看看我们目前的阶段hhh    adc是很重要的外部设备，使用adc可以进行很多方面的测量等，但是基本的教程如正点原子，野火等这方面都讲的比较单一，只是知道怎么用就够了，而没有让我们更好的去了解这样的一个设备，因此这里我来将我的理解做一个总结。  其实at官方也有一本很好的资料讲了这些东西，概述了st的adc的一些功能，如下所示： 我上传到gitee了，链接：ST">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/858acb9d622cd33a8a0b871ac7aaf62e.jpeg">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8307536e2409a3ec5643512b90907804.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8360131ca7ee32a7d4e79e73d53d59f8.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/6c9e68db143716568ae8bc0e45a9dbb6.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c354639232624e9da24a74826e96595a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/4e4795a684d05849d5fbf06f10b6c24a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a4eb669b501a5aded8ca78ca60294293.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/4adeb3fc39dbab8cdad916caecdd2e4f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/db15c08191765f3982450efe9f21dd56.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/afa149041d65b73da8bb779d3862c7fc.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/4e4795a684d05849d5fbf06f10b6c24a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a233968b6de9c04b34356735482e825f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/159437d57cc19ee204ac51b7aa87261c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/4a0d4479e4af4274a0f8875942101593.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/516d3371e56d7ccae30debb06b3cb673.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ede47afae77b77e195a17fa6303f332a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3d245a31eac544da7cea3a6a92e902d7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/0b7dfce6d04be305de40df9eb16a6950.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/2d92180dc7319d7a8f9f784960416bc6.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f96b93436331e86d47baf3fc9b6a5832.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c37384f230401c5e2d52057338519602.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e0a48535c70e1ed8263b82b9e51bac44.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/423de8c7ab0ed5fe9c3f9d35fc69667f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/5593bc1eda3444f91b00429a38d681b6.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/73b7393795e0c71b06ced08faf5f70a7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e8706453f9e87b84f5018c4f44de6066.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/5c0da26ab603062bf3503036a5c9b6d9.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/55db3b01dbd89f58748c668bded9de0c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/67cd36c17c4631cefe2d6eeacb40c409.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/5a42c3130d15a34c6c9d49254bc6f1ee.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/2dadd0ee1bb88c9e105efc9ae1937703.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/30b16d0d192b596df1d5bdab92ed604a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f87445fbbc2035aee9f4353057433284.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/2a10d506c858ef8527eb409150570fd3.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/6aed38dffbc8e4413598ef7207f37585.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b44a83fae34e508628f8c1ec28362e1c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/015af4f638619be93debed134a28726f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/df7de250371a5a1629b386f1524838f9.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/4e09920e28c6d95500345da6f6dd30d8.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/1ddc8ee626c7de5ef5afb5fdfc3c2e38.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a56163479c8ba0c03307720585a68a51.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d9585d778d1b891a6cc0d37c2a47d0ab.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3a83ffd1e58b2f9ef37b25624a55bb31.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8f2d8c9e07db156854792741a2a8a3e4.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/83c7f2f7f1a6597d1728542f522e4658.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/92e0aa42620664692d22e1758a178691.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b401e2e9b8859090f29ca7a6eaf6eed3.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/193e0ae067c3cc77cf45085aeb004200.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/5f932458bdf58b7c9c7d276ba6c7f868.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8947d00c5ab60d63c1b5c9c89992e8bf.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/440a52bbca90ee638ad5460632ff9f50.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/19e7cd98fcb4c87d96e36f0e47861e85.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ceb3f86275313b2fa65de72970c1b4e5.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/4818f24f12ecb78ded66d17cf38ae4ee.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/21798f4414a8bbc9bb85f0891691391f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ffdcc387f8150ed67c2e1a6a4ea94484.png">
+<meta property="article:published_time" content="2022-03-07T11:21:53.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.804Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="stm32">
+<meta property="article:tag" content="单片机">
+<meta property="article:tag" content="嵌入式硬件">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/858acb9d622cd33a8a0b871ac7aaf62e.jpeg">
+  
+  
+  
+  <title>stm32外设之ADC|DAC总结 - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="stm32外设之ADC|DAC总结"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2022-03-07 19:21" pubdate>
+          2022年3月7日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">stm32外设之ADC|DAC总结</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <blockquote>
+<p>最近看了一张图觉得很有意思，可以看看我们目前的阶段hhh</p>
+</blockquote>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/858acb9d622cd33a8a0b871ac7aaf62e.jpeg" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<blockquote>
+<p><strong>adc是很重要的外部设备，使用adc可以进行很多方面的测量等，但是基本的教程如正点原子，野火等这方面都讲的比较单一，只是知道怎么用就够了，而没有让我们更好的去了解这样的一个设备，因此这里我来将我的理解做一个总结。</strong></p>
+</blockquote>
+<p>其实at官方也有一本很好的资料讲了这些东西，概述了st的adc的一些功能，如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/8307536e2409a3ec5643512b90907804.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>我上传到gitee了，链接：<a target="_blank" rel="noopener" href="https://gitee.com/lx2035/data-manual/tree/master/%E4%B8%AD%E6%96%87%E5%8F%82%E8%80%83%E6%8C%87%E5%8D%97">STM32的ADC应用笔记</a></p>
+<p><strong>本文用到的实验平台：</strong></p>
+<ul>
+<li>野火MINI-stm32开发板</li>
+<li>STM32CUBE-IDE开发工具</li>
+</ul>
+<h2 id="一、DAC"><a href="#一、DAC" class="headerlink" title="一、DAC"></a>一、DAC</h2><h3 id="1、直接触发"><a href="#1、直接触发" class="headerlink" title="1、直接触发"></a>1、直接触发</h3><p><img src="https://i-blog.csdnimg.cn/blog_migrate/8360131ca7ee32a7d4e79e73d53d59f8.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>在初始化中编辑如下代码</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs c">HAL_DAC_SetValue(&amp;hdac, DAC_CHANNEL_1, DAC_ALIGN_12B_R, <span class="hljs-number">2048</span>);<br>HAL_DAC_Start(&amp;hdac,DAC_CHANNEL_1);<br>HAL_DAC_SetValue(&amp;hdac, DAC_CHANNEL_2, DAC_ALIGN_12B_R, <span class="hljs-number">4095</span>);<br>HAL_DAC_Start(&amp;hdac,DAC_CHANNEL_2);<br></code></pre></td></tr></table></figure>
+
+<p>注意这里初始化代码不可以写成：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/6c9e68db143716568ae8bc0e45a9dbb6.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这样两个io口输出的都是DAC2的参数，具体原因还不太清楚，实验结果是这样的</p>
+<h3 id="2、使用波形发生器"><a href="#2、使用波形发生器" class="headerlink" title="2、使用波形发生器"></a>2、使用波形发生器</h3><p><img src="https://i-blog.csdnimg.cn/blog_migrate/c354639232624e9da24a74826e96595a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>定时器还是配置为事件更新</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/4e4795a684d05849d5fbf06f10b6c24a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>初始化中加入代码</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs c">HAL_TIM_Base_Start(&amp;htim2);<br>HAL_DAC_Start(&amp;hdac, DAC_CHANNEL_1);<br></code></pre></td></tr></table></figure>
+
+<p>效果如下<br><img src="https://i-blog.csdnimg.cn/blog_migrate/a4eb669b501a5aded8ca78ca60294293.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>关于这里频率的计算：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/4adeb3fc39dbab8cdad916caecdd2e4f.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>前面是定时器周期，然后他是单次累加上去的，所以就是从0-4095这样加上去，再从4095-0这样一个来回，就是一次正弦波，所以计数4096*2次，所以周期大概就在439HZ</p>
+<h3 id="3、DAC使用DMA来配置输出"><a href="#3、DAC使用DMA来配置输出" class="headerlink" title="3、DAC使用DMA来配置输出"></a>3、DAC使用DMA来配置输出</h3><p>这里不需要用他的内部波形功能了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/db15c08191765f3982450efe9f21dd56.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>开启dma并设置循环模式</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/afa149041d65b73da8bb779d3862c7fc.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里定时器还是选择事件来更新</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/4e4795a684d05849d5fbf06f10b6c24a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>这里我们准备好需要的正弦波的数据</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">uint16_t</span> sin_Data[] = &#123;<br>		<span class="hljs-number">2048</span>, <span class="hljs-number">2460</span>, <span class="hljs-number">2856</span>, <span class="hljs-number">3218</span>, <span class="hljs-number">3532</span>, <span class="hljs-number">3786</span>, <span class="hljs-number">3969</span>, <span class="hljs-number">4072</span>, <span class="hljs-number">4093</span>, <span class="hljs-number">4031</span>, <span class="hljs-number">3887</span>, <span class="hljs-number">3668</span>, <span class="hljs-number">3382</span>, <span class="hljs-number">3042</span>, <span class="hljs-number">2661</span>,<br>		<span class="hljs-number">2255</span>, <span class="hljs-number">1841</span>, <span class="hljs-number">1435</span>, <span class="hljs-number">1054</span>, <span class="hljs-number">714</span>, <span class="hljs-number">428</span>, <span class="hljs-number">209</span>, <span class="hljs-number">65</span>, <span class="hljs-number">3</span>, <span class="hljs-number">24</span>, <span class="hljs-number">127</span>, <span class="hljs-number">310</span>, <span class="hljs-number">564</span>, <span class="hljs-number">878</span>, <span class="hljs-number">1240</span>, <span class="hljs-number">1636</span>, <span class="hljs-number">2048</span><br>&#125;;<br></code></pre></td></tr></table></figure>
+
+<p>添加初始化函数</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs c">HAL_TIM_Base_Start(&amp;htim2);<br>HAL_DAC_Start_DMA(&amp;hdac, DAC_CHANNEL_2, (<span class="hljs-type">uint32_t</span> *)sin_Data, <span class="hljs-number">32</span>, DAC_ALIGN_12B_R);<br></code></pre></td></tr></table></figure>
+
+<p>使用示波器得到下面的结果<br><img src="https://i-blog.csdnimg.cn/blog_migrate/a233968b6de9c04b34356735482e825f.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里计算方法还是一样的，就大概是112khz</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/159437d57cc19ee204ac51b7aa87261c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="二、ADC"><a href="#二、ADC" class="headerlink" title="二、ADC"></a>二、ADC</h2><h3 id="1、stm32adc的理解"><a href="#1、stm32adc的理解" class="headerlink" title="1、stm32adc的理解"></a>1、stm32adc的理解</h3><p>首先来看下正点原子的教程中写的：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/4a0d4479e4af4274a0f8875942101593.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<ul>
+<li>这里其实就是一个很好的总结了，首先是独立模式和双重模式，就是ADC外设单独使用，比如ADC1，ADC2这样的，不同的外设使用起来互不干扰，双重模式是啥呢，就是两个ADC一起使用，交替进行。</li>
+<li>然后是单次，连续，扫描或者间断进行，这就是下面要讲的各个模式的特点了</li>
+<li>然后是左右对齐，st的ADC是12位的逐次逼近型的ADC，所以采集的有效数据就是12位的，但是确保存在16位的寄存器中，这样不就有了左对齐和右对齐了吗，当然这样还会在比如我们使用DMA传输的时候，传输什么样大小的字节有关系喽</li>
+</ul>
+<p>下面提到了ADC的时钟，可以看到ADC转换速率最快能有1Mhz，这个结果又是怎么出来的呢，因为ADC转换一次的时间一般就是<strong>采样时间+转换时间</strong>，而转换时间官方说明了是12.5个周期，而采样时间最小是1.5个周期，这样在最快的时钟下不就是14个周期吗，然后始终是14M，这样就是1Mhz的采样速率了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/516d3371e56d7ccae30debb06b3cb673.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面讲到了注入组和规则组，通俗理解注入组就像是中断一样，会打断规则组，完成注入组的采样，之后结束在进入规则组</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/ede47afae77b77e195a17fa6303f332a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面的部分讲到了他的这个两个比较重要的寄存器，一个是使能发送的寄存器，一个是接收数据的寄存器</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/3d245a31eac544da7cea3a6a92e902d7.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面看下ADC的硬件部分<br><img src="https://i-blog.csdnimg.cn/blog_migrate/0b7dfce6d04be305de40df9eb16a6950.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<ul>
+<li>首先就讲清楚了作为一个逐次逼近型的ADC的本质，就是和VREF+还有VREF-进行比较接近的，另外还有两个模拟电源接口，就是通过这两个引脚来进行逐次逼近的，当然采样用的还是ADC外设连接的引脚，这个在2中体现出来了，3就是上面讲到的注入通道和规则通道了，4就是我们st给他设置的时钟。这里我们一般使用12Mhz即可，如下所示：<br><img src="https://i-blog.csdnimg.cn/blog_migrate/2d92180dc7319d7a8f9f784960416bc6.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></li>
+<li>5就是使用外部触发来转换，前面提到了ADC_CR2这个寄存器，ADC转换的开始与结束可以由这个寄存器来控制，也可以使用外部事件来触发，常用的就是定时器了，这样效果比再循环中不断地启用定时器效果要好点！</li>
+</ul>
+<h3 id="2、ADC在CUBEMX中的配置了解"><a href="#2、ADC在CUBEMX中的配置了解" class="headerlink" title="2、ADC在CUBEMX中的配置了解"></a>2、ADC在CUBEMX中的配置了解</h3><p>打开cube配置好基本时钟后，选择ADC，使能ADC可以看到如下内容，值得关注的是他也提供了关于内部温度传感器还有参考电压引脚的接口<br><img src="https://i-blog.csdnimg.cn/blog_migrate/f96b93436331e86d47baf3fc9b6a5832.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面是ADC的配置接口，这里可以很快的看到三个模式（注意F4的话和这个页面不太一样）<br><img src="https://i-blog.csdnimg.cn/blog_migrate/c37384f230401c5e2d52057338519602.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>关于这个的理解：</p>
+<ul>
+<li>扫描模式只在多通道ADC的时候有效，这样配置扫描模式使得通道按照配置的循环次序进行依次转换，而单次模式（就是关闭连续转换模式）无论是单通道还是多通道都是进行一次，连续模式就是不停的扫描</li>
+<li>关于不连续转换模式，也称为间断模式，这里官方解释是：该设置只在连续转换失能的时候该参数才有效，否则这个参数就被抛弃</li>
+<li>另一种解释就是不连续转换就是不一定要转换完所有通道（连续模式是转换完所有的哦），而是指定这个序列中的n的通道</li>
+</ul>
+<p>下面看看采样周期相关的，在下面的设置中显示了采样周期，如果使用多个通道的话这里就要设置好先后已经周期<br><img src="https://i-blog.csdnimg.cn/blog_migrate/e0a48535c70e1ed8263b82b9e51bac44.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>同样根据常识，st外设的三种模式，轮询，中断还有DMA</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs c">HAL_ADC_Start(hadc);<br>HAL_ADC_Start_IT(hadc);<br>HAL_ADC_Start_DMA(hadc, pData, Length);<br></code></pre></td></tr></table></figure>
+
+<p>在这里还有一个比较重要的自校准函数，虽然不知道能有啥用，但校准总比不校准好啊</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">HAL_ADCEx_Calibration_Start(&amp;hadc1); <span class="hljs-comment">//adc的自校准</span><br></code></pre></td></tr></table></figure>
+
+<p>上面的这几个函数将在下面广泛出现</p>
+<h3 id="3、单通道采集"><a href="#3、单通道采集" class="headerlink" title="3、单通道采集"></a>3、单通道采集</h3><blockquote>
+<p>直接轮询采集</p>
+</blockquote>
+<p>相对比较方便，直接设置即可<br><img src="https://i-blog.csdnimg.cn/blog_migrate/423de8c7ab0ed5fe9c3f9d35fc69667f.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>初始化代码</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">HAL_ADC_Start(&amp;hadc1);<br></code></pre></td></tr></table></figure>
+
+<p>采集代码</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs c">HAL_ADC_PollForConversion(&amp;hadc1, <span class="hljs-number">50</span>); <span class="hljs-comment">// 转换函数，等待时间50ms</span><br>singel_adc = HAL_ADC_GetValue(&amp;hadc1); <span class="hljs-comment">// 获取ADC采样值</span><br>HAL_ADC_Start(&amp;hadc1); <span class="hljs-comment">// 再次开启采集</span><br><span class="hljs-comment">//可适当自行延迟</span><br></code></pre></td></tr></table></figure>
+
+<p>我们查看效果，采集很成功！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/5593bc1eda3444f91b00429a38d681b6.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>现在我们对配置做一些小修改，打开连续转换模式<br><img src="https://i-blog.csdnimg.cn/blog_migrate/73b7393795e0c71b06ced08faf5f70a7.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>因为使能了连续转换，故而不在需要我们手动的去使能转换了<br><img src="https://i-blog.csdnimg.cn/blog_migrate/e8706453f9e87b84f5018c4f44de6066.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<blockquote>
+<p>使用中断触发</p>
+</blockquote>
+<p>在前面的配置中加入中断<br><img src="https://i-blog.csdnimg.cn/blog_migrate/5c0da26ab603062bf3503036a5c9b6d9.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<blockquote>
+<p>使用中断采集</p>
+</blockquote>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/55db3b01dbd89f58748c668bded9de0c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>中断采集函数，可以看到这里我又注释了启动中断采集函数，因为前面已经使能了连续转换，所以ADC本身就会不断地触发中断，就不需要我们自己在中断函数里面手动采集了</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">void</span> <span class="hljs-title function_">HAL_ADC_ConvCpltCallback</span><span class="hljs-params">(ADC_HandleTypeDef* hadc)</span><br>&#123;<br>	HAL_ADC_PollForConversion(&amp;hadc1, <span class="hljs-number">50</span>);<br>	singel_adc = HAL_ADC_GetValue(&amp;hadc1);<br><span class="hljs-comment">//	HAL_ADC_Start_IT(&amp;hadc1);</span><br>&#125;<br></code></pre></td></tr></table></figure>
+
+<blockquote>
+<p>使用DMA来传输</p>
+</blockquote>
+<p>下面我们关掉中断，并打开DMA传输，这里使用半字即可，注意开启循环模式，因为我们前面使能了连续转换模式，所以这里要使能循环模式，那么如果不使能循环模式咋办呢，那就直接也不使能连续转换模式，然后在while循环里面轮询呗，但这样DMA存在的意义就很弱了！！！<br><img src="https://i-blog.csdnimg.cn/blog_migrate/67cd36c17c4631cefe2d6eeacb40c409.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面是代码设置<br><img src="https://i-blog.csdnimg.cn/blog_migrate/5a42c3130d15a34c6c9d49254bc6f1ee.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>可以看到单次转换跟是否使用循环模式息息先关啊</p>
+<h3 id="4、使用定时器触发"><a href="#4、使用定时器触发" class="headerlink" title="4、使用定时器触发"></a>4、使用定时器触发</h3><p>无需设置任何中断，事件触发后不断地将数据转移到内存中，所以这里就需要配置DMA来传输，DMA配置如下，这里因为传输大小是16位的，所以设置为半字节即可。<br><img src="https://i-blog.csdnimg.cn/blog_migrate/2dadd0ee1bb88c9e105efc9ae1937703.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>ADC设置如下，无需设置任何中断</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/30b16d0d192b596df1d5bdab92ed604a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>定时器设置如下<br><img src="https://i-blog.csdnimg.cn/blog_migrate/f87445fbbc2035aee9f4353057433284.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>在main.c中添加代码<br><img src="https://i-blog.csdnimg.cn/blog_migrate/2a10d506c858ef8527eb409150570fd3.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里接收的数据我们根据我们在DMA中设置的来就行DMA中设置的是半字，所以这里设置为uint16_t即可</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/6aed38dffbc8e4413598ef7207f37585.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>但是他这里用的DMA接收函数，接收的数据参数是32位的，所以要强制转换下，如下所示</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b44a83fae34e508628f8c1ec28362e1c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后我们启用debuge，将变量放到现场表达式查看，可以看到功能正常<br><img src="https://i-blog.csdnimg.cn/blog_migrate/015af4f638619be93debed134a28726f.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="5、多通道采集"><a href="#5、多通道采集" class="headerlink" title="5、多通道采集"></a>5、多通道采集</h3><blockquote>
+<p>多通道轮询采集</p>
+</blockquote>
+<p>配置多通道轮询模式，这里我关闭连续转换，这里配置各个通道要改为对应的通道1234哦<br><img src="https://i-blog.csdnimg.cn/blog_migrate/df7de250371a5a1629b386f1524838f9.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>编写采集函数代码如下：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs c"> <span class="hljs-keyword">for</span>(<span class="hljs-type">uint8_t</span> i=<span class="hljs-number">0</span>;i&lt;<span class="hljs-number">4</span>;i++)<br> &#123;<br>HAL_ADC_Start(&amp;hadc1);<br> 	HAL_ADC_PollForConversion(&amp;hadc1, <span class="hljs-number">50</span>);<br> 	adc_value[i] = HAL_ADC_GetValue(&amp;hadc1);<br> &#125;<br> HAL_Delay(<span class="hljs-number">10</span>);<br></code></pre></td></tr></table></figure>
+
+<blockquote>
+<p>下面我们开启连续转换模式试试</p>
+</blockquote>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/4e09920e28c6d95500345da6f6dd30d8.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>代码部分如下所示，<strong>经过实测这种方式采样的话，十分混乱，就是各个ad的值在不停的移位，暂不清楚原因，等以后知道了在更新上！！！</strong><br><img src="https://i-blog.csdnimg.cn/blog_migrate/1ddc8ee626c7de5ef5afb5fdfc3c2e38.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<blockquote>
+<p>下面尝试下多通道中断采集</p>
+</blockquote>
+<p>使用连续转换试试，然后这样就不用写启动函数</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a56163479c8ba0c03307720585a68a51.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>使能中断触发</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/d9585d778d1b891a6cc0d37c2a47d0ab.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>编写中断采集函数</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">void</span> <span class="hljs-title function_">HAL_ADC_ConvCpltCallback</span><span class="hljs-params">(ADC_HandleTypeDef* hadc)</span><br>&#123;<br><br>	<span class="hljs-keyword">for</span>(<span class="hljs-type">uint8_t</span> i=<span class="hljs-number">0</span>;i&lt;<span class="hljs-number">4</span>;i++)<br>	&#123;<br>		HAL_ADC_PollForConversion(&amp;hadc1, <span class="hljs-number">50</span>);<br>		adc_value[i]=HAL_ADC_GetValue(&amp;hadc1);<br>	&#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>这里我发现两个问题：</p>
+<ul>
+<li>采样周期不可以设置的过大，设置的过大，中断会出问题，比如我设置为239.5个周期的时候出现了通道混乱的情况，就是几个通道的值一模一样，同时改变</li>
+<li>本身这个通道会错位，就是通道号码和采集数据的数组不对应</li>
+<li>然后这个似乎只能用连续采样，选择单次采样的话一直失败，无法进入中断函数</li>
+</ul>
+<blockquote>
+<p>下面用DMA来采集</p>
+</blockquote>
+<p>DMA这里使能连续转换，然后DMA开启循环传输，就跟上面的单次采样一样了<br><img src="https://i-blog.csdnimg.cn/blog_migrate/3a83ffd1e58b2f9ef37b25624a55bb31.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后我们只需要写一个DMA开启的函数即可<br><img src="https://i-blog.csdnimg.cn/blog_migrate/8f2d8c9e07db156854792741a2a8a3e4.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br><strong>我看其他人博客的时候有看到关于DMA传输的时候关于半字还是一个字节的问题，这个我觉得还是有点意思的，这里做一个说明：</strong><br><img src="https://i-blog.csdnimg.cn/blog_migrate/83c7f2f7f1a6597d1728542f522e4658.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<ul>
+<li>使用半字还是一个字节都是可以的，因为收到的数据是12位的，所以都行</li>
+<li>影响在于如果使用半字的话，那我们用来存的数组也要定义为uint16_t的，如果是一个字节的就是uint32_t</li>
+<li>然后一点就是不管是半字还是一个字节启动函数要用32位强制转换，因为这个函数就这么写的</li>
+</ul>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/92e0aa42620664692d22e1758a178691.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="6、注入通道的使用"><a href="#6、注入通道的使用" class="headerlink" title="6、注入通道的使用"></a>6、注入通道的使用</h3><p>注入通道类似中断处理，不过我感觉挺鸡肋的，不知道啥地方能用上，这里只是做个记录，使用四个规则，两个注入<br><img src="https://i-blog.csdnimg.cn/blog_migrate/b401e2e9b8859090f29ca7a6eaf6eed3.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>编写函数如下所示<br><img src="https://i-blog.csdnimg.cn/blog_migrate/193e0ae067c3cc77cf45085aeb004200.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>使用的代码如下：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs c">HAL_ADCEx_InjectedStart(&amp;hadc1);<br>HAL_ADCEx_InjectedPollForConversion(&amp;hadc1, <span class="hljs-number">1000</span>);<br>adc_val[<span class="hljs-number">0</span>] = HAL_ADCEx_InjectedGetValue(&amp;hadc1, ADC_INJECTED_RANK_1);<br>adc_val[<span class="hljs-number">1</span>] = HAL_ADCEx_InjectedGetValue(&amp;hadc1, ADC_INJECTED_RANK_2);<br>HAL_Delay(<span class="hljs-number">50</span>);<br></code></pre></td></tr></table></figure>
+
+<p>使用debug查看仿真<br><img src="https://i-blog.csdnimg.cn/blog_migrate/5f932458bdf58b7c9c7d276ba6c7f868.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>当然除了软件启动之外还可以使用定时器来触发，这个其实就跟其他的一样了，就不继续试验了<br><img src="https://i-blog.csdnimg.cn/blog_migrate/8947d00c5ab60d63c1b5c9c89992e8bf.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="7、使用双路ADC采集"><a href="#7、使用双路ADC采集" class="headerlink" title="7、使用双路ADC采集"></a>7、使用双路ADC采集</h3><p>前面有提到ADC除了独立模式就是双ADC模式，使用双ADC可以交替采样从而提高精度，F1系列的芯片最高能使用两路ADC，而f4系列的芯片可以同时使用三路ADC<br><img src="https://i-blog.csdnimg.cn/blog_migrate/440a52bbca90ee638ad5460632ff9f50.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>将这些模式翻译下如下所示<br><img src="https://i-blog.csdnimg.cn/blog_migrate/19e7cd98fcb4c87d96e36f0e47861e85.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>当然其实这些笔记里面都讲过了<br><img src="https://i-blog.csdnimg.cn/blog_migrate/ceb3f86275313b2fa65de72970c1b4e5.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面来进行配置，双路ADC的模式太多，这里仅介绍常用的，其他的就不介绍了，可以自行查看手册翻阅，这里使用的是快速交替采样模式<br><img src="https://i-blog.csdnimg.cn/blog_migrate/4818f24f12ecb78ded66d17cf38ae4ee.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>开启DMA传输<br><img src="https://i-blog.csdnimg.cn/blog_migrate/21798f4414a8bbc9bb85f0891691391f.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>采集函数的编写，一定要注意顺序！！！<br><img src="https://i-blog.csdnimg.cn/blog_migrate/ffdcc387f8150ed67c2e1a6a4ea94484.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这样就OK了，点击调试就能看到结果了！！！</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/" class="print-no-link">#嵌入式硬件</a>
+      
+        <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/" class="print-no-link">#单片机</a>
+      
+        <a href="/tags/stm32/" class="print-no-link">#stm32</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>stm32外设之ADC|DAC总结</div>
+      <div>https://lx2035.github.io/2022/03/07/122869300_stm32外设之ADC_DAC总结/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2022年3月7日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2022/03/08/122982267_Systick%E5%AE%9A%E6%97%B6%E5%99%A8%E4%BD%BF%E7%94%A8%E4%BB%A5%E5%8F%8A%E4%B8%80%E4%BA%9B%E9%97%AE%E9%A2%98%E8%AE%B0%E5%BD%95/" title="Systick定时器使用以及一些问题记录">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">Systick定时器使用以及一些问题记录</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2022/02/15/122869177_STM32%E4%BD%BF%E7%94%A8esp01s%E4%B8%8A%E4%BA%91%EF%BC%8CMQTT.fx%E8%B0%83%E8%AF%95/" title="STM32使用esp01s上云，MQTT.fx调试">
+                        <span class="hidden-mobile">STM32使用esp01s上云，MQTT.fx调试</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

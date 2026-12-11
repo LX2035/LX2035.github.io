@@ -1,0 +1,928 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="前面讲到了关于51单片机的中断，串口通信，但是他的中断系统没有详细介绍，因此这里就来把他的中断系统做一个理清。  注：下面内容参考普中科技51单片机教程  1、中断系统介绍1、中断概念首先还是中断系统的流程，就是发生中断后的处理过程： 相关概念，下面例举一些后面可能出现的概念，可能会在后面出现的：  中断源：引起CPU中断的因素 中断优先级：当同时有多个CPU发生中断的时候多个中断源根据中断优先级">
+<meta property="og:type" content="article">
+<meta property="og:title" content="51单片机学习记录（三）中断系统">
+<meta property="og:url" content="https://lx2035.github.io/2022/05/29/125024821_51%E5%8D%95%E7%89%87%E6%9C%BA%E5%AD%A6%E4%B9%A0%E8%AE%B0%E5%BD%95%EF%BC%88%E4%B8%89%EF%BC%89%E4%B8%AD%E6%96%AD%E7%B3%BB%E7%BB%9F/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="前面讲到了关于51单片机的中断，串口通信，但是他的中断系统没有详细介绍，因此这里就来把他的中断系统做一个理清。  注：下面内容参考普中科技51单片机教程  1、中断系统介绍1、中断概念首先还是中断系统的流程，就是发生中断后的处理过程： 相关概念，下面例举一些后面可能出现的概念，可能会在后面出现的：  中断源：引起CPU中断的因素 中断优先级：当同时有多个CPU发生中断的时候多个中断源根据中断优先级">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8f21e477376187f55dda025ebb282ee5.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/415d4c18c922b79c0d64ada94bd9af65.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/729a950a7562142ad4996419e552c100.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/7717514908c440d01210fe4c551d93a9.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/597809e919070b5e43ddeeef6fab023e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/af14db7ee560337efc2dd87aec7c7890.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8b2c0e419e61bd66ad4ec3169c1a9de7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/6de20d1a4702cafd6c81deb2e9dee915.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/6b28599e2600ea6fe9a25edda8e08123.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/162fcfa4b52a388d782a2f976180bcb5.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/51daa5af9640a8fad8405ba70f3a07f3.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b02ffbce2917bf4b1a9cc882c856efb9.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/1d9ed3e1ef00dfa669f1844799c002fc.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/474da5c8d0632faf7c9d1d8e205740a1.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/880ca7144d4d9a851a0908f844ab11f9.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/0eb6aaf69fcef3fed4a7f562b292c422.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/1ec9cfc8ca551e0c63c26712d4588f94.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/6bdddd4146fc7ffd0f5d20f566c40d94.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d113eb50722e0360a11dc2ecdb6c389e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c94761aa85b75704a0c3f3fe956b6eeb.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/4be7eb8fd25c35a3d2a94be0fe1bf1d0.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ebb73243a1aa650a99dca20a2941995f.png">
+<meta property="article:published_time" content="2022-05-29T02:38:57.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.843Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="51单片机">
+<meta property="article:tag" content="c语言">
+<meta property="article:tag" content="单片机">
+<meta property="article:tag" content="学习">
+<meta property="article:tag" content="嵌入式硬件">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/8f21e477376187f55dda025ebb282ee5.png">
+  
+  
+  
+  <title>51单片机学习记录（三）中断系统 - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="51单片机学习记录（三）中断系统"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2022-05-29 10:38" pubdate>
+          2022年5月29日 上午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">51单片机学习记录（三）中断系统</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p><strong>前面讲到了关于51单片机的中断，串口通信，但是他的中断系统没有详细介绍，因此这里就来把他的中断系统做一个理清。</strong></p>
+<blockquote>
+<p>注：下面内容参考普中科技51单片机教程</p>
+</blockquote>
+<h1 id="1、中断系统介绍"><a href="#1、中断系统介绍" class="headerlink" title="1、中断系统介绍"></a>1、中断系统介绍</h1><h2 id="1、中断概念"><a href="#1、中断概念" class="headerlink" title="1、中断概念"></a>1、中断概念</h2><p>首先还是中断系统的流程，就是发生中断后的处理过程：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/8f21e477376187f55dda025ebb282ee5.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>相关概念，下面例举一些后面可能出现的概念，可能会在后面出现的：</p>
+<ul>
+<li>中断源：引起CPU中断的因素</li>
+<li>中断优先级：当同时有多个CPU发生中断的时候多个中断源根据中断优先级来排队（&#x3D;&#x3D;高优先级打断低优先级中断就会发生中断嵌套现象&#x3D;&#x3D;）</li>
+</ul>
+<blockquote>
+<p>51单片机上的中断系统可以总结为：</p>
+</blockquote>
+<ul>
+<li><strong>外部中断O(INTO)</strong></li>
+<li><strong>外部中断 1(INT1)</strong></li>
+<li><strong>外部中断 2(INT2)</strong> </li>
+<li><strong>外部中断 3(INT3)</strong> </li>
+<li><strong>定时器 0中断</strong></li>
+<li><strong>定时器 1 中断</strong> </li>
+<li><strong>定时器 2 中断</strong> </li>
+<li><strong>串口(UART)中断</strong></li>
+</ul>
+<p>&#x3D;&#x3D;这里需要注意的就是外部中断2和3还有定时器2中断有些51不一定有，这里需要慎用，这里51一共有四个中断优先级&#x3D;&#x3D;（差一点的只有2个中断优先级）</p>
+<blockquote>
+<p>普中这里还提供了相关的中断查询表</p>
+</blockquote>
+<p>如果设定的中断优先级相同的话，中断执行的先后要按照下表中的相同优先级内的查询次序来决定：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/415d4c18c922b79c0d64ada94bd9af65.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="2、中断相关寄存器"><a href="#2、中断相关寄存器" class="headerlink" title="2、中断相关寄存器"></a>2、中断相关寄存器</h2><p>这里51单片机对中断的控制都在一个叫&#x3D;&#x3D;中断允许寄存器IE&#x3D;&#x3D;来进行控制的，这里也是用普中给的这个图来看</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/729a950a7562142ad4996419e552c100.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>相关位的说明如下：</p>
+<ul>
+<li><strong>EX0(IE.0)， 外部中断 0 允许位</strong></li>
+<li><strong>ET0(IE.1)， 定时&#x2F;计数器 T0 中断允许位</strong></li>
+<li><strong>EX1(IE.2)， 外部中断 0 允许位</strong></li>
+<li><strong>ET1(IE.3)， 定时&#x2F;计数器 T1 中断允许位</strong></li>
+<li><strong>ES（IE.4)， 串行口中断允许位</strong></li>
+<li><strong>EA (IE.7)， CPU 中断允许（总允许） 位</strong></li>
+</ul>
+<p>开启了中断之后获取中断请求需要读取中断请求标志，也是一个&#x3D;&#x3D;寄存器为TCON&#x3D;&#x3D;，如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/7717514908c440d01210fe4c551d93a9.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>相关位的说明如下：</p>
+<ul>
+<li><strong>IT0（TCON.0） ， 外部中断 0 触发方式控制位</strong><br>当 IT0&#x3D;0 时， 为电平触发方式<br>当 IT0&#x3D;1 时， 为边沿触发方式（下降沿有效） </li>
+<li><strong>IE0（TCON.1） ， 外部中断 0 中断请求标志位</strong></li>
+<li><strong>IT1（TCON.2） ， 外部中断 1 触发方式控制位</strong></li>
+<li><strong>IE1（TCON.3） ， 外部中断 1 中断请求标志位</strong></li>
+<li><strong>TF0（ TCON.5） ， 定时&#x2F;计数器 T0 溢出中断请求标志位</strong></li>
+<li><strong>TF1（ TCON.7） ， 定时&#x2F;计数器 T1 溢出中断请求标志位</strong></li>
+</ul>
+<p>下面就是中断优先级和中断号了：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/597809e919070b5e43ddeeef6fab023e.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>中断号如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/af14db7ee560337efc2dd87aec7c7890.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>综上就是一个中断的所有过程了，那么我们要想自己的中断被响应，就需要：</p>
+<ul>
+<li>中断源设置了中断请求</li>
+<li>中断源中断允许被触发</li>
+<li>总中断开启（EA&#x3D;1）</li>
+</ul>
+<h2 id="3、中断服务函数"><a href="#3、中断服务函数" class="headerlink" title="3、中断服务函数"></a>3、中断服务函数</h2><p>如果我们编写一个外部中断的函数，配置如下，在中断函数中 exit0()是函数名， 可自定义， 但必须符合 C 语言标识符定义规则，&#x3D;&#x3D;interrupt 是一个关键字， 表示 51 单片机中断。 后面的“0” 是中断号， 外部中断 0 中断号为 0， 这个可参考前面的内容&#x3D;&#x3D;。</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/8b2c0e419e61bd66ad4ec3169c1a9de7.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>相关寄存器的说明在前面已经介绍过了，可以往上查看，源码如下：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">exit0_init</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span></span><br><span class="hljs-function"></span>&#123;<br>    IT0=<span class="hljs-number">1</span>; <span class="hljs-comment">//下降沿触发</span><br>    EX0=<span class="hljs-number">1</span>; <span class="hljs-comment">//int0中断打开</span><br>    EA=<span class="hljs-number">1</span>; <span class="hljs-comment">//打开总中断</span><br>&#125;<br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">exit0</span><span class="hljs-params">()</span> interrupt 0 <span class="hljs-comment">//外部中断0的中断服务函数</span></span><br><span class="hljs-function"></span>&#123;<br>    <span class="hljs-keyword">if</span>(KEY3 == <span class="hljs-number">0</span>)<br>        LED1 = !LED1;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<h1 id="2、定时器中断"><a href="#2、定时器中断" class="headerlink" title="2、定时器中断"></a>2、定时器中断</h1><h2 id="1、单片机中的时序"><a href="#1、单片机中的时序" class="headerlink" title="1、单片机中的时序"></a>1、单片机中的时序</h2><ul>
+<li><strong>振荡周期</strong>： 为单片机提供定时信号的振荡源的周期（晶振周期或外加振荡周期） 。</li>
+<li><strong>状态周期</strong>： 2 个振荡周期为 1 个状态周期， 用 S 表示。 振荡周期又称 S 周期或时钟周期。</li>
+<li><strong>机器周期</strong>： 1 个机器周期含 6 个状态周期， 12 个振荡周期。</li>
+<li><strong>指令周期</strong>： 完成 1 条指令所占用的全部时间， 它以机器周期为单位。</li>
+</ul>
+<h2 id="2、51单片机的定时器"><a href="#2、51单片机的定时器" class="headerlink" title="2、51单片机的定时器"></a>2、51单片机的定时器</h2><p>51单片机的定时器是一个16位的自增计数器，由两个8位寄存器组成，<strong>为THx还有TLx，输入一个时钟脉冲，计数器自增，当增加到我们设定的计数值的时候，就会溢出并使能相应的标志位为1。</strong></p>
+<h2 id="3、相关的寄存器"><a href="#3、相关的寄存器" class="headerlink" title="3、相关的寄存器"></a>3、相关的寄存器</h2><p>下面是工作方式寄存器，根据这个寄存器中M1，M2的取值，定时器可以有四种工作方式，同时可以看到这个寄存器其实可以拆分成高四位还有低四位，GATE是一个门控位，就是如果这个位置1的话，定时器的开启要多一个步骤了（&#x3D;&#x3D;多的这个步骤为外部信号触发，就是是否需要外部信号触发才能打开&#x3D;&#x3D;）</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/6de20d1a4702cafd6c81deb2e9dee915.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>C&#x2F;T是计数模式选择位，就是选择是定时模式（0）还是计数模式（1），M1M0是工作方式设置位。 根据M1M0的选择定时&#x2F;计数器的四种工作方式如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/6b28599e2600ea6fe9a25edda8e08123.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面是控制寄存器的说明：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/162fcfa4b52a388d782a2f976180bcb5.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>说明如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/51daa5af9640a8fad8405ba70f3a07f3.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面是四个定时器的工作方式介绍：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b02ffbce2917bf4b1a9cc882c856efb9.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="4、定时器配置"><a href="#4、定时器配置" class="headerlink" title="4、定时器配置"></a>4、定时器配置</h2><p>定时器的配置如下，下面顺序不分先后</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/1d9ed3e1ef00dfa669f1844799c002fc.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面是定时器计数时间的计算，这里需要注意就是定时时间的计算方式：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/474da5c8d0632faf7c9d1d8e205740a1.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="5、定时器配置"><a href="#5、定时器配置" class="headerlink" title="5、定时器配置"></a>5、定时器配置</h2><p>根据上面的部分，可以对定时器进行配置，如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/880ca7144d4d9a851a0908f844ab11f9.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面是源代码，相关寄存器都可以在上文查到</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">time0_init</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span></span><br><span class="hljs-function"></span>&#123;<br>    TMOD=<span class="hljs-number">0x01</span>;<br>    TH0=<span class="hljs-number">0xFC</span>;<br>    TL0=<span class="hljs-number">0x18</span>;<br>    ET0=<span class="hljs-number">1</span>;<br>    EA=<span class="hljs-number">1</span>;<br>    TR0=<span class="hljs-number">1</span>;<br>&#125;<br><br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">time0</span><span class="hljs-params">()</span> interrupt 1</span><br><span class="hljs-function"></span>&#123;<br>    <span class="hljs-type">static</span> u16 i;<br>    TH0=<span class="hljs-number">0xFC</span>;<br>    TL0=<span class="hljs-number">0x18</span>;<br>    i++;<br>    <span class="hljs-keyword">if</span>(i == <span class="hljs-number">1000</span>)<br>    &#123;<br>        i=<span class="hljs-number">0</span>;<br>        LED1 = !LED1;<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>或者我们也可以直接在官方提供的工具里面生成：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/0eb6aaf69fcef3fed4a7f562b292c422.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h1 id="3、串口中断"><a href="#3、串口中断" class="headerlink" title="3、串口中断"></a>3、串口中断</h1><h2 id="1、串口中断相关寄存器"><a href="#1、串口中断相关寄存器" class="headerlink" title="1、串口中断相关寄存器"></a>1、串口中断相关寄存器</h2><p>下面是串口控制寄存器的描述：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/1ec9cfc8ca551e0c63c26712d4588f94.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>其中SM0还有SM1决定了串口的四种工作方式：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/6bdddd4146fc7ffd0f5d20f566c40d94.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>相关寄存器的说明我根据参考资料画了一张表：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/d113eb50722e0360a11dc2ecdb6c389e.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<blockquote>
+<p>补充上面没有说到的位，REN，REN是串口接收使能为，软件置REN&#x3D;1的话就会启动串口接收数据，反之就会关闭串口数据接收。</p>
+</blockquote>
+<p>下面是电源控制寄存器，电源控制寄存器的说明如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c94761aa85b75704a0c3f3fe956b6eeb.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>其中SMOD寄存器决定了波特率是否倍增，当SMOD&#x3D;1的时候，波特率就会倍增。</p>
+<blockquote>
+<p>下面对定时器的四种模式进行说明：<br><img src="https://i-blog.csdnimg.cn/blog_migrate/4be7eb8fd25c35a3d2a94be0fe1bf1d0.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+</blockquote>
+<h2 id="2、波特率计算"><a href="#2、波特率计算" class="headerlink" title="2、波特率计算"></a>2、波特率计算</h2><p>这边波特率也可以用官方工具来计算</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/ebb73243a1aa650a99dca20a2941995f.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/c%E8%AF%AD%E8%A8%80/" class="print-no-link">#c语言</a>
+      
+        <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/" class="print-no-link">#嵌入式硬件</a>
+      
+        <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/" class="print-no-link">#单片机</a>
+      
+        <a href="/tags/%E5%AD%A6%E4%B9%A0/" class="print-no-link">#学习</a>
+      
+        <a href="/tags/51%E5%8D%95%E7%89%87%E6%9C%BA/" class="print-no-link">#51单片机</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>51单片机学习记录（三）中断系统</div>
+      <div>https://lx2035.github.io/2022/05/29/125024821_51单片机学习记录（三）中断系统/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2022年5月29日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2022/05/29/125029159_51%E5%8D%95%E7%89%87%E6%9C%BA%E5%AD%A6%E4%B9%A0%E8%AE%B0%E5%BD%95%EF%BC%88%E5%9B%9B%EF%BC%89%E6%95%B0%E7%A0%81%E7%AE%A1/" title="51单片机学习记录（四）数码管">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">51单片机学习记录（四）数码管</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2022/05/28/124975640_%E9%9D%A2%E8%AF%95%E4%B8%AD%E6%AF%94%E8%BE%83%E5%B8%B8%E9%97%AE%E7%9A%84%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE%E6%80%BB%E7%BB%93/" title="面试中比较常问的通信协议总结">
+                        <span class="hidden-mobile">面试中比较常问的通信协议总结</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

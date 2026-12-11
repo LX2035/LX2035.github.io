@@ -1,0 +1,947 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="1、正则表达式的含义及作用可以理解为一种高效的字符串匹配方式，可以对字符串中需要的部分进行检索，替换等。python中也有很多字符串的方法，但是相比正则表达式而言，还是慢了很多，代码也没有正则表达式方便。 2、在线验证工具http:&#x2F;&#x2F;www.liminba.com&#x2F;tool&#x2F;regex&#x2F; 这个支持高亮显示，牛逼一点，建议用这个来做匹配 https:&#x2F;&#x2F;c.runoob.com&#x2F;front-end">
+<meta property="og:type" content="article">
+<meta property="og:title" content="python正则表达式">
+<meta property="og:url" content="https://lx2035.github.io/2022/02/06/122795590_python%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F_CSDN%E5%88%9B%E4%BD%9C%E6%89%93%E5%8D%A1/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="1、正则表达式的含义及作用可以理解为一种高效的字符串匹配方式，可以对字符串中需要的部分进行检索，替换等。python中也有很多字符串的方法，但是相比正则表达式而言，还是慢了很多，代码也没有正则表达式方便。 2、在线验证工具http:&#x2F;&#x2F;www.liminba.com&#x2F;tool&#x2F;regex&#x2F; 这个支持高亮显示，牛逼一点，建议用这个来做匹配 https:&#x2F;&#x2F;c.runoob.com&#x2F;front-end">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8fab23b34c885b6598d8c2670bad42f1.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/cbb975a5a375c490b676522865517f40.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d4cc2c3d4567570935da944f5473ca88.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c9ed64f67869d766e6236f3e7f07cb93.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d31e15deab44d2d384b9ffc62a3c9d85.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b1bb968d6713b867f16ad50f3fc6c637.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/51ea4967afce89503f95155ada7ec97e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/01708af290edcc5b5f74deebbedcb6c4.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/470059c379b381b7c58bf447d5749918.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/902f7d998aace3c794dc03c83294c0f5.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ab295f8e70b7681d4649fbb0b4d9d38f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8ebab8f2197259918def7310ecf1af6c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b76d8e30f016cb3cedd138501c499af6.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/1865ae34698f5fb046f23b697241ad16.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/6e4a24b569f0f8d5fa8cfccc2dc38af7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b1cb88baf41a16c940a0f906a69b7ffe.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/1defd7037c116ae302021ab8fcdea646.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/88d53d295e1fde6eeb669fd78684c8a0.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/0bc94cef975f9ae7ee9824c515eb7bda.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/492e8cdb5288bd804708e205394b595f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/864048a612795d91bd90216c087976b0.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c22e2af7d0200a9a18f02e22e76f8650.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/73784b43ec6900a67118df7a6fbec800.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b1e72c2c9539c53aad7fb7d1aed30274.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b857d0f31a95282b51beccd370fd03d8.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/197a1d5908e4f87aeb6c616feb34ae12.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/2c2d1ad91c43d145e0ce5690b1028e70.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/36b39dd4fcd3b9511e7c7a000df0af50.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/7cfee9ca574340b5d50d310441cd13af.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d412152318127bbdebdd98907c7e6912.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/90a64308f7eee602e4804505db34fac4.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f11cc03cf2b592308bf96cac059b1f9d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/9c3488235cfa720fc0d6f2a525c91d25.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f408e8a29c77af65ef8fa531c2d7fc99.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8f1ffdff470c0a674f85e78e63d3ffdb.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/6f3166257d9385937b5abe7668061578.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/81e3246c57c1035942e501d93557deef.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/cde1d7cc7ccd56f64a1718b03bc312a8.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3b107f89312932710968316c0ffd5b17.png">
+<meta property="article:published_time" content="2022-02-06T00:29:31.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.800Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="python">
+<meta property="article:tag" content="开发语言">
+<meta property="article:tag" content="正则表达式">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/8fab23b34c885b6598d8c2670bad42f1.png">
+  
+  
+  
+  <title>python正则表达式 - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="python正则表达式"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2022-02-06 08:29" pubdate>
+          2022年2月6日 早上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">python正则表达式</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h2 id="1、正则表达式的含义及作用"><a href="#1、正则表达式的含义及作用" class="headerlink" title="1、正则表达式的含义及作用"></a>1、正则表达式的含义及作用</h2><p>可以理解为一种高效的字符串匹配方式，可以对字符串中需要的部分进行检索，替换等。python中也有很多字符串的方法，但是相比正则表达式而言，还是慢了很多，代码也没有正则表达式方便。</p>
+<h2 id="2、在线验证工具"><a href="#2、在线验证工具" class="headerlink" title="2、在线验证工具"></a>2、在线验证工具</h2><p><a target="_blank" rel="noopener" href="http://www.liminba.com/tool/regex/">http://www.liminba.com/tool/regex/</a></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/8fab23b34c885b6598d8c2670bad42f1.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这个支持高亮显示，牛逼一点，建议用这个来做匹配</p>
+<p><a target="_blank" rel="noopener" href="https://c.runoob.com/front-end/854/">https://c.runoob.com/front-end/854/</a></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/cbb975a5a375c490b676522865517f40.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="2、常见语法"><a href="#2、常见语法" class="headerlink" title="2、常见语法"></a>2、常见语法</h2><blockquote>
+<p>就是元字符，使用元字符来进行正则表达式的获取，常见的元字符如下所示</p>
+</blockquote>
+<p>直接匹配，就是匹配里面有的相同字，<strong>类似python里面的find函数</strong>，下面直接匹配正，可以看到正被匹配出来</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/d4cc2c3d4567570935da944f5473ca88.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>使用python编写如下</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-built_in">str</span> = <span class="hljs-string">&#x27;&#x27;&#x27;正则表达式-修饰符（标记）</span><br><span class="hljs-string">正则表达式匹配规则</span><br><span class="hljs-string">正则表达式运算符优先级</span><br><span class="hljs-string">正则表达式元字符</span><br><span class="hljs-string">正则表达式语法</span><br><span class="hljs-string">正则表达式大全</span><br><span class="hljs-string">&#x27;&#x27;&#x27;</span><br><br>lines = <span class="hljs-built_in">str</span>.splitlines()<br><span class="hljs-keyword">for</span> line <span class="hljs-keyword">in</span> lines:<br>    <span class="hljs-built_in">print</span>(line[line.find(<span class="hljs-string">&#x27;正&#x27;</span>):line.find(<span class="hljs-string">&#x27;正&#x27;</span>)+<span class="hljs-number">1</span>])<br></code></pre></td></tr></table></figure>
+
+<p>输出结果OK！<br><img src="https://i-blog.csdnimg.cn/blog_migrate/c9ed64f67869d766e6236f3e7f07cb93.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="直接使用正则表达式检索"><a href="#直接使用正则表达式检索" class="headerlink" title="直接使用正则表达式检索"></a>直接使用正则表达式检索</h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">import</span> re<br><br><span class="hljs-built_in">str</span> = <span class="hljs-string">&#x27;&#x27;&#x27;正则表达式-修饰符（标记）</span><br><span class="hljs-string">正则表达式匹配规则</span><br><span class="hljs-string">正则表达式运算符优先级</span><br><span class="hljs-string">正则表达式元字符</span><br><span class="hljs-string">正则表达式语法</span><br><span class="hljs-string">正则表达式大全</span><br><span class="hljs-string">&#x27;&#x27;&#x27;</span><br><br>p = re.<span class="hljs-built_in">compile</span>(<span class="hljs-string">r&#x27;正&#x27;</span>)<br><span class="hljs-keyword">for</span> one <span class="hljs-keyword">in</span> p.findall(<span class="hljs-built_in">str</span>):<br>    <span class="hljs-built_in">print</span>(one)<br></code></pre></td></tr></table></figure>
+
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/d31e15deab44d2d384b9ffc62a3c9d85.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>正则表达式的元字符如下：</p>
+<figure class="highlight 1c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs 1c">. * <span class="hljs-punctuation">+</span> ? \ [ ] ^ $ &#123; &#125; <span class="hljs-string">| ( )</span><br></code></pre></td></tr></table></figure>
+
+<h3 id="匹配所有字符"><a href="#匹配所有字符" class="headerlink" title=". 匹配所有字符"></a>. 匹配所有字符</h3><p>下面正后面加上.对正后面任意字符进行匹配</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">import</span> re<br><br><span class="hljs-built_in">str</span> = <span class="hljs-string">&#x27;&#x27;&#x27;正则表达式-修饰符（标记）</span><br><span class="hljs-string">正则表达式匹配规则</span><br><span class="hljs-string">正则表达式运算符优先级</span><br><span class="hljs-string">正则表达式元字符</span><br><span class="hljs-string">正则表达式语法</span><br><span class="hljs-string">正则表达式大全</span><br><span class="hljs-string">&#x27;&#x27;&#x27;</span><br><br>p = re.<span class="hljs-built_in">compile</span>(<span class="hljs-string">r&#x27;正.&#x27;</span>)<br><span class="hljs-keyword">for</span> one <span class="hljs-keyword">in</span> p.findall(<span class="hljs-built_in">str</span>):<br>    <span class="hljs-built_in">print</span>(one)<br></code></pre></td></tr></table></figure>
+
+<p>结果如下</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b1bb968d6713b867f16ad50f3fc6c637.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="重复匹配任意次数，包括0次"><a href="#重复匹配任意次数，包括0次" class="headerlink" title="*重复匹配任意次数，包括0次"></a>*重复匹配任意次数，包括0次</h3><blockquote>
+<p>注意*跟着前面的一个走，前面的一个是他要匹配的对象</p>
+</blockquote>
+<p>假如我们还是用上面的方法来匹配</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">import</span> re<br><br><span class="hljs-built_in">str</span> = <span class="hljs-string">&#x27;&#x27;&#x27;正则表达式-修饰符（标记）</span><br><span class="hljs-string">正则表达式匹配规则</span><br><span class="hljs-string">正则表达式运算符优先级</span><br><span class="hljs-string">正则表达式元字符</span><br><span class="hljs-string">正则表达式语法</span><br><span class="hljs-string">正则表达式大全</span><br><span class="hljs-string">&#x27;&#x27;&#x27;</span><br><br>p = re.<span class="hljs-built_in">compile</span>(<span class="hljs-string">r&#x27;正*&#x27;</span>)<br><span class="hljs-keyword">for</span> one <span class="hljs-keyword">in</span> p.findall(<span class="hljs-built_in">str</span>):<br>    <span class="hljs-built_in">print</span>(one)<br></code></pre></td></tr></table></figure>
+
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/51ea4967afce89503f95155ada7ec97e.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>匹配的还是正，因为正只有一个，重复匹配任意次还是一个，修改为匹配则</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">import</span> re<br><br><span class="hljs-built_in">str</span> = <span class="hljs-string">&#x27;&#x27;&#x27;正则表达式-修饰符（标记）</span><br><span class="hljs-string">正则则则则则表达式匹配规则</span><br><span class="hljs-string">正则表达式运算符优先级</span><br><span class="hljs-string">正则表达式元字符</span><br><span class="hljs-string">正则表达式语法</span><br><span class="hljs-string">正则表达式大全</span><br><span class="hljs-string">&#x27;&#x27;&#x27;</span><br><br>p = re.<span class="hljs-built_in">compile</span>(<span class="hljs-string">r&#x27;正则*&#x27;</span>)<br><span class="hljs-keyword">for</span> one <span class="hljs-keyword">in</span> p.findall(<span class="hljs-built_in">str</span>):<br>    <span class="hljs-built_in">print</span>(one)<br></code></pre></td></tr></table></figure>
+
+<p>可以看到后面有多少个则就匹配多少个</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/01708af290edcc5b5f74deebbedcb6c4.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>*还经常和.混合使用，用来表示任意字符任意次数，比如我想匹配正则表达式后面的内容，那不就是正则表达式后面的所有内容，就是任意字符任意次数吗</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">import</span> re<br><br><span class="hljs-built_in">str</span> = <span class="hljs-string">&#x27;&#x27;&#x27;正则表达式-修饰符（标记）</span><br><span class="hljs-string">正则表达式匹配规则</span><br><span class="hljs-string">正则表达式运算符优先级</span><br><span class="hljs-string">正则表达式元字符</span><br><span class="hljs-string">正则表达式语法</span><br><span class="hljs-string">正则表达式大全</span><br><span class="hljs-string">&#x27;&#x27;&#x27;</span><br><br>p = re.<span class="hljs-built_in">compile</span>(<span class="hljs-string">r&#x27;式.*&#x27;</span>)<br><span class="hljs-keyword">for</span> one <span class="hljs-keyword">in</span> p.findall(<span class="hljs-built_in">str</span>):<br>    <span class="hljs-built_in">print</span>(one)<br></code></pre></td></tr></table></figure>
+
+<p>这里还是要加上一个引导的，怎么去掉后面再说</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/470059c379b381b7c58bf447d5749918.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="重复匹配多次，不包括0次"><a href="#重复匹配多次，不包括0次" class="headerlink" title="+重复匹配多次，不包括0次"></a>+重复匹配多次，不包括0次</h3><p>和上面的*没什么区别，就是至少匹配一次</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">import</span> re<br><br><span class="hljs-built_in">str</span> = <span class="hljs-string">&#x27;&#x27;&#x27;正则表达式-修饰符（标记）</span><br><span class="hljs-string">正则表达式匹配规则</span><br><span class="hljs-string">正则表达式运算符优先级</span><br><span class="hljs-string">正则表达式元字符</span><br><span class="hljs-string">正则表达式语法</span><br><span class="hljs-string">正则表达式大全</span><br><span class="hljs-string">正则表达式</span><br><span class="hljs-string">&#x27;&#x27;&#x27;</span><br><br>p = re.<span class="hljs-built_in">compile</span>(<span class="hljs-string">r&#x27;式.+&#x27;</span>)<br><span class="hljs-keyword">for</span> one <span class="hljs-keyword">in</span> p.findall(<span class="hljs-built_in">str</span>):<br>    <span class="hljs-built_in">print</span>(one)<br></code></pre></td></tr></table></figure>
+
+<p>可以最后一行连式都没有匹配，因为式后面0个字符，所以就没有匹配</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/902f7d998aace3c794dc03c83294c0f5.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="匹配0-1次"><a href="#匹配0-1次" class="headerlink" title="?匹配0-1次"></a>?匹配0-1次</h3><p>就是有就匹配一个，没有就不匹配，这样就实现了匹配0-1次的效果</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">import</span> re<br><br><span class="hljs-built_in">str</span> = <span class="hljs-string">&#x27;&#x27;&#x27;正则表达式-修饰符（标记）</span><br><span class="hljs-string">正则表达式匹配规则</span><br><span class="hljs-string">正则表达式运算符优先级</span><br><span class="hljs-string">正则表达式元字符</span><br><span class="hljs-string">正则表达式语法</span><br><span class="hljs-string">正则表达式大全</span><br><span class="hljs-string">正则表达式</span><br><span class="hljs-string">&#x27;&#x27;&#x27;</span><br><br>p = re.<span class="hljs-built_in">compile</span>(<span class="hljs-string">r&#x27;式.?&#x27;</span>)<br><span class="hljs-keyword">for</span> one <span class="hljs-keyword">in</span> p.findall(<span class="hljs-built_in">str</span>):<br>    <span class="hljs-built_in">print</span>(one)<br></code></pre></td></tr></table></figure>
+
+<p>可以看到最后一个式也被匹配了，尽管他后面一个字符也没有，这就是匹配0次</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/ab295f8e70b7681d4649fbb0b4d9d38f.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="匹配指定次数"><a href="#匹配指定次数" class="headerlink" title="{}匹配指定次数"></a>{}匹配指定次数</h3><p>这个还是一样的，跟在字符后面，对指定字符进行次数匹配</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">import</span> re<br><br><span class="hljs-built_in">str</span> = <span class="hljs-string">&#x27;&#x27;&#x27;正则表达式-修饰符（标记）</span><br><span class="hljs-string">正则表达式匹配规则</span><br><span class="hljs-string">正则表达式运算符优先级</span><br><span class="hljs-string">正则表达式元字符</span><br><span class="hljs-string">正则表达式语法</span><br><span class="hljs-string">正则表达式大全</span><br><span class="hljs-string">正则表达式式</span><br><span class="hljs-string">&#x27;&#x27;&#x27;</span><br>p = re.<span class="hljs-built_in">compile</span>(<span class="hljs-string">r&#x27;表达式&#123;2,3&#125;&#x27;</span>)<br><span class="hljs-keyword">for</span> one <span class="hljs-keyword">in</span> p.findall(<span class="hljs-built_in">str</span>):<br>    <span class="hljs-built_in">print</span>(one)<br></code></pre></td></tr></table></figure>
+
+<p>上面的代码中对式进行匹配，要求式次数2-3次，只有一个符合要求，固只有一个被选中</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/8ebab8f2197259918def7310ecf1af6c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="匹配几个字符之一"><a href="#匹配几个字符之一" class="headerlink" title="[]匹配几个字符之一"></a>[]匹配几个字符之一</h3><ul>
+<li>[abc] 匹配abc中的任意一个字符，就是见到里面的就匹配</li>
+<li>[a-c] 匹配a-c中的，就是如果要匹配的太多。懒得写的就用这种方式，比如数字0-9，字母a-z这样的</li>
+<li>[.]匹配.，这里.不代表任意字符，而是指.的本身字符含义</li>
+<li>如果在[]中使用^表示取反的意思</li>
+</ul>
+<p>这个用上面的测试网站来看更直观，匹配数字</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b76d8e30f016cb3cedd138501c499af6.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>匹配字母</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/1865ae34698f5fb046f23b697241ad16.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>匹配.字符</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/6e4a24b569f0f8d5fa8cfccc2dc38af7.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>取反操作，注意这里不是对单个字符取反，而是这个符号后面的所有的取反</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b1cb88baf41a16c940a0f906a69b7ffe.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/1defd7037c116ae302021ab8fcdea646.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br><strong>如果^前面有内容，这个将被作为普通字符使用</strong>，效果如下，所以如果是想作为取反符号使用的话，前面不要加上字符</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/88d53d295e1fde6eeb669fd78684c8a0.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="匹配开头-匹配结尾"><a href="#匹配开头-匹配结尾" class="headerlink" title="^匹配开头$匹配结尾"></a>^匹配开头$匹配结尾</h3><p>比如我们想匹配每行字符串的开头数字</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/0bc94cef975f9ae7ee9824c515eb7bda.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里\d+的写法源于简便写法，相当于[0-9]，参见<a target="_blank" rel="noopener" href="https://www.runoob.com/python/python-reg-expressions.html#flags">https://www.runoob.com/python/python-reg-expressions.html#flags</a></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/492e8cdb5288bd804708e205394b595f.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>但是上面的只匹配了一行，这是不合理的，继续查看匹配网站，可以看到这里有个多行选项，默认是不勾选的，选上即可</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/864048a612795d91bd90216c087976b0.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>效果如下</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c22e2af7d0200a9a18f02e22e76f8650.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>自然这个在python代码中华也是默认没有选择的，如果需要多行匹配的话，在原来的代码后面加入多行模式<br><img src="https://i-blog.csdnimg.cn/blog_migrate/73784b43ec6900a67118df7a6fbec800.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>代码如下</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs python">p = re.<span class="hljs-built_in">compile</span>(<span class="hljs-string">r&#x27;^\d+&#x27;</span>,re.M)<br><span class="hljs-keyword">for</span> one <span class="hljs-keyword">in</span> p.findall(<span class="hljs-built_in">str</span>):<br>    <span class="hljs-built_in">print</span>(one)<br></code></pre></td></tr></table></figure>
+
+<p>下面我们试试结尾，获取这个成绩，<strong>注意这个既然是结尾，就自然要写在结尾处，卸载匹配选择项的后面</strong></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b1e72c2c9539c53aad7fb7d1aed30274.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="或，匹配其中之一"><a href="#或，匹配其中之一" class="headerlink" title="|或，匹配其中之一"></a>|或，匹配其中之一</h3><p>比如我们只想匹配字符中的几个文本，但是这些文本不一定是连在一起的，这样如果写在一起的话又无法匹配，比如我们想匹配正，表，式这三个字符，但是他们不是连在一起的，就很难匹配，需要一个个的匹配</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b857d0f31a95282b51beccd370fd03d8.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这个时候需要在中间加入竖线继续或选择</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/197a1d5908e4f87aeb6c616feb34ae12.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>当然这个也是一个个表示的，不会连成一个整体，如下所示</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/2c2d1ad91c43d145e0ce5690b1028e70.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="（）组选择"><a href="#（）组选择" class="headerlink" title="（）组选择"></a>（）组选择</h3><p>组就是把 正则表达式匹配的内容里面其中的某些部分标记为某个组<br>下面我们对一段内容的逗号前面的内容进行匹配</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/36b39dd4fcd3b9511e7c7a000df0af50.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>当然这样也可以，但是这样都把前面的，包含了，但是逗号又不能不要，因为没有，就无法分割了啊，他是重要的标志<br><img src="https://i-blog.csdnimg.cn/blog_migrate/7cfee9ca574340b5d50d310441cd13af.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这个时候就需要用到组选择了，效果如下</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/d412152318127bbdebdd98907c7e6912.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这一看还是这样啊，没有吧逗号去掉啊，可能是因为这个不够牛逼，这个时候其实已经匹配好了，不过是在组里，逗号也被匹配了，但是不在组里，需要在代码里面选择组的模式，添加下面的模式：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/90a64308f7eee602e4804505db34fac4.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>代码如下</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs python">p = re.<span class="hljs-built_in">compile</span>(<span class="hljs-string">r&#x27;^(.*)，&#x27;</span>,re.MULTILINE)<br><span class="hljs-keyword">for</span> one <span class="hljs-keyword">in</span> p.findall(<span class="hljs-built_in">str</span>):<br>    <span class="hljs-built_in">print</span>(one)<br></code></pre></td></tr></table></figure>
+
+<p>效果如下</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/f11cc03cf2b592308bf96cac059b1f9d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="贪婪匹配与非贪婪匹配"><a href="#贪婪匹配与非贪婪匹配" class="headerlink" title="贪婪匹配与非贪婪匹配"></a>贪婪匹配与非贪婪匹配</h3><p>比如我们想匹配&lt;&gt;里面的内容，使用下面的方法，可以看到匹配的内容如下：注意中间有一个title是不需要匹配的，但是他也给匹配上了，因为他从认识到第一个&lt;之后就开始匹配，直到认识最后一个&gt;为止，所以她其实只匹配了一个，就是只匹配了最大的那个&lt;&gt;，但这不是我们想要的。</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/9c3488235cfa720fc0d6f2a525c91d25.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>因此在这个后面加上？就可以避免，他只匹配认识的第一个&gt;，但是这个时候字符串还没有匹配完，所以他进行下一次的匹配，直到匹配完最后一个，效果如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/f408e8a29c77af65ef8fa531c2d7fc99.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="对元字符的处理"><a href="#对元字符的处理" class="headerlink" title="对元字符的处理"></a>对元字符的处理</h3><p>就是出现了我们匹配字符的字符怎么处理，比如我们匹配这个.，他默认是作为任意字符来处理的，就全都匹配上了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/8f1ffdff470c0a674f85e78e63d3ffdb.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这个时候加上\就行，顺利匹配</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/6f3166257d9385937b5abe7668061578.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="4、切割字符串"><a href="#4、切割字符串" class="headerlink" title="4、切割字符串"></a>4、切割字符串</h2><p>python中的字符串切割是spilt函数，这个在文章开头已经介绍过了，不过正则里面也有这个函数，而且主要可以用正则的语法，可以匹配很多</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/81e3246c57c1035942e501d93557deef.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>代码如下</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">import</span> re<br><br><span class="hljs-built_in">str</span> = <span class="hljs-string">&#x27;分为，  仿佛完：服务器儿；冯文峰。&#x27;</span><br><br>p = re.split(<span class="hljs-string">r&#x27;[；，：。]&#x27;</span>,<span class="hljs-built_in">str</span>)<br><span class="hljs-built_in">print</span>(p)<br></code></pre></td></tr></table></figure>
+
+<p>效果如下</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/cde1d7cc7ccd56f64a1718b03bc312a8.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="5、替换字符串"><a href="#5、替换字符串" class="headerlink" title="5、替换字符串"></a>5、替换字符串</h2><p>使用sub函数进行字符串的替换，第一个参数为字符串正则匹配位置，第二个参数填入要匹配的字符串</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">import</span> re<br><br><span class="hljs-built_in">str</span> = <span class="hljs-string">&#x27;分为，  仿佛完：服务器儿；冯文峰。&#x27;</span><br><br>p = re.sub(<span class="hljs-string">r&#x27;服务器&#x27;</span>,<span class="hljs-string">&#x27;lx2035&#x27;</span>,<span class="hljs-built_in">str</span>)<br><span class="hljs-built_in">print</span>(p)<br></code></pre></td></tr></table></figure>
+
+<p>效果如下</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/3b107f89312932710968316c0ffd5b17.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/python/" class="print-no-link">#python</a>
+      
+        <a href="/tags/%E5%BC%80%E5%8F%91%E8%AF%AD%E8%A8%80/" class="print-no-link">#开发语言</a>
+      
+        <a href="/tags/%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F/" class="print-no-link">#正则表达式</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>python正则表达式</div>
+      <div>https://lx2035.github.io/2022/02/06/122795590_python正则表达式_CSDN创作打卡/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2022年2月6日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2022/02/07/122804688_PYQT%E5%9F%BA%E6%9C%AC%E9%85%8D%E7%BD%AE%E8%AE%B0%E5%BD%95%EF%BC%88%E4%B8%89%EF%BC%89_CSDN%E5%88%9B%E4%BD%9C%E6%89%93%E5%8D%A1/" title="PYQT基本配置记录（三）">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">PYQT基本配置记录（三）</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2022/02/04/122780318_PYQT%E5%9F%BA%E6%9C%AC%E9%85%8D%E7%BD%AE%E8%AE%B0%E5%BD%95%EF%BC%88%E4%BA%8C%EF%BC%89/" title="PYQT基本配置记录（二）">
+                        <span class="hidden-mobile">PYQT基本配置记录（二）</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

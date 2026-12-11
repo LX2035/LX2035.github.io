@@ -1,0 +1,1055 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="1、板子上手体验首先非常感谢芯查查给了这样一个机会来测评这样一款性能十分强大的开发板，我拿到手的是MYC-Y6ULX-V2核心板及开发板，这块板子具有如下特点：  1、高性能i.MX6UL&#x2F;i.MX6ULL系列处理器、内核Cortex-A7 主频900Mhz；主频还可以，已经接近1ghz了。 2、邮票孔140Pin引脚；工业级：-40~85℃，这使得这块板子非常适合开发，利于形成产品开发">
+<meta property="og:type" content="article">
+<meta property="og:title" content="米尔MYC-Y6ULX-V2开发板测评记录">
+<meta property="og:url" content="https://lx2035.github.io/2024/06/02/139337377_%E7%B1%B3%E5%B0%94MYC-Y6ULX-V2%E5%BC%80%E5%8F%91%E6%9D%BF%E6%B5%8B%E8%AF%84%E8%AE%B0%E5%BD%95/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="1、板子上手体验首先非常感谢芯查查给了这样一个机会来测评这样一款性能十分强大的开发板，我拿到手的是MYC-Y6ULX-V2核心板及开发板，这块板子具有如下特点：  1、高性能i.MX6UL&#x2F;i.MX6ULL系列处理器、内核Cortex-A7 主频900Mhz；主频还可以，已经接近1ghz了。 2、邮票孔140Pin引脚；工业级：-40~85℃，这使得这块板子非常适合开发，利于形成产品开发">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f19a439bd3ad0225aead1653e1f147f6.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/528b96fc3e86b650b4260ee67d58a19e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f1ae03681b7ca48152df70ae6479a181.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/06abd407c6f3d2f310256c1dd763ed83.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ff05dddb83720ee9fedbc99642d6932f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8cdd59c8418c2f24f0c8426a6d5bb4b3.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d2924b40c592dc410a038b9be75e565e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/513f8063bf1edddc6fbd38db2851ed64.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3fe09a512d1b9632c155d9f22a8507ef.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/70bc30886f70defb0da1e3f10bb44f8e.jpeg">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ec88715195a18f6f9e8cf5cf267dda74.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/84a3cd21a1be5c4963a78dca5281668c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3b58cce4235f7399f59403f58bfa266c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/20f958af32be16a0d1f17a51cff0822a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/95097784480b2b661950ffdabc05f3bd.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/22e839d19bf139c0fa382cff0f1154e8.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e9c85df5c46e5ab01ef036ab79b1d77d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8c9a3b98ccaeb3dfe08d9f8561aa7c62.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/573c29df7159ff0030b40278421e9918.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/2ac3f418a3b22f94c2b5ba53fed5ad14.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8a866c68350b829180836f18e02a7fd2.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/4fe959f101ca81fce9a8f7571b1f715d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/04442e191cadf587194de672e065ab9a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/7cd4b2cee9baaf4b9de18e4012491fb5.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/163434e774e4f63d9b842cc9972dd0ac.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/85732ed3dbc508f47ac99ce867ceccdd.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c6d9036618bb42bbc9019de944ecca58.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/6dc6099e8439e59cb46254f957f9167c.png">
+<meta property="og:image" content="https://img-blog.csdnimg.cn/direct/c7d57ae5b5164308894e56a269f44356.gif">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/9b6a71297a1f240052c330c19cc9d6b7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/bae6c9979b8962906624d9afe9033688.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c185fd2b8aa29fbd55f2620f8efbefdb.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ce667dcfb7b8cacc93751cd618874464.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/5891004c246f788547a066d55c907f2a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e4773c4bd739fd9c45da6a6573b26c70.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/51269b671f1cf4f0a69f995046ab43b7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/eca0cb2ea32bd4e1d68c349531739613.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/7b9c76298effdc110b8b5b5d412a2953.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3030219bb3f828364ef2650b53b5ebd6.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/21f056dfe6726ab695700495bcaba045.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/196010e801bdedc2e1f3a8cfd5697667.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/636a29daa885bc5d8dff29d57912a1c0.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e8abececbdb5b8ca5fd267d3b6bec73d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/de35241abbe51e3b8d4d5f9988c9441f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/7c50da2383298dab216efee43da2c0ed.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a78dee099c9d9ecf02adaa306625d490.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8f8d9b56bbac0b95da795b90940cca17.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/24cd50d101908c27f888527d4c3d182c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/fcd8ab5cc40304c3e926ffa496cc0ca7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/cbe0eec99a33ade8282b538001c81f65.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c1f5db9e97e7f86c3455f97799a8be66.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/31d5c68b8d8d87584ef8206d03d0891e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/351f408da6d9a556c557ac3a3bd85f05.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b73c3db1c1d162cc074bbcb575f6ba29.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/be52baf2d5ad6b0c9a5a1f5207d66133.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/41398d98fcfb0442600af16e3784d533.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b4e72c6eaea33529f97da91ef555d1ac.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/6073b72159827d909b4804fa3d818164.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/bc5bf99a7b27af223f6405d5221bb5b4.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b2b39e3038bbd704ee1920baa1de5b3b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/77e77f79e8ac802132d73e81bccdda57.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ba8d46bfe7e7423d5eef59848c168aa7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3dfee6b6de829413f1fe29da9d496fb7.png">
+<meta property="article:published_time" content="2024-06-02T14:42:23.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.868Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="linux">
+<meta property="article:tag" content="嵌入式硬件">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/f19a439bd3ad0225aead1653e1f147f6.png">
+  
+  
+  
+  <title>米尔MYC-Y6ULX-V2开发板测评记录 - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="米尔MYC-Y6ULX-V2开发板测评记录"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2024-06-02 22:42" pubdate>
+          2024年6月2日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">米尔MYC-Y6ULX-V2开发板测评记录</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h2 id="1、板子上手体验"><a href="#1、板子上手体验" class="headerlink" title="1、板子上手体验"></a>1、板子上手体验</h2><p>首先非常感谢芯查查给了这样一个机会来测评这样一款性能十分强大的开发板，我拿到手的是MYC-Y6ULX-V2核心板及开发板，这块板子具有如下特点：</p>
+<ul>
+<li>1、高性能i.MX6UL&#x2F;i.MX6ULL系列处理器、内核Cortex-A7 主频900Mhz；主频还可以，已经接近1ghz了。</li>
+<li>2、邮票孔140Pin引脚；工业级：-40~85℃，这使得这块板子非常适合开发，利于形成产品开发。</li>
+<li>3、外设资源丰富：LCD接口、 双网口、CSI接口、USB OTG<em>2、UART</em>8 I2S,SPI,CAN；强大的外设接口使得这块板子可以用来做很多事情，不用去专门找一些其他的板子来当作外接的接口。</li>
+</ul>
+<p>下面贴几张开箱的图片，下面是包装外观：（米尔电子的大log）</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/f19a439bd3ad0225aead1653e1f147f6.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>开发板正面（大大的邮票孔）</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/528b96fc3e86b650b4260ee67d58a19e.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>附赠的电源还有网线，以及用来调试的USB线，给的还是很充足的，不用专门去额外购买了。</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/f1ae03681b7ca48152df70ae6479a181.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="2、板载硬件"><a href="#2、板载硬件" class="headerlink" title="2、板载硬件"></a>2、板载硬件</h2><p><strong>板子的资料可以从官网获取，网址如下：</strong><br><a target="_blank" rel="noopener" href="https://www.myir.cn/shows/78/26.html">https://www.myir.cn/shows/78/26.html</a></p>
+<p><strong>资料网站：</strong><br><a target="_blank" rel="noopener" href="https://www.myir-tech.com/product/myc_y6ulx.htm">https://www.myir-tech.com/product/myc_y6ulx.htm</a></p>
+<p><strong>一些编译的资料下载网站：</strong><br><a target="_blank" rel="noopener" href="https://down.myir-tech.com/MYD-Y6ULX/">https://down.myir-tech.com/MYD-Y6ULX/</a></p>
+<p>我拿到的是这一款</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/06abd407c6f3d2f310256c1dd763ed83.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>接口信息如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/ff05dddb83720ee9fedbc99642d6932f.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>对应如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/8cdd59c8418c2f24f0c8426a6d5bb4b3.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>板载系统的适配情况如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/d2924b40c592dc410a038b9be75e565e.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="3、系统信息"><a href="#3、系统信息" class="headerlink" title="3、系统信息"></a>3、系统信息</h2><p>接上串口就可以用了，默认已经刷好了软件，上电就可以使用，首先是确认启动方式：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/513f8063bf1edddc6fbd38db2851ed64.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里我设置位eMMC启动也就是0010拨码状态，状态如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/3fe09a512d1b9632c155d9f22a8507ef.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>信息查看的话我这里用的是串口，对着丝印接一下即可，如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/70bc30886f70defb0da1e3f10bb44f8e.jpeg" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后打开就能看到系统启动的信息了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/ec88715195a18f6f9e8cf5cf267dda74.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>系统是无密码的，可以直接进入，当然不想用串口的话也可以ssh远程登陆，先查看一下设备ip地址：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/84a3cd21a1be5c4963a78dca5281668c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后使用ssh直接登陆就行</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/3b58cce4235f7399f59403f58bfa266c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>可以看到板子默认的系统是已经安装了ssh工具的，可以直接进去</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/20f958af32be16a0d1f17a51cff0822a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>用ssh的好处是传文件会方便很多，直接在右侧的窗口拖放文件就行了，真的不要太方便。</p>
+<blockquote>
+<p><strong>下面来看一下板子的基本信息吧：</strong></p>
+</blockquote>
+<p>查看CPU型号，性能等信息，核心芯片是 i.MX6ULx 系列是基于高性能、超低功率 ARM Cortex-A7核心处理器，处理器运行速度高达 900MHz,包含 128 KB L2 高速缓存和 16 位DDR3&#x2F;LPDDR2 支持。其内部集成了电源管理、安全单元和丰富的互联接口。</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/95097784480b2b661950ffdabc05f3bd.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>查看CPU的频率，温度等相关的信息</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/22e839d19bf139c0fa382cff0f1154e8.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>查看CPU占用情况如下（这个一般评估某个模块是否过度占用资源）</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/e9c85df5c46e5ab01ef036ab79b1d77d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>总体情况看最上面一排就行，相关参数说明如下：</p>
+<ul>
+<li>%us：表示用户空间程序的 cpu 使用率（没有通过 nice 调度）</li>
+<li>%sy：表示系统空间的 cpu 使用率，主要是内核程序。</li>
+<li>%ni：表示用户空间且通过 nice 调度过的程序的 cpu 使用率。</li>
+<li>%id：空闲 cpu</li>
+</ul>
+<p>下面还可以进行一下cpu的压力测试，cpu压力测试的方案比较多，我大概了解了一下，可以用下面的方式：</p>
+<ul>
+<li><strong>stress命令</strong>：stress是一个Linux工具，可以用来模拟CPU、内存、磁盘等资源的压力，用来测试系统的稳定性和性能。</li>
+<li><strong>sysbench工具</strong>：sysbench是一个多功能的基准测试工具，可以用来测试CPU、内存、数据库性能等方面。</li>
+</ul>
+<p>但是都没跑起来，因此这里用官方推荐的计算圆周率的方案来测试，输入<code>echo &quot;scale=5000; 4*a(1)&quot; | bc -l -q &amp;</code>，之后会打印一个进程号出来，输入top可以看到</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/8c9a3b98ccaeb3dfe08d9f8561aa7c62.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这个进程在测试cpu占用情况，并且占用率很高</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/573c29df7159ff0030b40278421e9918.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>几分钟后会输出一个计算结果：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/2ac3f418a3b22f94c2b5ba53fed5ad14.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>查看内存占用情况（这个一般运行程序的时候看一下有没有内存泄漏用的比较多）</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/8a866c68350b829180836f18e02a7fd2.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>相关字段的含义如下：</p>
+<ul>
+<li>MemTotal ：所有可用的 RAM 大小，物理内存减去预留位和内核使用</li>
+<li>MemFree ：LowFree + HighFree</li>
+<li>Buffers ：用来给块设备做缓存的大小</li>
+<li>Cached ：文件的缓冲区大小</li>
+<li>SwapCached ：已经被交换出来的内存。与 I&#x2F;O 相关</li>
+</ul>
+<p>当然通过free -h命令也可以获取内存信息，我们是512mb+4gb内存的方案，这样看起来也没什么问题了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/4fe959f101ca81fce9a8f7571b1f715d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>查看内存信息，可以看到大概就是4gb了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/04442e191cadf587194de672e065ab9a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>插入一个u盘看看，这个系统已经做了自动挂载，可以看到比较顺利的挂载了，输入fdisk -l也可以看到挂载的u盘的信息。</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/7cd4b2cee9baaf4b9de18e4012491fb5.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="4、-驱动测试"><a href="#4、-驱动测试" class="headerlink" title="4、 驱动测试"></a>4、 驱动测试</h2><p>首先是GPIO接口，这块板子的gpio接口引脚是有一个对应关系，在这个文件里面</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/163434e774e4f63d9b842cc9972dd0ac.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>打开如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/85732ed3dbc508f47ac99ce867ceccdd.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>在linux上（也就是应用层驱动gpio），操作gpio的步骤如下：<br>输入下面命令导出GPIO <code>echo 24 &gt; /sys/class/gpio/export</code></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c6d9036618bb42bbc9019de944ecca58.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>设置GPIO方向：<br>设置为输出</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">echo <span class="hljs-string">&quot;out&quot;</span> &gt; /sys/<span class="hljs-class"><span class="hljs-keyword">class</span>/<span class="hljs-title">gpio</span>/<span class="hljs-title">gpio24</span>/<span class="hljs-title">direction</span></span><br></code></pre></td></tr></table></figure>
+
+<p>设置为输入</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">echo <span class="hljs-string">&quot;in&quot;</span> &gt; /sys/<span class="hljs-class"><span class="hljs-keyword">class</span>/<span class="hljs-title">gpio</span>/<span class="hljs-title">gpio24</span>/<span class="hljs-title">direction</span></span><br></code></pre></td></tr></table></figure>
+
+<p>查看gpio方向</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">cat /sys/<span class="hljs-class"><span class="hljs-keyword">class</span>/<span class="hljs-title">gpio</span>/<span class="hljs-title">gpio24</span>/<span class="hljs-title">direction</span></span><br></code></pre></td></tr></table></figure>
+
+<p>之后就可以设置gpio的高低电平了<br>设置输出低电平</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">echo <span class="hljs-string">&quot;0&quot;</span> &gt; /sys/<span class="hljs-class"><span class="hljs-keyword">class</span>/<span class="hljs-title">gpio</span>/<span class="hljs-title">gpio24</span>/<span class="hljs-title">value</span></span><br></code></pre></td></tr></table></figure>
+
+<p>设置输出高电平</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">echo <span class="hljs-string">&quot;1&quot;</span> &gt; /sys/<span class="hljs-class"><span class="hljs-keyword">class</span>/<span class="hljs-title">gpio</span>/<span class="hljs-title">gpio24</span>/<span class="hljs-title">value</span></span><br></code></pre></td></tr></table></figure>
+
+<blockquote>
+<p>针对led，还设置了专门的驱动：</p>
+</blockquote>
+<p>可以通过下面的命令读取led状态</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">cat /sys/<span class="hljs-class"><span class="hljs-keyword">class</span>/<span class="hljs-title">leds</span>/<span class="hljs-title">cpu</span>/<span class="hljs-title">brightness</span></span><br></code></pre></td></tr></table></figure>
+
+<p>0就是关闭，这个led是pwm驱动的，这个数值在0-255之间</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/6dc6099e8439e59cb46254f957f9167c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>led的操作汇总如下：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs c">echo <span class="hljs-number">0</span> &gt; /sys/<span class="hljs-class"><span class="hljs-keyword">class</span>/<span class="hljs-title">leds</span>/<span class="hljs-title">cpu</span>/<span class="hljs-title">brightness</span> 熄灭<span class="hljs-title">led</span></span><br><span class="hljs-class"><span class="hljs-title">echo</span> 0 &gt;</span> /sys/<span class="hljs-class"><span class="hljs-keyword">class</span>/<span class="hljs-title">leds</span>/<span class="hljs-title">cpu</span>/<span class="hljs-title">brightness</span> 点亮<span class="hljs-title">led</span></span><br><span class="hljs-class"><span class="hljs-title">echo</span> &quot;<span class="hljs-title">heartbeat</span>&quot; &gt;</span> /sys/<span class="hljs-class"><span class="hljs-keyword">class</span>/<span class="hljs-title">leds</span>/<span class="hljs-title">cpu</span>/<span class="hljs-title">trigger</span> 开启<span class="hljs-title">led</span>心跳</span><br></code></pre></td></tr></table></figure>
+
+<p>设置为心跳的效果如下：<br><img src="https://img-blog.csdnimg.cn/direct/c7d57ae5b5164308894e56a269f44356.gif" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<blockquote>
+<p>gpio还可以引申出来按键，按键的效果如下：</p>
+</blockquote>
+<p>这里我们看一下设备树的信息：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/9b6a71297a1f240052c330c19cc9d6b7.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里用的是一个脚本来测试的按键，在串口输入<code>evtest</code>，之后按下按键，就可以看到打印的信息，如下所示</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/bae6c9979b8962906624d9afe9033688.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>除了上面测试的这些，这块板子接口丰富，由于时间原因我没有一一测试，这里仅是浅浅的测试了一下。</p>
+<h2 id="5、编译linux三大件"><a href="#5、编译linux三大件" class="headerlink" title="5、编译linux三大件"></a>5、编译linux三大件</h2><p>终于到了大头了，下面开始看一下这个板子的系统构建框架部分，简单来说就是linux三大件的部分了，这里主要参考这个文档</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c185fd2b8aa29fbd55f2620f8efbefdb.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>一开始我以为也是常规的<code>buildroot</code>的那一套，结果不是，他这里用的是<code>Yocto</code>的方式，这个我之前是从来没有接触过的，关于yocto，介绍是这样的：</p>
+<ul>
+<li><strong>Yocto 不仅仅是一个制做文件系统工具，同时提供整套的基于 Linux 的开发和维护工作流程，使底层嵌入式开发者和上层应用开发者在统一的框架下开发，解决了传统开发方式下零散和无管理的开发形态。</strong></li>
+</ul>
+<p>下面来体验一下，这里我用的是windows上的wsl来开发，这个的好吃是可以榨干你电脑的性能，我觉得用起来还是很爽的。<br>把需要的文件导入，准备编译</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/ce667dcfb7b8cacc93751cd618874464.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>首先还是安装必要的库</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs c">sudo apt-get install gawk wget git-core diffstat unzip texinfo gcc-multilib<br>build-essential chrpath socat cpio python python3 python3-pip python3-pexpect<br>xz-utils debianutils iputils-ping python3-git python3-jinja2 libegl1-mesa libsdl1.<span class="hljs-number">2</span>-<br>dev pylint3 xterm<br></code></pre></td></tr></table></figure>
+
+<p>设置环境变量，这里要求用个人账号，不能用root</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs c">mkdir -p ~/MYD-Y6ULX-devel<br>export DEV_ROOT=~/MYD-Y6ULX-devel<br>cp -r &lt;DVDROM&gt;/<span class="hljs-number">02</span>_Images $DEV_ROOT<br>cp -r &lt;DVDROM&gt;/<span class="hljs-number">03</span>_Tools $DEV_ROOT<br>cp -r &lt;DVDROM&gt;/<span class="hljs-number">04</span>_Sources $DEV_ROOT<br></code></pre></td></tr></table></figure>
+
+<p>接下来是安装编译器，进入sdk目录，输入下面命令这个工具链要你自己用官方给的资料里面拷贝过来，有下面两种：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/5891004c246f788547a066d55c907f2a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>安装编译工具的命令</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">./fsl-imx-fb-glibc-x86_64-myir-image-fullcortexa7t2hf-neon-myd-y6ull14x14-toolchain<span class="hljs-number">-5.10</span>-gatesgarth.sh<br></code></pre></td></tr></table></figure>
+
+<p>使用下面命令测试是否安装完成：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs c">source /opt/test5.<span class="hljs-number">10</span>/environment-setupcortexa7t2hf-neon-poky-linux-gnueabi<br>$CC -v<br></code></pre></td></tr></table></figure>
+
+<p>看到如下输出，说明OK了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/e4773c4bd739fd9c45da6a6573b26c70.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后就可以编译了（构建镜像）</p>
+<p>进入源码目录，开始解压</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs c">cd $DEV_ROOT/<span class="hljs-number">04</span>_Sources<br>tar -xzf MYiR-i.MX6UL-Yocto.tar.gz<br></code></pre></td></tr></table></figure>
+
+<p>大概是这些内容：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/51269b671f1cf4f0a69f995046ab43b7.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>然后官方教程让你去网上拉更新下代码，这也太慢了，还好他给了替代方案，就是这个10几个g的大包，直接解压他就完事了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/eca0cb2ea32bd4e1d68c349531739613.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>回到上一级新建一个路径，之后去这个路径下面解压</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs c">cd imx6ulx-yocto<br>tar -xvf downloads.tar.gz -C ./<br></code></pre></td></tr></table></figure>
+
+<p>搞完是这样的</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/7b9c76298effdc110b8b5b5d412a2953.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后就可以开始编译了（我只能说确实方便）</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs c">bitbake myir-image-full 带gui的版本<br>bitbake myir-image-core 不带gui版本<br></code></pre></td></tr></table></figure>
+
+<p>编译开始后就会自动去寻找匹配，然后下载，之后就是疯狂占用cpu编译了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/3030219bb3f828364ef2650b53b5ebd6.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>编译好了是这样的，编译产物在这个路径下：<code>tmp/deploy/ima ges/myd-y6ull14x14/</code></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/21f056dfe6726ab695700495bcaba045.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这些就是三大件了，不得不说这个构建方式确实方便啊</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/196010e801bdedc2e1f3a8cfd5697667.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>然后关于这个构建我总结下吧：</p>
+<ul>
+<li>1、网络要好，要能连外网那种，不然总会有超时什么的拉不下来，很麻烦这样搞得</li>
+<li>2、失败了就再来一次，我也是失败了两三次才行的，但是只要成功了一次后面就没失败过了</li>
+<li>3、有一个小问题，是下面这个报错</li>
+</ul>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/636a29daa885bc5d8dff29d57912a1c0.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>最后解决方案是参考的这里<br><a target="_blank" rel="noopener" href="https://community.nxp.com/t5/i-MX-Processors/Yocto-Error-when-generating-the-SDK-for-imx-linux-5-10/m-p/1261377">https://community.nxp.com/t5/i-MX-Processors/Yocto-Error-when-generating-the-SDK-for-imx-linux-5-10/m-p/1261377</a></p>
+<p>具体改动的话参考我这里吧：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/e8abececbdb5b8ca5fd267d3b6bec73d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>之后就是烧录固件了，不得不说这个烧录固件是真的方便了，这里我用的是usb更新（前面不是提到官方送了一个USB数据线吗，没想到这里用到了，真是贴心哦，爽歪歪了）</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/de35241abbe51e3b8d4d5f9988c9441f.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>更新固件步骤如下：</p>
+<ul>
+<li>切换启动拨码开关(SW1)的第三位位 OFF,第四位为 ON</li>
+<li>使用 USB 转接线(Type-A 转 Micro-B)连接 PC 机 USB 端口与开发板 Micro USB OTG 端口(J26)</li>
+<li>使用 DC 12V 电源适配器连接至开发板的电源座(J22)</li>
+<li>以管理员权限打开 cmd 窗口，进入 MYD-i.MX6ULX_UUU_v1.1 目录，输入：<br>uuu.exe myd-y6ulx-y2-4e512d-qt.auto 开始烧写系统</li>
+</ul>
+<p>刷写过程如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/7c50da2383298dab216efee43da2c0ed.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>进度条走完重启：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a78dee099c9d9ecf02adaa306625d490.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>启动</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/8f8d9b56bbac0b95da795b90940cca17.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>如果用sd卡来更新，用下面的方式制作sd卡镜像，之后插卡更新即可</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/24cd50d101908c27f888527d4c3d182c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后启动</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/fcd8ab5cc40304c3e926ffa496cc0ca7.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>三大件这里限于篇幅就到这里了，怎么说呢，感觉这个新的工具还是很方便，然后官方提供的这些下载工具也都很给力，用起来还是很爽的。</p>
+<h2 id="7、摄像头测试"><a href="#7、摄像头测试" class="headerlink" title="7、摄像头测试"></a>7、摄像头测试</h2><p>因为最近在做摄像头相关的工作，所以就来测试一下摄像头相关的功能吧：</p>
+<p>首先给板子接上USB摄像头，下面查看摄像头信息</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/cbe0eec99a33ade8282b538001c81f65.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>查看dev信息</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c1f5db9e97e7f86c3455f97799a8be66.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>查看摄像头信息</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/31d5c68b8d8d87584ef8206d03d0891e.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>可以用下面的命令来查看视频流</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/351f408da6d9a556c557ac3a3bd85f05.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>视频显示出来如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b73c3db1c1d162cc074bbcb575f6ba29.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>也可以直接用v4l2来查看：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">v4l2-ctl --device=/dev/video2 --stream-mmap=<span class="hljs-number">3</span> --stream-to=video_output.yuv --stream-count=<span class="hljs-number">100</span><br></code></pre></td></tr></table></figure>
+
+<p>会输出一个yuv文件，打开就能看</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/be52baf2d5ad6b0c9a5a1f5207d66133.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>之后尝试使用<code>mjpg_streamer</code>来实现一次推流，但是我发现输出gcc用不了，因为我用的这个是精简版本的系统，所以就比较小了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/41398d98fcfb0442600af16e3784d533.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>那么就只能用交叉编译了</p>
+<blockquote>
+<p>先把这个库拉下来：</p>
+</blockquote>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">https:<span class="hljs-comment">//github.com/jacksonliam/mjpg-streamer/archive/refs/heads/master.zip</span><br></code></pre></td></tr></table></figure>
+
+<p>之后上传到我们的wsl里面，然后unzip解压一下</p>
+<p>按照上面的命令（前面章节）配置一下交叉编译器：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b4e72c6eaea33529f97da91ef555d1ac.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>因为现在make是用的gcc，所以需要先替换原来makefile里面的gcc为cc，使用下面的命令：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs c">find -name <span class="hljs-string">&quot;Makefile&quot;</span> -exec sed -i <span class="hljs-string">&quot;s/CC = gcc/#CC = gcc/g&quot;</span> &#123;&#125; \;<br>grep -rn <span class="hljs-string">&#x27;CC = gcc&#x27;</span> * 这个是检查效果的<br></code></pre></td></tr></table></figure>
+
+<p>结果如下，有四处被替换</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/6073b72159827d909b4804fa3d818164.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后make编译一下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/bc5bf99a7b27af223f6405d5221bb5b4.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>生成这些库和可执行文件</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b2b39e3038bbd704ee1920baa1de5b3b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>拖到开发板里面</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/77e77f79e8ac802132d73e81bccdda57.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>运行测试</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">v4l2-ctl --device=/dev/video2 --stream-mmap=<span class="hljs-number">3</span> --stream-to=video_output.yuv --stream-count=<span class="hljs-number">100</span><br></code></pre></td></tr></table></figure>
+
+<p>打印如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/ba8d46bfe7e7423d5eef59848c168aa7.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>使用vlc拉流：（延迟一般，但是说实话对于这种板子来说还可以）</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">http:<span class="hljs-comment">//192.168.1.4:8080/?action=stream</span><br></code></pre></td></tr></table></figure>
+
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/3dfee6b6de829413f1fe29da9d496fb7.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="9、总结"><a href="#9、总结" class="headerlink" title="9、总结"></a>9、总结</h2><p>限于时间原因，本次仅测评了这些内容，总的来说，这款开发板还是很不错的，他给我眼前一亮的地方在域厂家对他的配套生态做的很好，这使得开发者上手起来会很方便。特别是系统构建这块，其他家还在用老式的方式，这边已经在用yocto了，非常给力，让我学到了很多东西。厂家的文档是十分详细，非常适合入门学习，给深入学习也留足的空间，真想多拥有一段时间啊。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/" class="print-no-link">#嵌入式硬件</a>
+      
+        <a href="/tags/linux/" class="print-no-link">#linux</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>米尔MYC-Y6ULX-V2开发板测评记录</div>
+      <div>https://lx2035.github.io/2024/06/02/139337377_米尔MYC-Y6ULX-V2开发板测评记录/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2024年6月2日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2024/09/01/141073231_%E9%9B%85%E7%89%B9%E5%8A%9BAT-START-F423%E5%BC%80%E5%8F%91%E6%9D%BF/" title="雅特力AT-START-F423开发板">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">雅特力AT-START-F423开发板</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2024/05/29/139222312_OrangePi%20AIpro%E6%B5%8B%E8%AF%84/" title="OrangePi AIpro测评">
+                        <span class="hidden-mobile">OrangePi AIpro测评</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

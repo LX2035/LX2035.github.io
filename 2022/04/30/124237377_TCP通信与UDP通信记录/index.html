@@ -1,0 +1,960 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="本人不是计算机相关专业的，也没学过，本文仅代表我个人观点，很多理论部分也有很大一部分是个人理解，写下本文一方面是重在记录学习过程，一方面是为了方便自己平时查询。  1、TCP&#x2F;IP协议下面内容来自百度百科： TCP&#x2F;IP（Transmission Control Protocol&#x2F;Internet Protocol，传输控制协议&#x2F;网际协议）是指能够在多个不">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TCP通信与UDP通信记录">
+<meta property="og:url" content="https://lx2035.github.io/2022/04/30/124237377_TCP%E9%80%9A%E4%BF%A1%E4%B8%8EUDP%E9%80%9A%E4%BF%A1%E8%AE%B0%E5%BD%95/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="本人不是计算机相关专业的，也没学过，本文仅代表我个人观点，很多理论部分也有很大一部分是个人理解，写下本文一方面是重在记录学习过程，一方面是为了方便自己平时查询。  1、TCP&#x2F;IP协议下面内容来自百度百科： TCP&#x2F;IP（Transmission Control Protocol&#x2F;Internet Protocol，传输控制协议&#x2F;网际协议）是指能够在多个不">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/afae37e1e2128a03843c1ae8c40a1e81.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/007fd6f79dc8cb99e1720f0779aba482.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/9b96296552153aebee91b47cc86e9bf0.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/049c2d5b396f6106ad567dcb74b719c2.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f03057af8301e571a45fcd7a95c7850e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/6702797e565076e06a78212832f3893d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ff30e5537dea52a74a54f92ed6cbb93b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/08a07aa575c2aa6cc2596236ca4683cd.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e7255dba9daf3633828b54505971ecd9.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/0117b7857840ebc97538313f023773f1.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/9d8ca3013b79a12eb5842d14f0e29893.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/90a609bb69f525897e5aa3a2c2f97d88.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/9c2eda653f141c06d572969ce70bcb25.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/9b4eca1275667409c85908f60eb76fe7.gif">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/5ff85a6bd8f151dda9d90ec59486e738.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/9f1d18a289683db17620ed41745274ba.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/0ee72dffd024d1ae3fedb9d23a02aa91.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3ae04710be6b03ef64140b238445a01d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/01e7a46a037ef3e7690cfd637282d841.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a95c4181a182b242b5c635d30008df57.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/25fd7d57576eb5b2d8ec11f53d91ff30.png">
+<meta property="article:published_time" content="2022-04-30T08:04:47.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.830Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="python">
+<meta property="article:tag" content="tcp&#x2F;ip">
+<meta property="article:tag" content="udp">
+<meta property="article:tag" content="websocket">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/afae37e1e2128a03843c1ae8c40a1e81.png">
+  
+  
+  
+  <title>TCP通信与UDP通信记录 - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="TCP通信与UDP通信记录"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2022-04-30 16:04" pubdate>
+          2022年4月30日 下午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">TCP通信与UDP通信记录</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <blockquote>
+<p>本人不是计算机相关专业的，也没学过，本文仅代表我个人观点，很多理论部分也有很大一部分是个人理解，写下本文一方面是重在记录学习过程，一方面是为了方便自己平时查询。</p>
+</blockquote>
+<h2 id="1、TCP-IP协议"><a href="#1、TCP-IP协议" class="headerlink" title="1、TCP&#x2F;IP协议"></a>1、TCP&#x2F;IP协议</h2><p><strong>下面内容来自百度百科：</strong> TCP&#x2F;IP（Transmission Control Protocol&#x2F;Internet Protocol，传输控制协议&#x2F;网际协议）是指能够在多个不同网络间实现信息传输的协议簇。TCP&#x2F;IP协议不仅仅指的是TCP 和IP两个协议，而是指一个由<strong>FTP、SMTP、TCP、UDP、IP等协议构成的协议簇， 只是因为在TCP&#x2F;IP协议中TCP协议和IP协议最具代表性，所以被称为TCP&#x2F;IP协议。</strong></p>
+<p>&#x3D;&#x3D;总结：这个是一个用于网络间进行信息传输的一种协议。&#x3D;&#x3D;</p>
+<p>协议分层，就像之前的在单片机Linux中的SPI，IIC协议一样，TCP&#x2F;IP协议也有很多层，但是要比SPI，IIC这样的复杂多了，分层如下所示，这里我觉得是看看就行，了解下基本的含义就可以了。</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/afae37e1e2128a03843c1ae8c40a1e81.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>各层的作用说明：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/007fd6f79dc8cb99e1720f0779aba482.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>注：图源 <a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/33889997">TCP&#x2F;IP协议详解</a></p>
+<blockquote>
+<p>那么这个协议是如何进行通信的呢，解释如下：</p>
+</blockquote>
+<p><strong>网络层的“ip地址”可以唯一标识网络中的主机，而传输层的“协议+端口”可以唯一标识主机中的应用程序（进程）。这样利用三元组（ip地址，协议，端口）就可以标识网络的进程了</strong>，网络中的进程通信就可以利用这个标志与其它进程进行交互。</p>
+<blockquote>
+<p>其中TCP的协议还有比较有名的三次握手和四次挥手，我在学习的时候看到了，这里顺便记录下：</p>
+</blockquote>
+<p>三次握手的过程</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/9b96296552153aebee91b47cc86e9bf0.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里有人不太理解为什么要主机发送两次信号才能确认握手，这和我们平时不太一样，平时直接确定帧头帧尾就认为通信上了，下面的流程图给出了解释：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/049c2d5b396f6106ad567dcb74b719c2.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面是四次挥手的流程图</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/f03057af8301e571a45fcd7a95c7850e.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>当然实际情况下的通信不会是按照我们这样的过程的，这样肯定不太合适，总不能像流程图一样喊话吧，我要挥手，我要握手，这样肯定不行啊，实际上的传输是通过标志物来进行的。</p>
+<p><strong>标志位如下所示：</strong></p>
+<ul>
+<li>SYN(synchronous) 建立联机</li>
+<li>ACK(acknowledgement) 确认</li>
+<li>PSH(push) 传输</li>
+<li>FIN(finish) 结束</li>
+<li>RST(reset) 重置</li>
+<li>URG(urgent) 紧急</li>
+</ul>
+<p>关于标志位部分的的变化，可以看这个大佬的文章，写的比较清楚：<a target="_blank" rel="noopener" href="https://www.jianshu.com/p/cd801d1b3147">四次挥手</a></p>
+<h2 id="2、Socket通信"><a href="#2、Socket通信" class="headerlink" title="2、Socket通信"></a>2、Socket通信</h2><p>前面的所有内容都没有讲socket，怎么就开始出现socket这个东西了呢，看起来确实有点突兀，明明说的是TCP&#x2F;IP协议，这个协议的分支里面也都没有socket的内容，就是不明白这个socket和TCP&#x2F;IP协议的关系</p>
+<blockquote>
+<p>怎么理解呢，我的理解就是他是TCP&#x2F;IP协议的抽象层，意思就是在代码上的表现形式</p>
+</blockquote>
+<p>它是一组接口。他把复杂的TCP&#x2F;IP协议族隐藏在Socket接口后面，对用户来说，一组简单的接口就是全部，让Socket去组织数据，以符合指定的协议。Socket一般也称套接字，是一个网络通信的套接字(接口)。然后说了这些其实还是不懂，因为连套接字是什么都不知道。。。</p>
+<blockquote>
+<p>所以还是看下面怎么让他进行通信吧！</p>
+</blockquote>
+<p>在python中直接导入模块就可以创建了，命令如下所示：</p>
+<figure class="highlight py"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs py"><span class="hljs-keyword">import</span> socket<br>socket.socket(address,<span class="hljs-built_in">type</span>)<br></code></pre></td></tr></table></figure>
+
+<p><strong>参数说明如下所示：</strong></p>
+<ul>
+<li><strong>address</strong>：可以选择 AF_INET（用于 Internet 进程间通信） 或者 AF_UNIX（用于同一台机器进程间通信），实际工作中常用AF_INET</li>
+<li><strong>type</strong>：套接字类型，可以是 <strong>SOCK_STREAM</strong>（流式套接字，主要用于 TCP 协议）或者 <strong>SOCK_DGRAM</strong>（数据报套接字，主要用于 UDP 协议）</li>
+</ul>
+<blockquote>
+<p>因此我们现在就可以来创建TCP和UDP的socket了：</p>
+</blockquote>
+<p>创建TCP的如下所示，中间部分省略，用来进行套接字的数据通信和一些功能配置使用的</p>
+<figure class="highlight py"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs py"><span class="hljs-keyword">import</span> socket<br>sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM) <span class="hljs-comment"># 创建TCP的套接字</span><br><br>sock.close() <span class="hljs-comment"># 最后关掉</span><br></code></pre></td></tr></table></figure>
+
+<p>创建UDP的如下所示</p>
+<figure class="highlight py"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs py"><span class="hljs-keyword">import</span> socket<br>sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM) <span class="hljs-comment"># 创建UDP的套接字</span><br><br>sock.close() <span class="hljs-comment"># 最后关掉</span><br></code></pre></td></tr></table></figure>
+
+<h2 id="3、基本通信知识"><a href="#3、基本通信知识" class="headerlink" title="3、基本通信知识"></a>3、基本通信知识</h2><blockquote>
+<p>一个比较基本的通信示例：</p>
+</blockquote>
+<p>下面我进行一个比较基础的实验，使用socket进行通信对话，对话内容是每秒发送和接收一段内容，那么前面我们提到了进行通信需要三元组，这里也是一样的，需要的不能缺失掉，这里的三元组是IP地址，然后端口号，还有协议了，这里我们不用太注重协议，重点关注IP地址还有端口号。</p>
+<blockquote>
+<p>首先是获取IP地址，这里注意是获取主机的IP地址，比如这里我设置电脑为主机，同样也用电脑作为从机吧，反正可以同时开多个python程序。</p>
+</blockquote>
+<p>获取IP地址的命令如下，打开cmd，输入</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">ipconfig<br></code></pre></td></tr></table></figure>
+
+<p>电脑会显示我们的ip地址（<strong>该命令在linux中为ipconfig</strong>）</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/6702797e565076e06a78212832f3893d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>同时我们也可以看局域网下的一些其他设备，比如上面他说我们的网关（这里我用的手机热点）有一个IP地址，那想必就是手机的IP地址了，可以使用ping的命令来查看设备是否存在（<strong>这里也叫连通性测试</strong>），如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/ff30e5537dea52a74a54f92ed6cbb93b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>至于端口，端口的范围在（0-65535），端口一般就是通信的时候端口要对应下，其他的就是不要和一个比较常见的端口重合，比如80端口（局域网应该就没有这个问题），其他就没什么问题了，就是随便设置。</p>
+<blockquote>
+<p>知名端口，一般就是一些公用的端口，范围0-1023，例如：</p>
+</blockquote>
+<ul>
+<li>80端口分配给HTTP服务</li>
+<li>21端口分配给FTP服务</li>
+</ul>
+<p><strong>一般我们临时建立的端口为动态端口，当我们的服务结束就意味着端口被释放了。</strong></p>
+<h2 id="4、UDP网络收发数据"><a href="#4、UDP网络收发数据" class="headerlink" title="4、UDP网络收发数据"></a>4、UDP网络收发数据</h2><blockquote>
+<p>前面已经讲过了UDP和TCP套接字的使用流程，现在我们就先来试试效果，下面我用一张流程图先简要概括下UDP的通信过程：</p>
+</blockquote>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/08a07aa575c2aa6cc2596236ca4683cd.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="1、发送数据测试"><a href="#1、发送数据测试" class="headerlink" title="1、发送数据测试"></a>1、发送数据测试</h3><p>下面用一段代码来实验下，代码如下：</p>
+<figure class="highlight py"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs py"><span class="hljs-keyword">from</span> socket <span class="hljs-keyword">import</span> *<br><br>udp_socket = socket(AF_INET, SOCK_DGRAM) <span class="hljs-comment">#创建套接字</span><br>dest_addr = (<span class="hljs-string">&#x27;192.168.218.133&#x27;</span>, <span class="hljs-number">8080</span>)  <br><br>send_data = <span class="hljs-built_in">input</span>(<span class="hljs-string">&quot;请输入要发送的数据:&quot;</span>) <span class="hljs-comment"># 这里获取要发送的数据</span><br>udp_socket.sendto(send_data.encode(<span class="hljs-string">&#x27;utf-8&#x27;</span>), dest_addr) <span class="hljs-comment"># 数据发送</span><br>udp_socket.close() <span class="hljs-comment"># 最后关闭</span><br></code></pre></td></tr></table></figure>
+
+<p>这里我们是当作客户端，那么服务器呢，可以我们在本机上写一个，当然也可以直接就是用现成的，用现成的这里使用<strong>网络调试助手</strong>就行了，这里我还是推荐VOFA，真是不错的好工具！</p>
+<p><strong>VOFA的配置如下所示：</strong></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/e7255dba9daf3633828b54505971ecd9.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>我们可以开始运行程序，我们输入要发送的数据如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/0117b7857840ebc97538313f023773f1.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>可以在VOFA这一端看到我们发送的数据内容（上面的内容是之前实验的时候发送的）：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/9d8ca3013b79a12eb5842d14f0e29893.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="2、接收数据测试"><a href="#2、接收数据测试" class="headerlink" title="2、接收数据测试"></a>2、接收数据测试</h3><p>上面已经测试发送数据，这里接收数据也是一样的，代码如下：</p>
+<figure class="highlight py"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><code class="hljs py"><span class="hljs-keyword">from</span> socket <span class="hljs-keyword">import</span> *<br><br>udp_socket = socket(AF_INET, SOCK_DGRAM)<br>dest_addr = (<span class="hljs-string">&#x27;192.168.218.133&#x27;</span>, <span class="hljs-number">8080</span>)<br><br>send_data = <span class="hljs-built_in">input</span>(<span class="hljs-string">&quot;请输入要发送的数据:&quot;</span>)<br>udp_socket.sendto(send_data.encode(<span class="hljs-string">&#x27;utf-8&#x27;</span>), dest_addr)<br><br>recv_data = udp_socket.recvfrom(<span class="hljs-number">1024</span>)  <span class="hljs-comment"># 1024表示本次接收的最大字节数</span><br><span class="hljs-built_in">print</span>(recv_data[<span class="hljs-number">0</span>].decode(<span class="hljs-string">&#x27;gbk&#x27;</span>)) <span class="hljs-comment"># 接受的内容</span><br><span class="hljs-built_in">print</span>(recv_data[<span class="hljs-number">1</span>]) <span class="hljs-comment"># IP地址还有端口号</span><br><br>udp_socket.close()<br></code></pre></td></tr></table></figure>
+
+<h3 id="3、循环收发测试"><a href="#3、循环收发测试" class="headerlink" title="3、循环收发测试"></a>3、循环收发测试</h3><p><strong>服务器这边创建一个套接字之后就绑定端口，之后不断进行轮询接收，接收内容非空就会回应数据了，一秒进行一次</strong></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/90a609bb69f525897e5aa3a2c2f97d88.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>*<em>客户端</em>这边也是，在创建套接字之后就连接端口，所以，一般来说服务器那边最好是先启动，这样方便客户端找到想要的内容，后面就是打印接收到的数据了，这里也是一秒一下*</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/9c2eda653f141c06d572969ce70bcb25.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br><strong>连接后如下所示：</strong></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/9b4eca1275667409c85908f60eb76fe7.gif" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里注意下，就是上面的代码中有看到encode，decode，还有b’这样的字符，这其实是字符转码的意思，具体说明如下：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash">str-&gt;bytes:encode编码<br>bytes-&gt;str:decode解码<br></code></pre></td></tr></table></figure>
+
+<p>其中b’的作用和encode有点像，就是把字符转成二进制。</p>
+<h2 id="5、TCP网络收发数据"><a href="#5、TCP网络收发数据" class="headerlink" title="5、TCP网络收发数据"></a>5、TCP网络收发数据</h2><h3 id="1、基本原理和过程"><a href="#1、基本原理和过程" class="headerlink" title="1、基本原理和过程"></a>1、基本原理和过程</h3><p>TCP和UDP相似，不过他比UDP在通信的过程上更加严格，这使得TCP更适合在一些传输过程要求更加更加严格的场合使用，TCP通信模型中，在通信开始之前，一定要先建立相关的链接，才能发送数据。</p>
+<p><strong>所以总结来看，TCP就是打电话，是一对一的，UDP是广播，不用管有没有打开收音机去听，都会一直发送数据。</strong></p>
+<blockquote>
+<p>同时，TCP还是一种可靠传输，因为他对传输的要求严格，体现在：</p>
+</blockquote>
+<ul>
+<li><p>TCP采用发送应答机制<br>TCP发送的每个报文段都必须得到接收方的应答才认为这个TCP报文段传输成功</p>
+</li>
+<li><p>超时重传<br>发送端发出一个报文段之后就启动定时器，如果在定时时间内没有收到应答就重新发送这个报文段，TCP为了保证不发生丢包，就给每个包一个序号，同时序号也保证了传送到接收端实体的包的按序接收。然后接收端实体对已成功收到的包发回一个相应的确认（ACK）；如果发送端实体在合理的往返时延（RTT）内未收到确认，那么对应的数据包就被假设为已丢失将会被进行重传。</p>
+</li>
+<li><p>错误校验<br>TCP用一个校验和函数来检验数据是否有错误；在发送和接收时都要计算校验和。</p>
+</li>
+<li><p>流量控制和阻塞管理<br>流量控制用来避免主机发送得过快而使接收方来不及完全收下。</p>
+</li>
+</ul>
+<p><strong>通信流程图如下所示：</strong><br><img src="https://i-blog.csdnimg.cn/blog_migrate/5ff85a6bd8f151dda9d90ec59486e738.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="2、数据收发示例-客户端"><a href="#2、数据收发示例-客户端" class="headerlink" title="2、数据收发示例-客户端"></a>2、数据收发示例-客户端</h3><blockquote>
+<p>下面进行TCP数据发送的测试，这里首先测试本地程序模拟客户端的情况：</p>
+</blockquote>
+<p>现将我们的VOFA设置为TCP服务端的模式</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/9f1d18a289683db17620ed41745274ba.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>本地的代码如下所示：</p>
+<figure class="highlight py"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs py"><span class="hljs-keyword">from</span> socket <span class="hljs-keyword">import</span> *<br><br>tcp_client_socket = socket(AF_INET, SOCK_STREAM)<br><br>tcp_client_socket.connect((<span class="hljs-string">&#x27;192.168.218.133&#x27;</span>, <span class="hljs-number">5555</span>))<br>send_data = <span class="hljs-built_in">input</span>(<span class="hljs-string">&quot;请输入要发送的数据：&quot;</span>)<br><br>tcp_client_socket.send(send_data.encode(<span class="hljs-string">&quot;utf-8&quot;</span>))<br>recvData = tcp_client_socket.recv(<span class="hljs-number">1024</span>)<br><span class="hljs-built_in">print</span>(<span class="hljs-string">&#x27;接收到的数据为:&#x27;</span>, recvData.decode(<span class="hljs-string">&#x27;utf-8&#x27;</span>))<br><br>tcp_client_socket.close()<br></code></pre></td></tr></table></figure>
+
+<p>运行之后可以看到连接数量，同时我们发送过去还有返回的数据</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/0ee72dffd024d1ae3fedb9d23a02aa91.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>可以看到程序这边打印返回的结果</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/3ae04710be6b03ef64140b238445a01d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="2、数据收发示例-服务器"><a href="#2、数据收发示例-服务器" class="headerlink" title="2、数据收发示例-服务器"></a>2、数据收发示例-服务器</h3><blockquote>
+<p>下面进行TCP数据发送的测试，这里测试本地程序模拟服务器的情况：</p>
+</blockquote>
+<p>现将我们的VOFA设置为TCP客户端的模式</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/01e7a46a037ef3e7690cfd637282d841.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>使用的测试代码如下所示</p>
+<figure class="highlight py"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs py"><span class="hljs-keyword">from</span> socket <span class="hljs-keyword">import</span> *<br><br>tcp_server_socket = socket(AF_INET, SOCK_STREAM)<br>address = (<span class="hljs-string">&#x27;192.168.218.133&#x27;</span>, <span class="hljs-number">7788</span>)<br>tcp_server_socket.bind(address)<br>tcp_server_socket.listen(<span class="hljs-number">128</span>)<br><br>client_socket, clientAddr = tcp_server_socket.accept()<br>recv_data = client_socket.recv(<span class="hljs-number">1024</span>)<br><span class="hljs-built_in">print</span>(<span class="hljs-string">&#x27;接收到的数据为:&#x27;</span>, recv_data.decode(<span class="hljs-string">&#x27;gbk&#x27;</span>))<br>client_socket.send(<span class="hljs-string">&quot;thank you !&quot;</span>.encode(<span class="hljs-string">&#x27;gbk&#x27;</span>))<br>client_socket.close()<br></code></pre></td></tr></table></figure>
+
+<p>可以看到打开客户端后，收到数据就结束了，因为我们那边也只运行了一次就关闭了<br><img src="https://i-blog.csdnimg.cn/blog_migrate/a95c4181a182b242b5c635d30008df57.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这边打印出我们接收到的数据，为默认的一个握手数据</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/25fd7d57576eb5b2d8ec11f53d91ff30.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>好的，这次就介绍到这里，后面还将继续分享相关内容！</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/python/" class="print-no-link">#python</a>
+      
+        <a href="/tags/tcp-ip/" class="print-no-link">#tcp/ip</a>
+      
+        <a href="/tags/udp/" class="print-no-link">#udp</a>
+      
+        <a href="/tags/websocket/" class="print-no-link">#websocket</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>TCP通信与UDP通信记录</div>
+      <div>https://lx2035.github.io/2022/04/30/124237377_TCP通信与UDP通信记录/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2022年4月30日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2022/05/01/124514258_Python%E5%A4%9A%E7%BA%BF%E7%A8%8B%E8%AE%B0%E5%BD%95/" title="Python多线程记录">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">Python多线程记录</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2022/04/28/124385513_%E5%8D%A1%E5%B0%94%E6%9B%BC%E6%BB%A4%E6%B3%A2%E8%AE%B0%E5%BD%95/" title="卡尔曼滤波记录">
+                        <span class="hidden-mobile">卡尔曼滤波记录</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

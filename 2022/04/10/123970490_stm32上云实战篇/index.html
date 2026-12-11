@@ -1,0 +1,904 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="1、使用官方提供的库连接相信最开始用onenet的应该都是用的这个官方的库吧，特别熟悉的代码，目前网上也是非常的广为流传，之前也是用的这个办法，不过有段时间没摸过了，手又生疏了，因此这里就重新来做个记录试试： 1、获取官方例程打开我们的控制台可以看到这是这里有这个文档中心，在文档中心我们可以获取到我们需要的东西！ 进入这个社区，然后论坛里面就是我们想要的的了 官方例程这里提到的： 然后是这个开发板">
+<meta property="og:type" content="article">
+<meta property="og:title" content="stm32上云实战篇">
+<meta property="og:url" content="https://lx2035.github.io/2022/04/10/123970490_stm32%E4%B8%8A%E4%BA%91%E5%AE%9E%E6%88%98%E7%AF%87/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="1、使用官方提供的库连接相信最开始用onenet的应该都是用的这个官方的库吧，特别熟悉的代码，目前网上也是非常的广为流传，之前也是用的这个办法，不过有段时间没摸过了，手又生疏了，因此这里就重新来做个记录试试： 1、获取官方例程打开我们的控制台可以看到这是这里有这个文档中心，在文档中心我们可以获取到我们需要的东西！ 进入这个社区，然后论坛里面就是我们想要的的了 官方例程这里提到的： 然后是这个开发板">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3f520acda3131b992debde2b9854e2d6.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/7f2192a90a9c7f8c3b004424624e250a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c6319b5604bbbdf301da475b049da53d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d575ed1b12d20e68a297614242343a3f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/07a3e5ba9ecd7320016815d317808978.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f74c293990e47650b8cc6abc5b3f5e30.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/98c725e7055d4d42de2e65266471a344.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/2ec60b0df25a2d1932bcce73aafb13a2.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/bcbafbb4202e30c5e69b51fbab4c935f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e8de65aee23e798726a1d09fc95e9616.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8cc7aa2311d227c7607a61e1471baa94.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/43b2e34910b15facc11a378fa8b1933c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/cb1a5ee4bbf7b6297318b3d6c87b9f7f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/255f41f9dc80bb8fefbdb76c61fcef1b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b163c2f4910a0a3a1dabfe912b2c4745.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/18199e904ec6fac918926785c52bd78d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/60020af4279bbfd4709ad9ce54050136.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/27a42ecc6564f9cf85ec3aeabbf38f9d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/38a10e2848def0fe01142ea04d0632af.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/bf01cf2c165219259a689f1095c1c5c0.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/72fc03f76375fef5b4c67c7025057b4b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/fea7fe1e606dacd8c8278f45fd4ff9a6.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/5fb79d8c1f591d12122536275ea85829.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/424f699adf3be4e667ffe94a60ae1050.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/7fd6ec2bb239fd4794fbe8904962699c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8f986f62ac94c7738e95a410d8a03929.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/882bbc4869634a710188b84070f33fc7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c72413644d5b20359085b4b0f8408795.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/54048b9a7a442e93405eddbfcc9fc3be.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/91379020f8b05cece4361eb71474f9e1.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/515c1aa2a80ad81ff36fa2b39c0a84ed.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/0981815f10041c41463d071d40fcde30.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/539a21b0f11f611b428c3c1f937e0254.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3616d4fa7570a5667abc57d7bddefdc8.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a0e652803050273fd1a83b73c4b12dae.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8c40b1f8731310b6cb4e867559018b5b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f7a09a2444f2b4cf56c57ab10b44ff9e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/6d913fe314dff996601680a90982cf0d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3b8da2b7d426a57157e9b33d79d6cfed.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/cf36b9be70500b0267f27a46cb3ebf0d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/292a8526994a426934c44aefb5baeef8.png">
+<meta property="article:published_time" content="2022-04-10T15:45:00.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.827Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="ide">
+<meta property="article:tag" content="iot">
+<meta property="article:tag" content="stm32">
+<meta property="article:tag" content="嵌入式硬件">
+<meta property="article:tag" content="物联网">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/3f520acda3131b992debde2b9854e2d6.png">
+  
+  
+  
+  <title>stm32上云实战篇 - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="stm32上云实战篇"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2022-04-10 23:45" pubdate>
+          2022年4月10日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">stm32上云实战篇</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h2 id="1、使用官方提供的库连接"><a href="#1、使用官方提供的库连接" class="headerlink" title="1、使用官方提供的库连接"></a>1、使用官方提供的库连接</h2><p>相信最开始用onenet的应该都是用的这个官方的库吧，特别熟悉的代码，目前网上也是非常的广为流传，之前也是用的这个办法，不过有段时间没摸过了，手又生疏了，因此这里就重新来做个记录试试：</p>
+<h3 id="1、获取官方例程"><a href="#1、获取官方例程" class="headerlink" title="1、获取官方例程"></a>1、获取官方例程</h3><p>打开我们的控制台可以看到这是这里有这个文档中心，在文档中心我们可以获取到我们需要的东西！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/3f520acda3131b992debde2b9854e2d6.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>进入这个社区，然后论坛里面就是我们想要的的了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/7f2192a90a9c7f8c3b004424624e250a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>官方例程这里提到的：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c6319b5604bbbdf301da475b049da53d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>然后是这个开发板合集，这里又看到张大佬了，这里说下官方例程的好处就是他吧协议解析那个部分帮你做好了，所以我们使用的时候就基本调用就行了，而且还提供了一套完整的样例！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/d575ed1b12d20e68a297614242343a3f.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这样我们就进入到了这个下载页面了，这里无所谓的，下载之后选个最基本的程序就行了，不用选特别高大上的！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/07a3e5ba9ecd7320016815d317808978.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="2、移植文件"><a href="#2、移植文件" class="headerlink" title="2、移植文件"></a>2、移植文件</h3><p>这里主要就是移植他写的三个文件，一个是协议相关的，一个是硬件上8266相关的，然后就是跟平台相关的！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/f74c293990e47650b8cc6abc5b3f5e30.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面我们开始配置串口，这里他没有用DMA，确实标准库如果是第一次配置DMA是很麻烦的，这里他用的是串口中断接收的方式，但是我后面用的过程中出现了一点点的小bug，后面我会提到这个bug</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/98c725e7055d4d42de2e65266471a344.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里我们还需要就是配置一个IO口来复位我们的esp8266，这里提一下，我用的esp8266是正点原子的，用这个的原因是只有一排引脚，往洞洞板上接线方便，然后刷的固件还是比较老的那种，没有用什么专门的固件。</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/2ec60b0df25a2d1932bcce73aafb13a2.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面就可以看到我们这个移植好的文件了，这里主要是删掉一些初始化的代码，然后修改对应的宏参数，这都是常规操作了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/bcbafbb4202e30c5e69b51fbab4c935f.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>然后我们就可以开始就是修改这个我们在onenet上创建的一些东西了，首先是这个WIFI还有服务器地址</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/e8de65aee23e798726a1d09fc95e9616.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>关于服务器地址，官方的文档中给出了说明，如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/8cc7aa2311d227c7607a61e1471baa94.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>然后是我们在onenet上创建的一些设备还有产品信息这样的</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/43b2e34910b15facc11a378fa8b1933c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>最后就是在这个esp8266的初始化部分了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/cb1a5ee4bbf7b6297318b3d6c87b9f7f.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>然后有些函数是hal库没有的，这里就需要我们来进行修改了，首先是这个字符发送函数：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/255f41f9dc80bb8fefbdb76c61fcef1b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>然后是中断接收函数</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b163c2f4910a0a3a1dabfe912b2c4745.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>&#x3D;&#x3D;注意：&#x3D;&#x3D;这里HAL库做的真是不太厚道，这个中断在默认情况是关闭的，就是即使你再cubemx中配置了中断，并且把它打开了，这个函数也不会进入，一般我们常见的都是就是使用那个中断回调函数嘛，那个过程就会打开这个中断！</p>
+<p><strong>所以我们就要注意，就是要这样在合适的地方打开接收中断！</strong></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/18199e904ec6fac918926785c52bd78d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>至于为什么是这里，因为我在测试的过程中发现就是一开始就打开的话很容易出问题，就是这个复位后WIFI模块会发出一段这个产品信息，这个数据量太大了，会把这个接收缓冲区冲爆掉，所以就没必要这么早打开！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/60020af4279bbfd4709ad9ce54050136.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="3、配置数据上传还有数据下发"><a href="#3、配置数据上传还有数据下发" class="headerlink" title="3、配置数据上传还有数据下发"></a>3、配置数据上传还有数据下发</h3><p>首先是数据上传，我已在下面的图中标明，在onenet.c文件中</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/27a42ecc6564f9cf85ec3aeabbf38f9d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>然后是数据接收</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/38a10e2848def0fe01142ea04d0632af.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>数据接收有一定格式，这里我们就按照他的来，用引号作为中介</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/bf01cf2c165219259a689f1095c1c5c0.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面是我使用过程的截图</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/72fc03f76375fef5b4c67c7025057b4b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="4、最终配置"><a href="#4、最终配置" class="headerlink" title="4、最终配置"></a>4、最终配置</h3><p>最后我们就可以配置初始话代码然后还有就是数据上传和接受了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/fea7fe1e606dacd8c8278f45fd4ff9a6.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>我们打开设备就可以看到信息了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/5fb79d8c1f591d12122536275ea85829.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>查看我们下发的命令</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/424f699adf3be4e667ffe94a60ae1050.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="2、使用MQTT固件进行解析"><a href="#2、使用MQTT固件进行解析" class="headerlink" title="2、使用MQTT固件进行解析"></a>2、使用MQTT固件进行解析</h2><p>这里首先是我们要准备这样的一个固件</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/7fd6ec2bb239fd4794fbe8904962699c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下载配置如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/8f986f62ac94c7738e95a410d8a03929.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>接下来就是代码部分了，说实话这个又是失败的一次，不知道为啥订阅不上去</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/882bbc4869634a710188b84070f33fc7.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>其中定义的主题信息为：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c72413644d5b20359085b4b0f8408795.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>后面我又尝试了手工使用串口助手订阅，还是一直失败，不太清楚这个主题是什么</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/54048b9a7a442e93405eddbfcc9fc3be.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="3、尝试连接腾讯云"><a href="#3、尝试连接腾讯云" class="headerlink" title="3、尝试连接腾讯云"></a>3、尝试连接腾讯云</h2><p>腾讯云这里还是直接照着上次的来，首先用它官方的工具生成我们需要的数据</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/91379020f8b05cece4361eb71474f9e1.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>填入我们代码里面预设好的宏定义</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/515c1aa2a80ad81ff36fa2b39c0a84ed.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这个个部分也可以就是参考我们在mqttfx里设置的：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/0981815f10041c41463d071d40fcde30.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后就可以进行连接了，打开我们的设备管理就可以看到设备在线：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/539a21b0f11f611b428c3c1f937e0254.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>查看我们实现定义好的数据：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/3616d4fa7570a5667abc57d7bddefdc8.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>我们也可以看数据上传和下发的记录</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a0e652803050273fd1a83b73c4b12dae.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>设备打印这里也是完全OK的！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/8c40b1f8731310b6cb4e867559018b5b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="4、尝试连接阿里云"><a href="#4、尝试连接阿里云" class="headerlink" title="4、尝试连接阿里云"></a>4、尝试连接阿里云</h2><p><strong>再弄这个之前这里有一点一定要注意</strong>，&#x3D;&#x3D;特别重要，不看后悔死你，没错，就把我后悔死了！&#x3D;&#x3D;</p>
+<blockquote>
+<p>具体就是这个选网络这块一定要慎重，这里选的什么就要是什么，详情我已经在图片中进行了说明！</p>
+</blockquote>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/f7a09a2444f2b4cf56c57ab10b44ff9e.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里我们用阿里云可以直接导出MQTT需要的参数</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/6d913fe314dff996601680a90982cf0d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>将导出的参数一一复制进入我们事先定义好的宏里面就可以了！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/3b8da2b7d426a57157e9b33d79d6cfed.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>串口部分也可以看到数据正常打印</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/cf36b9be70500b0267f27a46cb3ebf0d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>同时进入到设备页面也可以看到设备正常工作</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/292a8526994a426934c44aefb5baeef8.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/" class="print-no-link">#嵌入式硬件</a>
+      
+        <a href="/tags/iot/" class="print-no-link">#iot</a>
+      
+        <a href="/tags/ide/" class="print-no-link">#ide</a>
+      
+        <a href="/tags/stm32/" class="print-no-link">#stm32</a>
+      
+        <a href="/tags/%E7%89%A9%E8%81%94%E7%BD%91/" class="print-no-link">#物联网</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>stm32上云实战篇</div>
+      <div>https://lx2035.github.io/2022/04/10/123970490_stm32上云实战篇/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2022年4月10日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2022/04/11/124096123_vscode%E5%92%8Cmatlab%E8%81%94%E5%8A%A8-%E6%8F%90%E9%AB%98%E5%BC%80%E5%8F%91%E6%95%88%E7%8E%87/" title="vscode和matlab联动-提高开发效率">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">vscode和matlab联动-提高开发效率</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2022/04/09/123961165_stm32%E7%9C%8B%E9%97%A8%E7%8B%97%E5%AE%9A%E6%97%B6%E5%99%A8%E8%AE%B0%E5%BD%95/" title="stm32看门狗定时器记录">
+                        <span class="hidden-mobile">stm32看门狗定时器记录</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

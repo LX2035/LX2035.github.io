@@ -1,0 +1,837 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="在嵌入式开发中经常会涉及资源抢占的问题，一般会有这些情景：  1、输入和输出不一致 2、一写多读  缓冲区还多用在网络收发中，经常会因为网络抖动，为了保证读取的稳定，收到的数据会先写入缓冲区，之后在缓冲区中读取数据，这样可以一定程度的抵抗网络抖动。当然，缓冲区的大小也是有限的，当缓冲区没有数据的时候，就没什么作用了。 下面是我用过的几种缓冲区设计： 1、针对固定块大小，使用二维数组来实现12345">
+<meta property="og:type" content="article">
+<meta property="og:title" content="环形缓冲区设计">
+<meta property="og:url" content="https://lx2035.github.io/2024/02/27/136333907_%E7%8E%AF%E5%BD%A2%E7%BC%93%E5%86%B2%E5%8C%BA%E8%AE%BE%E8%AE%A1/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="在嵌入式开发中经常会涉及资源抢占的问题，一般会有这些情景：  1、输入和输出不一致 2、一写多读  缓冲区还多用在网络收发中，经常会因为网络抖动，为了保证读取的稳定，收到的数据会先写入缓冲区，之后在缓冲区中读取数据，这样可以一定程度的抵抗网络抖动。当然，缓冲区的大小也是有限的，当缓冲区没有数据的时候，就没什么作用了。 下面是我用过的几种缓冲区设计： 1、针对固定块大小，使用二维数组来实现12345">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/512a1e73b65f7bb1f7aea45220aaa8cb.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a765fc4f6dcd587a6df17881a231940c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/bcbc6bc1138f2b16b80665cbd021c6a2.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e5fb7f6898b450b9278f378cfd4955d7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/1f0418b1dc9f0e0b089f39b3f8baeb32.png">
+<meta property="article:published_time" content="2024-02-27T15:43:41.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.863Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="linux">
+<meta property="article:tag" content="嵌入式硬件">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/512a1e73b65f7bb1f7aea45220aaa8cb.png">
+  
+  
+  
+  <title>环形缓冲区设计 - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="环形缓冲区设计"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2024-02-27 23:43" pubdate>
+          2024年2月27日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">环形缓冲区设计</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>在嵌入式开发中经常会涉及资源抢占的问题，一般会有这些情景：</p>
+<ul>
+<li>1、输入和输出不一致</li>
+<li>2、一写多读</li>
+</ul>
+<p>缓冲区还多用在网络收发中，经常会因为网络抖动，为了保证读取的稳定，收到的数据会先写入缓冲区，之后在缓冲区中读取数据，这样可以一定程度的抵抗网络抖动。当然，缓冲区的大小也是有限的，当缓冲区没有数据的时候，就没什么作用了。</p>
+<p>下面是我用过的几种缓冲区设计：</p>
+<h2 id="1、针对固定块大小，使用二维数组来实现"><a href="#1、针对固定块大小，使用二维数组来实现" class="headerlink" title="1、针对固定块大小，使用二维数组来实现"></a>1、针对固定块大小，使用二维数组来实现</h2><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br><span class="line">141</span><br><span class="line">142</span><br><span class="line">143</span><br><span class="line">144</span><br><span class="line">145</span><br><span class="line">146</span><br><span class="line">147</span><br><span class="line">148</span><br><span class="line">149</span><br><span class="line">150</span><br><span class="line">151</span><br><span class="line">152</span><br><span class="line">153</span><br><span class="line">154</span><br><span class="line">155</span><br><span class="line">156</span><br><span class="line">157</span><br><span class="line">158</span><br><span class="line">159</span><br><span class="line">160</span><br><span class="line">161</span><br><span class="line">162</span><br><span class="line">163</span><br><span class="line">164</span><br><span class="line">165</span><br><span class="line">166</span><br><span class="line">167</span><br><span class="line">168</span><br><span class="line">169</span><br><span class="line">170</span><br><span class="line">171</span><br><span class="line">172</span><br><span class="line">173</span><br><span class="line">174</span><br><span class="line">175</span><br><span class="line">176</span><br><span class="line">177</span><br><span class="line">178</span><br><span class="line">179</span><br><span class="line">180</span><br><span class="line">181</span><br><span class="line">182</span><br><span class="line">183</span><br><span class="line">184</span><br><span class="line">185</span><br><span class="line">186</span><br><span class="line">187</span><br><span class="line">188</span><br><span class="line">189</span><br><span class="line">190</span><br><span class="line">191</span><br><span class="line">192</span><br><span class="line">193</span><br><span class="line">194</span><br><span class="line">195</span><br><span class="line">196</span><br><span class="line">197</span><br><span class="line">198</span><br><span class="line">199</span><br><span class="line">200</span><br><span class="line">201</span><br><span class="line">202</span><br><span class="line">203</span><br><span class="line">204</span><br><span class="line">205</span><br><span class="line">206</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;pthread.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unistd.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;stdint.h&quot;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;pthread.h&quot;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;string.h&quot;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;stdbool.h&quot;</span></span><br><span class="hljs-comment">// #include &quot;tphub_ringbuf.h&quot;</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> DATA_SIZE 960</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> READ_SIZE 480</span><br><br><span class="hljs-keyword">typedef</span> <span class="hljs-class"><span class="hljs-keyword">struct</span> &#123;</span><br>    <span class="hljs-type">signed</span> <span class="hljs-type">char</span> **buffer;  <span class="hljs-comment">// 二维数组</span><br>    <span class="hljs-type">size_t</span> bufferSize;  <span class="hljs-comment">// 缓冲区大小</span><br>    <span class="hljs-type">size_t</span> writePos;  <span class="hljs-comment">// 写入位置</span><br>    <span class="hljs-type">size_t</span> readPos;   <span class="hljs-comment">// 读取位置</span><br>    <span class="hljs-type">pthread_mutex_t</span> mutex;<br>    <span class="hljs-type">pthread_cond_t</span> cond;<br>    <span class="hljs-type">bool</span> dataAvailable;  <span class="hljs-comment">// 表示缓冲区中是否有可读数据</span><br>    <span class="hljs-type">size_t</span> dataSize;  <span class="hljs-comment">// 每次拷贝的大小</span><br>    <span class="hljs-type">int</span> firstRead;<br>&#125; RingBuffer;<br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> blockSize 2</span><br><span class="hljs-type">bool</span> stopReading = <span class="hljs-literal">false</span>;<br><br><span class="hljs-comment">/*</span><br><span class="hljs-comment">bufferSize :是块的数量</span><br><span class="hljs-comment">dataSize：每个块的大小</span><br><span class="hljs-comment">*/</span><br><span class="hljs-type">int</span> <span class="hljs-title function_">RingBuffer_Init</span><span class="hljs-params">(RingBuffer *ringBuffer, <span class="hljs-type">size_t</span> bufferSize, <span class="hljs-type">size_t</span> dataSize)</span><br>&#123;<br>    <span class="hljs-keyword">if</span>(ringBuffer == <span class="hljs-literal">NULL</span>)<br>    &#123;<br>        <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;<br>    &#125;<br>    ringBuffer-&gt;buffer = (<span class="hljs-type">signed</span> <span class="hljs-type">char</span>**)<span class="hljs-built_in">malloc</span>(bufferSize * <span class="hljs-keyword">sizeof</span>(<span class="hljs-type">signed</span> <span class="hljs-type">char</span>*));<br>    <span class="hljs-keyword">if</span>(ringBuffer-&gt;buffer == <span class="hljs-literal">NULL</span>)<br>    &#123;<br>        <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;<br>    &#125;<br>    <span class="hljs-keyword">for</span> (<span class="hljs-type">size_t</span> i = <span class="hljs-number">0</span>; i &lt; bufferSize; ++i) &#123;<br>        ringBuffer-&gt;buffer[i] = (<span class="hljs-type">signed</span> <span class="hljs-type">char</span>*)<span class="hljs-built_in">malloc</span>(dataSize);<br>        <span class="hljs-keyword">if</span> (ringBuffer-&gt;buffer[i] == <span class="hljs-literal">NULL</span>)<br>        &#123;<br>            <span class="hljs-keyword">for</span>(<span class="hljs-type">size_t</span> j = <span class="hljs-number">0</span>; j&lt;i; j++)<br>            &#123;<br>                <span class="hljs-built_in">free</span>(ringBuffer-&gt;buffer[j]);<br>            &#125;<br>            <span class="hljs-built_in">free</span>(ringBuffer-&gt;buffer);<br>            <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;<br>        &#125;<br>    &#125;<br>    ringBuffer-&gt;bufferSize = bufferSize;<br>    ringBuffer-&gt;dataSize = dataSize;<br>    ringBuffer-&gt;writePos = <span class="hljs-number">0</span>;<br>    ringBuffer-&gt;readPos = <span class="hljs-number">0</span>;<br>    ringBuffer-&gt;dataAvailable = <span class="hljs-literal">false</span>;<br>    ringBuffer-&gt;firstRead = <span class="hljs-number">0</span>;<br>    pthread_mutex_init(&amp;ringBuffer-&gt;mutex, <span class="hljs-literal">NULL</span>);<br>    pthread_cond_init(&amp;ringBuffer-&gt;cond, <span class="hljs-literal">NULL</span>);<br>    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br><br><span class="hljs-type">bool</span> <span class="hljs-title function_">RingBuffer_Write</span><span class="hljs-params">(RingBuffer *ringBuffer, <span class="hljs-type">const</span> <span class="hljs-type">void</span> *data, <span class="hljs-type">size_t</span> dataSize)</span><br>&#123;<br>    <span class="hljs-keyword">if</span>(ringBuffer == <span class="hljs-literal">NULL</span>)<br>    &#123;<br>        <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;<br>    &#125;<br>    pthread_mutex_lock(&amp;ringBuffer-&gt;mutex);<br><br>    <span class="hljs-keyword">if</span> ((ringBuffer-&gt;writePos + dataSize) % ringBuffer-&gt;bufferSize == ringBuffer-&gt;readPos)<br>    &#123;<br>        pthread_mutex_unlock(&amp;ringBuffer-&gt;mutex);<br>        <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>; <span class="hljs-comment">// 缓冲区已满，写入失败</span><br>    &#125;<br><br>    <span class="hljs-keyword">for</span> (<span class="hljs-type">size_t</span> i = <span class="hljs-number">0</span>; i &lt; dataSize; ++i)<br>    &#123;<br>        <span class="hljs-built_in">memcpy</span>(ringBuffer-&gt;buffer[ringBuffer-&gt;writePos], (<span class="hljs-type">char</span> *)data + i * ringBuffer-&gt;dataSize, ringBuffer-&gt;dataSize);<br>        ringBuffer-&gt;writePos = (ringBuffer-&gt;writePos + <span class="hljs-number">1</span>) % ringBuffer-&gt;bufferSize;<br>    &#125;<br><br>    ringBuffer-&gt;dataAvailable = <span class="hljs-literal">true</span>;<br>    pthread_cond_signal(&amp;ringBuffer-&gt;cond);<br>    pthread_mutex_unlock(&amp;ringBuffer-&gt;mutex);<br><br>    <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;<br>&#125;<br><br><span class="hljs-comment">/*修改了读的代码*/</span><br><span class="hljs-type">size_t</span> <span class="hljs-title function_">RingBuffer_Read</span><span class="hljs-params">(RingBuffer *ringBuffer, <span class="hljs-type">void</span> *outData, <span class="hljs-type">size_t</span> maxSize)</span><br>&#123;<br>    <span class="hljs-keyword">if</span>(ringBuffer == <span class="hljs-literal">NULL</span>)<br>    &#123;<br>        <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;<br>    &#125;<br>    pthread_mutex_lock(&amp;ringBuffer-&gt;mutex);<br>    <span class="hljs-keyword">if</span> (!ringBuffer-&gt;firstRead) &#123;<br>        <span class="hljs-keyword">while</span> (!ringBuffer-&gt;dataAvailable || (ringBuffer-&gt;writePos - ringBuffer-&gt;readPos) &lt; blockSize)<br>        &#123;<br>            pthread_cond_wait(&amp;ringBuffer-&gt;cond, &amp;ringBuffer-&gt;mutex);<br>        &#125;<br>        ringBuffer-&gt;firstRead = <span class="hljs-literal">true</span>;<br>    &#125;<br>    <span class="hljs-keyword">else</span><br>    &#123;<br>        <span class="hljs-keyword">while</span> (!ringBuffer-&gt;dataAvailable)<br>        &#123;<br>            pthread_cond_wait(&amp;ringBuffer-&gt;cond, &amp;ringBuffer-&gt;mutex);<br>        &#125;<br>    &#125;<br>    <span class="hljs-type">size_t</span> i;<br>    <span class="hljs-keyword">for</span> (i = <span class="hljs-number">0</span>; i &lt; maxSize &amp;&amp; ringBuffer-&gt;readPos != ringBuffer-&gt;writePos; ++i)<br>    &#123;<br>        <span class="hljs-built_in">memcpy</span>((<span class="hljs-type">char</span> *)outData + i * ringBuffer-&gt;dataSize, ringBuffer-&gt;buffer[ringBuffer-&gt;readPos], ringBuffer-&gt;dataSize);<br>        ringBuffer-&gt;readPos = (ringBuffer-&gt;readPos + <span class="hljs-number">1</span>) % ringBuffer-&gt;bufferSize;<br>    &#125;<br><br>    <span class="hljs-keyword">if</span> (ringBuffer-&gt;readPos == ringBuffer-&gt;writePos)<br>    &#123;<br>        ringBuffer-&gt;dataAvailable = <span class="hljs-literal">false</span>;<br>    &#125;<br>    pthread_mutex_unlock(&amp;ringBuffer-&gt;mutex);<br><br>    <span class="hljs-keyword">return</span> i; <span class="hljs-comment">// 返回实际读取的数据大小</span><br>&#125;<br><br><span class="hljs-type">int</span> <span class="hljs-title function_">RingBuffer_Destroy</span><span class="hljs-params">(RingBuffer *ringBuffer)</span><br>&#123;<br>    <span class="hljs-keyword">if</span>(ringBuffer == <span class="hljs-literal">NULL</span>)<br>    &#123;<br>        <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;<br>    &#125;<br>    <span class="hljs-keyword">for</span> (<span class="hljs-type">size_t</span> i = <span class="hljs-number">0</span>; i &lt; ringBuffer-&gt;bufferSize; ++i) <br>    &#123;<br>        <span class="hljs-keyword">if</span>(ringBuffer-&gt;buffer[i] != <span class="hljs-literal">NULL</span>)<br>        &#123;<br>            <span class="hljs-built_in">free</span>(ringBuffer-&gt;buffer[i]);<br>        &#125;<br>        <span class="hljs-keyword">else</span><br>        &#123;<br>            <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;<br>        &#125;<br>    &#125;<br>    <span class="hljs-built_in">free</span>(ringBuffer-&gt;buffer);<br>    pthread_mutex_destroy(&amp;ringBuffer-&gt;mutex);<br>    pthread_cond_destroy(&amp;ringBuffer-&gt;cond);<br>    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br><br>RingBuffer ringBuffer;<br><br><span class="hljs-type">void</span> *<span class="hljs-title function_">writeThread</span><span class="hljs-params">(<span class="hljs-type">void</span> *arg)</span> &#123;<br>    FILE *pcmFile = fopen(<span class="hljs-string">&quot;audio.pcm&quot;</span>, <span class="hljs-string">&quot;rb&quot;</span>);<br>    <span class="hljs-keyword">if</span> (pcmFile == <span class="hljs-literal">NULL</span>) &#123;<br>        perror(<span class="hljs-string">&quot;Error opening input.pcm file&quot;</span>);<br>        <span class="hljs-keyword">return</span> <span class="hljs-literal">NULL</span>;<br>    &#125;<br><br>    <span class="hljs-type">char</span> data[DATA_SIZE];<br>    <span class="hljs-keyword">while</span> (fread(data, <span class="hljs-keyword">sizeof</span>(<span class="hljs-type">char</span>), DATA_SIZE, pcmFile) == DATA_SIZE) &#123;<br>        RingBuffer_Write(&amp;ringBuffer, data, <span class="hljs-number">2</span>);<br>        usleep(<span class="hljs-number">128000</span>); <span class="hljs-comment">// 128ms</span><br>    &#125;<br>    stopReading = <span class="hljs-literal">true</span>;<br><br>    fclose(pcmFile);<br>    <span class="hljs-keyword">return</span> <span class="hljs-literal">NULL</span>;<br>&#125;<br><br><span class="hljs-type">void</span> *<span class="hljs-title function_">readThread</span><span class="hljs-params">(<span class="hljs-type">void</span> *arg)</span> &#123;<br>    FILE *pcmFile = fopen(<span class="hljs-string">&quot;output.pcm&quot;</span>, <span class="hljs-string">&quot;wb&quot;</span>);<br>    <span class="hljs-keyword">if</span> (pcmFile == <span class="hljs-literal">NULL</span>) &#123;<br>        perror(<span class="hljs-string">&quot;Error opening output.pcm file&quot;</span>);<br>        <span class="hljs-keyword">return</span> <span class="hljs-literal">NULL</span>;<br>    &#125;<br><br>    <span class="hljs-type">char</span> outData[READ_SIZE];<br>    <span class="hljs-keyword">while</span> (!stopReading) &#123;<br>        RingBuffer_Read(&amp;ringBuffer, outData, <span class="hljs-number">1</span>);<br>        fwrite(outData, <span class="hljs-keyword">sizeof</span>(<span class="hljs-type">char</span>), READ_SIZE, pcmFile);<br>        usleep(<span class="hljs-number">64000</span>); <span class="hljs-comment">// 64ms</span><br>    &#125;<br><br>    fclose(pcmFile);<br>    <span class="hljs-keyword">return</span> <span class="hljs-literal">NULL</span>;<br>&#125;<br><br><span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">()</span> &#123;<br>    RingBuffer_Init(&amp;ringBuffer, <span class="hljs-number">10</span>, READ_SIZE);<br>    <br>    <span class="hljs-type">pthread_t</span> writeTid, readTid;<br>    pthread_create(&amp;writeTid, <span class="hljs-literal">NULL</span>, writeThread, <span class="hljs-literal">NULL</span>);<br>    pthread_create(&amp;readTid, <span class="hljs-literal">NULL</span>, readThread, <span class="hljs-literal">NULL</span>);<br><br>    pthread_join(writeTid, <span class="hljs-literal">NULL</span>);<br>    pthread_join(readTid, <span class="hljs-literal">NULL</span>);<br><br>    RingBuffer_Destroy(&amp;ringBuffer);<br><br>    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br><br></code></pre></td></tr></table></figure>
+
+<p>运行后结果如下：<br><img src="https://i-blog.csdnimg.cn/blog_migrate/512a1e73b65f7bb1f7aea45220aaa8cb.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="2、使用共享内存实现缓冲区"><a href="#2、使用共享内存实现缓冲区" class="headerlink" title="2、使用共享内存实现缓冲区"></a>2、使用共享内存实现缓冲区</h2><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unistd.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;fcntl.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/mman.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/stat.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;pthread.h&gt;</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> SHM_NAME <span class="hljs-string">&quot;my_shared_memory&quot;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> SHM_SIZE 5000 <span class="hljs-comment">// 假设足以存储10个spk帧</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> SPK_FRAME_SIZE 500</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MIC_FRAME_SIZE 256</span><br><br><span class="hljs-comment">// 环形缓冲区结构</span><br><span class="hljs-keyword">typedef</span> <span class="hljs-class"><span class="hljs-keyword">struct</span></span><br><span class="hljs-class">&#123;</span><br>    <span class="hljs-type">char</span> buffer[SHM_SIZE];<br>    <span class="hljs-type">int</span> write_pos;<br>    <span class="hljs-type">int</span> read_pos;<br>    <span class="hljs-type">pthread_mutex_t</span> mutex;<br>    <span class="hljs-type">pthread_cond_t</span> cond;<br>&#125; <span class="hljs-type">ring_buffer_t</span>;<br><br><span class="hljs-comment">// 初始化环形缓冲区</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">init_buffer</span><span class="hljs-params">(<span class="hljs-type">ring_buffer_t</span> *rb)</span><br>&#123;<br>    pthread_mutex_init(&amp;rb-&gt;mutex, <span class="hljs-literal">NULL</span>);<br>    pthread_cond_init(&amp;rb-&gt;cond, <span class="hljs-literal">NULL</span>);<br>    rb-&gt;write_pos = <span class="hljs-number">0</span>;<br>    rb-&gt;read_pos = <span class="hljs-number">0</span>;<br>&#125;<br><br><span class="hljs-comment">// 写入缓冲区的函数</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">write_to_buffer</span><span class="hljs-params">(<span class="hljs-type">ring_buffer_t</span> *rb, <span class="hljs-type">const</span> <span class="hljs-type">char</span> *data, <span class="hljs-type">int</span> size)</span><br>&#123;<br>    pthread_mutex_lock(&amp;rb-&gt;mutex);<br>    <span class="hljs-keyword">while</span> ((rb-&gt;write_pos - rb-&gt;read_pos + SHM_SIZE) % SHM_SIZE &gt;= SHM_SIZE - size)<br>    &#123;<br>        <span class="hljs-comment">// 缓冲区已满，覆盖旧数据</span><br>        rb-&gt;read_pos = (rb-&gt;read_pos + size) % SHM_SIZE;<br>        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Buffer is full, overwriting old data\n&quot;</span>);<br>    &#125;<br>    <span class="hljs-built_in">memcpy</span>(rb-&gt;buffer + rb-&gt;write_pos, data, size);<br>    rb-&gt;write_pos = (rb-&gt;write_pos + size) % SHM_SIZE;<br>    pthread_cond_signal(&amp;rb-&gt;cond);<br>    pthread_mutex_unlock(&amp;rb-&gt;mutex);<br>&#125;<br><br><span class="hljs-comment">// 从缓冲区读取数据的函数</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">read_from_buffer</span><span class="hljs-params">(<span class="hljs-type">ring_buffer_t</span> *rb, <span class="hljs-type">char</span> *data, <span class="hljs-type">int</span> size)</span><br>&#123;<br>    pthread_mutex_lock(&amp;rb-&gt;mutex);<br>    <span class="hljs-keyword">while</span> ((rb-&gt;write_pos - rb-&gt;read_pos + SHM_SIZE) % SHM_SIZE &lt; size)<br>    &#123;<br>        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Buffer is empty, waiting for data\n&quot;</span>);<br>        pthread_cond_wait(&amp;rb-&gt;cond, &amp;rb-&gt;mutex);<br>    &#125;<br>    <span class="hljs-built_in">memcpy</span>(data, rb-&gt;buffer + rb-&gt;read_pos, size);<br>    rb-&gt;read_pos = (rb-&gt;read_pos + size) % SHM_SIZE;<br>    pthread_mutex_unlock(&amp;rb-&gt;mutex);<br>&#125;<br><br><span class="hljs-type">void</span> *<span class="hljs-title function_">spk_thread</span><span class="hljs-params">(<span class="hljs-type">void</span> *arg)</span><br>&#123;<br>    usleep(<span class="hljs-number">1000000</span>);<br>    <span class="hljs-type">ring_buffer_t</span> *rb = (<span class="hljs-type">ring_buffer_t</span> *)arg;<br>    <span class="hljs-type">char</span> spk_data[SPK_FRAME_SIZE];<br><br>    <span class="hljs-keyword">while</span> (<span class="hljs-number">1</span>)<br>    &#123;<br>        <span class="hljs-comment">// 生成模拟的spk数据</span><br>        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; SPK_FRAME_SIZE; ++i)<br>        &#123;<br>            spk_data[i] = rand() % <span class="hljs-number">256</span>;<br>        &#125;<br><br>        write_to_buffer(rb, spk_data, SPK_FRAME_SIZE);<br><br>        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;SPK: Wrote data to buffer\n&quot;</span>);<br><br>        usleep(<span class="hljs-number">1000000</span>); <span class="hljs-comment">// 10ms</span><br>    &#125;<br>    <span class="hljs-keyword">return</span> <span class="hljs-literal">NULL</span>;<br>&#125;<br><br><span class="hljs-type">void</span> *<span class="hljs-title function_">mic_thread</span><span class="hljs-params">(<span class="hljs-type">void</span> *arg)</span><br>&#123;<br>    <span class="hljs-type">ring_buffer_t</span> *rb = (<span class="hljs-type">ring_buffer_t</span> *)arg;<br>    <span class="hljs-type">char</span> mic_data[MIC_FRAME_SIZE];<br><br>    <span class="hljs-keyword">while</span> (<span class="hljs-number">1</span>)<br>    &#123;<br>        read_from_buffer(rb, mic_data, MIC_FRAME_SIZE);<br><br>        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;MIC: Read data from buffer\n&quot;</span>);<br><br>        usleep(<span class="hljs-number">500000</span>); <span class="hljs-comment">// 5ms</span><br>    &#125;<br>    <span class="hljs-keyword">return</span> <span class="hljs-literal">NULL</span>;<br>&#125;<br><br><span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">()</span><br>&#123;<br>    <span class="hljs-type">int</span> shm_fd = shm_open(SHM_NAME, O_CREAT | O_RDWR, <span class="hljs-number">0666</span>);<br>    ftruncate(shm_fd, <span class="hljs-keyword">sizeof</span>(<span class="hljs-type">ring_buffer_t</span>));<br>    <span class="hljs-type">ring_buffer_t</span> *rb = (<span class="hljs-type">ring_buffer_t</span> *)mmap(<span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(<span class="hljs-type">ring_buffer_t</span>), PROT_READ | PROT_WRITE, MAP_SHARED, shm_fd, <span class="hljs-number">0</span>);<br><br>    init_buffer(rb);<br><br>    <span class="hljs-type">pthread_t</span> spk_tid, mic_tid;<br>    pthread_create(&amp;spk_tid, <span class="hljs-literal">NULL</span>, spk_thread, rb);<br>    pthread_create(&amp;mic_tid, <span class="hljs-literal">NULL</span>, mic_thread, rb);<br><br>    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Main: Started SPK and MIC threads\n&quot;</span>);<br><br>    pthread_join(spk_tid, <span class="hljs-literal">NULL</span>);<br>    pthread_join(mic_tid, <span class="hljs-literal">NULL</span>);<br><br>    pthread_mutex_destroy(&amp;rb-&gt;mutex);<br>    pthread_cond_destroy(&amp;rb-&gt;cond);<br>    munmap(rb, <span class="hljs-keyword">sizeof</span>(<span class="hljs-type">ring_buffer_t</span>));<br>    close(shm_fd);<br>    shm_unlink(SHM_NAME);<br><br>    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Main: Exiting program\n&quot;</span>);<br><br>    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>运行结果如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a765fc4f6dcd587a6df17881a231940c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="3、通过读写文件实现一个缓冲区"><a href="#3、通过读写文件实现一个缓冲区" class="headerlink" title="3、通过读写文件实现一个缓冲区"></a>3、通过读写文件实现一个缓冲区</h2><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unistd.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;pthread.h&gt;</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> FILE_NAME <span class="hljs-string">&quot;queue_file&quot;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> FILE_SIZE 24</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> WRITE_SIZE 12</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> READ_SIZE 3</span><br><br><span class="hljs-type">pthread_mutex_t</span> mutex = PTHREAD_MUTEX_INITIALIZER;<br><br><span class="hljs-comment">// 写入数据到队列文件</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">write_to_queue_file</span><span class="hljs-params">(<span class="hljs-type">const</span> <span class="hljs-type">char</span> *data, <span class="hljs-type">int</span> size, <span class="hljs-type">int</span> *write_position)</span> &#123;<br>    pthread_mutex_lock(&amp;mutex);<br>    FILE *file = fopen(FILE_NAME, <span class="hljs-string">&quot;r+&quot;</span>);<br>    <span class="hljs-keyword">if</span> (file == <span class="hljs-literal">NULL</span>) &#123;<br>        perror(<span class="hljs-string">&quot;Error opening file&quot;</span>);<br>        <span class="hljs-built_in">exit</span>(<span class="hljs-number">1</span>);<br>    &#125;<br>    <span class="hljs-comment">// 将文件指针移动到当前写入位置</span><br>    fseek(file, *write_position, SEEK_SET);<br>    <span class="hljs-comment">// 写入数据</span><br>    fwrite(data, <span class="hljs-number">1</span>, size, file);<br>    *write_position = (*write_position + size) % FILE_SIZE; <span class="hljs-comment">// 更新写入位置</span><br>    fclose(file);<br>    pthread_mutex_unlock(&amp;mutex);<br>&#125;<br><br><span class="hljs-comment">// 从队列文件读取数据</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">read_from_queue_file</span><span class="hljs-params">(<span class="hljs-type">char</span> *data, <span class="hljs-type">int</span> size, <span class="hljs-type">int</span> *read_position)</span> &#123;<br>    pthread_mutex_lock(&amp;mutex);<br>    FILE *file = fopen(FILE_NAME, <span class="hljs-string">&quot;r&quot;</span>);<br>    <span class="hljs-keyword">if</span> (file == <span class="hljs-literal">NULL</span>) &#123;<br>        perror(<span class="hljs-string">&quot;Error opening file&quot;</span>);<br>        <span class="hljs-built_in">exit</span>(<span class="hljs-number">1</span>);<br>    &#125;<br>    <span class="hljs-comment">// 将文件指针移动到当前读取位置</span><br>    fseek(file, *read_position, SEEK_SET);<br>    <span class="hljs-comment">// 读取数据</span><br>    fread(data, <span class="hljs-number">1</span>, size, file);<br>    *read_position = (*read_position + size) % FILE_SIZE; <span class="hljs-comment">// 更新读取位置</span><br>    fclose(file);<br>    pthread_mutex_unlock(&amp;mutex);<br>&#125;<br><br><span class="hljs-comment">// 线程函数：写入数据到队列文件</span><br><span class="hljs-type">void</span> *<span class="hljs-title function_">write_thread_function</span><span class="hljs-params">(<span class="hljs-type">void</span> *arg)</span> &#123;<br>    <span class="hljs-type">const</span> <span class="hljs-type">char</span> *data1 = <span class="hljs-string">&quot;111222333444&quot;</span>;<br>    <span class="hljs-type">int</span> write_position = <span class="hljs-number">0</span>;<br>    <span class="hljs-keyword">while</span> (<span class="hljs-number">1</span>) &#123;<br>        write_to_queue_file(data1, WRITE_SIZE, &amp;write_position);<br>        usleep(<span class="hljs-number">1000000</span>);<br>    &#125;<br>&#125;<br><br><span class="hljs-comment">// 线程函数：从队列文件读取数据</span><br><span class="hljs-type">void</span> *<span class="hljs-title function_">read_thread_function</span><span class="hljs-params">(<span class="hljs-type">void</span> *arg)</span> &#123;<br>    <span class="hljs-type">char</span> read_data[READ_SIZE] = <span class="hljs-string">&quot;123&quot;</span>;<br>    <span class="hljs-type">int</span> read_position = <span class="hljs-number">0</span>;<br>    <span class="hljs-keyword">while</span> (<span class="hljs-number">1</span>) &#123;<br>        read_from_queue_file(read_data, READ_SIZE, &amp;read_position);<br>        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Read from queue file: %s\n&quot;</span>, read_data);<br>        usleep(<span class="hljs-number">190000</span>);<br>    &#125;<br>&#125;<br><br><span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">()</span> &#123;<br>    <span class="hljs-comment">// 创建固定大小的空洞文件</span><br>    FILE *file = fopen(FILE_NAME, <span class="hljs-string">&quot;w&quot;</span>);<br>    fseek(file, FILE_SIZE - <span class="hljs-number">1</span>, SEEK_SET);<br>    fputc(<span class="hljs-string">&#x27;\0&#x27;</span>, file);<br>    fclose(file);<br><br>    <span class="hljs-comment">// 创建写入线程和读取线程</span><br>    <span class="hljs-type">pthread_t</span> write_thread, read_thread;<br>    pthread_create(&amp;write_thread, <span class="hljs-literal">NULL</span>, write_thread_function, <span class="hljs-literal">NULL</span>);<br>    pthread_create(&amp;read_thread, <span class="hljs-literal">NULL</span>, read_thread_function, <span class="hljs-literal">NULL</span>);<br><br>    <span class="hljs-comment">// 主线程等待线程结束</span><br>    pthread_join(write_thread, <span class="hljs-literal">NULL</span>);<br>    pthread_join(read_thread, <span class="hljs-literal">NULL</span>);<br><br>    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/bcbc6bc1138f2b16b80665cbd021c6a2.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="4、支持一写多读的缓冲区"><a href="#4、支持一写多读的缓冲区" class="headerlink" title="4、支持一写多读的缓冲区"></a>4、支持一写多读的缓冲区</h2><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br><span class="line">141</span><br><span class="line">142</span><br><span class="line">143</span><br><span class="line">144</span><br><span class="line">145</span><br><span class="line">146</span><br><span class="line">147</span><br><span class="line">148</span><br><span class="line">149</span><br><span class="line">150</span><br><span class="line">151</span><br><span class="line">152</span><br><span class="line">153</span><br><span class="line">154</span><br><span class="line">155</span><br><span class="line">156</span><br><span class="line">157</span><br><span class="line">158</span><br><span class="line">159</span><br><span class="line">160</span><br><span class="line">161</span><br><span class="line">162</span><br><span class="line">163</span><br><span class="line">164</span><br><span class="line">165</span><br><span class="line">166</span><br><span class="line">167</span><br><span class="line">168</span><br><span class="line">169</span><br><span class="line">170</span><br><span class="line">171</span><br><span class="line">172</span><br><span class="line">173</span><br><span class="line">174</span><br><span class="line">175</span><br><span class="line">176</span><br><span class="line">177</span><br><span class="line">178</span><br><span class="line">179</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;pthread.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdbool.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unistd.h&gt;</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> BUFFER_SIZE 4096 <span class="hljs-comment">// 环形缓冲区大小</span></span><br><br><span class="hljs-keyword">typedef</span> <span class="hljs-class"><span class="hljs-keyword">struct</span></span><br><span class="hljs-class">&#123;</span><br>    <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> *buffer; <span class="hljs-comment">// 缓冲区</span><br>    <span class="hljs-type">size_t</span> bufferSize;<br>    <span class="hljs-type">size_t</span> writePos;<br>    <span class="hljs-type">size_t</span> *readPos;   <span class="hljs-comment">// 动态分配读取位置数组</span><br>    <span class="hljs-type">size_t</span> numReaders; <span class="hljs-comment">// 读取者数量</span><br>    <span class="hljs-type">pthread_mutex_t</span> mutex;<br>    <span class="hljs-type">pthread_cond_t</span> cond;<br>    <span class="hljs-type">bool</span> isWritingDone;<br>&#125; RingBuffer;<br><br><span class="hljs-keyword">typedef</span> <span class="hljs-class"><span class="hljs-keyword">struct</span></span><br><span class="hljs-class">&#123;</span><br>    RingBuffer *ringBuffer;<br>    <span class="hljs-type">size_t</span> readSize;<br>    <span class="hljs-type">int</span> readerIndex;<br>    <span class="hljs-type">unsigned</span> <span class="hljs-type">int</span> waitTimeUs;<br>    <span class="hljs-type">char</span> outputFilename[<span class="hljs-number">256</span>];<br>&#125; ReaderArgs;<br><br><span class="hljs-type">void</span> <span class="hljs-title function_">RingBuffer_Init</span><span class="hljs-params">(RingBuffer *ringBuffer, <span class="hljs-type">size_t</span> numReaders)</span><br>&#123;<br>    ringBuffer-&gt;buffer = (<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> *)<span class="hljs-built_in">malloc</span>(BUFFER_SIZE);<br>    ringBuffer-&gt;bufferSize = BUFFER_SIZE;<br>    ringBuffer-&gt;writePos = <span class="hljs-number">0</span>;<br>    ringBuffer-&gt;readPos = (<span class="hljs-type">size_t</span> *)<span class="hljs-built_in">malloc</span>(numReaders * <span class="hljs-keyword">sizeof</span>(<span class="hljs-type">size_t</span>));<br>    <span class="hljs-built_in">memset</span>(ringBuffer-&gt;readPos, <span class="hljs-number">0</span>, numReaders * <span class="hljs-keyword">sizeof</span>(<span class="hljs-type">size_t</span>));<br>    ringBuffer-&gt;numReaders = numReaders;<br>    pthread_mutex_init(&amp;ringBuffer-&gt;mutex, <span class="hljs-literal">NULL</span>);<br>    pthread_cond_init(&amp;ringBuffer-&gt;cond, <span class="hljs-literal">NULL</span>);<br>    ringBuffer-&gt;isWritingDone = <span class="hljs-literal">false</span>;<br>&#125;<br><br><span class="hljs-type">bool</span> <span class="hljs-title function_">RingBuffer_Write</span><span class="hljs-params">(RingBuffer *ringBuffer, <span class="hljs-type">const</span> <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> *data, <span class="hljs-type">size_t</span> dataSize)</span><br>&#123;<br>    pthread_mutex_lock(&amp;ringBuffer-&gt;mutex);<br><br>    <span class="hljs-type">size_t</span> endPos = (ringBuffer-&gt;writePos + dataSize) % ringBuffer-&gt;bufferSize;<br>    <span class="hljs-keyword">if</span> (dataSize &lt;= ringBuffer-&gt;bufferSize - ringBuffer-&gt;writePos)<br>    &#123;<br>        <span class="hljs-built_in">memcpy</span>(ringBuffer-&gt;buffer + ringBuffer-&gt;writePos, data, dataSize);<br>    &#125;<br>    <span class="hljs-keyword">else</span><br>    &#123;<br>        <span class="hljs-type">size_t</span> firstChunk = ringBuffer-&gt;bufferSize - ringBuffer-&gt;writePos;<br>        <span class="hljs-built_in">memcpy</span>(ringBuffer-&gt;buffer + ringBuffer-&gt;writePos, data, firstChunk);<br>        <span class="hljs-built_in">memcpy</span>(ringBuffer-&gt;buffer, data + firstChunk, dataSize - firstChunk);<br>    &#125;<br>    ringBuffer-&gt;writePos = endPos;<br><br>    pthread_cond_broadcast(&amp;ringBuffer-&gt;cond);<br>    pthread_mutex_unlock(&amp;ringBuffer-&gt;mutex);<br>    <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;<br>&#125;<br><br><span class="hljs-type">size_t</span> <span class="hljs-title function_">RingBuffer_Read</span><span class="hljs-params">(RingBuffer *ringBuffer, <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> *outData, <span class="hljs-type">size_t</span> maxSize, <span class="hljs-type">int</span> readerIndex)</span><br>&#123;<br>    pthread_mutex_lock(&amp;ringBuffer-&gt;mutex);<br><br>    <span class="hljs-keyword">while</span> (ringBuffer-&gt;readPos[readerIndex] == ringBuffer-&gt;writePos &amp;&amp; !ringBuffer-&gt;isWritingDone)<br>    &#123;<br>        pthread_cond_wait(&amp;ringBuffer-&gt;cond, &amp;ringBuffer-&gt;mutex);<br>    &#125;<br><br>    <span class="hljs-keyword">if</span> (ringBuffer-&gt;isWritingDone &amp;&amp; ringBuffer-&gt;readPos[readerIndex] == ringBuffer-&gt;writePos)<br>    &#123;<br>        pthread_mutex_unlock(&amp;ringBuffer-&gt;mutex);<br>        <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>; <span class="hljs-comment">// No more data to read.</span><br>    &#125;<br><br>    <span class="hljs-type">size_t</span> availableBytes = (ringBuffer-&gt;writePos + ringBuffer-&gt;bufferSize - ringBuffer-&gt;readPos[readerIndex]) % ringBuffer-&gt;bufferSize;<br>    <span class="hljs-type">size_t</span> bytesToRead = (maxSize &lt; availableBytes) ? maxSize : availableBytes;<br><br>    <span class="hljs-keyword">if</span> (bytesToRead &lt;= ringBuffer-&gt;bufferSize - ringBuffer-&gt;readPos[readerIndex])<br>    &#123;<br>        <span class="hljs-built_in">memcpy</span>(outData, ringBuffer-&gt;buffer + ringBuffer-&gt;readPos[readerIndex], bytesToRead);<br>    &#125;<br>    <span class="hljs-keyword">else</span><br>    &#123;<br>        <span class="hljs-type">size_t</span> firstChunk = ringBuffer-&gt;bufferSize - ringBuffer-&gt;readPos[readerIndex];<br>        <span class="hljs-built_in">memcpy</span>(outData, ringBuffer-&gt;buffer + ringBuffer-&gt;readPos[readerIndex], firstChunk);<br>        <span class="hljs-built_in">memcpy</span>(outData + firstChunk, ringBuffer-&gt;buffer, bytesToRead - firstChunk);<br>    &#125;<br>    ringBuffer-&gt;readPos[readerIndex] = (ringBuffer-&gt;readPos[readerIndex] + bytesToRead) % ringBuffer-&gt;bufferSize;<br><br>    pthread_mutex_unlock(&amp;ringBuffer-&gt;mutex);<br>    <span class="hljs-keyword">return</span> bytesToRead;<br>&#125;<br><br><span class="hljs-type">void</span> <span class="hljs-title function_">RingBuffer_Destroy</span><span class="hljs-params">(RingBuffer *ringBuffer)</span><br>&#123;<br>    <span class="hljs-keyword">if</span> (ringBuffer-&gt;buffer != <span class="hljs-literal">NULL</span>)<br>    &#123;<br>        <span class="hljs-built_in">free</span>(ringBuffer-&gt;buffer);<br>    &#125;<br>    pthread_mutex_destroy(&amp;ringBuffer-&gt;mutex);<br>    pthread_cond_destroy(&amp;ringBuffer-&gt;cond);<br>&#125;<br><br><span class="hljs-type">void</span> *<span class="hljs-title function_">writer_thread</span><span class="hljs-params">(<span class="hljs-type">void</span> *arg)</span><br>&#123;<br>    RingBuffer *ringBuffer = (RingBuffer *)arg;<br>    FILE *file = fopen(<span class="hljs-string">&quot;audio.pcm&quot;</span>, <span class="hljs-string">&quot;rb&quot;</span>);<br>    <span class="hljs-keyword">if</span> (!file)<br>    &#123;<br>        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Unable to open PCM file for reading.\n&quot;</span>);<br>        <span class="hljs-keyword">return</span> <span class="hljs-literal">NULL</span>;<br>    &#125;<br><br>    <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> data[<span class="hljs-number">960</span>];<br>    <span class="hljs-keyword">while</span> (fread(data, <span class="hljs-number">1</span>, <span class="hljs-keyword">sizeof</span>(data), file) == <span class="hljs-keyword">sizeof</span>(data))<br>    &#123;<br>        RingBuffer_Write(ringBuffer, data, <span class="hljs-keyword">sizeof</span>(data));<br>        usleep(<span class="hljs-number">128000</span>); <span class="hljs-comment">// wait for 128ms</span><br>    &#125;<br><br>    fclose(file);<br>    ringBuffer-&gt;isWritingDone = <span class="hljs-literal">true</span>;<br>    pthread_cond_broadcast(&amp;ringBuffer-&gt;cond); <span class="hljs-comment">// Notify all waiting readers</span><br>    <span class="hljs-keyword">return</span> <span class="hljs-literal">NULL</span>;<br>&#125;<br><br><span class="hljs-type">void</span> *<span class="hljs-title function_">reader_thread</span><span class="hljs-params">(<span class="hljs-type">void</span> *arg)</span><br>&#123;<br>    ReaderArgs *rargs = (ReaderArgs *)arg;<br><br>    FILE *outputFile = fopen(rargs-&gt;outputFilename, <span class="hljs-string">&quot;wb&quot;</span>);<br>    <span class="hljs-keyword">if</span> (!outputFile)<br>    &#123;<br>        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Unable to open PCM file for writing: %s\n&quot;</span>, rargs-&gt;outputFilename);<br>        <span class="hljs-keyword">return</span> <span class="hljs-literal">NULL</span>;<br>    &#125;<br><br>    <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> *data = (<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> *)<span class="hljs-built_in">malloc</span>(rargs-&gt;readSize);<br>    <span class="hljs-type">size_t</span> bytesRead;<br>    <span class="hljs-keyword">while</span> ((bytesRead = RingBuffer_Read(rargs-&gt;ringBuffer, data, rargs-&gt;readSize, rargs-&gt;readerIndex)) &gt; <span class="hljs-number">0</span> || !rargs-&gt;ringBuffer-&gt;isWritingDone)<br>    &#123;<br>        fwrite(data, <span class="hljs-number">1</span>, bytesRead, outputFile);<br>        usleep(rargs-&gt;waitTimeUs); <span class="hljs-comment">// wait for specified time</span><br>    &#125;<br><br>    <span class="hljs-built_in">free</span>(data);<br>    fclose(outputFile);<br>    <span class="hljs-keyword">return</span> <span class="hljs-literal">NULL</span>;<br>&#125;<br><br><span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">()</span><br>&#123;<br>    RingBuffer ringBuffer;<br>    <span class="hljs-type">size_t</span> numReaders = <span class="hljs-number">2</span>;<br>    RingBuffer_Init(&amp;ringBuffer, numReaders);<br><br>    <span class="hljs-type">pthread_t</span> writer;<br>    pthread_create(&amp;writer, <span class="hljs-literal">NULL</span>, writer_thread, &amp;ringBuffer);<br><br>    ReaderArgs rargs1 = &#123;&amp;ringBuffer, <span class="hljs-number">480</span>, <span class="hljs-number">0</span>, <span class="hljs-number">64000</span>, <span class="hljs-string">&quot;output1.pcm&quot;</span>&#125;;<br>    ReaderArgs rargs2 = &#123;&amp;ringBuffer, <span class="hljs-number">128</span>, <span class="hljs-number">1</span>, <span class="hljs-number">10000</span>, <span class="hljs-string">&quot;output2.pcm&quot;</span>&#125;;<br>    <span class="hljs-type">pthread_t</span> reader1, reader2;<br>    pthread_create(&amp;reader1, <span class="hljs-literal">NULL</span>, reader_thread, &amp;rargs1);<br>    pthread_create(&amp;reader2, <span class="hljs-literal">NULL</span>, reader_thread, &amp;rargs2);<br><br>    pthread_join(writer, <span class="hljs-literal">NULL</span>);<br>    pthread_join(reader1, <span class="hljs-literal">NULL</span>);<br>    pthread_join(reader2, <span class="hljs-literal">NULL</span>);<br><br>    RingBuffer_Destroy(&amp;ringBuffer);<br><br>    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>这个缓冲区支持一写多读，测试程序创建了两个读线程一个写线程，读线程读取一个pcm文件，每隔128ms写入缓冲区，每次写入960个字节的数据，读线程有两个，一个每次读取480个字节的数据，读取间隔为64ms，一个每次读取128字节的数据，读取间隔为10ms。最终读取效果如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/e5fb7f6898b450b9278f378cfd4955d7.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="5、另一种支持一读多写的缓冲区"><a href="#5、另一种支持一读多写的缓冲区" class="headerlink" title="5、另一种支持一读多写的缓冲区"></a>5、另一种支持一读多写的缓冲区</h2><p>test.c</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;ringbuf.h&quot;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unistd.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;pthread.h&gt;</span></span><br>circular_buffer cb_global;<br><br><span class="hljs-type">void</span> *<span class="hljs-title function_">writer_thread</span><span class="hljs-params">(<span class="hljs-type">void</span> *arg)</span><br>&#123;<br>    circular_buffer *cb = (circular_buffer *)arg;<br>    <span class="hljs-type">char</span> input_data[<span class="hljs-number">1024</span>] = &#123;<span class="hljs-number">0</span>&#125;;<br>    <span class="hljs-keyword">while</span> (<span class="hljs-number">1</span>)<br>    &#123;<br>        <span class="hljs-keyword">if</span> (cb_write(cb, input_data, <span class="hljs-number">1024</span>) == <span class="hljs-number">1024</span>)<br>        &#123;<br>            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;write over \n&quot;</span>);<br>        &#125;<br>        <span class="hljs-keyword">else</span><br>        &#123;<br>            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;write error \n&quot;</span>);<br>        &#125;<br>        sleep(<span class="hljs-number">1</span>);<br>    &#125;<br>    <span class="hljs-keyword">return</span> <span class="hljs-literal">NULL</span>;<br>&#125;<br><br><span class="hljs-type">void</span> *<span class="hljs-title function_">reader_thread1</span><span class="hljs-params">(<span class="hljs-type">void</span> *arg)</span><br>&#123;<br>    <span class="hljs-type">int</span> reader_id = *(<span class="hljs-type">int</span> *)arg;<br>    circular_buffer *cb = &amp;cb_global;<br>    <span class="hljs-type">char</span> data[<span class="hljs-number">512</span>];<br>    <span class="hljs-keyword">while</span> (<span class="hljs-number">1</span>)<br>    &#123;<br>        <span class="hljs-type">int</span> bytes_read = cb_read(cb, data, <span class="hljs-keyword">sizeof</span>(data), reader_id, <span class="hljs-number">960</span>);<br>        <span class="hljs-keyword">if</span> (bytes_read &gt; <span class="hljs-number">0</span>)<br>        &#123;<br>            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Reader %d read %d\n&quot;</span>, reader_id, bytes_read);<br>        &#125;<br>        sleep(<span class="hljs-number">0.5</span>);<br>    &#125;<br>    <span class="hljs-keyword">return</span> <span class="hljs-literal">NULL</span>;<br>&#125;<br><br><span class="hljs-type">void</span> *<span class="hljs-title function_">reader_thread2</span><span class="hljs-params">(<span class="hljs-type">void</span> *arg)</span><br>&#123;<br>    <span class="hljs-type">int</span> reader_id = *(<span class="hljs-type">int</span> *)arg;<br>    circular_buffer *cb = &amp;cb_global;<br>    <span class="hljs-type">char</span> data[<span class="hljs-number">256</span>];<br>    <span class="hljs-keyword">while</span> (<span class="hljs-number">1</span>)<br>    &#123;<br>        <span class="hljs-type">int</span> bytes_read = cb_read(cb, data, <span class="hljs-keyword">sizeof</span>(data), reader_id, <span class="hljs-number">256</span>);<br>        <span class="hljs-keyword">if</span> (bytes_read &gt; <span class="hljs-number">0</span>)<br>        &#123;<br>            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Reader %d read %d\n&quot;</span>, reader_id, bytes_read);<br>        &#125;<br>        sleep(<span class="hljs-number">0.25</span>);<br>    &#125;<br>    <span class="hljs-keyword">return</span> <span class="hljs-literal">NULL</span>;<br>&#125;<br><br><span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">()</span><br>&#123;<br>    cb_init(&amp;cb_global, <span class="hljs-number">4096</span>);<br><br>    <span class="hljs-type">pthread_t</span> writer, reader1, reader2;<br>    <span class="hljs-type">int</span> reader1_id = cb_register_reader(&amp;cb_global, <span class="hljs-number">512</span>);<br>    <span class="hljs-type">int</span> reader2_id = cb_register_reader(&amp;cb_global, <span class="hljs-number">256</span>);<br><br>    pthread_create(&amp;writer, <span class="hljs-literal">NULL</span>, writer_thread, (<span class="hljs-type">void</span> *)&amp;cb_global);<br>    pthread_create(&amp;reader1, <span class="hljs-literal">NULL</span>, reader_thread1, (<span class="hljs-type">void</span> *)&amp;reader1_id);<br>    pthread_create(&amp;reader2, <span class="hljs-literal">NULL</span>, reader_thread2, (<span class="hljs-type">void</span> *)&amp;reader2_id);<br><br>    pthread_join(writer, <span class="hljs-literal">NULL</span>);<br>    pthread_join(reader1, <span class="hljs-literal">NULL</span>);<br>    pthread_join(reader2, <span class="hljs-literal">NULL</span>);<br><br>    cb_free(&amp;cb_global);<br>    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>ringbuf.c</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;ringbuf.h&quot;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;errno.h&gt;</span></span><br><br><span class="hljs-type">int</span> <span class="hljs-title function_">cb_init</span><span class="hljs-params">(circular_buffer *cb, <span class="hljs-type">int</span> size)</span><br>&#123;<br>    cb-&gt;size = size;<br>    cb-&gt;buffer = (<span class="hljs-type">char</span> *)<span class="hljs-built_in">malloc</span>(size);<br>    <span class="hljs-keyword">if</span> (!cb-&gt;buffer)<br>        <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;<br><br>    cb-&gt;write_pos = <span class="hljs-number">0</span>;<br>    cb-&gt;reader_count = <span class="hljs-number">0</span>;<br>    <span class="hljs-built_in">memset</span>(cb-&gt;read_pos, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(cb-&gt;read_pos));<br>    <span class="hljs-built_in">memset</span>(cb-&gt;read_size, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(cb-&gt;read_size));<br><br>    pthread_mutex_init(&amp;cb-&gt;mutex, <span class="hljs-literal">NULL</span>);<br>    pthread_cond_init(&amp;cb-&gt;can_write, <span class="hljs-literal">NULL</span>);<br><br>    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; MAX_READERS; i++)<br>    &#123;<br>        cb-&gt;can_read[i] = (<span class="hljs-type">pthread_cond_t</span>)PTHREAD_COND_INITIALIZER;<br>    &#125;<br><br>    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br><br><span class="hljs-type">void</span> <span class="hljs-title function_">cb_free</span><span class="hljs-params">(circular_buffer *cb)</span><br>&#123;<br>    <span class="hljs-built_in">free</span>(cb-&gt;buffer);<br>    pthread_mutex_destroy(&amp;cb-&gt;mutex);<br>    pthread_cond_destroy(&amp;cb-&gt;can_write);<br>    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; MAX_READERS; i++)<br>    &#123;<br>        pthread_cond_destroy(&amp;cb-&gt;can_read[i]);<br>    &#125;<br>&#125;<br><br><span class="hljs-type">int</span> <span class="hljs-title function_">cb_write</span><span class="hljs-params">(circular_buffer *cb, <span class="hljs-type">const</span> <span class="hljs-type">char</span> *data, <span class="hljs-type">int</span> size)</span><br>&#123;<br>    pthread_mutex_lock(&amp;cb-&gt;mutex);<br><br>    <span class="hljs-type">int</span> written = <span class="hljs-number">0</span>;<br>    <span class="hljs-keyword">while</span> (written &lt; size)<br>    &#123;<br>        <span class="hljs-type">int</span> next_pos = (cb-&gt;write_pos + <span class="hljs-number">1</span>) % cb-&gt;size;<br>        <span class="hljs-type">int</span> can_write = <span class="hljs-number">1</span>;<br>        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; cb-&gt;reader_count; i++)<br>        &#123;<br>            <span class="hljs-keyword">if</span> (next_pos == cb-&gt;read_pos[i])<br>            &#123;<br>                can_write = <span class="hljs-number">0</span>;<br>                <span class="hljs-keyword">break</span>;<br>            &#125;<br>        &#125;<br><br>        <span class="hljs-keyword">if</span> (can_write)<br>        &#123;<br>            cb-&gt;buffer[cb-&gt;write_pos] = data[written++];<br>            cb-&gt;write_pos = next_pos;<br>        &#125;<br>        <span class="hljs-keyword">else</span><br>        &#123;<br>            pthread_cond_wait(&amp;cb-&gt;can_write, &amp;cb-&gt;mutex);<br>        &#125;<br>    &#125;<br><br>    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; cb-&gt;reader_count; i++)<br>    &#123;<br>        pthread_cond_signal(&amp;cb-&gt;can_read[i]);<br>    &#125;<br><br>    pthread_mutex_unlock(&amp;cb-&gt;mutex);<br>    <span class="hljs-keyword">return</span> written;<br>&#125;<br><br><span class="hljs-type">int</span> <span class="hljs-title function_">cb_read</span><span class="hljs-params">(circular_buffer *cb, <span class="hljs-type">char</span> *data, <span class="hljs-type">int</span> size, <span class="hljs-type">int</span> reader_id, <span class="hljs-type">int</span> blocking)</span><br>&#123;<br>    pthread_mutex_lock(&amp;cb-&gt;mutex);<br><br>    <span class="hljs-type">int</span> read = <span class="hljs-number">0</span>;<br>    <span class="hljs-keyword">while</span> (read &lt; size)<br>    &#123;<br>        <span class="hljs-type">int</span> can_read = (cb-&gt;write_pos + cb-&gt;size - cb-&gt;read_pos[reader_id]) % cb-&gt;size &gt;= cb-&gt;read_size[reader_id];<br>        <span class="hljs-keyword">if</span> (can_read)<br>        &#123;<br>            data[read++] = cb-&gt;buffer[cb-&gt;read_pos[reader_id]];<br>            cb-&gt;read_pos[reader_id] = (cb-&gt;read_pos[reader_id] + <span class="hljs-number">1</span>) % cb-&gt;size;<br>        &#125;<br>        <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (blocking)<br>        &#123;<br>            pthread_cond_wait(&amp;cb-&gt;can_read[reader_id], &amp;cb-&gt;mutex);<br>        &#125;<br>        <span class="hljs-keyword">else</span><br>        &#123;<br>            <span class="hljs-keyword">break</span>;<br>        &#125;<br>    &#125;<br><br>    <span class="hljs-keyword">if</span> (read &gt; <span class="hljs-number">0</span>)<br>    &#123;<br>        pthread_cond_signal(&amp;cb-&gt;can_write);<br>    &#125;<br><br>    pthread_mutex_unlock(&amp;cb-&gt;mutex);<br>    <span class="hljs-keyword">return</span> read;<br>&#125;<br><br><span class="hljs-type">int</span> <span class="hljs-title function_">cb_register_reader</span><span class="hljs-params">(circular_buffer *cb, <span class="hljs-type">int</span> read_size)</span><br>&#123;<br>    pthread_mutex_lock(&amp;cb-&gt;mutex);<br>    <span class="hljs-type">int</span> reader_id = cb-&gt;reader_count;<br>    <span class="hljs-keyword">if</span> (reader_id &lt; MAX_READERS)<br>    &#123;<br>        cb-&gt;read_size[reader_id] = read_size;<br>        cb-&gt;read_pos[reader_id] = cb-&gt;write_pos;<br>        cb-&gt;reader_count++;<br>    &#125;<br>    <span class="hljs-keyword">else</span><br>    &#123;<br>        reader_id = <span class="hljs-number">-1</span>;<br>    &#125;<br>    pthread_mutex_unlock(&amp;cb-&gt;mutex);<br>    <span class="hljs-keyword">return</span> reader_id;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>ringbuf.h</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">ifndef</span> RINGBUF_H</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> RINGBUF_H</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;pthread.h&gt;</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MAX_READERS 3 <span class="hljs-comment">// 最大读线程数</span></span><br><br><span class="hljs-keyword">typedef</span> <span class="hljs-class"><span class="hljs-keyword">struct</span></span><br><span class="hljs-class">&#123;</span><br>    <span class="hljs-type">char</span> *buffer;<br>    <span class="hljs-type">int</span> size;<br>    <span class="hljs-type">int</span> write_pos;<br>    <span class="hljs-type">int</span> read_pos[MAX_READERS];<br>    <span class="hljs-type">int</span> read_size[MAX_READERS];<br>    <span class="hljs-type">int</span> reader_count;<br>    <span class="hljs-type">pthread_mutex_t</span> mutex;<br>    <span class="hljs-type">pthread_cond_t</span> can_write;<br>    <span class="hljs-type">pthread_cond_t</span> can_read[MAX_READERS];<br>&#125; circular_buffer;<br><br><span class="hljs-type">int</span> <span class="hljs-title function_">cb_init</span><span class="hljs-params">(circular_buffer *cb, <span class="hljs-type">int</span> size)</span>;<br><span class="hljs-type">void</span> <span class="hljs-title function_">cb_free</span><span class="hljs-params">(circular_buffer *cb)</span>;<br><span class="hljs-type">int</span> <span class="hljs-title function_">cb_write</span><span class="hljs-params">(circular_buffer *cb, <span class="hljs-type">const</span> <span class="hljs-type">char</span> *data, <span class="hljs-type">int</span> size)</span>;<br><span class="hljs-type">int</span> <span class="hljs-title function_">cb_read</span><span class="hljs-params">(circular_buffer *cb, <span class="hljs-type">char</span> *data, <span class="hljs-type">int</span> size, <span class="hljs-type">int</span> reader_id, <span class="hljs-type">int</span> blocking)</span>;<br><span class="hljs-type">int</span> <span class="hljs-title function_">cb_register_reader</span><span class="hljs-params">(circular_buffer *cb, <span class="hljs-type">int</span> read_size)</span>;<br><br><span class="hljs-meta">#<span class="hljs-keyword">endif</span> <span class="hljs-comment">// RINGBUF_H</span></span><br></code></pre></td></tr></table></figure>
+
+<p>最终效果如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/1f0418b1dc9f0e0b089f39b3f8baeb32.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>总结来看，支持一读多写的缓冲区其实就是设计了两个读的游标，然后写的部分写完后广播给其他进程来读取数据。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/" class="print-no-link">#嵌入式硬件</a>
+      
+        <a href="/tags/linux/" class="print-no-link">#linux</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>环形缓冲区设计</div>
+      <div>https://lx2035.github.io/2024/02/27/136333907_环形缓冲区设计/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2024年2月27日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2024/03/03/18050893_%E6%A8%A1%E7%B3%8A%E5%8C%B9%E9%85%8D/" title="模糊匹配">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">模糊匹配</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2024/02/27/136333778_%E9%9F%B3%E9%A2%91%E6%B7%B7%E9%9F%B3%E7%AE%97%E6%B3%95%E7%9A%84%E5%AE%9E%E7%8E%B0/" title="音频混音算法的实现">
+                        <span class="hidden-mobile">音频混音算法的实现</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

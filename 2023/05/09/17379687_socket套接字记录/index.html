@@ -1,0 +1,894 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="socket在日常工作中用的比较多，但是之前接触的比较少，需要总结一下，这里做一下记录：  套接字是用来数据交互的，也是一种IO操作，Unix&#x2F;linux系统中，为了统一各种硬件的操作，简化接口，不同的硬件设备看成一个文件，对这些文件的操作，等同对磁盘上普通文件的操作。为了表示和区分已经打开的文件，给每个文件分配一个id，这个id是一个整数，称为文件描述符，程序在执行任何形式的io操作">
+<meta property="og:type" content="article">
+<meta property="og:title" content="socket套接字记录">
+<meta property="og:url" content="https://lx2035.github.io/2023/05/09/17379687_socket%E5%A5%97%E6%8E%A5%E5%AD%97%E8%AE%B0%E5%BD%95/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="socket在日常工作中用的比较多，但是之前接触的比较少，需要总结一下，这里做一下记录：  套接字是用来数据交互的，也是一种IO操作，Unix&#x2F;linux系统中，为了统一各种硬件的操作，简化接口，不同的硬件设备看成一个文件，对这些文件的操作，等同对磁盘上普通文件的操作。为了表示和区分已经打开的文件，给每个文件分配一个id，这个id是一个整数，称为文件描述符，程序在执行任何形式的io操作">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://img2023.cnblogs.com/blog/1970175/202305/1970175-20230507174120865-214684156.png">
+<meta property="og:image" content="https://img2023.cnblogs.com/blog/1970175/202305/1970175-20230507174124494-1532451276.png">
+<meta property="og:image" content="https://img2023.cnblogs.com/blog/1970175/202305/1970175-20230507174548872-1955589475.png">
+<meta property="article:published_time" content="2023-05-08T16:15:00.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.876Z">
+<meta property="article:author" content="LX2035">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://img2023.cnblogs.com/blog/1970175/202305/1970175-20230507174120865-214684156.png">
+  
+  
+  
+  <title>socket套接字记录 - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="socket套接字记录"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2023-05-09 00:15" pubdate>
+          2023年5月9日 凌晨
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          46 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">socket套接字记录</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <blockquote>
+<p>socket在日常工作中用的比较多，但是之前接触的比较少，需要总结一下，这里做一下记录：</p>
+</blockquote>
+<p>套接字是用来数据交互的，也是一种IO操作，Unix&#x2F;linux系统中，为了统一各种硬件的操作，简化接口，不同的硬件设备看成一个文件，对这些文件的操作，等同对磁盘上普通文件的操作。为了表示和区分已经打开的文件，给每个文件分配一个id，这个id是一个整数，称为文件描述符，程序在执行任何形式的io操作的时候，都是在读取或者写入一个文件描述符，一个文件描述符只是一个和打开的文件相关联的整数，他的背后可能是一个硬盘上的普通文件，终端或者是网络连接。</p>
+<h1 id="1、套接字的种类"><a href="#1、套接字的种类" class="headerlink" title="1、套接字的种类"></a>1、套接字的种类</h1><p>套接字有很多种，例如unix套接字，internet套接字，目前用到的就这两种，主要记录这两种。</p>
+<h1 id="2、internet套接字"><a href="#2、internet套接字" class="headerlink" title="2、internet套接字"></a>2、internet套接字</h1><p>根据数据的传输方式，可以将internet套接字分成两种类型，在通过<code>socket（）</code>函数创建创建连接的时候，必须告诉它使用哪种数据传输方式。</p>
+<ul>
+<li>**流格式套接字（SOCK_STREAM）**也叫面向连接的套接字，是一种可靠的。双向的通信数据流，数据可以准确的到达另一台计算机，损坏或者丢失，可以重新发送。（里面有自己的内部纠错机制），使用的是TCP协议，TCP协议会控制你的数据按照顺序到达并且没有错误。</li>
+<li>**数据报格式套接字（SOCK_DGRAM）**也叫无连接的套接字，计算机只管传输数据，如果数据在传输中损坏，或者没有到达另一台计算机，是无法补救的，数据错了无法重传!</li>
+</ul>
+<p><code>socket()</code> 函数用来创建套接字，确定套接字的各种属性，然后服务器端要用 <code>bind()</code> 函数将套接字与特定的 IP 地址和端口绑定起来，只有这样，流经该 IP 地址和端口的数据才能交给套接字处理。类似地，客户端也要用 <code>connect()</code> 函数建立连接。</p>
+<blockquote>
+<p>函数用法示例如下：</p>
+</blockquote>
+<p><code>int serv_sock = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);</code></p>
+<p>之后就是设置参数了，发送方和接收方要设置不同的参数：</p>
+<p>下面是接收方设置<br><img src="https://img2023.cnblogs.com/blog/1970175/202305/1970175-20230507174120865-214684156.png" srcset="/img/loading.gif" lazyload alt="image"><br>下面是发送方设置<br><img src="https://img2023.cnblogs.com/blog/1970175/202305/1970175-20230507174124494-1532451276.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<p>可以看到这里都是用<code>sockaddr_in</code>结构体，之后在强制转为<code>sock_addr</code>的类型，因为<code>sock_addr</code>是一种统一的标准，而<code>sock_addr_in</code>是专门针对<code>ipv4</code>的，相关的结构体说明如下所示：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">struct</span> <span class="hljs-title class_">sockaddr_in</span>&#123;<br>    <span class="hljs-type">sa_family_t</span>     sin_family;   <span class="hljs-comment">//地址族（Address Family），也就是地址类型</span><br>    <span class="hljs-type">uint16_t</span>        sin_port;     <span class="hljs-comment">//16位的端口号</span><br>    <span class="hljs-keyword">struct</span> <span class="hljs-title class_">in_addr</span>  sin_addr;     <span class="hljs-comment">//32位IP地址</span><br>    <span class="hljs-type">char</span>            sin_zero[<span class="hljs-number">8</span>];  <span class="hljs-comment">//不使用，一般用0填充</span><br>&#125;;<br></code></pre></td></tr></table></figure>
+
+<ul>
+<li><p>对于服务器端程序，使用 <code>bind()</code> 绑定套接字后，还需要使用 <code>listen()</code> 函数让套接字进入被动监听状态，再调用 <code>accept()</code> 函数，就可以随时响应客户端的请求了。</p>
+</li>
+<li><p>通过<code>listen（）</code>函数使套接字进入被动监听状态（没有客户端连接时，套接字处于睡眠状态，只有当接收到客户端请求的时候，才会被唤醒起来响应请求）</p>
+</li>
+<li><p>当套接字处于监听状态时，可以通过 <code>accept()</code> 函数来接收客户端请求。它的参数与 <code>listen()</code> 和 <code>connect()</code> 是相同的，sock 为服务器端套接字，addr 为 sockaddr_in 结构体变量，addrlen 为参数 addr 的长度，可由 sizeof() 求得。</p>
+</li>
+</ul>
+<blockquote>
+<p>接收消息示例如下所示</p>
+</blockquote>
+<p><img src="https://img2023.cnblogs.com/blog/1970175/202305/1970175-20230507174548872-1955589475.png" srcset="/img/loading.gif" lazyload alt="image"></p>
+<p><code>accept()</code> 返回一个新的套接字来和客户端通信，addr 保存了客户端的IP地址和端口号，而 sock 是服务器端的套接字，后面和客户端通信时，要使用这个新生成的套接字，而不是原来服务器端的套接字。<br><code>listen()</code> 只是让套接字进入监听状态，并没有真正接收客户端请求，<code>listen()</code> 后面的代码会继续执行，直到遇到 <code>accept()</code>。<code>accept()</code> 会阻塞程序执行（后面代码不能被执行），直到有新的请求到来。</p>
+<h1 id="3、主机字节序和网络字节序"><a href="#3、主机字节序和网络字节序" class="headerlink" title="3、主机字节序和网络字节序"></a>3、主机字节序和网络字节序</h1><p>前面给结构体设置参数的时候涉及到了这个部分内容，因此这里做一下补充：</p>
+<blockquote>
+<p>主机字节序和网络字节序是两种不同的字节序。主机字节序是指在计算机内部处理数据时采用的字节序，而网络字节序是指在计算机网络中传输数据时采用的字节序。</p>
+</blockquote>
+<p>在网络传输数据时，不同的计算机可能采用不同的主机字节序，因此需要一种公共的字节序来保证数据的正确传输。因此，<strong>网络字节序通常采用大端字节序（也称为“网络序”）</strong>，即高位字节在前，低位字节在后。</p>
+<p>比如上面用到的<code>htons()</code>，<code>htons()</code> 用来将当前主机字节序转换为网络字节序，其中h代表主机（host）字节序，n代表网络（network）字节序，s代表short，htons 是 h、to、n、s 的组合，可以理解为”将 short 型数据从当前主机字节序转换为网络字节序。</p>
+<p>常见的网络字节转换函数有：</p>
+<ul>
+<li>htons()：host to network short，将 short 类型数据从主机字节序转换为网络字节序。</li>
+<li>ntohs()：network to host short，将 short 类型数据从网络字节序转换为主机字节序。</li>
+<li>htonl()：host to network long，将 long 类型数据从主机字节序转换为网络字节序。</li>
+<li>ntohl()：network to host long，将 long 类型数据从网络字节序转换为主机字节序。</li>
+</ul>
+<blockquote>
+<p>是基于internet套接字的完整示例代码</p>
+</blockquote>
+<p>server.c</p>
+<figure class="highlight objectivec"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br></pre></td><td class="code"><pre><code class="hljs objectivec"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unistd.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;arpa/inet.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/socket.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;netinet/in.h&gt;</span></span><br><br><span class="hljs-type">int</span> main()&#123;<br>    <span class="hljs-type">int</span> serv_sock = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);<br><br>    <span class="hljs-keyword">struct</span> sockaddr_in serv_addr;<br>    memset(&amp;serv_addr, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(serv_addr));<br>    serv_addr.sin_family = AF_INET;<br>    serv_addr.sin_addr.s_addr = inet_addr(<span class="hljs-string">&quot;127.0.0.1&quot;</span>);<br>    serv_addr.sin_port = htons(<span class="hljs-number">1234</span>);<br>    bind(serv_sock, (<span class="hljs-keyword">struct</span> sockaddr*)&amp;serv_addr, <span class="hljs-keyword">sizeof</span>(serv_addr));<br><br>    listen(serv_sock, <span class="hljs-number">20</span>);<br><br>    <span class="hljs-keyword">struct</span> sockaddr_in clnt_addr;<br>    socklen_t clnt_addr_size = <span class="hljs-keyword">sizeof</span>(clnt_addr);<br>    <span class="hljs-type">int</span> clnt_sock = accept(serv_sock, (<span class="hljs-keyword">struct</span> sockaddr*)&amp;clnt_addr, &amp;clnt_addr_size);<br><br>    <span class="hljs-type">char</span> str[] = <span class="hljs-string">&quot;send message&quot;</span>;<br>    write(clnt_sock, str, <span class="hljs-keyword">sizeof</span>(str));<br><br>    close(clnt_sock);<br>    close(serv_sock);<br><br>    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>client.c</p>
+<figure class="highlight arduino"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><code class="hljs arduino"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unistd.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;arpa/inet.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/socket.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;netinet/in.h&gt;</span></span><br><br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>&#123;<br>    <span class="hljs-type">int</span> sock = <span class="hljs-built_in">socket</span>(AF_INET, SOCK_STREAM, <span class="hljs-number">0</span>);<br><br>    <span class="hljs-keyword">struct</span> <span class="hljs-title class_">sockaddr_in</span> serv_addr;<br>    <span class="hljs-built_in">memset</span>(&amp;serv_addr, <span class="hljs-number">0</span>, <span class="hljs-built_in">sizeof</span>(serv_addr));<br>    serv_addr.sin_family = AF_INET;<br>    serv_addr.sin_addr.s_addr = <span class="hljs-built_in">inet_addr</span>(<span class="hljs-string">&quot;127.0.0.1&quot;</span>);<br>    serv_addr.sin_port = <span class="hljs-built_in">htons</span>(<span class="hljs-number">1234</span>);<br>    <span class="hljs-built_in">connect</span>(sock, (<span class="hljs-keyword">struct</span> sockaddr*)&amp;serv_addr, <span class="hljs-built_in">sizeof</span>(serv_addr));<br><br>    <span class="hljs-type">char</span> buffer[<span class="hljs-number">40</span>];<br>    <span class="hljs-built_in">read</span>(sock, buffer, <span class="hljs-built_in">sizeof</span>(buffer) - <span class="hljs-number">1</span>);<br>    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;message form server %s\n&quot;</span>, buffer);<br><br>    <span class="hljs-built_in">close</span>(sock);<br>    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p><strong>可以改进一点实现循环收发：</strong><br>server.c</p>
+<figure class="highlight arduino"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br></pre></td><td class="code"><pre><code class="hljs arduino"><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unistd.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;arpa/inet.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/socket.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;netinet/in.h&gt;</span></span><br><br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>&#123;<br>    <span class="hljs-type">int</span> serv_sock = <span class="hljs-built_in">socket</span>(AF_INET, SOCK_STREAM, IPPROTO_TCP);<br><br>    <span class="hljs-keyword">struct</span> <span class="hljs-title class_">sockaddr_in</span> serv_addr;<br>    <span class="hljs-built_in">memset</span>(&amp;serv_addr, <span class="hljs-number">0</span>, <span class="hljs-built_in">sizeof</span>(serv_addr));<br>    serv_addr.sin_family = AF_INET;<br>    serv_addr.sin_addr.s_addr = <span class="hljs-built_in">inet_addr</span>(<span class="hljs-string">&quot;127.0.0.1&quot;</span>);<br>    serv_addr.sin_port = <span class="hljs-built_in">htons</span>(<span class="hljs-number">1234</span>);<br>    <span class="hljs-built_in">bind</span>(serv_sock, (<span class="hljs-keyword">struct</span> sockaddr*)&amp;serv_addr, <span class="hljs-built_in">sizeof</span>(serv_addr));<br><br>    <span class="hljs-built_in">listen</span>(serv_sock, <span class="hljs-number">20</span>);<br><br>    <span class="hljs-keyword">struct</span> <span class="hljs-title class_">sockaddr_in</span> clnt_addr;<br>    <span class="hljs-type">socklen_t</span> clnt_addr_size = <span class="hljs-built_in">sizeof</span>(clnt_addr);<br>    <span class="hljs-type">char</span> buffer[<span class="hljs-number">100</span>] = &#123;<span class="hljs-number">0</span>&#125;;<br>    <span class="hljs-keyword">while</span> (<span class="hljs-number">1</span>)<br>    &#123;<br>        <span class="hljs-type">int</span> clnt_sock = <span class="hljs-built_in">accept</span>(serv_sock, (<span class="hljs-keyword">struct</span> sockaddr *)&amp;clnt_addr, &amp;clnt_addr_size);<br>        <span class="hljs-type">int</span> strlen = <span class="hljs-built_in">recv</span>(clnt_sock, buffer, <span class="hljs-number">100</span>, <span class="hljs-number">0</span>);<br>        <span class="hljs-built_in">send</span>(clnt_sock, buffer, strlen, <span class="hljs-number">0</span>);<br><br>        <span class="hljs-built_in">close</span>(clnt_sock);<br>        <span class="hljs-built_in">memset</span>(buffer, <span class="hljs-number">0</span> ,<span class="hljs-number">100</span>);<br>    &#125;<br>    <span class="hljs-built_in">close</span>(serv_sock);<br><br>    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;    <br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>client.c</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unistd.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;arpa/inet.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/socket.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;netinet/in.h&gt;</span></span><br><br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>&#123;<br>    <span class="hljs-keyword">struct</span> <span class="hljs-title class_">sockaddr_in</span> serv_addr;<br>    <span class="hljs-built_in">memset</span>(&amp;serv_addr, <span class="hljs-number">0</span>, <span class="hljs-built_in">sizeof</span>(serv_addr));<br>    serv_addr.sin_family = AF_INET;<br>    serv_addr.sin_addr.s_addr = <span class="hljs-built_in">inet_addr</span>(<span class="hljs-string">&quot;127.0.0.1&quot;</span>);<br>    serv_addr.sin_port = <span class="hljs-built_in">htons</span>(<span class="hljs-number">1234</span>);<br><br>    <span class="hljs-type">char</span> bufsend[<span class="hljs-number">100</span>] = &#123;<span class="hljs-number">0</span>&#125;;<br>    <span class="hljs-type">char</span> bufrecv[<span class="hljs-number">100</span>] = &#123;<span class="hljs-number">0</span>&#125;;<br><br>    <span class="hljs-keyword">while</span> (<span class="hljs-number">1</span>)<br>    &#123;<br>        <span class="hljs-type">int</span> sock = <span class="hljs-built_in">socket</span>(AF_INET, SOCK_STREAM, IPPROTO_TCP);<br>        <span class="hljs-built_in">connect</span>(sock, (<span class="hljs-keyword">struct</span> sockaddr *)&amp;serv_addr, <span class="hljs-built_in">sizeof</span>(serv_addr));<br><br>        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;input send message:&quot;</span>);<br>        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%s&quot;</span>, bufsend);<br>        <span class="hljs-built_in">send</span>(sock, bufsend, <span class="hljs-built_in">strlen</span>(bufsend), <span class="hljs-number">0</span>);<br>        <span class="hljs-built_in">recv</span>(sock, bufrecv, <span class="hljs-number">100</span>, <span class="hljs-number">0</span>);<br>        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;message form server %s\n&quot;</span>, bufrecv);<br><br>        <span class="hljs-built_in">memset</span>(bufsend, <span class="hljs-number">0</span>, <span class="hljs-number">100</span>);<br>        <span class="hljs-built_in">memset</span>(bufrecv, <span class="hljs-number">0</span>, <span class="hljs-number">100</span>);<br>        <span class="hljs-built_in">close</span>(sock);<br>    &#125;<br><br>    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<h1 id="4、unix套接字"><a href="#4、unix套接字" class="headerlink" title="4、unix套接字"></a>4、unix套接字</h1><p><strong>一般流程为：</strong> ocket函数创建了一个Unix socket，并使用bind函数将其绑定到指定的文件路径上。然后通过listen函数监听客户端连接请求，并使用accept函数接受客户端连接。最后，通过recv函数从客户端接收数据，并在控制台输出。整个过程完成后，需要使用close函数关闭套接字，释放资源。</p>
+<blockquote>
+<p>注意，Unix socket只能用于本地进程间通信，不能用于网络通信。此外，在使用Unix socket进行进程间通信时，需要确保各进程所使用的文件路径相同，否则无法建立连接。</p>
+</blockquote>
+<p>下面是完整示例：</p>
+<p>client.c</p>
+<figure class="highlight awk"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br></pre></td><td class="code"><pre><code class="hljs awk"><span class="hljs-comment">#include &lt;stdio.h&gt;</span><br><span class="hljs-comment">#include &lt;stdlib.h&gt;</span><br><span class="hljs-comment">#include &lt;sys/socket.h&gt;</span><br><span class="hljs-comment">#include &lt;sys/un.h&gt;</span><br><span class="hljs-comment">#include &lt;unistd.h&gt;</span><br><span class="hljs-comment">#define SOCKET_PATH &quot;/tmp/socket&quot;</span><br><br>int main(void)<br>&#123;<br>    int sockfd;<br>    struct sockaddr_un servaddr;<br><br>    sockfd = socket(AF_UNIX, SOCK_STREAM, <span class="hljs-number">0</span>);<br>    <span class="hljs-keyword">if</span> (sockfd == -<span class="hljs-number">1</span>) &#123;<br>        perror(<span class="hljs-string">&quot;socket error&quot;</span>);<br>        <span class="hljs-keyword">exit</span>(EXIT_FAILURE);<br>    &#125;<br><br>    memset(&amp;servaddr, <span class="hljs-number">0</span>, sizeof(servaddr));<br>    servaddr.sun_family = AF_UNIX;<br>    strncpy(servaddr.sun_path, SOCKET_PATH, sizeof(servaddr.sun_path)-<span class="hljs-number">1</span>);<br><br>    <span class="hljs-keyword">if</span> (connect(sockfd, (struct sockaddr *)&amp;servaddr, sizeof(servaddr)) == -<span class="hljs-number">1</span>) &#123;<br>        perror(<span class="hljs-string">&quot;connect error&quot;</span>);<br>        <span class="hljs-keyword">exit</span>(EXIT_FAILURE);<br>    &#125;<br><br>    <span class="hljs-regexp">//</span> 发送数据<br>    char buf[] = <span class="hljs-string">&quot;Hello, Unix Socket!&quot;</span>;<br>    ssize_t n = send(sockfd, buf, sizeof(buf), <span class="hljs-number">0</span>);<br>    <span class="hljs-keyword">if</span> (n == -<span class="hljs-number">1</span>) &#123;<br>        perror(<span class="hljs-string">&quot;send error&quot;</span>);<br>        <span class="hljs-keyword">exit</span>(EXIT_FAILURE);<br>    &#125;<br><br>    close(sockfd);<br><br>    return <span class="hljs-number">0</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>server.c</p>
+<figure class="highlight awk"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br></pre></td><td class="code"><pre><code class="hljs awk"><br><span class="hljs-comment">#include &lt;stdio.h&gt;</span><br><span class="hljs-comment">#include &lt;stdlib.h&gt;</span><br><span class="hljs-comment">#include &lt;sys/socket.h&gt;</span><br><span class="hljs-comment">#include &lt;sys/un.h&gt;</span><br><span class="hljs-comment">#include &lt;unistd.h&gt;</span><br><span class="hljs-comment">#define SOCKET_PATH &quot;/tmp/socket&quot;</span><br><br>int main(void)<br>&#123;<br>    int sockfd;<br>    struct sockaddr_un servaddr;<br>    char buf[<span class="hljs-number">1024</span>];<br><br>    sockfd = socket(AF_UNIX, SOCK_STREAM, <span class="hljs-number">0</span>);<br>    <span class="hljs-keyword">if</span> (sockfd == -<span class="hljs-number">1</span>) &#123;<br>        perror(<span class="hljs-string">&quot;socket error&quot;</span>);<br>        <span class="hljs-keyword">exit</span>(EXIT_FAILURE);<br>    &#125;<br><br>    memset(&amp;servaddr, <span class="hljs-number">0</span>, sizeof(servaddr));<br>    servaddr.sun_family = AF_UNIX;<br>    strncpy(servaddr.sun_path, SOCKET_PATH, sizeof(servaddr.sun_path)-<span class="hljs-number">1</span>);<br><br>    unlink(SOCKET_PATH);<br><br>    <span class="hljs-keyword">if</span> (bind(sockfd, (struct sockaddr *)&amp;servaddr, sizeof(servaddr)) == -<span class="hljs-number">1</span>) &#123;<br>        perror(<span class="hljs-string">&quot;bind error&quot;</span>);<br>        <span class="hljs-keyword">exit</span>(EXIT_FAILURE);<br>    &#125;<br><br>    <span class="hljs-keyword">if</span> (listen(sockfd, <span class="hljs-number">5</span>) == -<span class="hljs-number">1</span>) &#123;<br>        perror(<span class="hljs-string">&quot;listen error&quot;</span>);<br>        <span class="hljs-keyword">exit</span>(EXIT_FAILURE);<br>    &#125;<br><br>    <span class="hljs-keyword">for</span> (;;) &#123;<br>        int connfd = accept(sockfd, NULL, NULL);<br>        <span class="hljs-keyword">if</span> (connfd == -<span class="hljs-number">1</span>) &#123;<br>            perror(<span class="hljs-string">&quot;accept error&quot;</span>);<br>            <span class="hljs-keyword">continue</span>;<br>        &#125;<br>        <span class="hljs-regexp">//</span> 处理连接请求<br>        int nbytes = recv(connfd, buf, sizeof(buf), <span class="hljs-number">0</span>);<br>        <span class="hljs-keyword">if</span> (nbytes == -<span class="hljs-number">1</span>)<br>        &#123;<br>            perror(<span class="hljs-string">&quot;recv&quot;</span>);<br>            <span class="hljs-keyword">exit</span>(EXIT_FAILURE);<br>        &#125;<br>        printf(<span class="hljs-string">&quot;Received message: %s\n&quot;</span>, buf);<br>        close(connfd);<br>    &#125;<br><br>    close(sockfd);<br>    unlink(SOCKET_PATH);<br><br>    return <span class="hljs-number">0</span>;<br>&#125;<br><br></code></pre></td></tr></table></figure>
+
+<h1 id="5、netlink套接字"><a href="#5、netlink套接字" class="headerlink" title="5、netlink套接字"></a>5、netlink套接字</h1><p>netlink常用于用户态和内核态之间进行通信，下面是一个netlink套接字的示例</p>
+<p>内核态：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;linux/init.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;linux/module.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;linux/types.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;net/sock.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;linux/netlink.h&gt;</span></span><br> <br><span class="hljs-meta">#<span class="hljs-keyword">define</span> NETLINK_TEST     30</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MSG_LEN            125</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> USER_PORT        100</span><br> <br><span class="hljs-built_in">MODULE_LICENSE</span>(<span class="hljs-string">&quot;GPL&quot;</span>);<br><span class="hljs-built_in">MODULE_AUTHOR</span>(<span class="hljs-string">&quot;zhangwj&quot;</span>);<br><span class="hljs-built_in">MODULE_DESCRIPTION</span>(<span class="hljs-string">&quot;netlink example&quot;</span>);<br> <br><span class="hljs-keyword">struct</span> <span class="hljs-title class_">sock</span> *nlsk = <span class="hljs-literal">NULL</span>;<br><span class="hljs-keyword">extern</span> <span class="hljs-keyword">struct</span> <span class="hljs-title class_">net</span> init_net;<br> <br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">send_usrmsg</span><span class="hljs-params">(<span class="hljs-type">char</span> *pbuf, <span class="hljs-type">uint16_t</span> len)</span></span><br><span class="hljs-function"></span>&#123;<br>    <span class="hljs-keyword">struct</span> <span class="hljs-title class_">sk_buff</span> *nl_skb;<br>    <span class="hljs-keyword">struct</span> <span class="hljs-title class_">nlmsghdr</span> *nlh;<br> <br>    <span class="hljs-type">int</span> ret;<br> <br>    <span class="hljs-comment">/* 创建sk_buff 空间 */</span><br>    nl_skb = <span class="hljs-built_in">nlmsg_new</span>(len, GFP_ATOMIC);<br>    <span class="hljs-keyword">if</span>(!nl_skb)<br>    &#123;<br>        <span class="hljs-built_in">printk</span>(<span class="hljs-string">&quot;netlink alloc failure\n&quot;</span>);<br>        <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;<br>    &#125;<br> <br>    <span class="hljs-comment">/* 设置netlink消息头部 */</span><br>    nlh = <span class="hljs-built_in">nlmsg_put</span>(nl_skb, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, NETLINK_TEST, len, <span class="hljs-number">0</span>);<br>    <span class="hljs-keyword">if</span>(nlh == <span class="hljs-literal">NULL</span>)<br>    &#123;<br>        <span class="hljs-built_in">printk</span>(<span class="hljs-string">&quot;nlmsg_put failaure \n&quot;</span>);<br>        <span class="hljs-built_in">nlmsg_free</span>(nl_skb);<br>        <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;<br>    &#125;<br> <br>    <span class="hljs-comment">/* 拷贝数据发送 */</span><br>    <span class="hljs-built_in">memcpy</span>(<span class="hljs-built_in">nlmsg_data</span>(nlh), pbuf, len);<br>    ret = <span class="hljs-built_in">netlink_unicast</span>(nlsk, nl_skb, USER_PORT, MSG_DONTWAIT);<br> <br>    <span class="hljs-keyword">return</span> ret;<br>&#125;<br> <br><span class="hljs-function"><span class="hljs-type">static</span> <span class="hljs-type">void</span> <span class="hljs-title">netlink_rcv_msg</span><span class="hljs-params">(<span class="hljs-keyword">struct</span> sk_buff *skb)</span></span><br><span class="hljs-function"></span>&#123;<br>    <span class="hljs-keyword">struct</span> <span class="hljs-title class_">nlmsghdr</span> *nlh = <span class="hljs-literal">NULL</span>;<br>    <span class="hljs-type">char</span> *umsg = <span class="hljs-literal">NULL</span>;<br>    <span class="hljs-type">char</span> *kmsg = <span class="hljs-string">&quot;hello users!!!&quot;</span>;<br> <br>    <span class="hljs-keyword">if</span>(skb-&gt;len &gt;= <span class="hljs-built_in">nlmsg_total_size</span>(<span class="hljs-number">0</span>))<br>    &#123;<br>        nlh = <span class="hljs-built_in">nlmsg_hdr</span>(skb);<br>        umsg = <span class="hljs-built_in">NLMSG_DATA</span>(nlh);<br>        <span class="hljs-keyword">if</span>(umsg)<br>        &#123;<br>            <span class="hljs-built_in">printk</span>(<span class="hljs-string">&quot;kernel recv from user: %s\n&quot;</span>, umsg);<br>            <span class="hljs-built_in">send_usrmsg</span>(kmsg, <span class="hljs-built_in">strlen</span>(kmsg));<br>        &#125;<br>    &#125;<br>&#125;<br> <br><span class="hljs-keyword">struct</span> <span class="hljs-title class_">netlink_kernel_cfg</span> cfg = &#123; <br>        .input  = netlink_rcv_msg, <span class="hljs-comment">/* set recv callback */</span><br>&#125;;  <br> <br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">test_netlink_init</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span></span><br><span class="hljs-function"></span>&#123;<br>    <span class="hljs-comment">/* create netlink socket */</span><br>    nlsk = (<span class="hljs-keyword">struct</span> sock *)<span class="hljs-built_in">netlink_kernel_create</span>(&amp;init_net, NETLINK_TEST, &amp;cfg);<br>    <span class="hljs-keyword">if</span>(nlsk == <span class="hljs-literal">NULL</span>)<br>    &#123;   <br>        <span class="hljs-built_in">printk</span>(<span class="hljs-string">&quot;netlink_kernel_create error !\n&quot;</span>);<br>        <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>; <br>    &#125;   <br>    <span class="hljs-built_in">printk</span>(<span class="hljs-string">&quot;test_netlink_init\n&quot;</span>);<br>    <br>    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br> <br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">test_netlink_exit</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span></span><br><span class="hljs-function"></span>&#123;<br>    <span class="hljs-keyword">if</span> (nlsk)&#123;<br>        <span class="hljs-built_in">netlink_kernel_release</span>(nlsk); <span class="hljs-comment">/* release ..*/</span><br>        nlsk = <span class="hljs-literal">NULL</span>;<br>    &#125;   <br>    <span class="hljs-built_in">printk</span>(<span class="hljs-string">&quot;test_netlink_exit!\n&quot;</span>);<br>&#125;<br> <br><span class="hljs-built_in">module_init</span>(test_netlink_init);<br><span class="hljs-built_in">module_exit</span>(test_netlink_exit);<br></code></pre></td></tr></table></figure>
+
+<p>用户态</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/socket.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;linux/netlink.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdint.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unistd.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;errno.h&gt;</span></span><br> <br><span class="hljs-meta">#<span class="hljs-keyword">define</span> NETLINK_TEST    30</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MSG_LEN            125</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MAX_PLOAD        125</span><br> <br><span class="hljs-keyword">typedef</span> <span class="hljs-keyword">struct</span> <span class="hljs-title class_">_user_msg_info</span><br>&#123;<br>    <span class="hljs-keyword">struct</span> <span class="hljs-title class_">nlmsghdr</span> hdr;<br>    <span class="hljs-type">char</span>  msg[MSG_LEN];<br>&#125; user_msg_info;<br> <br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">(<span class="hljs-type">int</span> argc, <span class="hljs-type">char</span> **argv)</span></span><br><span class="hljs-function"></span>&#123;<br>    <span class="hljs-type">int</span> skfd;<br>    <span class="hljs-type">int</span> ret;<br>    user_msg_info u_info;<br>    <span class="hljs-type">socklen_t</span> len;<br>    <span class="hljs-keyword">struct</span> <span class="hljs-title class_">nlmsghdr</span> *nlh = <span class="hljs-literal">NULL</span>;<br>    <span class="hljs-keyword">struct</span> <span class="hljs-title class_">sockaddr_nl</span> saddr, daddr;<br>    <span class="hljs-type">char</span> *umsg = <span class="hljs-string">&quot;hello netlink!!&quot;</span>;<br> <br>    <span class="hljs-comment">/* 创建NETLINK socket */</span><br>    skfd = <span class="hljs-built_in">socket</span>(AF_NETLINK, SOCK_RAW, NETLINK_TEST);<br>    <span class="hljs-keyword">if</span>(skfd == <span class="hljs-number">-1</span>)<br>    &#123;<br>        <span class="hljs-built_in">perror</span>(<span class="hljs-string">&quot;create socket error\n&quot;</span>);<br>        <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;<br>    &#125;<br> <br>    <span class="hljs-built_in">memset</span>(&amp;saddr, <span class="hljs-number">0</span>, <span class="hljs-built_in">sizeof</span>(saddr));<br>    saddr.nl_family = AF_NETLINK; <span class="hljs-comment">//AF_NETLINK</span><br>    saddr.nl_pid = <span class="hljs-number">100</span>;  <span class="hljs-comment">//端口号(port ID) </span><br>    saddr.nl_groups = <span class="hljs-number">0</span>;<br>    <span class="hljs-keyword">if</span>(<span class="hljs-built_in">bind</span>(skfd, (<span class="hljs-keyword">struct</span> sockaddr *)&amp;saddr, <span class="hljs-built_in">sizeof</span>(saddr)) != <span class="hljs-number">0</span>)<br>    &#123;<br>        <span class="hljs-built_in">perror</span>(<span class="hljs-string">&quot;bind() error\n&quot;</span>);<br>        <span class="hljs-built_in">close</span>(skfd);<br>        <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;<br>    &#125;<br> <br>    <span class="hljs-built_in">memset</span>(&amp;daddr, <span class="hljs-number">0</span>, <span class="hljs-built_in">sizeof</span>(daddr));<br>    daddr.nl_family = AF_NETLINK;<br>    daddr.nl_pid = <span class="hljs-number">0</span>; <span class="hljs-comment">// to kernel </span><br>    daddr.nl_groups = <span class="hljs-number">0</span>;<br> <br>    nlh = (<span class="hljs-keyword">struct</span> nlmsghdr *)<span class="hljs-built_in">malloc</span>(<span class="hljs-built_in">NLMSG_SPACE</span>(MAX_PLOAD));<br>    <span class="hljs-built_in">memset</span>(nlh, <span class="hljs-number">0</span>, <span class="hljs-built_in">sizeof</span>(<span class="hljs-keyword">struct</span> nlmsghdr));<br>    nlh-&gt;nlmsg_len = <span class="hljs-built_in">NLMSG_SPACE</span>(MAX_PLOAD);<br>    nlh-&gt;nlmsg_flags = <span class="hljs-number">0</span>;<br>    nlh-&gt;nlmsg_type = <span class="hljs-number">0</span>;<br>    nlh-&gt;nlmsg_seq = <span class="hljs-number">0</span>;<br>    nlh-&gt;nlmsg_pid = saddr.nl_pid; <span class="hljs-comment">//self port</span><br> <br>    <span class="hljs-built_in">memcpy</span>(<span class="hljs-built_in">NLMSG_DATA</span>(nlh), umsg, <span class="hljs-built_in">strlen</span>(umsg));<br>    ret = <span class="hljs-built_in">sendto</span>(skfd, nlh, nlh-&gt;nlmsg_len, <span class="hljs-number">0</span>, (<span class="hljs-keyword">struct</span> sockaddr *)&amp;daddr, <span class="hljs-built_in">sizeof</span>(<span class="hljs-keyword">struct</span> sockaddr_nl));<br>    <span class="hljs-keyword">if</span>(!ret)<br>    &#123;<br>        <span class="hljs-built_in">perror</span>(<span class="hljs-string">&quot;sendto error\n&quot;</span>);<br>        <span class="hljs-built_in">close</span>(skfd);<br>        <span class="hljs-built_in">exit</span>(<span class="hljs-number">-1</span>);<br>    &#125;<br>    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;send kernel:%s\n&quot;</span>, umsg);<br> <br>    <span class="hljs-built_in">memset</span>(&amp;u_info, <span class="hljs-number">0</span>, <span class="hljs-built_in">sizeof</span>(u_info));<br>    len = <span class="hljs-built_in">sizeof</span>(<span class="hljs-keyword">struct</span> sockaddr_nl);<br>    ret = <span class="hljs-built_in">recvfrom</span>(skfd, &amp;u_info, <span class="hljs-built_in">sizeof</span>(user_msg_info), <span class="hljs-number">0</span>, (<span class="hljs-keyword">struct</span> sockaddr *)&amp;daddr, &amp;len);<br>    <span class="hljs-keyword">if</span>(!ret)<br>    &#123;<br>        <span class="hljs-built_in">perror</span>(<span class="hljs-string">&quot;recv form kernel error\n&quot;</span>);<br>        <span class="hljs-built_in">close</span>(skfd);<br>        <span class="hljs-built_in">exit</span>(<span class="hljs-number">-1</span>);<br>    &#125;<br> <br>    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;from kernel:%s\n&quot;</span>, u_info.msg);<br>    <span class="hljs-built_in">close</span>(skfd);<br> <br>    <span class="hljs-built_in">free</span>((<span class="hljs-type">void</span> *)nlh);<br>    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<h1 id="6、套接字监听"><a href="#6、套接字监听" class="headerlink" title="6、套接字监听"></a>6、套接字监听</h1><p>当有很多套接字同时工作的时候，由于接收函数是阻塞的，这样是很不方便的，因此最好是能有一种类似中断的机制，于是可以使用监听的方案来提高效率，常用的有select，poll，和epoll这几种。<strong>select、poll和epoll都是Linux系统中的I&#x2F;O多路复用机制，可以同时监听多个文件描述符，当其中有可读或可写事件时进行处理。</strong></p>
+<blockquote>
+<p>它们之间的主要区别如下：</p>
+</blockquote>
+<ul>
+<li><p>select和poll的缺点：当需要监听大量的文件描述符时，每次调用select或poll都需要将所有的文件描述符从用户空间复制到内核空间，这个操作的开销比较大。此外，在处理大量文件描述符时，每次调用select或poll都需要遍历整个文件描述符集合，导致效率低下。</p>
+</li>
+<li><p>epoll的优点：epoll使用了更高效的数据结构来存储文件描述符，因此能够支持成千上万个文件描述符的监听，而不会出现性能问题。此外，epoll提供了三种工作模式（水平触发、边缘触发和信号驱动）以及更细粒度的控制选项，使其比select和poll更加灵活和强大。</p>
+</li>
+<li><p>工作方式：select和poll采用轮询方式来检查是否有事件发生，而epoll通过回调函数来通知应用程序有哪些事件已经准备好了。</p>
+</li>
+<li><p>使用场景：对于少量的连接，select和poll可能是比较适合的选择；而当需要同时处理大量的连接时，epoll是更好的选择。</p>
+</li>
+</ul>
+<p>下面是具体的例子：</p>
+<p>epoll.c</p>
+<figure class="highlight awk"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br></pre></td><td class="code"><pre><code class="hljs awk"><span class="hljs-comment">#include &lt;stdio.h&gt;</span><br><span class="hljs-comment">#include &lt;stdlib.h&gt;</span><br><span class="hljs-comment">#include &lt;unistd.h&gt;</span><br><span class="hljs-comment">#include &lt;sys/socket.h&gt;</span><br><span class="hljs-comment">#include &lt;arpa/inet.h&gt;</span><br><span class="hljs-comment">#include &lt;sys/epoll.h&gt;</span><br><br><span class="hljs-comment">#define MAX_CLIENTS 10</span><br><br>int main(int argc, char *argv[])<br>&#123;<br>    int server_sockfd, client_sockfd[MAX_CLIENTS];<br>    struct sockaddr_in server_addr, client_addr;<br>    int client_len = sizeof(client_addr);<br>    int max_fd, fd_num, i, j;<br>    struct epoll_event ev, events[MAX_CLIENTS + <span class="hljs-number">1</span>];<br>    int epollfd;<br>    <span class="hljs-regexp">//</span> 创建TCP套接字<br>    server_sockfd = socket(AF_INET, SOCK_STREAM, <span class="hljs-number">0</span>);<br><br>    <span class="hljs-regexp">//</span> 初始化服务器地址结构体<br>    server_addr.sin_family = AF_INET;<br>    server_addr.sin_addr.s_addr = htonl(INADDR_ANY);<br>    server_addr.sin_port = htons(atoi(argv[<span class="hljs-number">1</span>]));<br><br>    <span class="hljs-regexp">//</span> 绑定套接字到服务器地址<br>    bind(server_sockfd, (struct sockaddr *)&amp;server_addr, sizeof(server_addr));<br><br>    <span class="hljs-regexp">//</span> 监听客户端请求<br>    listen(server_sockfd, MAX_CLIENTS);<br><br>    <span class="hljs-regexp">//</span> 创建epoll文件描述符<br>    epollfd = epoll_create(MAX_CLIENTS + <span class="hljs-number">1</span>);<br>    <span class="hljs-keyword">if</span> (epollfd == -<span class="hljs-number">1</span>)<br>    &#123;<br>        perror(<span class="hljs-string">&quot;epoll_create&quot;</span>);<br>        <span class="hljs-keyword">exit</span>(EXIT_FAILURE);<br>    &#125;<br><br>    <span class="hljs-regexp">//</span> 添加server_sockfd到epoll事件表<br>    ev.events = EPOLLIN;<br>    ev.data.fd = server_sockfd;<br>    <span class="hljs-keyword">if</span> (epoll_ctl(epollfd, EPOLL_CTL_ADD, server_sockfd, &amp;ev) == -<span class="hljs-number">1</span>)<br>    &#123;<br>        perror(<span class="hljs-string">&quot;epoll_ctl: server_sockfd&quot;</span>);<br>        <span class="hljs-keyword">exit</span>(EXIT_FAILURE);<br>    &#125;<br><br>    <span class="hljs-keyword">while</span> (<span class="hljs-number">1</span>)<br>    &#123;<br>        <span class="hljs-regexp">//</span> 监听epoll事件表<br>        fd_num = epoll_wait(epollfd, events, MAX_CLIENTS + <span class="hljs-number">1</span>, -<span class="hljs-number">1</span>);<br>        <span class="hljs-keyword">if</span> (fd_num == -<span class="hljs-number">1</span>)<br>        &#123;<br>            perror(<span class="hljs-string">&quot;epoll_wait&quot;</span>);<br>            <span class="hljs-keyword">exit</span>(EXIT_FAILURE);<br>        &#125;<br>        <span class="hljs-keyword">for</span> (i = <span class="hljs-number">0</span>; i &lt; fd_num; i++)<br>        &#123;<br>            <span class="hljs-keyword">if</span> (events[i].data.fd == server_sockfd)<br>            &#123;<br>                <span class="hljs-regexp">//</span> 接受客户端连接请求<br>                client_sockfd[i] = accept(server_sockfd, (struct sockaddr *)&amp;client_addr, &amp;client_len);<br>                <span class="hljs-keyword">if</span> (client_sockfd[i] == -<span class="hljs-number">1</span>)<br>                &#123;<br>                    perror(<span class="hljs-string">&quot;accept&quot;</span>);<br>                    <span class="hljs-keyword">exit</span>(EXIT_FAILURE);<br>                &#125;<br><br>                <span class="hljs-regexp">//</span> 添加client_sockfd到epoll事件表<br>                ev.events = EPOLLIN;<br>                ev.data.fd = client_sockfd[i];<br>                <span class="hljs-keyword">if</span> (epoll_ctl(epollfd, EPOLL_CTL_ADD, client_sockfd[i], &amp;ev) == -<span class="hljs-number">1</span>)<br>                &#123;<br>                    perror(<span class="hljs-string">&quot;epoll_ctl: client_sockfd&quot;</span>);<br>                    <span class="hljs-keyword">exit</span>(EXIT_FAILURE);<br>                &#125;<br>            &#125;<br>            <span class="hljs-keyword">else</span><br>            &#123;<br>                <span class="hljs-regexp">//</span> 处理客户端数据<br>                <span class="hljs-regexp">//</span> ...<br>            &#125;<br>        &#125;<br>    &#125;<br><br>    <span class="hljs-regexp">//</span> 关闭套接字<br>    close(server_sockfd);<br>    <span class="hljs-keyword">for</span> (j = <span class="hljs-number">0</span>; j &lt; MAX_CLIENTS; j++)<br>    &#123;<br>        <span class="hljs-keyword">if</span> (client_sockfd[j] &gt; <span class="hljs-number">0</span>)<br>        &#123;<br>            close(client_sockfd[j]);<br>        &#125;<br>    &#125;<br><br>    return <span class="hljs-number">0</span>;<br>&#125;<br><br></code></pre></td></tr></table></figure>
+
+<p>poll.c</p>
+<figure class="highlight objectivec"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br></pre></td><td class="code"><pre><code class="hljs objectivec"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unistd.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/socket.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;arpa/inet.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;poll.h&gt;</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MAX_CLIENTS 10</span><br><br><span class="hljs-type">int</span> main(<span class="hljs-type">int</span> argc, <span class="hljs-type">char</span> *argv[])<br>&#123;<br>    <span class="hljs-type">int</span> server_sockfd, client_sockfd[MAX_CLIENTS];<br>    <span class="hljs-keyword">struct</span> sockaddr_in server_addr, client_addr;<br>    <span class="hljs-type">int</span> client_len = <span class="hljs-keyword">sizeof</span>(client_addr);<br>    <span class="hljs-type">int</span> max_fd, fd_num, i, j;<br>    <span class="hljs-keyword">struct</span> pollfd fds[MAX_CLIENTS + <span class="hljs-number">1</span>];<br><br>    <span class="hljs-comment">// 创建TCP套接字</span><br>    server_sockfd = socket(AF_INET, SOCK_STREAM, <span class="hljs-number">0</span>);<br><br>    <span class="hljs-comment">// 初始化服务器地址结构体</span><br>    server_addr.sin_family = AF_INET;<br>    server_addr.sin_addr.s_addr = htonl(INADDR_ANY);<br>    server_addr.sin_port = htons(atoi(argv[<span class="hljs-number">1</span>]));<br><br>    <span class="hljs-comment">// 绑绑定套接字到服务器地址</span><br>    bind(server_sockfd, (<span class="hljs-keyword">struct</span> sockaddr *)&amp;server_addr, <span class="hljs-keyword">sizeof</span>(server_addr));<br>    <span class="hljs-comment">// 监听客户端请求</span><br>    listen(server_sockfd, MAX_CLIENTS);<br><br>    <span class="hljs-comment">// 初始化pollfd数组</span><br>    fds[<span class="hljs-number">0</span>].fd = server_sockfd;<br>    fds[<span class="hljs-number">0</span>].events = POLLIN;<br>    <span class="hljs-keyword">for</span> (i = <span class="hljs-number">1</span>; i &lt;= MAX_CLIENTS; i++)<br>    &#123;<br>        fds[i].fd = <span class="hljs-number">-1</span>;<br>    &#125;<br><br>    <span class="hljs-keyword">while</span> (<span class="hljs-number">1</span>)<br>    &#123;<br>        <span class="hljs-comment">// 监听文件描述符</span><br>        fd_num = poll(fds, MAX_CLIENTS + <span class="hljs-number">1</span>, <span class="hljs-number">-1</span>);<br><br>        <span class="hljs-keyword">if</span> (fds[<span class="hljs-number">0</span>].revents &amp; POLLIN)<br>        &#123;<br>            <span class="hljs-comment">// 接受客户端连接请求</span><br>            client_sockfd[i] = accept(server_sockfd, (<span class="hljs-keyword">struct</span> sockaddr *)&amp;client_addr, &amp;client_len);<br>            <span class="hljs-keyword">for</span> (j = <span class="hljs-number">1</span>; j &lt;= MAX_CLIENTS; j++)<br>            &#123;<br>                <span class="hljs-keyword">if</span> (fds[j].fd &lt; <span class="hljs-number">0</span>)<br>                &#123;<br>                    fds[j].fd = client_sockfd[i];<br>                    fds[j].events = POLLIN;<br>                    <span class="hljs-keyword">break</span>;<br>                &#125;<br>            &#125;<br>            i++;<br>        &#125;<br><br>        <span class="hljs-keyword">for</span> (j = <span class="hljs-number">1</span>; j &lt;= MAX_CLIENTS; j++)<br>        &#123;<br>            <span class="hljs-keyword">if</span> (fds[j].fd &lt; <span class="hljs-number">0</span>)<br>            &#123;<br>                <span class="hljs-keyword">continue</span>;<br>            &#125;<br>            <span class="hljs-keyword">if</span> (fds[j].revents &amp; POLLIN)<br>            &#123;<br>                <span class="hljs-comment">// 处理客户端数据</span><br>                <span class="hljs-comment">// ...</span><br>            &#125;<br>        &#125;<br>    &#125;<br><br>    <span class="hljs-comment">// 关闭套接字</span><br>    close(server_sockfd);<br>    <span class="hljs-keyword">for</span> (j = <span class="hljs-number">1</span>; j &lt;= MAX_CLIENTS; j++)<br>    &#123;<br>        <span class="hljs-keyword">if</span> (fds[j].fd &gt; <span class="hljs-number">0</span>)<br>        &#123;<br>            close(fds[j].fd);<br>        &#125;<br>    &#125;<br><br>    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>select.c</p>
+<figure class="highlight objectivec"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br></pre></td><td class="code"><pre><code class="hljs objectivec"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unistd.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/socket.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;arpa/inet.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/select.h&gt;</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MAX_CLIENTS 10</span><br><br><span class="hljs-type">int</span> main(<span class="hljs-type">int</span> argc, <span class="hljs-type">char</span> *argv[])<br>&#123;<br>    <span class="hljs-type">int</span> server_sockfd, client_sockfd[MAX_CLIENTS];<br>    <span class="hljs-keyword">struct</span> sockaddr_in server_addr, client_addr;<br>    <span class="hljs-type">int</span> client_len = <span class="hljs-keyword">sizeof</span>(client_addr);<br>    <span class="hljs-type">int</span> max_fd, fd_num, i, j;<br>    fd_set read_fds, all_fds;<br><br>    <span class="hljs-comment">// 创建TCP套接字</span><br>    server_sockfd = socket(AF_INET, SOCK_STREAM, <span class="hljs-number">0</span>);<br><br>    <span class="hljs-comment">// 初始化服务器地址结构体</span><br>    server_addr.sin_family = AF_INET;<br>    server_addr.sin_addr.s_addr = htonl(INADDR_ANY);<br>    server_addr.sin_port = htons(atoi(argv[<span class="hljs-number">1</span>]));<br><br>    <span class="hljs-comment">// 绑定套接字到服务器地址</span><br>    bind(server_sockfd, (<span class="hljs-keyword">struct</span> sockaddr *)&amp;server_addr, <span class="hljs-keyword">sizeof</span>(server_addr));<br><br>    <span class="hljs-comment">// 监听客户端请求</span><br>    listen(server_sockfd, MAX_CLIENTS);<br><br>    <span class="hljs-comment">// 初始化文件描述符集合</span><br>    FD_ZERO(&amp;all_fds);<br>    FD_SET(server_sockfd, &amp;all_fds);<br>    max_fd = server_sockfd;<br><br>    <span class="hljs-keyword">while</span> (<span class="hljs-number">1</span>) &#123;<br>        <span class="hljs-comment">// 复制文件描述符集合</span><br>        read_fds = all_fds;<br><br>        <span class="hljs-comment">// 监听文件描述符</span><br>        fd_num = select(max_fd + <span class="hljs-number">1</span>, &amp;read_fds, <span class="hljs-literal">NULL</span>, <span class="hljs-literal">NULL</span>, <span class="hljs-literal">NULL</span>);<br><br>        <span class="hljs-keyword">if</span> (FD_ISSET(server_sockfd, &amp;read_fds)) &#123;<br>            <span class="hljs-comment">// 接受客户端连接请求</span><br>            client_sockfd[i] = accept(server_sockfd, (<span class="hljs-keyword">struct</span> sockaddr *)&amp;client_addr, &amp;client_len);<br>            FD_SET(client_sockfd[i], &amp;all_fds);<br>            <span class="hljs-keyword">if</span> (client_sockfd[i] &gt; max_fd) &#123;<br>                max_fd = client_sockfd[i];<br>            &#125;<br>            i++;<br>        &#125;<br><br>        <span class="hljs-keyword">for</span> (j = <span class="hljs-number">0</span>; j &lt; i; j++) &#123;<br>            <span class="hljs-keyword">if</span> (FD_ISSET(client_sockfd[j], &amp;read_fds)) &#123;<br>                <span class="hljs-comment">// 处理客户端数据</span><br>                <span class="hljs-comment">// ...</span><br>            &#125;<br>        &#125;<br>    &#125;<br><br>    <span class="hljs-comment">// 关闭套接字</span><br>    close(server_sockfd);<br>    <span class="hljs-keyword">for</span> (j = <span class="hljs-number">0</span>; j &lt; i; j++) &#123;<br>        close(client_sockfd[j]);<br>    &#125;<br><br>    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br><br></code></pre></td></tr></table></figure>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>socket套接字记录</div>
+      <div>https://lx2035.github.io/2023/05/09/17379687_socket套接字记录/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2023年5月9日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2023/09/02/132640807_#FTHR-G0001%E5%BC%80%E5%8F%91%E6%9D%BF%E5%BC%80%E7%AE%B1%E6%B5%8B%E8%AF%84#/" title="#FTHR-G0001开发板开箱测评#">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">#FTHR-G0001开发板开箱测评#</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2023/04/09/17301076_ar9271%20usb%E7%BD%91%E5%8D%A1%E4%BD%BF%E7%94%A8%E8%AE%B0%E5%BD%95/" title="ar9271 usb网卡使用记录">
+                        <span class="hidden-mobile">ar9271 usb网卡使用记录</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

@@ -1,0 +1,872 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="经过上一节的介绍，我们可以读出 MPU6050的加速度传感器和角速度传感器的原始数据。不过这些原始数据，对我们来说，用处不大，我们期望得到的是姿态数据，也就是欧拉角：航向角（yaw）、横滚角（roll）和俯仰角（pitch）。有了这三个角，我们就可以得到当前物体的姿态，这才是我们想要的结果。  1、较浅显的姿态解算介绍在飞行器中，飞行姿态是非常重要的参数，以飞机自身的中心建立坐标系，当飞机绕坐标">
+<meta property="og:type" content="article">
+<meta property="og:title" content="移植DMP到MPU6050获取欧拉角">
+<meta property="og:url" content="https://lx2035.github.io/2022/03/29/123708855_%E7%A7%BB%E6%A4%8DDMP%E5%88%B0MPU6050%E8%8E%B7%E5%8F%96%E6%AC%A7%E6%8B%89%E8%A7%92/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="经过上一节的介绍，我们可以读出 MPU6050的加速度传感器和角速度传感器的原始数据。不过这些原始数据，对我们来说，用处不大，我们期望得到的是姿态数据，也就是欧拉角：航向角（yaw）、横滚角（roll）和俯仰角（pitch）。有了这三个角，我们就可以得到当前物体的姿态，这才是我们想要的结果。  1、较浅显的姿态解算介绍在飞行器中，飞行姿态是非常重要的参数，以飞机自身的中心建立坐标系，当飞机绕坐标">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/654b200d4749d6f2ae4b9492ae92532b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/212415ee424d95cccf106f5ec757917e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/7c7236ca4bcc36efc6b1e408810f444f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a7c7765bd6a74385829d89d405e9f17c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/64c6ce9e9584e76c10cf5b69f48bd5d6.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/2808f8dc8c763301caad21d91ecedad8.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b6a2e9b5f7402bf542c9628fe06b8639.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/32cd701c06e29609ad1de6fe13560491.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/0e4ae3e08519f3dda4f08550fc850415.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/dc9b54c5cfa909bd3ee73c55da91942b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/246c3b3a07e4b8500e1c128e85c73d77.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8687f2ae104e9a26cf5ccc1c222997f6.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/fb3246718eff7ceca43d3a226660188d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/39bb28dacea489e886afcdac4c564a8f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3c21802e18de5091f7ac8ca2c67fa220.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/bd3de4341a21277684511e051d52aab6.png">
+<meta property="article:published_time" content="2022-03-29T15:45:00.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.819Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="arm">
+<meta property="article:tag" content="c语言">
+<meta property="article:tag" content="stm32">
+<meta property="article:tag" content="单片机">
+<meta property="article:tag" content="嵌入式硬件">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/654b200d4749d6f2ae4b9492ae92532b.png">
+  
+  
+  
+  <title>移植DMP到MPU6050获取欧拉角 - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="移植DMP到MPU6050获取欧拉角"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2022-03-29 23:45" pubdate>
+          2022年3月29日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">移植DMP到MPU6050获取欧拉角</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <blockquote>
+<p>经过上一节的介绍，我们可以读出 MPU6050的加速度传感器和角速度传感器的原始数据。不过这些原始数据，对我们来说，用处不大，我们期望得到的是姿态数据，也就是欧拉角：航向角（yaw）、横滚角（roll）和俯仰角（pitch）。有了这三个角，我们就可以得到当前物体的姿态，这才是我们想要的结果。</p>
+</blockquote>
+<h2 id="1、较浅显的姿态解算介绍"><a href="#1、较浅显的姿态解算介绍" class="headerlink" title="1、较浅显的姿态解算介绍"></a>1、较浅显的姿态解算介绍</h2><p>在飞行器中，飞行姿态是非常重要的参数，以飞机自身的中心建立坐标系，当飞机绕坐标轴旋转的时候，会分别影响偏航角、横滚角及俯仰角，坐标系描述如下所示：<br><img src="https://i-blog.csdnimg.cn/blog_migrate/654b200d4749d6f2ae4b9492ae92532b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<blockquote>
+<p>我们的任务其实就是把这些角度给他解算出来，这里我们肯定就是基于我们之前用陀螺仪检测到的加速度，角速度来进行解算的，但是加速度和角速度不能之间变成我们需要的这些角度，所以下面就来说下到底是怎么变成我们的欧拉角的。</p>
+</blockquote>
+<ul>
+<li><strong>1、比较直观的角度检测器就是陀螺仪了</strong><br>它可以检测物体绕坐标轴转动的“角速度”，如同将速度对时间积分可以求出路程一样，将<strong>角速度对时间积分就可以计算出旋转的“角度”</strong>，由于陀螺仪测量角度时使用积分，会存在积分误差，若积分时间 Dt 越小，误差就越小。这十分容易理解，例如计算路程时，假设行车时间为 1 小时，我们随机选择行车过程某个时刻的速度 Vt 乘以 1 小时，求出的路程误差是极大的，因为行车的过程中并不是每个时刻都等于该时刻速度的，如果我们每 5 分钟检测一次车速，可得到 Vt1、 Vt2、Vt3-Vt12 这 12 个时刻的车速，对各个时刻的速度乘以时间间隔(5 分钟)，并对这 12 个结果求和，就可得出一个相对精确的行车路程了，不断提高采样频率，就可以使积分时间 Dt 变小，降低误差。</li>
+</ul>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/212415ee424d95cccf106f5ec757917e.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>&#x3D;&#x3D;<strong>但是我们要注意一点啊，积分是会有累积误差的，这个在PID里面我们也做了很多了解，这个是肯定的，所以我们如果长时间用角速度积分来计算欧拉角肯定是不行的。</strong>&#x3D;&#x3D;</p>
+<ul>
+<li>2、使用加速度计来获取欧拉角<br>如图所示水平仪，在重力作用下气泡会运动，在电子设备中，一般使用加速度传感器来检测倾角，它通过检测器件在各个方向的形变情况而采样得到受力数据，根据 F&#x3D;ma 转换，传感器直接输出加速度数据，因而被称为加速度传感器。由于地球存在重力场，所以重力在任何时刻都会作用于传感器，当传感器静止的时候(实际上加速度为 0)，传感器会在该方向检测出加速度 g，不能认为重力方向测出的加速度为 g，就表示传感器在该方向作加速度为 g 的运动。<br><img src="https://i-blog.csdnimg.cn/blog_migrate/7c7236ca4bcc36efc6b1e408810f444f.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>&#x3D;&#x3D;<strong>这个原理的缺点就很明显了，检测不了yaw轴啊，因为他是根据重力来推导的，yaw轴不受重力影响。</strong>&#x3D;&#x3D;，但是这个不会有累积误差，因为重力总是标准的，他也不存在积分得过程，所以综合来看，实际过程中我们来测量欧拉角一般是融合的方式，假如我们同时使用这两种传感器，并设计一个滤波算法，当物体处于静止状态时，增大加速度数据的权重，当物体处于运动状时， 增大陀螺仪数据的权重，从而获得更准确的姿态数据。</li>
+</ul>
+<h2 id="2、姿态解算是怎么来的"><a href="#2、姿态解算是怎么来的" class="headerlink" title="2、姿态解算是怎么来的"></a>2、姿态解算是怎么来的</h2><h3 id="1、加速度反求"><a href="#1、加速度反求" class="headerlink" title="1、加速度反求"></a>1、加速度反求</h3><p>首先mpu6050本身有一个坐标系：（&#x3D;&#x3D;注意6轴陀螺仪测量的是加速度和角速度&#x3D;&#x3D;）</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a7c7765bd6a74385829d89d405e9f17c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>当传感器的正方向 Z 轴垂直指向天空时， 由于此时受到地球重力的作用，此时加速度计 Z 轴的读数应为正， 而且理想情况下应为g(&#x3D;&#x3D;这是地球的重力造成的加速度&#x3D;&#x3D;)，<strong>下面来设想我们的陀螺仪角度发生了偏转：</strong></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/64c6ce9e9584e76c10cf5b69f48bd5d6.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>从上面可以看到，重力产生的加速度将会分解为两个方向，因此我们可以得到：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/2808f8dc8c763301caad21d91ecedad8.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>其中ACC_Y还有ACC_Z是已知量，因此可以反求我们需要的角度：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b6a2e9b5f7402bf542c9628fe06b8639.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>上面是求x轴方向时的角度，我们也可以来求y方向的，也是同理，如果都不是的话也只是两个方向的投影角度了，综合来看两个方向的欧拉角如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/32cd701c06e29609ad1de6fe13560491.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>但是这样的方法会有两个缺点：</p>
+<ul>
+<li>1、本身求解过程会存在误差，因为本身求得的加速度是读取adc获取的，获取的过程就会有误差存在</li>
+<li>2、这个方法无法求得水平方向的偏航角（重力加速度）</li>
+</ul>
+<h3 id="2、角速度积分"><a href="#2、角速度积分" class="headerlink" title="2、角速度积分"></a>2、角速度积分</h3><p>还有一个数据就是可以通过角速度积分就可以获取角度了，但是角速度积分会存在积分的通病，就是会产生累计误差，从而造成偏移，因此在水平方向就会产生一个误差，这个误差是六轴传感器无法避免的。</p>
+<h2 id="3、DMP介绍"><a href="#3、DMP介绍" class="headerlink" title="3、DMP介绍"></a>3、DMP介绍</h2><p><strong>DMP就是MPU6050内部的运动引擎</strong>，全称Digital Motion Processor，直接输出四元数，可以减轻外围微处理器的工作负担且避免了繁琐的滤波和数据融合。Motion Driver是Invensense针对其运动传感器的软件包，并非全部开源，核心的算法部分是针对ARM处理器和MSP430处理器编译成了静态链接库，适用于MPU6050、MPU6500、MPU9150、MPU9250等传感器。</p>
+<p>&#x3D;&#x3D;使用 MPU6050 的 DMP 输出的四元数是 q30 格式的，也就是浮点数放大了 2 的 30 次方倍。在换算成欧拉角之前，必须先将其转换为浮点数，也就是除以 2 的 30 次方，然后再进行计算，计算公式为：&#x3D;&#x3D;</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs c">q0=quat[<span class="hljs-number">0</span>] / q30; <span class="hljs-comment">//q30 格式转换为浮点数</span><br>q1=quat[<span class="hljs-number">1</span>] / q30;<br>q2=quat[<span class="hljs-number">2</span>] / q30;<br>q3=quat[<span class="hljs-number">3</span>] / q30;<br></code></pre></td></tr></table></figure>
+
+<p>&#x3D;&#x3D;其中 quat[0]~ quat[3]是 MPU6050 的 DMP 解算后的四元数，&#x3D;&#x3D; q30 格式，所以要除以一个 2的 30 次方，其中 q30 是一个常量： 1073741824，即 2 的 30 次方，然后带入公式，计算出欧拉角。上述计算公式的 57.3 是弧度转换为角度，即 180&#x2F;π，这样得到的结果就是以度（°）为单位的。</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs c">pitch = <span class="hljs-built_in">asin</span>(<span class="hljs-number">-2</span> * q1 * q3 + <span class="hljs-number">2</span> * q0* q2)<br>roll  = <span class="hljs-built_in">atan2</span>(<span class="hljs-number">2</span> * q2 * q3 + <span class="hljs-number">2</span> * q0 * q1, <span class="hljs-number">-2</span> * q1 * q1 - <span class="hljs-number">2</span> * q2* q2 + <span class="hljs-number">1</span>)<br>yaw   = <span class="hljs-built_in">atan2</span>(<span class="hljs-number">2</span>*(q1*q2 + q0*q3),q0*q0+q1*q1-q2*q2-q3*q3)<br></code></pre></td></tr></table></figure>
+
+<h2 id="4、DMP移植"><a href="#4、DMP移植" class="headerlink" title="4、DMP移植"></a>4、DMP移植</h2><blockquote>
+<p><strong>这里我看了下，觉得正点原子写得好，所以我决定抄正点原子的！！！</strong></p>
+</blockquote>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/0e4ae3e08519f3dda4f08550fc850415.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>&#x3D;&#x3D;然后我们找到正点原子的这个放DMP的文件夹，把这里的文件都复制到我们的工程里面（注意可能会乱码，因为是GBK，然后我用的是UTF-8的编码，不过不影响使用）&#x3D;&#x3D;</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/dc9b54c5cfa909bd3ee73c55da91942b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里因为单片机的不同，我们需要修改几个宏参数<br><img src="https://i-blog.csdnimg.cn/blog_migrate/246c3b3a07e4b8500e1c128e85c73d77.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>其中这里面iic的发送和读取函数改用硬件iic如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/8687f2ae104e9a26cf5ccc1c222997f6.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>加入DMP初始化函数<br><img src="https://i-blog.csdnimg.cn/blog_migrate/fb3246718eff7ceca43d3a226660188d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>加入DMP读数数据函数，这里我们获取到的为四元数，将四元数按照我们上面提到的解算函数解算为欧拉角</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/39bb28dacea489e886afcdac4c564a8f.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后就可以在主函数中进行调用了<br><img src="https://i-blog.csdnimg.cn/blog_migrate/3c21802e18de5091f7ac8ca2c67fa220.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后我们将程序下载到开发板中就可以看到数据了，移植成功！！！！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/bd3de4341a21277684511e051d52aab6.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="5、源码"><a href="#5、源码" class="headerlink" title="5、源码"></a>5、源码</h2><p>mpu6050.c</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br><span class="line">141</span><br><span class="line">142</span><br><span class="line">143</span><br><span class="line">144</span><br><span class="line">145</span><br><span class="line">146</span><br><span class="line">147</span><br><span class="line">148</span><br><span class="line">149</span><br><span class="line">150</span><br><span class="line">151</span><br><span class="line">152</span><br><span class="line">153</span><br><span class="line">154</span><br><span class="line">155</span><br><span class="line">156</span><br><span class="line">157</span><br><span class="line">158</span><br><span class="line">159</span><br><span class="line">160</span><br><span class="line">161</span><br><span class="line">162</span><br><span class="line">163</span><br><span class="line">164</span><br><span class="line">165</span><br><span class="line">166</span><br><span class="line">167</span><br><span class="line">168</span><br><span class="line">169</span><br><span class="line">170</span><br><span class="line">171</span><br><span class="line">172</span><br><span class="line">173</span><br><span class="line">174</span><br><span class="line">175</span><br><span class="line">176</span><br><span class="line">177</span><br><span class="line">178</span><br><span class="line">179</span><br><span class="line">180</span><br><span class="line">181</span><br><span class="line">182</span><br><span class="line">183</span><br><span class="line">184</span><br><span class="line">185</span><br><span class="line">186</span><br><span class="line">187</span><br><span class="line">188</span><br><span class="line">189</span><br><span class="line">190</span><br><span class="line">191</span><br><span class="line">192</span><br><span class="line">193</span><br><span class="line">194</span><br><span class="line">195</span><br><span class="line">196</span><br><span class="line">197</span><br><span class="line">198</span><br><span class="line">199</span><br><span class="line">200</span><br><span class="line">201</span><br><span class="line">202</span><br><span class="line">203</span><br><span class="line">204</span><br><span class="line">205</span><br><span class="line">206</span><br><span class="line">207</span><br><span class="line">208</span><br><span class="line">209</span><br><span class="line">210</span><br><span class="line">211</span><br><span class="line">212</span><br><span class="line">213</span><br><span class="line">214</span><br><span class="line">215</span><br><span class="line">216</span><br><span class="line">217</span><br><span class="line">218</span><br><span class="line">219</span><br><span class="line">220</span><br><span class="line">221</span><br><span class="line">222</span><br><span class="line">223</span><br><span class="line">224</span><br><span class="line">225</span><br><span class="line">226</span><br><span class="line">227</span><br><span class="line">228</span><br><span class="line">229</span><br><span class="line">230</span><br><span class="line">231</span><br><span class="line">232</span><br><span class="line">233</span><br><span class="line">234</span><br><span class="line">235</span><br><span class="line">236</span><br><span class="line">237</span><br><span class="line">238</span><br><span class="line">239</span><br><span class="line">240</span><br><span class="line">241</span><br><span class="line">242</span><br><span class="line">243</span><br><span class="line">244</span><br><span class="line">245</span><br><span class="line">246</span><br><span class="line">247</span><br><span class="line">248</span><br><span class="line">249</span><br><span class="line">250</span><br><span class="line">251</span><br><span class="line">252</span><br><span class="line">253</span><br><span class="line">254</span><br><span class="line">255</span><br><span class="line">256</span><br><span class="line">257</span><br><span class="line">258</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-comment">/*</span><br><span class="hljs-comment"> * mpu6050.c</span><br><span class="hljs-comment"> *</span><br><span class="hljs-comment"> *  Created on: Mar 5, 2022</span><br><span class="hljs-comment"> *      Author: LX</span><br><span class="hljs-comment"> */</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;mpu6050.h&quot;</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;../DMP/inv_mpu.h&quot;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;../DMP/inv_mpu_dmp_motion_driver.h&quot;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span><br><br><span class="hljs-keyword">extern</span> I2C_HandleTypeDef hi2c1;<br>IMU_Parameter IMU_Data;<br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_ADDR 0xD0</span><br><br><span class="hljs-type">float</span> gyrox, gyroy, gyroz, accelx, accely, accelz, temp;<br><br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">MPU_Write_Byte</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> reg,<span class="hljs-type">uint8_t</span> data)</span><br>&#123;<br>	<span class="hljs-keyword">if</span>(HAL_I2C_Mem_Write(&amp;hi2c1,MPU_ADDR,reg,<span class="hljs-number">1</span>,&amp;data,<span class="hljs-number">1</span>,<span class="hljs-number">0xff</span>) == HAL_OK)<br>		<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>	<span class="hljs-keyword">else</span><br>		<span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;<br>&#125;<br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">MPU_Read_Byte</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> reg)</span><br>&#123;<br>	<span class="hljs-keyword">if</span>(HAL_I2C_Mem_Read(&amp;hi2c1, <span class="hljs-number">0xD1</span>, reg, <span class="hljs-number">1</span>, &amp;reg, <span class="hljs-number">1</span>, <span class="hljs-number">0xff</span>) == HAL_OK)<br>		<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>	<span class="hljs-keyword">else</span><br>		<span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;<br>&#125;<br><span class="hljs-comment">//设置MPU6050陀螺仪传感器满量程范围</span><br><span class="hljs-comment">//fsr:0,±250dps;1,±500dps;2,±1000dps;3,±2000dps</span><br><span class="hljs-comment">//返回值:0,设置成功</span><br><span class="hljs-comment">//    其他,设置失败</span><br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">MPU_Set_Gyro_Fsr</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> fsr)</span><br>&#123;<br>	<span class="hljs-keyword">return</span> MPU_Write_Byte(MPU_GYRO_CFG_REG,fsr&lt;&lt;<span class="hljs-number">3</span>);<span class="hljs-comment">//设置陀螺仪满量程范围</span><br>&#125;<br><span class="hljs-comment">//设置MPU6050加速度传感器满量程范围</span><br><span class="hljs-comment">//fsr:0,±2g;1,±4g;2,±8g;3,±16g</span><br><span class="hljs-comment">//返回值:0,设置成功</span><br><span class="hljs-comment">//    其他,设置失败</span><br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">MPU_Set_Accel_Fsr</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> fsr)</span><br>&#123;<br>	<span class="hljs-keyword">return</span> MPU_Write_Byte(MPU_ACCEL_CFG_REG,fsr&lt;&lt;<span class="hljs-number">3</span>);<span class="hljs-comment">//设置加速度传感器满量程范围</span><br>&#125;<br><span class="hljs-comment">//设置MPU6050的数字低通滤波器</span><br><span class="hljs-comment">//lpf:数字低通滤波频率(Hz)</span><br><span class="hljs-comment">//返回值:0,设置成功</span><br><span class="hljs-comment">//    其他,设置失败</span><br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">MPU_Set_LPF</span><span class="hljs-params">(<span class="hljs-type">uint16_t</span> lpf)</span><br>&#123;<br>	<span class="hljs-type">uint8_t</span> data=<span class="hljs-number">0</span>;<br>	<span class="hljs-keyword">if</span>(lpf&gt;=<span class="hljs-number">188</span>)data=<span class="hljs-number">1</span>;<br>	<span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span>(lpf&gt;=<span class="hljs-number">98</span>)data=<span class="hljs-number">2</span>;<br>	<span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span>(lpf&gt;=<span class="hljs-number">42</span>)data=<span class="hljs-number">3</span>;<br>	<span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span>(lpf&gt;=<span class="hljs-number">20</span>)data=<span class="hljs-number">4</span>;<br>	<span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span>(lpf&gt;=<span class="hljs-number">10</span>)data=<span class="hljs-number">5</span>;<br>	<span class="hljs-keyword">else</span> data=<span class="hljs-number">6</span>;<br>	<span class="hljs-keyword">return</span> MPU_Write_Byte(MPU_CFG_REG,data);<span class="hljs-comment">//设置数字低通滤波器</span><br>&#125;<br><span class="hljs-comment">//设置MPU6050的采样率(假定Fs=1KHz)</span><br><span class="hljs-comment">//rate:4~1000(Hz)</span><br><span class="hljs-comment">//返回值:0,设置成功</span><br><span class="hljs-comment">//    其他,设置失败</span><br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">MPU_Set_Rate</span><span class="hljs-params">(<span class="hljs-type">uint16_t</span> rate)</span><br>&#123;<br>	<span class="hljs-type">uint8_t</span> data;<br>	<span class="hljs-keyword">if</span>(rate&gt;<span class="hljs-number">1000</span>)rate=<span class="hljs-number">1000</span>;<br>	<span class="hljs-keyword">if</span>(rate&lt;<span class="hljs-number">4</span>)rate=<span class="hljs-number">4</span>;<br>	data=<span class="hljs-number">1000</span>/rate<span class="hljs-number">-1</span>;<br>	data=MPU_Write_Byte(MPU_SAMPLE_RATE_REG,data);	<span class="hljs-comment">//设置数字低通滤波器</span><br> 	<span class="hljs-keyword">return</span> MPU_Set_LPF(rate/<span class="hljs-number">2</span>);	<span class="hljs-comment">//自动设置LPF为采样率的一半</span><br>&#125;<br><br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">MPU6050_Init</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>	<span class="hljs-type">uint8_t</span> res=<span class="hljs-number">0</span>;<br>	MPU_Write_Byte(MPU_PWR_MGMT1_REG,<span class="hljs-number">0X80</span>);	<span class="hljs-comment">//复位MPU6050</span><br>	HAL_Delay(<span class="hljs-number">100</span>);<br>	MPU_Write_Byte(MPU_PWR_MGMT1_REG,<span class="hljs-number">0X00</span>);	<span class="hljs-comment">//唤醒MPU6050</span><br>	MPU_Set_Gyro_Fsr(<span class="hljs-number">3</span>);					<span class="hljs-comment">//陀螺仪传感器,±2000dps</span><br>	MPU_Set_Accel_Fsr(<span class="hljs-number">0</span>);					<span class="hljs-comment">//加速度传感器,±2g</span><br>	MPU_Set_Rate(<span class="hljs-number">50</span>);						<span class="hljs-comment">//设置采样率50Hz</span><br>	MPU_Write_Byte(MPU_INT_EN_REG,<span class="hljs-number">0X00</span>);	<span class="hljs-comment">//关闭所有中断</span><br>	MPU_Write_Byte(MPU_USER_CTRL_REG,<span class="hljs-number">0X00</span>);	<span class="hljs-comment">//I2C主模式关闭</span><br>	MPU_Write_Byte(MPU_FIFO_EN_REG,<span class="hljs-number">0X00</span>);	<span class="hljs-comment">//关闭FIFO</span><br>	MPU_Write_Byte(MPU_INTBP_CFG_REG,<span class="hljs-number">0X80</span>);	<span class="hljs-comment">//INT引脚低电平有效</span><br>	res=MPU_Read_Byte(MPU_DEVICE_ID_REG);<br>	<span class="hljs-keyword">if</span>(res==MPU_ADDR)<span class="hljs-comment">//器件ID正确</span><br>	&#123;<br>		MPU_Write_Byte(MPU_PWR_MGMT1_REG,<span class="hljs-number">0X01</span>);	<span class="hljs-comment">//设置CLKSEL,PLL X轴为参考</span><br>		MPU_Write_Byte(MPU_PWR_MGMT2_REG,<span class="hljs-number">0X00</span>);	<span class="hljs-comment">//加速度与陀螺仪都工作</span><br>		MPU_Set_Rate(<span class="hljs-number">50</span>);						<span class="hljs-comment">//设置采样率为50Hz</span><br> 	&#125;<span class="hljs-keyword">else</span> <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;<br>	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br><span class="hljs-type">void</span> <span class="hljs-title function_">MPU6050_GET_Data</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>	<span class="hljs-type">uint8_t</span> buf[<span class="hljs-number">14</span>]=&#123;<span class="hljs-number">0</span>&#125;;<br><br>	HAL_I2C_Mem_Read(&amp;hi2c1,MPU_ADDR,MPU_ACCEL_XOUTH_REG,<span class="hljs-number">1</span>,buf,<span class="hljs-number">14</span>,<span class="hljs-number">1000</span>);<br><br>	accelx = (<span class="hljs-type">float</span>) (((<span class="hljs-type">int16_t</span>) (buf[<span class="hljs-number">0</span>] &lt;&lt; <span class="hljs-number">8</span>) + buf[<span class="hljs-number">1</span>])/<span class="hljs-number">16384.0f</span>);<br>	accely = (<span class="hljs-type">float</span>) (((<span class="hljs-type">int16_t</span>) (buf[<span class="hljs-number">2</span>] &lt;&lt; <span class="hljs-number">8</span>) + buf[<span class="hljs-number">3</span>])/<span class="hljs-number">16384.0f</span>);<br>	accelz = (<span class="hljs-type">float</span>) (((<span class="hljs-type">int16_t</span>) (buf[<span class="hljs-number">4</span>] &lt;&lt; <span class="hljs-number">8</span>) + buf[<span class="hljs-number">5</span>])/<span class="hljs-number">16384.0f</span>);<br>	temp = (<span class="hljs-type">float</span>) (((<span class="hljs-type">int16_t</span>) (buf[<span class="hljs-number">6</span>] &lt;&lt; <span class="hljs-number">8</span>) + buf[<span class="hljs-number">7</span>])/<span class="hljs-number">340</span> + <span class="hljs-number">36.53f</span>);<br>	gyrox = (<span class="hljs-type">float</span>) (((<span class="hljs-type">int16_t</span>) (buf[<span class="hljs-number">8</span>] &lt;&lt; <span class="hljs-number">8</span>) + buf[<span class="hljs-number">9</span>])/<span class="hljs-number">131.0f</span>);<br>	gyroy = (<span class="hljs-type">float</span>) (((<span class="hljs-type">int16_t</span>) (buf[<span class="hljs-number">10</span>] &lt;&lt; <span class="hljs-number">8</span>) + buf[<span class="hljs-number">11</span>])/<span class="hljs-number">131.0f</span>);<br>	gyroz = (<span class="hljs-type">float</span>) (((<span class="hljs-type">int16_t</span>) (buf[<span class="hljs-number">12</span>] &lt;&lt; <span class="hljs-number">8</span>) + buf[<span class="hljs-number">13</span>])/<span class="hljs-number">131.0f</span>);<br><br>	IMU_Data.Accel_X = accelx - IMU_Data.offset_Accel_X;<br>	IMU_Data.Accel_Y = accely - IMU_Data.offset_Accel_Y;<br>	IMU_Data.Accel_Z = accelz - IMU_Data.offset_Accel_Z;<br>	IMU_Data.Temp = temp;<br>	IMU_Data.Gyro_X = gyrox - IMU_Data.offset_Gyro_X;<br>	IMU_Data.Gyro_Y = gyroy - IMU_Data.offset_Gyro_Y;<br>	IMU_Data.Gyro_Z = gyroz - IMU_Data.offset_Gyro_Z;<br>&#125;<br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> DEFAULT_MPU_HZ  (100)<span class="hljs-comment">//定义输出速度</span></span><br><span class="hljs-comment">// 陀螺仪方向设置</span><br><span class="hljs-type">static</span> <span class="hljs-type">signed</span> <span class="hljs-type">char</span> gyro_orientation[<span class="hljs-number">9</span>] = &#123; <span class="hljs-number">1</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>,<br>                                           <span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">0</span>,<br>                                           <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>&#125;;<br><span class="hljs-meta">#<span class="hljs-keyword">define</span> q30  1073741824.0f</span><br><br><span class="hljs-comment">//方向转换</span><br><span class="hljs-type">unsigned</span> <span class="hljs-type">short</span> <span class="hljs-title function_">inv_row_2_scale</span><span class="hljs-params">(<span class="hljs-type">const</span> <span class="hljs-type">signed</span> <span class="hljs-type">char</span> *row)</span><br>&#123;<br>    <span class="hljs-type">unsigned</span> <span class="hljs-type">short</span> b;<br><br>    <span class="hljs-keyword">if</span> (row[<span class="hljs-number">0</span>] &gt; <span class="hljs-number">0</span>)<br>        b = <span class="hljs-number">0</span>;<br>    <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (row[<span class="hljs-number">0</span>] &lt; <span class="hljs-number">0</span>)<br>        b = <span class="hljs-number">4</span>;<br>    <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (row[<span class="hljs-number">1</span>] &gt; <span class="hljs-number">0</span>)<br>        b = <span class="hljs-number">1</span>;<br>    <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (row[<span class="hljs-number">1</span>] &lt; <span class="hljs-number">0</span>)<br>        b = <span class="hljs-number">5</span>;<br>    <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (row[<span class="hljs-number">2</span>] &gt; <span class="hljs-number">0</span>)<br>        b = <span class="hljs-number">2</span>;<br>    <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (row[<span class="hljs-number">2</span>] &lt; <span class="hljs-number">0</span>)<br>        b = <span class="hljs-number">6</span>;<br>    <span class="hljs-keyword">else</span><br>        b = <span class="hljs-number">7</span>;      <span class="hljs-comment">// error</span><br>    <span class="hljs-keyword">return</span> b;<br>&#125;<br><span class="hljs-comment">//MPU6050自测试</span><br><span class="hljs-comment">//返回值:0,正常</span><br><span class="hljs-comment">//    其他,失败</span><br><span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> <span class="hljs-title function_">run_self_test</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>	<span class="hljs-type">int</span> result;<br>	<span class="hljs-comment">//char test_packet[4] = &#123;0&#125;;</span><br>	<span class="hljs-type">long</span> gyro[<span class="hljs-number">3</span>], accel[<span class="hljs-number">3</span>];<br>	result = mpu_run_self_test(gyro, accel);<br>	<span class="hljs-keyword">if</span> (result == <span class="hljs-number">0x3</span>)<br>	&#123;<br><br>		<span class="hljs-type">float</span> sens;<br>		<span class="hljs-type">unsigned</span> <span class="hljs-type">short</span> accel_sens;<br>		mpu_get_gyro_sens(&amp;sens);<br>		gyro[<span class="hljs-number">0</span>] = (<span class="hljs-type">long</span>)(gyro[<span class="hljs-number">0</span>] * sens);<br>		gyro[<span class="hljs-number">1</span>] = (<span class="hljs-type">long</span>)(gyro[<span class="hljs-number">1</span>] * sens);<br>		gyro[<span class="hljs-number">2</span>] = (<span class="hljs-type">long</span>)(gyro[<span class="hljs-number">2</span>] * sens);<br>		dmp_set_gyro_bias(gyro);<br>		mpu_get_accel_sens(&amp;accel_sens);<br>		accel[<span class="hljs-number">0</span>] *= accel_sens;<br>		accel[<span class="hljs-number">1</span>] *= accel_sens;<br>		accel[<span class="hljs-number">2</span>] *= accel_sens;<br>		dmp_set_accel_bias(accel);<br>		<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>	&#125;<span class="hljs-keyword">else</span> <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;<br>&#125;<br><span class="hljs-comment">//陀螺仪方向控制</span><br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">inv_orientation_matrix_to_scalar</span><span class="hljs-params">(<span class="hljs-type">const</span> <span class="hljs-type">signed</span> <span class="hljs-type">char</span> *mtx)</span><br>&#123;<br>    <span class="hljs-type">unsigned</span> <span class="hljs-type">short</span> scalar;<br><br>    scalar = inv_row_2_scale(mtx);<br>    scalar |= inv_row_2_scale(mtx + <span class="hljs-number">3</span>) &lt;&lt; <span class="hljs-number">3</span>;<br>    scalar |= inv_row_2_scale(mtx + <span class="hljs-number">6</span>) &lt;&lt; <span class="hljs-number">6</span>;<br><br>    <span class="hljs-keyword">return</span> scalar;<br>&#125;<br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">mpu_dmp_init</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>	<span class="hljs-type">uint8_t</span> res=<span class="hljs-number">0</span>;<br>	<span class="hljs-keyword">if</span>(mpu_init()==<span class="hljs-number">0</span>)	<span class="hljs-comment">//初始化MPU6050</span><br>	&#123;<br>		res=mpu_set_sensors(INV_XYZ_GYRO|INV_XYZ_ACCEL);<span class="hljs-comment">//设置所需要的传感器</span><br>		<span class="hljs-keyword">if</span>(res)<span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;<br>		res=mpu_configure_fifo(INV_XYZ_GYRO | INV_XYZ_ACCEL);<span class="hljs-comment">//设置FIFO</span><br>		<span class="hljs-keyword">if</span>(res)<span class="hljs-keyword">return</span> <span class="hljs-number">2</span>;<br>		res=mpu_set_sample_rate(DEFAULT_MPU_HZ);	<span class="hljs-comment">//设置采样率</span><br>		<span class="hljs-keyword">if</span>(res)<span class="hljs-keyword">return</span> <span class="hljs-number">3</span>;<br>		res=dmp_load_motion_driver_firmware();		<span class="hljs-comment">//加载dmp固件</span><br>		<span class="hljs-keyword">if</span>(res)<span class="hljs-keyword">return</span> <span class="hljs-number">4</span>;<br>		res=dmp_set_orientation(inv_orientation_matrix_to_scalar(gyro_orientation));<span class="hljs-comment">//设置陀螺仪方向</span><br>		<span class="hljs-keyword">if</span>(res)<span class="hljs-keyword">return</span> <span class="hljs-number">5</span>;<br>		res=dmp_enable_feature(DMP_FEATURE_6X_LP_QUAT|DMP_FEATURE_TAP|	<span class="hljs-comment">//设置dmp功能</span><br>		    DMP_FEATURE_ANDROID_ORIENT|DMP_FEATURE_SEND_RAW_ACCEL|DMP_FEATURE_SEND_CAL_GYRO|<br>		    DMP_FEATURE_GYRO_CAL);<br>		<span class="hljs-keyword">if</span>(res)<span class="hljs-keyword">return</span> <span class="hljs-number">6</span>;<br>		res=dmp_set_fifo_rate(DEFAULT_MPU_HZ);	<span class="hljs-comment">//设置DMP输出速率(最大不超过200Hz)</span><br>		<span class="hljs-keyword">if</span>(res)<span class="hljs-keyword">return</span> <span class="hljs-number">7</span>;<br>		res=run_self_test();		<span class="hljs-comment">//自检</span><br>		<span class="hljs-keyword">if</span>(res)<span class="hljs-keyword">return</span> <span class="hljs-number">8</span>;<br>		res=mpu_set_dmp_state(<span class="hljs-number">1</span>);	<span class="hljs-comment">//使能DMP</span><br>		<span class="hljs-keyword">if</span>(res)<span class="hljs-keyword">return</span> <span class="hljs-number">9</span>;<br>	&#125;<br>	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br><span class="hljs-comment">//得到dmp处理后的数据</span><br><span class="hljs-comment">//pitch:俯仰角 精度:0.1°   范围:-90.0° &lt;---&gt; +90.0°</span><br><span class="hljs-comment">//roll:横滚角  精度:0.1°   范围:-180.0°&lt;---&gt; +180.0°</span><br><span class="hljs-comment">//yaw:航向角   精度:0.1°   范围:-180.0°&lt;---&gt; +180.0°</span><br><span class="hljs-comment">//返回值:0,正常</span><br><span class="hljs-comment">//    其他,失败</span><br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">mpu_dmp_get_data</span><span class="hljs-params">(IMU_Parameter *IMU_Data)</span><br>&#123;<br>	<span class="hljs-type">float</span> q0=<span class="hljs-number">1.0f</span>,q1=<span class="hljs-number">0.0f</span>,q2=<span class="hljs-number">0.0f</span>,q3=<span class="hljs-number">0.0f</span>;<br>	<span class="hljs-type">unsigned</span> <span class="hljs-type">long</span> sensor_timestamp;<br>	<span class="hljs-type">short</span> gyro[<span class="hljs-number">3</span>], accel[<span class="hljs-number">3</span>], sensors;<br>	<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> more;<br>	<span class="hljs-type">long</span> quat[<span class="hljs-number">4</span>];<br>	<span class="hljs-keyword">if</span>(dmp_read_fifo(gyro, accel, quat, &amp;sensor_timestamp, &amp;sensors,&amp;more))<span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;<br><br>	<span class="hljs-keyword">if</span>(sensors&amp;INV_WXYZ_QUAT)<br>	&#123;<br>		q0 = quat[<span class="hljs-number">0</span>] / q30;	<span class="hljs-comment">//q30格式转换为浮点数</span><br>		q1 = quat[<span class="hljs-number">1</span>] / q30;<br>		q2 = quat[<span class="hljs-number">2</span>] / q30;<br>		q3 = quat[<span class="hljs-number">3</span>] / q30;<br>		<span class="hljs-comment">//计算得到俯仰角/横滚角/航向角</span><br>		IMU_Data-&gt;Angle_X = <span class="hljs-built_in">asin</span>(<span class="hljs-number">-2</span> * q1 * q3 + <span class="hljs-number">2</span> * q0* q2)* <span class="hljs-number">57.3</span>;	<span class="hljs-comment">// pitch</span><br>		IMU_Data-&gt;Angle_Y  = <span class="hljs-built_in">atan2</span>(<span class="hljs-number">2</span> * q2 * q3 + <span class="hljs-number">2</span> * q0 * q1, <span class="hljs-number">-2</span> * q1 * q1 - <span class="hljs-number">2</span> * q2* q2 + <span class="hljs-number">1</span>)* <span class="hljs-number">57.3</span>;	<span class="hljs-comment">// roll</span><br>		IMU_Data-&gt;Angle_Z   = <span class="hljs-built_in">atan2</span>(<span class="hljs-number">2</span>*(q1*q2 + q0*q3),q0*q0+q1*q1-q2*q2-q3*q3) * <span class="hljs-number">57.3</span>;	<span class="hljs-comment">//yaw</span><br>	&#125;<span class="hljs-keyword">else</span> <span class="hljs-keyword">return</span> <span class="hljs-number">2</span>;<br>	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br><br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">HAL_i2c_write</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> slave_addr, <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> reg_addr, <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> length, <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> <span class="hljs-type">const</span> *data)</span><br>&#123;<br>	HAL_I2C_Mem_Write(&amp;hi2c1, ((slave_addr&lt;&lt;<span class="hljs-number">1</span>)|<span class="hljs-number">0</span>), reg_addr, <span class="hljs-number">1</span>, (<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> *)data, length, HAL_MAX_DELAY);<br>	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">HAL_i2c_read</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> slave_addr, <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> reg_addr, <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> length, <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> <span class="hljs-type">const</span> *data)</span><br>&#123;<br>	HAL_I2C_Mem_Read(&amp;hi2c1, ((slave_addr&lt;&lt;<span class="hljs-number">1</span>)|<span class="hljs-number">1</span>), reg_addr, <span class="hljs-number">1</span>, (<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> *)data, length, HAL_MAX_DELAY);<br>	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br><br></code></pre></td></tr></table></figure>
+
+<p>mpu6050.h</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-comment">/*</span><br><span class="hljs-comment"> * mpu6050.h</span><br><span class="hljs-comment"> *</span><br><span class="hljs-comment"> *  Created on: Mar 5, 2022</span><br><span class="hljs-comment"> *      Author: LX</span><br><span class="hljs-comment"> */</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">ifndef</span> MPU6050_H_</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU6050_H_</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;main.h&quot;</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_SELF_TESTX_REG		0X0D	<span class="hljs-comment">//自检寄存器X</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_SELF_TESTY_REG		0X0E	<span class="hljs-comment">//自检寄存器Y</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_SELF_TESTZ_REG		0X0F	<span class="hljs-comment">//自检寄存器Z</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_SELF_TESTA_REG		0X10	<span class="hljs-comment">//自检寄存器A</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_SAMPLE_RATE_REG		0X19	<span class="hljs-comment">//采样频率分频器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_CFG_REG				0X1A	<span class="hljs-comment">//配置寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_GYRO_CFG_REG		0X1B	<span class="hljs-comment">//陀螺仪配置寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_ACCEL_CFG_REG		0X1C	<span class="hljs-comment">//加速度计配置寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_MOTION_DET_REG		0X1F	<span class="hljs-comment">//运动检测阀值设置寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_FIFO_EN_REG			0X23	<span class="hljs-comment">//FIFO使能寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_I2CMST_CTRL_REG		0X24	<span class="hljs-comment">//IIC主机控制寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_I2CSLV0_ADDR_REG	0X25	<span class="hljs-comment">//IIC从机0器件地址寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_I2CSLV0_REG			0X26	<span class="hljs-comment">//IIC从机0数据地址寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_I2CSLV0_CTRL_REG	0X27	<span class="hljs-comment">//IIC从机0控制寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_I2CSLV1_ADDR_REG	0X28	<span class="hljs-comment">//IIC从机1器件地址寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_I2CSLV1_REG			0X29	<span class="hljs-comment">//IIC从机1数据地址寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_I2CSLV1_CTRL_REG	0X2A	<span class="hljs-comment">//IIC从机1控制寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_I2CSLV2_ADDR_REG	0X2B	<span class="hljs-comment">//IIC从机2器件地址寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_I2CSLV2_REG			0X2C	<span class="hljs-comment">//IIC从机2数据地址寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_I2CSLV2_CTRL_REG	0X2D	<span class="hljs-comment">//IIC从机2控制寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_I2CSLV3_ADDR_REG	0X2E	<span class="hljs-comment">//IIC从机3器件地址寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_I2CSLV3_REG			0X2F	<span class="hljs-comment">//IIC从机3数据地址寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_I2CSLV3_CTRL_REG	0X30	<span class="hljs-comment">//IIC从机3控制寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_I2CSLV4_ADDR_REG	0X31	<span class="hljs-comment">//IIC从机4器件地址寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_I2CSLV4_REG			0X32	<span class="hljs-comment">//IIC从机4数据地址寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_I2CSLV4_DO_REG		0X33	<span class="hljs-comment">//IIC从机4写数据寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_I2CSLV4_CTRL_REG	0X34	<span class="hljs-comment">//IIC从机4控制寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_I2CSLV4_DI_REG		0X35	<span class="hljs-comment">//IIC从机4读数据寄存器</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_I2CMST_STA_REG		0X36	<span class="hljs-comment">//IIC主机状态寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_INTBP_CFG_REG		0X37	<span class="hljs-comment">//中断/旁路设置寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_INT_EN_REG			0X38	<span class="hljs-comment">//中断使能寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_INT_STA_REG			0X3A	<span class="hljs-comment">//中断状态寄存器</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_ACCEL_XOUTH_REG		0X3B	<span class="hljs-comment">//加速度值,X轴高8位寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_ACCEL_XOUTL_REG		0X3C	<span class="hljs-comment">//加速度值,X轴低8位寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_ACCEL_YOUTH_REG		0X3D	<span class="hljs-comment">//加速度值,Y轴高8位寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_ACCEL_YOUTL_REG		0X3E	<span class="hljs-comment">//加速度值,Y轴低8位寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_ACCEL_ZOUTH_REG		0X3F	<span class="hljs-comment">//加速度值,Z轴高8位寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_ACCEL_ZOUTL_REG		0X40	<span class="hljs-comment">//加速度值,Z轴低8位寄存器</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_TEMP_OUTH_REG		0X41	<span class="hljs-comment">//温度值高八位寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_TEMP_OUTL_REG		0X42	<span class="hljs-comment">//温度值低8位寄存器</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_GYRO_XOUTH_REG		0X43	<span class="hljs-comment">//陀螺仪值,X轴高8位寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_GYRO_XOUTL_REG		0X44	<span class="hljs-comment">//陀螺仪值,X轴低8位寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_GYRO_YOUTH_REG		0X45	<span class="hljs-comment">//陀螺仪值,Y轴高8位寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_GYRO_YOUTL_REG		0X46	<span class="hljs-comment">//陀螺仪值,Y轴低8位寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_GYRO_ZOUTH_REG		0X47	<span class="hljs-comment">//陀螺仪值,Z轴高8位寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_GYRO_ZOUTL_REG		0X48	<span class="hljs-comment">//陀螺仪值,Z轴低8位寄存器</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_I2CSLV0_DO_REG		0X63	<span class="hljs-comment">//IIC从机0数据寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_I2CSLV1_DO_REG		0X64	<span class="hljs-comment">//IIC从机1数据寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_I2CSLV2_DO_REG		0X65	<span class="hljs-comment">//IIC从机2数据寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_I2CSLV3_DO_REG		0X66	<span class="hljs-comment">//IIC从机3数据寄存器</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_I2CMST_DELAY_REG	0X67	<span class="hljs-comment">//IIC主机延时管理寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_SIGPATH_RST_REG		0X68	<span class="hljs-comment">//信号通道复位寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_MDETECT_CTRL_REG	0X69	<span class="hljs-comment">//运动检测控制寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_USER_CTRL_REG		0X6A	<span class="hljs-comment">//用户控制寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_PWR_MGMT1_REG		0X6B	<span class="hljs-comment">//电源管理寄存器1</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_PWR_MGMT2_REG		0X6C	<span class="hljs-comment">//电源管理寄存器2</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_FIFO_CNTH_REG		0X72	<span class="hljs-comment">//FIFO计数寄存器高八位</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_FIFO_CNTL_REG		0X73	<span class="hljs-comment">//FIFO计数寄存器低八位</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_FIFO_RW_REG			0X74	<span class="hljs-comment">//FIFO读写寄存器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MPU_DEVICE_ID_REG		0X75	<span class="hljs-comment">//器件ID寄存器</span></span><br><br><span class="hljs-keyword">typedef</span> <span class="hljs-class"><span class="hljs-keyword">struct</span></span><br><span class="hljs-class">&#123;</span><br>    <span class="hljs-type">float</span> Accel_X;<br>    <span class="hljs-type">float</span> Accel_Y;<br>    <span class="hljs-type">float</span> Accel_Z;<br>    <span class="hljs-type">float</span> offset_Accel_X;<br>    <span class="hljs-type">float</span> offset_Accel_Y;<br>    <span class="hljs-type">float</span> offset_Accel_Z;<br><br>    <span class="hljs-type">float</span> Gyro_X;<br>    <span class="hljs-type">float</span> Gyro_Y;<br>    <span class="hljs-type">float</span> Gyro_Z;<br>    <span class="hljs-type">float</span> offset_Gyro_X;<br>    <span class="hljs-type">float</span> offset_Gyro_Y;<br>    <span class="hljs-type">float</span> offset_Gyro_Z;<br><br>    <span class="hljs-type">float</span> Angle_X;<br>    <span class="hljs-type">float</span> Angle_Y;<br>    <span class="hljs-type">float</span> Angle_Z;<br><br>    <span class="hljs-type">float</span> Temp;<br><br>&#125;IMU_Parameter;<br><br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">HAL_i2c_write</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> slave_addr, <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> reg_addr, <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> length, <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> <span class="hljs-type">const</span> *data)</span>;<br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">HAL_i2c_read</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> slave_addr, <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> reg_addr, <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> length, <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> <span class="hljs-type">const</span> *data)</span>;<br><br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">MPU6050_Init</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>;<br><span class="hljs-type">void</span> <span class="hljs-title function_">MPU6050_GET_Data</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>;<br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">mpu_dmp_init</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>;<br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">mpu_dmp_get_data</span><span class="hljs-params">(IMU_Parameter *IMU_Data)</span>;<br><br><span class="hljs-meta">#<span class="hljs-keyword">endif</span> <span class="hljs-comment">/* MPU6050_H_ */</span></span><br><br></code></pre></td></tr></table></figure>
+
+<p>如果需要移植文件的话我放到gitee了，可以自行查看：<a target="_blank" rel="noopener" href="https://gitee.com/lx2035/lx-peripheral-library/tree/master/dmp">lx外设库</a></p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/c%E8%AF%AD%E8%A8%80/" class="print-no-link">#c语言</a>
+      
+        <a href="/tags/arm/" class="print-no-link">#arm</a>
+      
+        <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/" class="print-no-link">#嵌入式硬件</a>
+      
+        <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/" class="print-no-link">#单片机</a>
+      
+        <a href="/tags/stm32/" class="print-no-link">#stm32</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>移植DMP到MPU6050获取欧拉角</div>
+      <div>https://lx2035.github.io/2022/03/29/123708855_移植DMP到MPU6050获取欧拉角/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2022年3月29日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2022/03/30/123713420_MPU6050%E4%BD%BF%E7%94%A8%E5%8D%A1%E5%B0%94%E6%9B%BC%E6%BB%A4%E6%B3%A2%E6%9D%A5%E8%8E%B7%E5%8F%96%E6%95%B0%E6%8D%AE/" title="MPU6050使用卡尔曼滤波来获取数据">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">MPU6050使用卡尔曼滤波来获取数据</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2022/03/28/123804068_%E4%BD%BF%E7%94%A8IIC%E9%A9%B1%E5%8A%A8MPU6050%E8%8E%B7%E5%8F%96%E5%85%AD%E8%BD%B4%E6%95%B0%E6%8D%AE/" title="使用IIC驱动MPU6050获取六轴数据">
+                        <span class="hidden-mobile">使用IIC驱动MPU6050获取六轴数据</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

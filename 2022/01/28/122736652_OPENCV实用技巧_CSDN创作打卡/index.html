@@ -1,0 +1,927 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="1、二维码检测  使用草料二维码生成需要的二维码：网址如下：https:&#x2F;&#x2F;cli.im&#x2F;  123456789101112131415161718192021import cv2import globimport numpy as npj&#x3D;0  detect_obj &#x3D; cv2.QRCodeDetector()path &#x3D; glob.glob(&#x27;..&#x2F;Resources&#x2F;QRcode&#x2F;">
+<meta property="og:type" content="article">
+<meta property="og:title" content="OPENCV实用技巧">
+<meta property="og:url" content="https://lx2035.github.io/2022/01/28/122736652_OPENCV%E5%AE%9E%E7%94%A8%E6%8A%80%E5%B7%A7_CSDN%E5%88%9B%E4%BD%9C%E6%89%93%E5%8D%A1/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="1、二维码检测  使用草料二维码生成需要的二维码：网址如下：https:&#x2F;&#x2F;cli.im&#x2F;  123456789101112131415161718192021import cv2import globimport numpy as npj&#x3D;0  detect_obj &#x3D; cv2.QRCodeDetector()path &#x3D; glob.glob(&#x27;..&#x2F;Resources&#x2F;QRcode&#x2F;">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/1e16b943f420ef0803f7c70442bf5fd3.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e1505c3ae505637407df8db429d0da80.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/801c5cb88e4aa8b2875ec73880658412.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c1fbcc39b314e30117712565a4a5ca71.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/5265541339995f3e61ddd8360d4d3954.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/0cdb306c273f389f27aad4f231dec2b5.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/2b0576fa3ebbc1b486030548d1e26656.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/82d95f2f50bd399c11db10e15be1e34e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a9817649893e84ee11139429557cc8d4.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f3c45ff3cfe55a637b76bcf89ebf7b7d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/96190b19c8e25447dd243e816022134e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/5d98acb5095e73e9cdf36fc070e9ff26.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e7d5aac8bd8fd1905e9a4a7a73201354.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8a9ce48926e5ab797e638dce38e3f236.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/6b4ac922293240041fc22ca728a37323.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d15dcb3492ea96c864ea849288252ecc.png">
+<meta property="article:published_time" content="2022-01-28T13:14:11.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.797Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="opencv">
+<meta property="article:tag" content="人工智能">
+<meta property="article:tag" content="计算机视觉">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/1e16b943f420ef0803f7c70442bf5fd3.png">
+  
+  
+  
+  <title>OPENCV实用技巧 - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="OPENCV实用技巧"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2022-01-28 21:14" pubdate>
+          2022年1月28日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">OPENCV实用技巧</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h2 id="1、二维码检测"><a href="#1、二维码检测" class="headerlink" title="1、二维码检测"></a>1、二维码检测</h2><font color=#0000FF>
+
+<p>使用草料二维码生成需要的二维码：<br>网址如下：<a target="_blank" rel="noopener" href="https://cli.im/">https://cli.im/</a></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/1e16b943f420ef0803f7c70442bf5fd3.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2<br>import glob<br>import numpy as np<br><br>j=<span class="hljs-number">0</span>  <br><br>detect_obj = cv2.QRCodeDetector()<br>path = glob.glob(<span class="hljs-string">&#x27;../Resources/QRcode/*.png&#x27;</span>)<br><br><span class="hljs-keyword">for</span> i in range(len(path)):<br>    img = cv2.imread(path[i])<br>    qr_info, points, qr_img = detect_obj.detectAndDecode(img)<br>    print(path[i])<br>    print(<span class="hljs-string">&#x27;二维码信息:&#x27;</span>,qr_info)<br>    <span class="hljs-keyword">if</span> qr_info!=<span class="hljs-string">&quot;&quot;</span>:<br>        j=j+<span class="hljs-number">1</span><br>        cv2.drawContours(img, [np.int32(points)], <span class="hljs-number">0</span>, (<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">255</span>), <span class="hljs-number">2</span>)<br>        cv2.imwrite(<span class="hljs-string">&#x27;../Resources/QRcode/&#x27;</span>+str(i)+<span class="hljs-string">&#x27;.jpg&#x27;</span>, img)<br>        <br>print(<span class="hljs-string">&#x27;检出个数&#x27;</span>,j,<span class="hljs-string">&#x27;；总数为3个&#x27;</span>)<br>print(<span class="hljs-string">&#x27;检测准确率为&#x27;</span>,j/<span class="hljs-number">3</span> *<span class="hljs-number">100</span>,<span class="hljs-string">&#x27;%&#x27;</span>)<br></code></pre></td></tr></table></figure>
+
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/e1505c3ae505637407df8db429d0da80.png" srcset="/img/loading.gif" lazyload></p>
+<h2 id="2、模版匹配"><a href="#2、模版匹配" class="headerlink" title="2、模版匹配"></a>2、模版匹配</h2><blockquote>
+<p>使用函数</p>
+</blockquote>
+<ul>
+<li>cv2.matchTemplate() <strong>模版匹配函数，会匹配所有的模版</strong></li>
+<li>cv2.minMaxLoc() <strong>最大匹配，匹配最大的模版</strong></li>
+</ul>
+<p>理解：就是在一张图像里面找模版图像的位置</p>
+<ul>
+<li>首先准备两张图，一张作为了模版使用，这里我直接选择截图，这样可能准确率高点</li>
+</ul>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/801c5cb88e4aa8b2875ec73880658412.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2<br><br>img = cv2.imread(<span class="hljs-string">&#x27;../Resources/lena.png&#x27;</span>, <span class="hljs-number">0</span>)<br>template = cv2.imread(<span class="hljs-string">&#x27;../Resources/le.jpg&#x27;</span>, <span class="hljs-number">0</span>)<br>h, w = template.shape[:<span class="hljs-number">2</span>]<br><br>res = cv2.matchTemplate(img, template, cv2.TM_CCOEFF)<br>min_val, max_val, min_loc, max_loc = cv2.minMaxLoc(res)<br><br>left_top = max_loc  # 左上角<br>right_bottom = (left_top[<span class="hljs-number">0</span>] + w, left_top[<span class="hljs-number">1</span>] + h)  # 右下角<br>cv2.rectangle(img, left_top, right_bottom, <span class="hljs-number">255</span>, <span class="hljs-number">2</span>)  # 画出矩形位置<br><br>cv2.imshow(<span class="hljs-string">&#x27;res&#x27;</span>,img)<br>cv2.waitKey(<span class="hljs-number">0</span>)<br></code></pre></td></tr></table></figure>
+
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c1fbcc39b314e30117712565a4a5ca71.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p><strong>关于匹配方式：</strong></p>
+<ul>
+<li>平方差匹配 <strong>CV_TM_SQDIFF</strong>：用两者的平方差来匹配，最好的匹配值为0</li>
+<li>归一化平方差匹配 <strong>CV_TM_SQDIFF_NORMED</strong></li>
+<li>相关匹配 <strong>CV_TM_CCORR</strong>：用两者的乘积匹配，数值越大表明匹配程度越好</li>
+<li>归一化相关匹配 <strong>CV_TM_CCORR_NORMED</strong></li>
+<li>相关系数匹配 <strong>CV_TM_CCOEFF</strong>：用两者的相关系数匹配，1表示完美的匹配，-1表示最差的匹配</li>
+<li>归一化相关系数匹配 <strong>CV_TM_CCOEFF_NORMED</strong></li>
+</ul>
+<p>其中上面的匹配使用的是相关系数匹配</p>
+<p><strong>如果要匹配多个物体：</strong></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2<br>import numpy as np<br>img_origin = cv2.imread(<span class="hljs-string">&#x27;../Resources/apple.jpg&#x27;</span>)<br>img = cv2.imread(<span class="hljs-string">&#x27;../Resources/apple.jpg&#x27;</span>, <span class="hljs-number">0</span>)<br>template = cv2.imread(<span class="hljs-string">&#x27;../Resources/app.jpg&#x27;</span>, <span class="hljs-number">0</span>)<br>h, w = template.shape[:<span class="hljs-number">2</span>]<br><br>res = cv2.matchTemplate(img,template,cv2.TM_CCOEFF_NORMED)<br>threshold = <span class="hljs-number">0.66</span><br><br>loc = np.where(res &gt;= threshold) # 返回所有匹配值大于<span class="hljs-number">0.8</span>的坐标<br><br><span class="hljs-keyword">for</span> pt in zip(*loc[::<span class="hljs-number">-1</span>]): <span class="hljs-meta"># zip就是把这些搞成一个集合一个个检索</span><br>    right_bottom = (pt[<span class="hljs-number">0</span>]+w,pt[<span class="hljs-number">1</span>]+h)<br>    cv2.rectangle(img_origin,pt,right_bottom,[<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">255</span>],<span class="hljs-number">0</span>)<br><br>cv2.imshow(<span class="hljs-string">&#x27;res&#x27;</span>,img_origin)<br>cv2.waitKey(<span class="hljs-number">0</span>)<br></code></pre></td></tr></table></figure>
+
+<p>这里我找了两个苹果，效果属实不行，可能是模版太少角度不行之类的，都识别到第一个苹果了，另外结果和那个置信度是有很大关联的！！！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/5265541339995f3e61ddd8360d4d3954.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="3、霍夫变换提取直线和圆"><a href="#3、霍夫变换提取直线和圆" class="headerlink" title="3、霍夫变换提取直线和圆"></a>3、霍夫变换提取直线和圆</h2><blockquote>
+<p>使用霍夫变换识别出图像中的直线和圆，大概原理就是：同一直线的r,θ相同，同一直线的r,θ相同，而同一曲线的r,θ相交于一点。</p>
+</blockquote>
+<ul>
+<li>cv2.HoughLines() 检测的二值图，r的精度（越大线越多） θ的精度（越小线越多） 累加数（越小线越多）</li>
+<li>cv2.HoughLinesP() 统计概率霍夫变换，上面的变化计算所有的点，并且不考虑起点和端点，这种进行了优化</li>
+<li>cv2.HoughCircles() 霍夫圆变换</li>
+</ul>
+<p>标准霍夫变换</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2<br>import numpy as np<br><br>img = cv2.imread(<span class="hljs-string">&#x27;../Resources/xian.jpg&#x27;</span>)<br><br>gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)<br>edges = cv2.Canny(gray, <span class="hljs-number">50</span>, <span class="hljs-number">150</span>)<br><br>lines = cv2.HoughLines(edges, <span class="hljs-number">0.8</span>, np.pi / <span class="hljs-number">180</span>, <span class="hljs-number">90</span>)<br><br><span class="hljs-keyword">for</span> line in lines: # 把所有的线都画出来<br>    rho, theta = line[<span class="hljs-number">0</span>]<br>    a = np.<span class="hljs-built_in">cos</span>(theta)<br>    b = np.<span class="hljs-built_in">sin</span>(theta)<br>    x0 = a * rho<br>    y0 = b * rho<br>    x1 = <span class="hljs-type">int</span>(x0 + <span class="hljs-number">1000</span> * (-b))<br>    y1 = <span class="hljs-type">int</span>(y0 + <span class="hljs-number">1000</span> * (a))<br>    x2 = <span class="hljs-type">int</span>(x0 - <span class="hljs-number">1000</span> * (-b))<br>    y2 = <span class="hljs-type">int</span>(y0 - <span class="hljs-number">1000</span> * (a))<br><br>    cv2.line(img, (x1, y1), (x2, y2), (<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">255</span>),<span class="hljs-number">2</span>)<br><br>cv2.imshow(<span class="hljs-string">&#x27;res&#x27;</span>, img)<br>cv2.waitKey(<span class="hljs-number">0</span>)<br></code></pre></td></tr></table></figure>
+
+<p>效果如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/0cdb306c273f389f27aad4f231dec2b5.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>统计概率霍夫变换</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2<br>import numpy as np<br><br>img = cv2.imread(<span class="hljs-string">&#x27;../Resources/xian.jpg&#x27;</span>)<br><br>gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)<br>edges = cv2.Canny(gray, <span class="hljs-number">50</span>, <span class="hljs-number">150</span>)<br># minLineLength：最短长度阈值，比这个长度短的线会被排除 maxLineGap：同一直线两点之间的最大距离<br>lines = cv2.HoughLinesP(edges, <span class="hljs-number">0.8</span>, np.pi / <span class="hljs-number">180</span>, <span class="hljs-number">90</span>,minLineLength=<span class="hljs-number">50</span>, maxLineGap=<span class="hljs-number">10</span>)<br><br># 将检测的线画出来<br><span class="hljs-keyword">for</span> line in lines:<br>    x1, y1, x2, y2 = line[<span class="hljs-number">0</span>]<br>    cv2.line(img, (x1, y1), (x2, y2), (<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">255</span>), <span class="hljs-number">2</span>, lineType=cv2.LINE_AA)<br><br>cv2.imshow(<span class="hljs-string">&#x27;res&#x27;</span>, img)<br>cv2.waitKey(<span class="hljs-number">0</span>)<br></code></pre></td></tr></table></figure>
+
+<p>效果如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/2b0576fa3ebbc1b486030548d1e26656.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>霍夫圆变换，</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2<br>import numpy as np<br><br>img = cv2.imread(<span class="hljs-string">&#x27;../Resources/xian.jpg&#x27;</span>)<br><br>gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)<br>edges = cv2.Canny(gray, <span class="hljs-number">50</span>, <span class="hljs-number">150</span>)<br># <span class="hljs-number">2</span> 变换方法，一般使用霍夫梯度法 <span class="hljs-number">3</span> 取<span class="hljs-number">1</span>表示和原图分辨率一致 <span class="hljs-number">4</span> 圆心最短距离 <span class="hljs-number">5</span> 累加器数组，和直线变换一样<br>circles = cv2.HoughCircles(edges, cv2.HOUGH_GRADIENT, <span class="hljs-number">1</span>, <span class="hljs-number">50</span>, param2=<span class="hljs-number">30</span>)<br>circles = np.int0(np.around(circles))<br><br># 将检测的圆画出来<br><span class="hljs-keyword">for</span> i in circles[<span class="hljs-number">0</span>, :]:<br>    cv2.circle(img, (i[<span class="hljs-number">0</span>], i[<span class="hljs-number">1</span>]), i[<span class="hljs-number">2</span>], (<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">255</span>), <span class="hljs-number">3</span>)  # 画出外圆<br>    cv2.circle(img, (i[<span class="hljs-number">0</span>], i[<span class="hljs-number">1</span>]), <span class="hljs-number">2</span>, (<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">255</span>), <span class="hljs-number">4</span>)  # 画出圆心<br><br>cv2.imshow(<span class="hljs-string">&#x27;res&#x27;</span>, img)<br>cv2.waitKey(<span class="hljs-number">0</span>)<br></code></pre></td></tr></table></figure>
+
+<p>效果如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/82d95f2f50bd399c11db10e15be1e34e.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="4、人脸识别"><a href="#4、人脸识别" class="headerlink" title="4、人脸识别"></a>4、人脸识别</h2><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2<br><br>faceCascade= cv2.CascadeClassifier(<span class="hljs-string">&quot;../Resources/haarcascade_frontalface_default.xml&quot;</span>)<br><br>cap = cv2.VideoCapture(<span class="hljs-number">0</span>)<br><br><span class="hljs-keyword">while</span> True:<br>    success,img = cap.read()<br>    # 使用级联分类函数进行处理<br>    # 图像，最小的检测框 检测可信度，越大越难识别，越小越不准<br>    faces = faceCascade.detectMultiScale(img,<span class="hljs-number">1.1</span>,<span class="hljs-number">5</span>)<br>    <span class="hljs-keyword">for</span> (x,y,w,h) in faces:<br>        cv2.rectangle(img,(x,y),(x+w,y+h),(<span class="hljs-number">255</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>),<span class="hljs-number">2</span>)<br>    cv2.imshow(<span class="hljs-string">&quot;Result&quot;</span>, img)<br>    <span class="hljs-keyword">if</span> cv2.waitKey(<span class="hljs-number">1</span>) &amp; <span class="hljs-number">0xFF</span> == ord(<span class="hljs-string">&#x27;q&#x27;</span>):<br>        <span class="hljs-keyword">break</span><br>cap.release() <br>cv2.destroyAllWindows()<br></code></pre></td></tr></table></figure>
+
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a9817649893e84ee11139429557cc8d4.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="5、巡线"><a href="#5、巡线" class="headerlink" title="5、巡线"></a>5、巡线</h2><blockquote>
+<p>思路如下</p>
+</blockquote>
+<ul>
+<li>二值化图像，在阈值范围内即可</li>
+<li>寻找所有符合阈值的点</li>
+<li>使用拟合函数进行拟合这里选择了一次函数</li>
+<li>之后得到拟合函数，利用阈值中最左和最右的点配合拟合函数吧图像绘制出来</li>
+</ul>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2<br>import numpy as np<br><br>img = cv2.imread(<span class="hljs-string">&#x27;../Resources/222.png&#x27;</span>) #<span class="hljs-number">180</span> <span class="hljs-number">390</span> <span class="hljs-number">482</span> <span class="hljs-number">125</span><br><br>mask=cv2.inRange(img,<span class="hljs-number">0</span>,<span class="hljs-number">10</span>) #二值化<br>kernel=np.ones((<span class="hljs-number">3</span>,<span class="hljs-number">3</span>),np.uint8)<br>erode=cv2.morphologyEx(mask,cv2.MORPH_ERODE,kernel)# 腐蚀去除噪点<br><br>def liner(img,result):<br>    n = [len(img[:,<span class="hljs-number">0</span>]),len(img[<span class="hljs-number">0</span>,:])] # 高宽 <span class="hljs-number">480</span> <span class="hljs-number">640</span><br>    (x_point,y_point)=np.nonzero(img) # 返回非<span class="hljs-number">0</span>元素的值<br><br>    <span class="hljs-keyword">if</span> len(x_point)&lt;<span class="hljs-number">2</span>:<br>        <span class="hljs-keyword">return</span> <span class="hljs-number">0</span><br><br>    f1 = np.polyfit(x_point, y_point,<span class="hljs-number">1</span>) # 使用一次函数拟合<br>    p1 = np.poly1d(f1) # 得到拟合函数，用来后面画图用<br><br>    point1 = (<span class="hljs-type">int</span>(p1(x_point[<span class="hljs-number">0</span>])),x_point[<span class="hljs-number">0</span>])<br>    point2 = (<span class="hljs-type">int</span>(p1(x_point[len(x_point) - <span class="hljs-number">1</span>])),x_point[len(x_point) - <span class="hljs-number">1</span>])<br><br>    print(point2,point1)<br><br>    result = cv2.line(result, (<span class="hljs-type">int</span>(n[<span class="hljs-number">1</span>]/<span class="hljs-number">2</span>),<span class="hljs-number">0</span>) , (<span class="hljs-type">int</span>(n[<span class="hljs-number">1</span>]/<span class="hljs-number">2</span>),n[<span class="hljs-number">0</span>]), (<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">255</span>),<span class="hljs-number">2</span>) # 画中心线<br>    result=cv2.line(result,point1,point2,(<span class="hljs-number">0</span>,<span class="hljs-number">255</span>,<span class="hljs-number">0</span>),<span class="hljs-number">2</span>) # 画需要的线<br>    cv2.imshow(<span class="hljs-string">&#x27;inside&#x27;</span>,result)<br><br>liner(mask,img)<br>cv2.waitKey(<span class="hljs-number">0</span>)<br><br>cv2.destroyAllWindows()<br></code></pre></td></tr></table></figure>
+
+<p>效果如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/f3c45ff3cfe55a637b76bcf89ebf7b7d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="6、形状检测"><a href="#6、形状检测" class="headerlink" title="6、形状检测"></a>6、形状检测</h2><blockquote>
+<p>先造一点形状出来</p>
+</blockquote>
+<p>在window的画图应用里面就可以找到这个了，我其他一些比较规则的图像也是这么出来的</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/96190b19c8e25447dd243e816022134e.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>提取轮廓</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><code class="hljs c">mport cv2<br>import numpy as np<br><br>img = cv2.imread(<span class="hljs-string">&#x27;../Resources/xing.jpg&#x27;</span>)<br><br>imgContour = img.copy()# 备份一站用来标记的。不破坏元图像<br><br>imgGray = cv2.cvtColor(img,cv2.COLOR_BGR2GRAY) #灰度<br>imgBlur = cv2.GaussianBlur(imgGray,(<span class="hljs-number">7</span>,<span class="hljs-number">7</span>),<span class="hljs-number">1</span>) #阈值<br>imgCanny = cv2.Canny(imgBlur,<span class="hljs-number">50</span>,<span class="hljs-number">50</span>) # 边缘<br># 轮廓数，轮廓索引<br>contours,hierarchy = cv2.findContours(imgCanny,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE) #提取轮廓，选择保存所有轮廓点<br><br># 下面遍历对每一个轮廓进行处理<br><span class="hljs-keyword">for</span> cnt in contours:<br>    cv2.drawContours(imgContour,cnt,<span class="hljs-number">-1</span>,(<span class="hljs-number">255</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>),<span class="hljs-number">2</span>)<br><br>cv2.imshow(<span class="hljs-string">&#x27;res&#x27;</span>,imgContour)<br>cv2.waitKey(<span class="hljs-number">0</span>)<br>cv2.destroyAllWindow()<br></code></pre></td></tr></table></figure>
+
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/5d98acb5095e73e9cdf36fc070e9ff26.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>下面开始处理轮廓，主要是根据轮廓折线的数量，因此我们就很有必要处理下这个折线</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2<br>import numpy as np<br><br>img = cv2.imread(<span class="hljs-string">&#x27;../Resources/xing.jpg&#x27;</span>)<br><br>imgContour = img.copy()# 备份一站用来标记的。不破坏元图像<br><br>imgGray = cv2.cvtColor(img,cv2.COLOR_BGR2GRAY) #灰度<br>imgBlur = cv2.GaussianBlur(imgGray,(<span class="hljs-number">7</span>,<span class="hljs-number">7</span>),<span class="hljs-number">1</span>) #阈值<br>imgCanny = cv2.Canny(imgBlur,<span class="hljs-number">50</span>,<span class="hljs-number">50</span>) # 边缘<br># 轮廓数，轮廓索引<br>contours,hierarchy = cv2.findContours(imgCanny,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE) #提取轮廓，选择保存所有轮廓点<br><br># 下面遍历对每一个轮廓进行处理<br><span class="hljs-keyword">for</span> cnt in contours:<br>    cv2.drawContours(imgContour,cnt,<span class="hljs-number">-1</span>,(<span class="hljs-number">0</span>,<span class="hljs-number">255</span>,<span class="hljs-number">0</span>),<span class="hljs-number">3</span>)<br>    # 开始处理轮廓<br>    per = cv2.arcLength(cnt,True) #计算轮廓长度<br>    # <span class="hljs-number">1</span>是源图像的某个轮廓，<span class="hljs-number">2</span>(epsilon)是一个距离值，表示多边形的轮廓接近实际轮廓的程度，值越小，越精确；参数<span class="hljs-number">3</span>表示是否闭合。<br>    num_per = cv2.approxPolyDP(cnt,<span class="hljs-number">0.01</span>*per,True) #近似函数<br>    # 做一个外接圆<br>    x,y,w,h = cv2.boundingRect(num_per)<br>    cv2.rectangle(imgContour,(x,y),(x+w,y+h),(<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">255</span>),<span class="hljs-number">2</span>)<br>    obj = len(num_per) #边长<br><br>    <span class="hljs-keyword">if</span> obj == <span class="hljs-number">3</span>:<br>        text = <span class="hljs-string">&#x27;sanjiao&#x27;</span><br>    elif obj == <span class="hljs-number">4</span>:<br>        text = <span class="hljs-string">&#x27;rec&#x27;</span><br>    elif obj == <span class="hljs-number">5</span>:<br>        text = <span class="hljs-string">&#x27;wubian&#x27;</span><br>    elif obj == <span class="hljs-number">6</span>:<br>        text = <span class="hljs-string">&#x27;liubian&#x27;</span><br>    <span class="hljs-keyword">else</span>:<br>        text = <span class="hljs-string">&#x27;roll&#x27;</span><br>    cv2.putText(imgContour,text,(x+(w<span class="hljs-comment">//2)-10,y+(h//2)-10),cv2.FONT_HERSHEY_COMPLEX,0.7,(255,0,0),2)</span><br><br>cv2.imshow(<span class="hljs-string">&#x27;res&#x27;</span>,imgContour)<br>cv2.waitKey(<span class="hljs-number">0</span>)<br>cv2.destroyAllWindow()<br><br></code></pre></td></tr></table></figure>
+
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/e7d5aac8bd8fd1905e9a4a7a73201354.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="7、手势识别"><a href="#7、手势识别" class="headerlink" title="7、手势识别"></a>7、手势识别</h2><blockquote>
+<p>采用Mediapipe</p>
+</blockquote>
+<p>MediaPipe是一款由Google开发并开源的数据流处理机器学习应用开发框架。它是一个基于图的数据处理管线，用于构建使用了多种形式的数据源，如视频、音频、传感器数据以及任何时间序列数据。 MediaPipe是跨平台的，可以运行在嵌入式平台(树莓派等)，移动设备(iOS和Android)，工作站和服务器上，并支持移动端GPU加速。 使用MediaPipe，可以将机器学习任务构建为一个图形的模块表示的数据流管道，可以包括推理模型和流媒体处理功能。</p>
+<p><strong>好说完了废话介绍，下面说下用途：</strong></p>
+<ul>
+<li>人脸检测</li>
+<li>手势识别</li>
+<li>位姿</li>
+</ul>
+<p><strong>安装一下这个库：</strong></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">pip install mediapipe<br></code></pre></td></tr></table></figure>
+
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/8a9ce48926e5ab797e638dce38e3f236.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>21个手关节坐标如下</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/6b4ac922293240041fc22ca728a37323.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><code class="hljs c">import cv2<br>import mediapipe as mp<br><br>cap = cv2.VideoCapture(<span class="hljs-number">0</span>)<br><br>mpHands = mp.solutions.hands<br>hands = mpHands.Hands()<br>mpDraw = mp.solutions.drawing_utils<br><br><span class="hljs-keyword">while</span> True:<br>    success, img = cap.read()<br>    # imgRGB = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)<br>    results = hands.process(img) #直接调用hands<br><br>    <span class="hljs-keyword">if</span> results.multi_hand_landmarks: #检测手关键的模型<br>        <span class="hljs-keyword">for</span> hand in results.multi_hand_landmarks:<br>            <span class="hljs-keyword">for</span> id, lm in enumerate(hand.landmark):<br>                h, w, c = img.shape<br>                cx, cy = <span class="hljs-type">int</span>(lm.x * w), <span class="hljs-type">int</span>(lm.y * h)<br>                print(id, cx, cy)<br>                cv2.circle(img, (cx, cy), <span class="hljs-number">5</span>, (<span class="hljs-number">0</span>, <span class="hljs-number">255</span>, <span class="hljs-number">0</span>), cv2.FILLED)<br>            mpDraw.draw_landmarks(img, hand, mpHands.HAND_CONNECTIONS) # 连接关键点函数<br><br>    cv2.imshow(<span class="hljs-string">&quot;res&quot;</span>, img)<br>    cv2.waitKey(<span class="hljs-number">1</span>)<br></code></pre></td></tr></table></figure>
+
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/d15dcb3492ea96c864ea849288252ecc.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/opencv/" class="print-no-link">#opencv</a>
+      
+        <a href="/tags/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/" class="print-no-link">#人工智能</a>
+      
+        <a href="/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89/" class="print-no-link">#计算机视觉</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>OPENCV实用技巧</div>
+      <div>https://lx2035.github.io/2022/01/28/122736652_OPENCV实用技巧_CSDN创作打卡/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2022年1月28日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2022/01/29/122747635_PYQT%E5%9F%BA%E6%9C%AC%E9%85%8D%E7%BD%AE%E8%AE%B0%E5%BD%95%EF%BC%88%E4%B8%80%EF%BC%89/" title="PYQT基本配置记录（一）">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">PYQT基本配置记录（一）</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2022/01/27/122721941_%E5%A4%96%E6%96%87%E6%96%87%E7%8C%AE%E7%BF%BB%E8%AF%91%EF%BC%88OCR+Deepl+Mathpix%EF%BC%89_CSDN%E5%88%9B%E4%BD%9C%E6%89%93%E5%8D%A1/" title="外文文献翻译（OCR+Deepl+Mathpix）">
+                        <span class="hidden-mobile">外文文献翻译（OCR+Deepl+Mathpix）</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

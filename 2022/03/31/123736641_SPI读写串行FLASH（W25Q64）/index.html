@@ -1,0 +1,946 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="1、SPI协议SPI 协议是由摩托罗拉公司提出的通讯协议(Serial Peripheral Interface)，即串行外围设备接口，是一种高速全双工的通信总线。它被广泛地使用在 ADC、 LCD 等设备与 MCU 间，&#x3D;&#x3D;要求通讯速率较高的场合。&#x3D;&#x3D;这里就可以对比下iic，iic的速率较低，一般是低速设备之间通讯。 1、硬件连接常见的SPI硬件连接图如下">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SPI读写串行FLASH（W25Q64）">
+<meta property="og:url" content="https://lx2035.github.io/2022/03/31/123736641_SPI%E8%AF%BB%E5%86%99%E4%B8%B2%E8%A1%8CFLASH%EF%BC%88W25Q64%EF%BC%89/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="1、SPI协议SPI 协议是由摩托罗拉公司提出的通讯协议(Serial Peripheral Interface)，即串行外围设备接口，是一种高速全双工的通信总线。它被广泛地使用在 ADC、 LCD 等设备与 MCU 间，&#x3D;&#x3D;要求通讯速率较高的场合。&#x3D;&#x3D;这里就可以对比下iic，iic的速率较低，一般是低速设备之间通讯。 1、硬件连接常见的SPI硬件连接图如下">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/95bd2d136eaf6fa134b1199485684f26.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a72c55fbe86582b47d2b27e7e33d3125.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/6aed6f64a9c4ccd11412780d5d5e01c7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/4847e72669e7fa260f9e8e994cd7aab6.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/4b5e1c41dcd487591f9e03735b9e476e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/9304c551211582836fb6d0fe8c15c994.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/abc10f0ced29de0eebbf077315a496ce.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/9d63d4181170ffff737539494a09ddd8.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8e9064940e6b2955d6fa52cec2c17980.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/43a0cab2b8932e5666ae4951e68d8ab0.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e2a9ba01c09f1da395d1a701b6275cc1.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ee6cc9458b56a12fd476e88e02397de4.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/0f6445f877ca3d9a90d132f523aac224.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/12a33325852d3ed9506e49eec5fdede3.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c6d0877c3604f71df74837c6e58a63bb.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b90fc754dc15237958bf09cb564798f5.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/6828765450a3c18338766c60859e57f2.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c29c30af019069e99597378ee750beb4.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/0b2f130b974e9a9f5691efeed9293ed2.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/776c4d2c874f2cd4a5ef964441bdc517.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a4d0e0beca5730f8728a9d3678800b8a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e8c25adef39efae25235f9401d5f70f1.png">
+<meta property="article:published_time" content="2022-03-31T11:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.822Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="arm">
+<meta property="article:tag" content="ide">
+<meta property="article:tag" content="stm32">
+<meta property="article:tag" content="单片机">
+<meta property="article:tag" content="嵌入式硬件">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/95bd2d136eaf6fa134b1199485684f26.png">
+  
+  
+  
+  <title>SPI读写串行FLASH（W25Q64） - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="SPI读写串行FLASH（W25Q64）"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2022-03-31 19:00" pubdate>
+          2022年3月31日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">SPI读写串行FLASH（W25Q64）</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h2 id="1、SPI协议"><a href="#1、SPI协议" class="headerlink" title="1、SPI协议"></a>1、SPI协议</h2><p>SPI 协议是由摩托罗拉公司提出的通讯协议(Serial Peripheral Interface)，即串行外围设备接口，是一种高速全双工的通信总线。它被广泛地使用在 ADC、 LCD 等设备与 MCU 间，&#x3D;&#x3D;要求通讯速率较高的场合。&#x3D;&#x3D;这里就可以对比下iic，iic的速率较低，一般是低速设备之间通讯。</p>
+<h3 id="1、硬件连接"><a href="#1、硬件连接" class="headerlink" title="1、硬件连接"></a>1、硬件连接</h3><p>常见的SPI硬件连接图如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/95bd2d136eaf6fa134b1199485684f26.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>相关引脚说明如下：</p>
+<ul>
+<li><strong>SS（Slave Select)：</strong> 从设备选择信号线，常称为片选信号线，&#x3D;&#x3D;也称为 NSS、 CS&#x3D;&#x3D;，以下用 NSS 表示。 当有多个 SPI 从设备与 SPI 主机相连时，设备的其它信号线 SCK、MOSI 及 MISO 同时并联到相同的 SPI 总线上，即无论有多少个从设备，都共同只使用这 3 条总线；而每个从设备都有独立的这一条 NSS 信号线，本信号线独占主机的一个引脚，&#x3D;&#x3D;即有多少个从设备，就有多少条片选信号线。&#x3D;&#x3D; I2C 协议中通过设备地址来寻址、选中总线上的某个设备并与其进行通讯；而 SPI 协议中没有设备地址，它使用 NSS 信号线来寻址，&#x3D;&#x3D;当主机要选择从设备时，把该从设备的 NSS 信号线设置为低电平，该从设备即被选中，即片选有效，接着主机开始与被选中的从设备进行 SPI 通讯&#x3D;&#x3D;。所以SPI 通讯以 <strong>NSS 线置低电平为开始信号，以 NSS 线被拉高作为结束信号。</strong>(这里可以对比下和IIC的区别，iic需要我们手动写开始和停止信号)</li>
+<li><strong>SCK (Serial Clock)：</strong> 时钟信号线，用于通讯数据同步。&#x3D;&#x3D;它由通讯主机产生，决定了通讯的速率，不同的设备支持的最高时钟频率不一样，如 STM32 的 SPI 时钟频率最大为fpclk&#x2F;2&#x3D;&#x3D;，两个设备之间通讯时，&#x3D;&#x3D;通讯速率受限于低速设备。&#x3D;&#x3D;</li>
+<li><strong>MOSI (Master Output， Slave Input)：</strong> 主设备输出&#x2F;从设备输入引脚。&#x3D;&#x3D;主机的数据从这条信号线输出，从机由这条信号线读入主机发送的数据，即这条线上数据的方向为主机到从机&#x3D;&#x3D;。</li>
+<li><strong>MISO(Master Input,， Slave Output)：</strong> 主设备输入&#x2F;从设备输出引脚。&#x3D;&#x3D;主机从这条信号线读入数据，从机的数据由这条信号线输出到主机&#x3D;&#x3D;，即在这条线上数据的方向为从机到主机。</li>
+</ul>
+<h3 id="2、通讯时序"><a href="#2、通讯时序" class="headerlink" title="2、通讯时序"></a>2、通讯时序</h3><blockquote>
+<p>常见的SPI通信时序如下所示：</p>
+</blockquote>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a72c55fbe86582b47d2b27e7e33d3125.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br><strong>下面我们对这个协议里面的过程做逐一介绍：</strong></p>
+<ul>
+<li>1处， NSS 信号线由高变低，是 SPI 通讯的起始信号。 NSS 是每个从机各自独占的信号线，<strong>当从机在自己的 NSS 线检测到起始信号后，就知道自己被主机选中了</strong>，开始准备与主机通讯。</li>
+<li>6处， NSS 信号由低变高，是 SPI 通讯的停止信号，表示本次通讯结束，从机的选中状态被取消。</li>
+<li>下面是数据线和时钟还是片选信号的设置，其实从图中也能看出了，SPI 使用 MOSI 及 MISO 信号线来传输数据，使用 SCK 信号线进行数据同步。 MOSI及 MISO 数据线在 SCK 的每个时钟周期传输一位数据，且数据输入输出是同时进行的。数据传输时， MSB 先行或 LSB 先行并没有作硬性规定，但要保证两个 SPI 通讯设备之间使用同样的协定，就是要么都用MSB先行，要么就都是LSB先行。</li>
+</ul>
+<p>下面图中是我捕获了逻辑分析仪数据得出的MSB先行还是LSB先行的区别所在：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/6aed6f64a9c4ccd11412780d5d5e01c7.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面为MSB先行：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/4847e72669e7fa260f9e8e994cd7aab6.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<ul>
+<li>图中的2、3、4、5标号处，&#x3D;&#x3D;MOSI 及 MISO 的数据在 SCK 的上升沿期间变化输出，在 SCK 的下降沿时被采样&#x3D;&#x3D;。即在 SCK 的下降沿时刻， &#x3D;&#x3D;MOSI 及 MISO 的数据有效，高电平时表示数据“1”，为低电平时表示数据“0”&#x3D;&#x3D;。在其它时刻，数据无效，MOSI 及 MISO为下一次表示数据做准备。</li>
+</ul>
+<p>下面图中我也用逻辑分析仪捕获到的数据对这一现象作说明，首先是开始和结束的信号，可以看到时钟信号拉低后，设备就被使能了，就可以进行通信了！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/4b5e1c41dcd487591f9e03735b9e476e.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面我们来重点关注下我们的这个数据位，可以看到每次始终线变化八次进行数据改变，就对应我们一个字节的数据，在上升沿的时候数据开始变化，下降沿的时候读取数据，就是我们在通信过程中收发的数据了！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/9304c551211582836fb6d0fe8c15c994.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>&#x3D;&#x3D;当然，SPI 每次数据传输可以 8 位或 16 位为单位，每次传输的单位数不受限制，这个是需要我们自己去设置的，这里我们只是用最常规的方法举个例子！&#x3D;&#x3D;</p>
+<h3 id="3、不同的通信模式"><a href="#3、不同的通信模式" class="headerlink" title="3、不同的通信模式"></a>3、不同的通信模式</h3><p>当然上面介绍的其实只是一种通信方式，SPI 一共有四种通讯模式，它们的主要区别是总线空闲时 SCK 的时钟状态以及数据采样时刻。为方便说明，在此引入&#x3D;&#x3D;时钟极性 CPOL”和“时钟相位 CPHA&#x3D;&#x3D;的概念。</p>
+<ul>
+<li>这个在我们CUBEMX的配置页面中很直观的展现出来了，如下所示：</li>
+</ul>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/abc10f0ced29de0eebbf077315a496ce.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<ul>
+<li><p>时钟极性 CPOL 是指 SPI 通讯设备处于空闲状态时， SCK 信号线的电平信号(&#x3D;&#x3D;即 SPI 通讯开始前、NSS 线为高电平时 SCK 的状态&#x3D;&#x3D;)。 CPOL&#x3D;0 时， SCK 在空闲状态时为低电平，CPOL&#x3D;1 时，则相反。</p>
+</li>
+<li><p>时钟相位 CPHA 是指数据的采样的时刻，&#x3D;&#x3D;当 CPHA&#x3D;0 时， MOSI 或 MISO 数据线上的信号将会在 SCK 时钟线的“奇数边沿” 被采样。当 CPHA&#x3D;1 时，数据线在 SCK 的“偶数边沿” 采样&#x3D;&#x3D;。</p>
+</li>
+</ul>
+<blockquote>
+<p>CPHA&#x3D;0的时候因为时钟极性变化不同数据传输的不同</p>
+</blockquote>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/9d63d4181170ffff737539494a09ddd8.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>无论 CPOL&#x3D;0 还是&#x3D;1，因为我们配置的时钟相位 CPHA&#x3D;0，&#x3D;&#x3D;在图中可以看到， 采样时刻都是在 SCK 的奇数边沿&#x3D;&#x3D;。注意当 &#x3D;&#x3D;CPOL&#x3D;0 的时候，时钟的奇数边沿是上升沿，而CPOL&#x3D;1 的时候，时钟的奇数边沿是下降沿&#x3D;&#x3D;。所以 SPI 的采样时刻不是由上升&#x2F;下降沿决定的。 MOSI 和 MISO 数据线的有效信号在 SCK 的奇数边沿保持不变，数据信号将在 SCK 奇数边沿时被采样，在非采样时刻， MOSI 和 MISO 的有效信号才发生切换。</p>
+<blockquote>
+<p>CPHA&#x3D;1的时候因为时钟极性变化不同数据传输的不同</p>
+</blockquote>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/8e9064940e6b2955d6fa52cec2c17980.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>同样的从上面的图中我们也可以看出就是CPHA&#x3D;1 时，不受 CPOL 的影响，数据信号在 SCK 的偶数边沿被采样</p>
+<blockquote>
+<p>下面这里我还是用逻辑分析仪对上面进行介绍，可以比较直观的看明白这个过程</p>
+</blockquote>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/43a0cab2b8932e5666ae4951e68d8ab0.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br><strong>因此随着这两个位的不同，SPI就会有四种模式，如下表所示：</strong></p>
+<table>
+<thead>
+<tr>
+<th>SPI模式</th>
+<th>CPOL</th>
+<th>CPHA</th>
+<th>空闲时SCK时钟</th>
+<th>采样时刻</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>低电平</td>
+<td>奇数边沿</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>低电平</td>
+<td>偶数边沿</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+<td>高电平</td>
+<td>奇数边沿</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>1</td>
+<td>高电平</td>
+<td>偶数边沿</td>
+</tr>
+</tbody></table>
+<p>对于STM32而言，基本上是移植了这个SPI所有的功能，然后还做了一些辅助功能，就比如我们有的时候不需要那个读取数据，只需要写数据什么的，或者只需要接收数据，这样的，stm32的硬件spi也都做了相应的适配，下图我对每个功能做了简单的说明</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/e2a9ba01c09f1da395d1a701b6275cc1.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="2、W25Q64介绍"><a href="#2、W25Q64介绍" class="headerlink" title="2、W25Q64介绍"></a>2、W25Q64介绍</h2><blockquote>
+<p>好，那我们学了东西是要拿来用的对吧，不然学了没用啊对吧，这里就以一个比较经典的SPI设备为例，就是一般的开发板上都会有的W25Q64芯片。</p>
+</blockquote>
+<p>这个是FLASH芯片，FLSAH 存储器又称闪存，它与 EEPROM 都是掉电后数据不丢失的存储器，但 FLASH存储器容量普遍大于 EEPROM，现在基本取代了它的地位。在存储控制上，EEPROM和最主要的区别是 FLASH 芯片只能一大片一大片地擦写，而 EEPROM 可以单个字节擦写。</p>
+<blockquote>
+<p>这里我们再看下W25Q64的常用指令表</p>
+</blockquote>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/ee6cc9458b56a12fd476e88e02397de4.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里以读取设备ID为例，根据上面的指令表，发送9FH，就是向他要设备ID的意思：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/0f6445f877ca3d9a90d132f523aac224.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>他的返回情况如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/12a33325852d3ed9506e49eec5fdede3.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>主机FLASH 芯片发送第一个字节数据为“9F h” ，当 FLASH 芯片收到该数据后，它会解读成主机向它发送了“JEDEC 指令”，然后它就作出该命令的响应： 通过 MISO 线把它的&#x3D;&#x3D;厂商 ID(M7-M0)及芯片类型(ID15-0)发送给主机&#x3D;&#x3D;，主机接收到指令响应后可进行校验。</p>
+<h2 id="3、SPI读写驱动编写"><a href="#3、SPI读写驱动编写" class="headerlink" title="3、SPI读写驱动编写"></a>3、SPI读写驱动编写</h2><p>首先我们看下他的这个原理图如下所示</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c6d0877c3604f71df74837c6e58a63bb.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>在cubemx中进行对应的配置如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b90fc754dc15237958bf09cb564798f5.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里再根据原理图设置一个片选引脚</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/6828765450a3c18338766c60859e57f2.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这样我们的基本配置工作就完成了，下面就是代码部分了，我们先看下我们上面提到的读取ID的部分，这里要注意就是片选信号这里如果选择了软件的方式，那就是每次读写之前都要把片选拉低，然后结束后再把片选拉高！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c29c30af019069e99597378ee750beb4.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>然后是检查是否繁忙，flash芯片提供了一个寄存器，我们主要是关心他的第0位，当这个位为“1”时，表明 FLASH芯片处于忙碌状态，它可能正在对内部的存储矩阵进行“擦除”或“数据写入”的操作。</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/0b2f130b974e9a9f5691efeed9293ed2.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后就是读写函数了，大概就是先擦除，然后选好地址，然后在写入，之后我们在原来设定的地址读取就行了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/776c4d2c874f2cd4a5ef964441bdc517.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后我们在主函数初始化中加入下面的代码</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a4d0e0beca5730f8728a9d3678800b8a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>将程序下载到开发板，效果如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/e8c25adef39efae25235f9401d5f70f1.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="4、源码"><a href="#4、源码" class="headerlink" title="4、源码"></a>4、源码</h2><p>w25q64.c</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-comment">/*</span><br><span class="hljs-comment"> * w25q64.c</span><br><span class="hljs-comment"> *</span><br><span class="hljs-comment"> *  Created on: Mar 25, 2022</span><br><span class="hljs-comment"> *      Author: LX</span><br><span class="hljs-comment"> */</span><br><br><span class="hljs-comment">/* W25Q64的指令 */</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;w25q64.h&quot;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;stdio.h&quot;</span></span><br><br><span class="hljs-type">uint8_t</span> w25x_read_id = <span class="hljs-number">0x90</span>;                    <span class="hljs-comment">// 读ID</span><br><span class="hljs-type">uint8_t</span> m_addr[<span class="hljs-number">3</span>]    = &#123;<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>&#125;;                 <span class="hljs-comment">// 测试地址0x000000</span><br><span class="hljs-type">uint8_t</span> check_addr   = <span class="hljs-number">0x05</span>;                    <span class="hljs-comment">// 检查线路是否繁忙</span><br><span class="hljs-type">uint8_t</span> enable_write = <span class="hljs-number">0x06</span>;                    <span class="hljs-comment">// 使能了才能改变芯片数据</span><br><span class="hljs-type">uint8_t</span> erase_addr   = <span class="hljs-number">0x20</span>;                    <span class="hljs-comment">// 擦除命令</span><br><span class="hljs-type">uint8_t</span> write_addr   = <span class="hljs-number">0x02</span>;                    <span class="hljs-comment">// 写数据命令</span><br><span class="hljs-type">uint8_t</span> read_addr    = <span class="hljs-number">0x03</span>;                    <span class="hljs-comment">// 读数据命令</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> CS_HIGH HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, GPIO_PIN_SET)</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> CS_LOW HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, GPIO_PIN_RESET)</span><br><br><span class="hljs-keyword">extern</span> SPI_HandleTypeDef hspi1;<br><span class="hljs-meta">#<span class="hljs-keyword">define</span> W25Q64SPI hspi1</span><br><br><span class="hljs-type">void</span> <span class="hljs-title function_">ReadID</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>    <span class="hljs-type">uint8_t</span> temp_ID[<span class="hljs-number">5</span>] = &#123;<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>&#125;;<br>    CS_LOW;<br>    HAL_SPI_Transmit(&amp;W25Q64SPI, &amp;w25x_read_id, <span class="hljs-number">1</span>, <span class="hljs-number">100</span>);<br>    HAL_SPI_Receive(&amp;W25Q64SPI, temp_ID, <span class="hljs-number">5</span>, <span class="hljs-number">100</span>);<br>    CS_HIGH;<br>    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;ID为 %x%x\n&quot;</span>,temp_ID[<span class="hljs-number">3</span>],temp_ID[<span class="hljs-number">4</span>]);<br>&#125;<br><span class="hljs-type">void</span> <span class="hljs-title function_">CheckBusy</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>    <span class="hljs-type">uint8_t</span> status=<span class="hljs-number">1</span>;<br>    <span class="hljs-type">uint32_t</span> timeCount=<span class="hljs-number">0</span>;<br>    <span class="hljs-keyword">do</span><br>    &#123;<br>        timeCount++;<br>        <span class="hljs-keyword">if</span>(timeCount &gt; <span class="hljs-number">0xEFFFFFFF</span>) <span class="hljs-comment">//等待超时</span><br>        &#123;<br>        &#125;<br>        CS_LOW;<br>        HAL_SPI_Transmit(&amp;W25Q64SPI, &amp;check_addr, <span class="hljs-number">1</span>, <span class="hljs-number">100</span>);<br>        HAL_SPI_Receive(&amp;W25Q64SPI, &amp;status, <span class="hljs-number">1</span>, <span class="hljs-number">100</span>);<br>        CS_HIGH;<br>    &#125;<span class="hljs-keyword">while</span>((status&amp;<span class="hljs-number">0x01</span>)==<span class="hljs-number">0x01</span>);<br>&#125;<br><br><span class="hljs-comment">/* 写入数据 */</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">ReadData</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>    <span class="hljs-type">uint8_t</span> temp_wdata[] = <span class="hljs-string">&quot;STM32串行FLASH读取&quot;</span>;<br>    CheckBusy();<br><br>    CS_LOW;<br>    HAL_SPI_Transmit(&amp;W25Q64SPI, &amp;enable_write, <span class="hljs-number">1</span>, <span class="hljs-number">100</span>);<span class="hljs-comment">//使能写入</span><br>    CS_HIGH;<br><br>    CS_LOW;<br>    HAL_SPI_Transmit(&amp;W25Q64SPI, &amp;erase_addr, <span class="hljs-number">1</span>, <span class="hljs-number">100</span>);<span class="hljs-comment">//擦除命令</span><br>    HAL_SPI_Transmit(&amp;W25Q64SPI, m_addr, <span class="hljs-number">3</span>, <span class="hljs-number">100</span>);<span class="hljs-comment">//擦除的地址</span><br>    CS_HIGH;<br><br>    CheckBusy();<br>    CS_LOW;<br>    HAL_SPI_Transmit(&amp;W25Q64SPI, &amp;enable_write, <span class="hljs-number">1</span>, <span class="hljs-number">100</span>);<span class="hljs-comment">//使能写入</span><br>    CS_HIGH;<br><br>    CS_LOW;<br>    HAL_SPI_Transmit(&amp;W25Q64SPI, &amp;write_addr, <span class="hljs-number">1</span>, <span class="hljs-number">100</span>);<span class="hljs-comment">//写入命令</span><br>    HAL_SPI_Transmit(&amp;W25Q64SPI, m_addr, <span class="hljs-number">3</span>, <span class="hljs-number">100</span>);<span class="hljs-comment">//写入地址</span><br>    HAL_SPI_Transmit(&amp;W25Q64SPI, temp_wdata, <span class="hljs-keyword">sizeof</span>(temp_wdata), <span class="hljs-number">100</span>);<span class="hljs-comment">//写入数据</span><br>    CS_HIGH;<br>&#125;<br><span class="hljs-type">void</span> <span class="hljs-title function_">WriteData</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>    <span class="hljs-type">uint8_t</span> temp_rdata[<span class="hljs-number">128</span>] = &#123;<span class="hljs-number">0</span>&#125;;<br><br>    CheckBusy();<br><br>    CS_LOW;<br>    HAL_SPI_Transmit(&amp;W25Q64SPI, &amp;read_addr, <span class="hljs-number">1</span>, <span class="hljs-number">100</span>);<br>    HAL_SPI_Transmit(&amp;W25Q64SPI, m_addr, <span class="hljs-number">3</span>, <span class="hljs-number">100</span>);<br>    HAL_SPI_Receive(&amp;W25Q64SPI, temp_rdata, <span class="hljs-keyword">sizeof</span>(temp_rdata), <span class="hljs-number">100</span>);<br>    CS_HIGH;<br><br>    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;写入的数据为:%s\n&quot;</span>,temp_rdata);<br>&#125;<br><br></code></pre></td></tr></table></figure>
+
+<p>w25q64.h</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-comment">/*</span><br><span class="hljs-comment"> * w25q64.h</span><br><span class="hljs-comment"> *</span><br><span class="hljs-comment"> *  Created on: Mar 25, 2022</span><br><span class="hljs-comment"> *      Author: LX</span><br><span class="hljs-comment"> */</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">ifndef</span> W25Q64_H_</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> W25Q64_H_</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;main.h&quot;</span></span><br><br><span class="hljs-type">void</span> <span class="hljs-title function_">ReadID</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>;<br><span class="hljs-type">void</span> <span class="hljs-title function_">ReadData</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>;<br><span class="hljs-type">void</span> <span class="hljs-title function_">WriteData</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>;<br><br><span class="hljs-meta">#<span class="hljs-keyword">endif</span> <span class="hljs-comment">/* W25Q64_H_ */</span></span><br><br></code></pre></td></tr></table></figure>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/arm/" class="print-no-link">#arm</a>
+      
+        <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/" class="print-no-link">#嵌入式硬件</a>
+      
+        <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/" class="print-no-link">#单片机</a>
+      
+        <a href="/tags/ide/" class="print-no-link">#ide</a>
+      
+        <a href="/tags/stm32/" class="print-no-link">#stm32</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>SPI读写串行FLASH（W25Q64）</div>
+      <div>https://lx2035.github.io/2022/03/31/123736641_SPI读写串行FLASH（W25Q64）/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2022年3月31日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2022/04/01/123736515_stm32%E5%86%85%E9%83%A8Flash%E8%AF%BB%E5%86%99/" title="stm32内部Flash读写">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">stm32内部Flash读写</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2022/03/30/123713420_MPU6050%E4%BD%BF%E7%94%A8%E5%8D%A1%E5%B0%94%E6%9B%BC%E6%BB%A4%E6%B3%A2%E6%9D%A5%E8%8E%B7%E5%8F%96%E6%95%B0%E6%8D%AE/" title="MPU6050使用卡尔曼滤波来获取数据">
+                        <span class="hidden-mobile">MPU6050使用卡尔曼滤波来获取数据</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

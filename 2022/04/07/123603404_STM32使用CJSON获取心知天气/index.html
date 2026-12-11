@@ -1,0 +1,940 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="本文是接着上一篇文章的后续来写，上一篇写的太长了后面太累了就没写完，决定就是新开一篇来继续把他写完。  上一篇文章为： STM32使用esp01s上云，MQTT.fx调试 1、程序配置建议可以看这篇博主讲的，我觉得讲的很好，这里我把他的内容变成我自己的来用下，链接如下：  https:&#x2F;&#x2F;blog.csdn.net&#x2F;weixin_45488643&#x2F;article&#x2F;details&#x2F;10713206">
+<meta property="og:type" content="article">
+<meta property="og:title" content="STM32使用CJSON获取心知天气">
+<meta property="og:url" content="https://lx2035.github.io/2022/04/07/123603404_STM32%E4%BD%BF%E7%94%A8CJSON%E8%8E%B7%E5%8F%96%E5%BF%83%E7%9F%A5%E5%A4%A9%E6%B0%94/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="本文是接着上一篇文章的后续来写，上一篇写的太长了后面太累了就没写完，决定就是新开一篇来继续把他写完。  上一篇文章为： STM32使用esp01s上云，MQTT.fx调试 1、程序配置建议可以看这篇博主讲的，我觉得讲的很好，这里我把他的内容变成我自己的来用下，链接如下：  https:&#x2F;&#x2F;blog.csdn.net&#x2F;weixin_45488643&#x2F;article&#x2F;details&#x2F;10713206">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/566bad93ea272637141d3e447c3c126c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/89dfc841958498d1f1678f0f0401cbe9.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b4c7b41e2e8c193b89c9e5e3a627e957.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ccd341612ae56d33854205fa15d5584f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/eb63a2791aeaa1620e28a4d19fe3912a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b7daf25a1b524ec078185965f65c73e5.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b77ebef95f33b629ed5b3822c06c8cca.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/509377ed2729fdd268e95c513398296a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/5ee67a63287db4ad9c07620af61ba0e6.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/cfbf8b4cc17e404d26a5a93d4a367fc8.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/1357a9a1b317df4d73cd2fe9fdc6c3aa.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/20ace4f2d02e1d4090a5b664ce8e6a7e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/26a9efbc6733edefa85e299878543c27.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b35388d5c2a643591c492c954ea45c34.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/d1a806d089652935856ee704a95d2351.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/0c188acac571b8bd80648ff429ad9528.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8bf7c55c70260864593ac1873a9534be.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f141a40f8fc15d3925f6fd0c268cd3c0.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f33fa941458d6052f7b0c6b8e70ce97e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/895ea0926b1cfb135ae99f5d1ac50def.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/082b7d7e7c2d0646c189c5746bfb051d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/80cf302603f3c7c3197fd90268267607.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/79ade0842834404e27f97b42bb6ca835.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/bdabc79207a32996abd366ff0c2fde17.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b841afb60659ffc4723c7c4cec721838.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b1848f10ae8e943d8f98dff1ce0e8e0b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c21f8574475903ab9c571ebd6e267719.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ff4e0bb58c790f91c2f8ee4d5be76351.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/2f10cbe9f9f42c04626d1b3faa96d60e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a28ba6d22757a51cc981a677c2d1901c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/03deeb0a117b538829000ef6b2617ff6.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8cd56adfedfec9dbba60f420de56c339.png">
+<meta property="article:published_time" content="2022-04-07T15:45:00.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.815Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="iot">
+<meta property="article:tag" content="mcu">
+<meta property="article:tag" content="stm32">
+<meta property="article:tag" content="单片机">
+<meta property="article:tag" content="嵌入式硬件">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/566bad93ea272637141d3e447c3c126c.png">
+  
+  
+  
+  <title>STM32使用CJSON获取心知天气 - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="STM32使用CJSON获取心知天气"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2022-04-07 23:45" pubdate>
+          2022年4月7日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">STM32使用CJSON获取心知天气</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <blockquote>
+<p>本文是接着上一篇文章的后续来写，上一篇写的太长了后面太累了就没写完，决定就是新开一篇来继续把他写完。</p>
+</blockquote>
+<p>上一篇文章为： <a target="_blank" rel="noopener" href="https://blog.csdn.net/m0_51220742/article/details/122869177?spm=1001.2014.3001.5502">STM32使用esp01s上云，MQTT.fx调试</a></p>
+<h2 id="1、程序配置"><a href="#1、程序配置" class="headerlink" title="1、程序配置"></a>1、程序配置</h2><p>建议可以看这篇博主讲的，我觉得讲的很好，这里我把他的内容变成我自己的来用下，链接如下：</p>
+<blockquote>
+<p><a target="_blank" rel="noopener" href="https://blog.csdn.net/weixin_45488643/article/details/107132066">https://blog.csdn.net/weixin_45488643/article/details/107132066</a></p>
+</blockquote>
+<p><strong>我们使用的别人库来进行解析和生成json的</strong>，库文件地址 <a target="_blank" rel="noopener" href="https://github.com/DaveGamble/cJSON">https://github.com/DaveGamble/cJSON</a></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/566bad93ea272637141d3e447c3c126c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后就可以配置串口了，这里最好是把工程的堆栈设置的大一点，可能会出现溢出的问题</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/89dfc841958498d1f1678f0f0401cbe9.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>新建工程将文件添加到我们工程目录下</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b4c7b41e2e8c193b89c9e5e3a627e957.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="2、新建json数据"><a href="#2、新建json数据" class="headerlink" title="2、新建json数据"></a>2、新建json数据</h2><blockquote>
+<p>下面就可以测试新建json数据和解析json数据了</p>
+</blockquote>
+<p>新建数据，就是上面提到的那个test.c里面提供了我们需要的测试函数，这里我贴出源码，供测试使用</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br><span class="line">141</span><br><span class="line">142</span><br><span class="line">143</span><br><span class="line">144</span><br><span class="line">145</span><br><span class="line">146</span><br><span class="line">147</span><br><span class="line">148</span><br><span class="line">149</span><br><span class="line">150</span><br><span class="line">151</span><br><span class="line">152</span><br><span class="line">153</span><br><span class="line">154</span><br><span class="line">155</span><br><span class="line">156</span><br><span class="line">157</span><br><span class="line">158</span><br><span class="line">159</span><br><span class="line">160</span><br><span class="line">161</span><br><span class="line">162</span><br><span class="line">163</span><br><span class="line">164</span><br><span class="line">165</span><br><span class="line">166</span><br><span class="line">167</span><br><span class="line">168</span><br><span class="line">169</span><br><span class="line">170</span><br><span class="line">171</span><br><span class="line">172</span><br><span class="line">173</span><br><span class="line">174</span><br><span class="line">175</span><br><span class="line">176</span><br><span class="line">177</span><br><span class="line">178</span><br><span class="line">179</span><br><span class="line">180</span><br><span class="line">181</span><br><span class="line">182</span><br><span class="line">183</span><br><span class="line">184</span><br><span class="line">185</span><br><span class="line">186</span><br><span class="line">187</span><br><span class="line">188</span><br><span class="line">189</span><br><span class="line">190</span><br><span class="line">191</span><br><span class="line">192</span><br><span class="line">193</span><br><span class="line">194</span><br><span class="line">195</span><br><span class="line">196</span><br><span class="line">197</span><br><span class="line">198</span><br><span class="line">199</span><br><span class="line">200</span><br><span class="line">201</span><br><span class="line">202</span><br><span class="line">203</span><br><span class="line">204</span><br><span class="line">205</span><br><span class="line">206</span><br><span class="line">207</span><br><span class="line">208</span><br><span class="line">209</span><br><span class="line">210</span><br><span class="line">211</span><br><span class="line">212</span><br><span class="line">213</span><br><span class="line">214</span><br><span class="line">215</span><br><span class="line">216</span><br><span class="line">217</span><br><span class="line">218</span><br><span class="line">219</span><br><span class="line">220</span><br><span class="line">221</span><br><span class="line">222</span><br><span class="line">223</span><br><span class="line">224</span><br><span class="line">225</span><br><span class="line">226</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">record</span></span><br><span class="hljs-class">&#123;</span><br>    <span class="hljs-type">const</span> <span class="hljs-type">char</span> *precision;<br>    <span class="hljs-type">double</span> lat;<br>    <span class="hljs-type">double</span> lon;<br>    <span class="hljs-type">const</span> <span class="hljs-type">char</span> *address;<br>    <span class="hljs-type">const</span> <span class="hljs-type">char</span> *city;<br>    <span class="hljs-type">const</span> <span class="hljs-type">char</span> *state;<br>    <span class="hljs-type">const</span> <span class="hljs-type">char</span> *zip;<br>    <span class="hljs-type">const</span> <span class="hljs-type">char</span> *country;<br>&#125;;<br><br><span class="hljs-comment">/* Create a bunch of objects as demonstration. */</span><br><span class="hljs-type">static</span> <span class="hljs-type">int</span> <span class="hljs-title function_">print_preallocated</span><span class="hljs-params">(cJSON *root)</span><br>&#123;<br>    <span class="hljs-comment">/* declarations */</span><br>    <span class="hljs-type">char</span> *out = <span class="hljs-literal">NULL</span>;<br>    <span class="hljs-type">char</span> *buf = <span class="hljs-literal">NULL</span>;<br>    <span class="hljs-type">char</span> *buf_fail = <span class="hljs-literal">NULL</span>;<br>    <span class="hljs-type">size_t</span> len = <span class="hljs-number">0</span>;<br>    <span class="hljs-type">size_t</span> len_fail = <span class="hljs-number">0</span>;<br><br>    <span class="hljs-comment">/* formatted print */</span><br>    out = cJSON_Print(root);<br><br>    <span class="hljs-comment">/* create buffer to succeed */</span><br>    <span class="hljs-comment">/* the extra 5 bytes are because of inaccuracies when reserving memory */</span><br>    len = <span class="hljs-built_in">strlen</span>(out) + <span class="hljs-number">5</span>;<br>    buf = (<span class="hljs-type">char</span>*)<span class="hljs-built_in">malloc</span>(len);<br>    <span class="hljs-keyword">if</span> (buf == <span class="hljs-literal">NULL</span>)<br>    &#123;<br>        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Failed to allocate memory.\n&quot;</span>);<br>        <span class="hljs-built_in">exit</span>(<span class="hljs-number">1</span>);<br>    &#125;<br><br>    <span class="hljs-comment">/* create buffer to fail */</span><br>    len_fail = <span class="hljs-built_in">strlen</span>(out);<br>    buf_fail = (<span class="hljs-type">char</span>*)<span class="hljs-built_in">malloc</span>(len_fail);<br>    <span class="hljs-keyword">if</span> (buf_fail == <span class="hljs-literal">NULL</span>)<br>    &#123;<br>        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Failed to allocate memory.\n&quot;</span>);<br>        <span class="hljs-built_in">exit</span>(<span class="hljs-number">1</span>);<br>    &#125;<br><br>    <span class="hljs-comment">/* Print to buffer */</span><br>    <span class="hljs-keyword">if</span> (!cJSON_PrintPreallocated(root, buf, (<span class="hljs-type">int</span>)len, <span class="hljs-number">1</span>)) &#123;<br>        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;cJSON_PrintPreallocated failed!\n&quot;</span>);<br>        <span class="hljs-keyword">if</span> (<span class="hljs-built_in">strcmp</span>(out, buf) != <span class="hljs-number">0</span>) &#123;<br>            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;cJSON_PrintPreallocated not the same as cJSON_Print!\n&quot;</span>);<br>            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;cJSON_Print result:\n%s\n&quot;</span>, out);<br>            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;cJSON_PrintPreallocated result:\n%s\n&quot;</span>, buf);<br>        &#125;<br>        <span class="hljs-built_in">free</span>(out);<br>        <span class="hljs-built_in">free</span>(buf_fail);<br>        <span class="hljs-built_in">free</span>(buf);<br>        <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;<br>    &#125;<br><br>    <span class="hljs-comment">/* success */</span><br>    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%s\n&quot;</span>, buf);<br><br>    <span class="hljs-comment">/* force it to fail */</span><br>    <span class="hljs-keyword">if</span> (cJSON_PrintPreallocated(root, buf_fail, (<span class="hljs-type">int</span>)len_fail, <span class="hljs-number">1</span>)) &#123;<br>        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;cJSON_PrintPreallocated failed to show error with insufficient memory!\n&quot;</span>);<br>        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;cJSON_Print result:\n%s\n&quot;</span>, out);<br>        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;cJSON_PrintPreallocated result:\n%s\n&quot;</span>, buf_fail);<br>        <span class="hljs-built_in">free</span>(out);<br>        <span class="hljs-built_in">free</span>(buf_fail);<br>        <span class="hljs-built_in">free</span>(buf);<br>        <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;<br>    &#125;<br><br>    <span class="hljs-built_in">free</span>(out);<br>    <span class="hljs-built_in">free</span>(buf_fail);<br>    <span class="hljs-built_in">free</span>(buf);<br>    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br><span class="hljs-type">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">create_objects</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>    <span class="hljs-comment">/* declare a few. */</span><br>    cJSON *root = <span class="hljs-literal">NULL</span>;<br>    cJSON *fmt = <span class="hljs-literal">NULL</span>;<br>    cJSON *img = <span class="hljs-literal">NULL</span>;<br>    cJSON *thm = <span class="hljs-literal">NULL</span>;<br>    cJSON *fld = <span class="hljs-literal">NULL</span>;<br>    <span class="hljs-type">int</span> i = <span class="hljs-number">0</span>;<br><br>    <span class="hljs-comment">/* Our &quot;days of the week&quot; array: */</span><br>    <span class="hljs-type">const</span> <span class="hljs-type">char</span> *strings[<span class="hljs-number">7</span>] =<br>    &#123;<br>        <span class="hljs-string">&quot;Sunday&quot;</span>,<br>        <span class="hljs-string">&quot;Monday&quot;</span>,<br>        <span class="hljs-string">&quot;Tuesday&quot;</span>,<br>        <span class="hljs-string">&quot;Wednesday&quot;</span>,<br>        <span class="hljs-string">&quot;Thursday&quot;</span>,<br>        <span class="hljs-string">&quot;Friday&quot;</span>,<br>        <span class="hljs-string">&quot;Saturday&quot;</span><br>    &#125;;<br>    <span class="hljs-comment">/* Our matrix: */</span><br>    <span class="hljs-type">int</span> numbers[<span class="hljs-number">3</span>][<span class="hljs-number">3</span>] =<br>    &#123;<br>        &#123;<span class="hljs-number">0</span>, <span class="hljs-number">-1</span>, <span class="hljs-number">0</span>&#125;,<br>        &#123;<span class="hljs-number">1</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>&#125;,<br>        &#123;<span class="hljs-number">0</span> ,<span class="hljs-number">0</span>, <span class="hljs-number">1</span>&#125;<br>    &#125;;<br>    <span class="hljs-comment">/* Our &quot;gallery&quot; item: */</span><br>    <span class="hljs-type">int</span> ids[<span class="hljs-number">4</span>] = &#123; <span class="hljs-number">116</span>, <span class="hljs-number">943</span>, <span class="hljs-number">234</span>, <span class="hljs-number">38793</span> &#125;;<br>    <span class="hljs-comment">/* Our array of &quot;records&quot;: */</span><br>    <span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">record</span> <span class="hljs-title">fields</span>[2] =</span><br>    &#123;<br>        &#123;<br>            <span class="hljs-string">&quot;zip&quot;</span>,<br>            <span class="hljs-number">37.7668</span>,<br>            <span class="hljs-number">-1.223959e+2</span>,<br>            <span class="hljs-string">&quot;&quot;</span>,<br>            <span class="hljs-string">&quot;SAN FRANCISCO&quot;</span>,<br>            <span class="hljs-string">&quot;CA&quot;</span>,<br>            <span class="hljs-string">&quot;94107&quot;</span>,<br>            <span class="hljs-string">&quot;US&quot;</span><br>        &#125;,<br>        &#123;<br>            <span class="hljs-string">&quot;zip&quot;</span>,<br>            <span class="hljs-number">37.371991</span>,<br>            <span class="hljs-number">-1.22026e+2</span>,<br>            <span class="hljs-string">&quot;&quot;</span>,<br>            <span class="hljs-string">&quot;SUNNYVALE&quot;</span>,<br>            <span class="hljs-string">&quot;CA&quot;</span>,<br>            <span class="hljs-string">&quot;94085&quot;</span>,<br>            <span class="hljs-string">&quot;US&quot;</span><br>        &#125;<br>    &#125;;<br>    <span class="hljs-keyword">volatile</span> <span class="hljs-type">double</span> zero = <span class="hljs-number">0.0</span>;<br><br>    <span class="hljs-comment">/* Here we construct some JSON standards, from the JSON site. */</span><br><br>    <span class="hljs-comment">/* Our &quot;Video&quot; datatype: */</span><br>    root = cJSON_CreateObject();<br>    cJSON_AddItemToObject(root, <span class="hljs-string">&quot;name&quot;</span>, cJSON_CreateString(<span class="hljs-string">&quot;Jack (\&quot;Bee\&quot;) Nimble&quot;</span>));<br>    cJSON_AddItemToObject(root, <span class="hljs-string">&quot;format&quot;</span>, fmt = cJSON_CreateObject());<br>    cJSON_AddStringToObject(fmt, <span class="hljs-string">&quot;type&quot;</span>, <span class="hljs-string">&quot;rect&quot;</span>);<br>    cJSON_AddNumberToObject(fmt, <span class="hljs-string">&quot;width&quot;</span>, <span class="hljs-number">1920</span>);<br>    cJSON_AddNumberToObject(fmt, <span class="hljs-string">&quot;height&quot;</span>, <span class="hljs-number">1080</span>);<br>    cJSON_AddFalseToObject (fmt, <span class="hljs-string">&quot;interlace&quot;</span>);<br>    cJSON_AddNumberToObject(fmt, <span class="hljs-string">&quot;frame rate&quot;</span>, <span class="hljs-number">24</span>);<br><br>    <span class="hljs-comment">/* Print to text */</span><br>    <span class="hljs-keyword">if</span> (print_preallocated(root) != <span class="hljs-number">0</span>) &#123;<br>        cJSON_Delete(root);<br>        <span class="hljs-built_in">exit</span>(EXIT_FAILURE);<br>    &#125;<br>    cJSON_Delete(root);<br><br>    <span class="hljs-comment">/* Our &quot;days of the week&quot; array: */</span><br>    root = cJSON_CreateStringArray(strings, <span class="hljs-number">7</span>);<br><br>    <span class="hljs-keyword">if</span> (print_preallocated(root) != <span class="hljs-number">0</span>) &#123;<br>        cJSON_Delete(root);<br>        <span class="hljs-built_in">exit</span>(EXIT_FAILURE);<br>    &#125;<br>    cJSON_Delete(root);<br><br>    <span class="hljs-comment">/* Our matrix: */</span><br>    root = cJSON_CreateArray();<br>    <span class="hljs-keyword">for</span> (i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">3</span>; i++)<br>    &#123;<br>        cJSON_AddItemToArray(root, cJSON_CreateIntArray(numbers[i], <span class="hljs-number">3</span>));<br>    &#125;<br><br>    <span class="hljs-comment">/* cJSON_ReplaceItemInArray(root, 1, cJSON_CreateString(&quot;Replacement&quot;)); */</span><br><br>    <span class="hljs-keyword">if</span> (print_preallocated(root) != <span class="hljs-number">0</span>) &#123;<br>        cJSON_Delete(root);<br>        <span class="hljs-built_in">exit</span>(EXIT_FAILURE);<br>    &#125;<br>    cJSON_Delete(root);<br><br>    <span class="hljs-comment">/* Our &quot;gallery&quot; item: */</span><br>    root = cJSON_CreateObject();<br>    cJSON_AddItemToObject(root, <span class="hljs-string">&quot;Image&quot;</span>, img = cJSON_CreateObject());<br>    cJSON_AddNumberToObject(img, <span class="hljs-string">&quot;Width&quot;</span>, <span class="hljs-number">800</span>);<br>    cJSON_AddNumberToObject(img, <span class="hljs-string">&quot;Height&quot;</span>, <span class="hljs-number">600</span>);<br>    cJSON_AddStringToObject(img, <span class="hljs-string">&quot;Title&quot;</span>, <span class="hljs-string">&quot;View from 15th Floor&quot;</span>);<br>    cJSON_AddItemToObject(img, <span class="hljs-string">&quot;Thumbnail&quot;</span>, thm = cJSON_CreateObject());<br>    cJSON_AddStringToObject(thm, <span class="hljs-string">&quot;Url&quot;</span>, <span class="hljs-string">&quot;http:/*www.example.com/image/481989943&quot;</span>);<br>    cJSON_AddNumberToObject(thm, <span class="hljs-string">&quot;Height&quot;</span>, <span class="hljs-number">125</span>);<br>    cJSON_AddStringToObject(thm, <span class="hljs-string">&quot;Width&quot;</span>, <span class="hljs-string">&quot;100&quot;</span>);<br>    cJSON_AddItemToObject(img, <span class="hljs-string">&quot;IDs&quot;</span>, cJSON_CreateIntArray(ids, <span class="hljs-number">4</span>));<br><br>    <span class="hljs-keyword">if</span> (print_preallocated(root) != <span class="hljs-number">0</span>) &#123;<br>        cJSON_Delete(root);<br>        <span class="hljs-built_in">exit</span>(EXIT_FAILURE);<br>    &#125;<br>    cJSON_Delete(root);<br><br>    <span class="hljs-comment">/* Our array of &quot;records&quot;: */</span><br>    root = cJSON_CreateArray();<br>    <span class="hljs-keyword">for</span> (i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">2</span>; i++)<br>    &#123;<br>        cJSON_AddItemToArray(root, fld = cJSON_CreateObject());<br>        cJSON_AddStringToObject(fld, <span class="hljs-string">&quot;precision&quot;</span>, fields[i].precision);<br>        cJSON_AddNumberToObject(fld, <span class="hljs-string">&quot;Latitude&quot;</span>, fields[i].lat);<br>        cJSON_AddNumberToObject(fld, <span class="hljs-string">&quot;Longitude&quot;</span>, fields[i].lon);<br>        cJSON_AddStringToObject(fld, <span class="hljs-string">&quot;Address&quot;</span>, fields[i].address);<br>        cJSON_AddStringToObject(fld, <span class="hljs-string">&quot;City&quot;</span>, fields[i].city);<br>        cJSON_AddStringToObject(fld, <span class="hljs-string">&quot;State&quot;</span>, fields[i].state);<br>        cJSON_AddStringToObject(fld, <span class="hljs-string">&quot;Zip&quot;</span>, fields[i].zip);<br>        cJSON_AddStringToObject(fld, <span class="hljs-string">&quot;Country&quot;</span>, fields[i].country);<br>    &#125;<br><br>    <span class="hljs-comment">/* cJSON_ReplaceItemInObject(cJSON_GetArrayItem(root, 1), &quot;City&quot;, cJSON_CreateIntArray(ids, 4)); */</span><br><br>    <span class="hljs-keyword">if</span> (print_preallocated(root) != <span class="hljs-number">0</span>) &#123;<br>        cJSON_Delete(root);<br>        <span class="hljs-built_in">exit</span>(EXIT_FAILURE);<br>    &#125;<br>    cJSON_Delete(root);<br><br>    root = cJSON_CreateObject();<br>    cJSON_AddNumberToObject(root, <span class="hljs-string">&quot;number&quot;</span>, <span class="hljs-number">1.0</span> / zero);<br><br>    <span class="hljs-keyword">if</span> (print_preallocated(root) != <span class="hljs-number">0</span>) &#123;<br>        cJSON_Delete(root);<br>        <span class="hljs-built_in">exit</span>(EXIT_FAILURE);<br>    &#125;<br>    cJSON_Delete(root);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>将函数添加到初始话并打印数据，结果如下</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/ccd341612ae56d33854205fa15d5584f.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>将串口的数据复制到VSCODE中，进行格式化这样更方便我们查看数据</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/eb63a2791aeaa1620e28a4d19fe3912a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里我们截取一段，可以看到就是比较标准的数据格式了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b7daf25a1b524ec078185965f65c73e5.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>当然就是我们一般也用不到这么复杂啊，这多麻烦啊，因此我们这里在来做一个精简版的看看效果</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b77ebef95f33b629ed5b3822c06c8cca.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>源码如下</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">void</span> <span class="hljs-title function_">Create_BJTime_JSON</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>    cJSON *root;    cJSON *result;<br>    root = cJSON_CreateObject();<br>    result = cJSON_CreateObject();<br><br>    cJSON_AddItemToObject(result, <span class="hljs-string">&quot;姓名&quot;</span>, cJSON_CreateString(<span class="hljs-string">&quot;水语茗言&quot;</span>));<br>    cJSON_AddItemToObject(result, <span class="hljs-string">&quot;时间&quot;</span>, cJSON_CreateString(<span class="hljs-string">&quot;2020/03/09&quot;</span>));<br>    cJSON_AddItemToObject(result, <span class="hljs-string">&quot;place&quot;</span>, cJSON_CreateString(<span class="hljs-string">&quot;安徽合肥&quot;</span>));<br>    cJSON_AddItemToObject(result, <span class="hljs-string">&quot;星期&quot;</span>, cJSON_CreateString(<span class="hljs-string">&quot;周五&quot;</span>));<br>    cJSON_AddItemToObject(result, <span class="hljs-string">&quot;xxx&quot;</span>, cJSON_CreateString(<span class="hljs-string">&quot;xxx1&quot;</span>));<br>    cJSON_AddItemToObject(result, <span class="hljs-string">&quot;xxx2&quot;</span>, cJSON_CreateString(<span class="hljs-string">&quot;xxx3&quot;</span>));<br>    cJSON_AddItemToObject(result, <span class="hljs-string">&quot;xxx3&quot;</span>, cJSON_CreateString(<span class="hljs-string">&quot;xxx4&quot;</span>));<br><br>    cJSON_AddItemToObject(root, <span class="hljs-string">&quot;status&quot;</span>, cJSON_CreateString(<span class="hljs-string">&quot;success&quot;</span>));<br>    cJSON_AddItemToObject(root, <span class="hljs-string">&quot;result&quot;</span>, result);<br>    cJSON_AddStringToObject(root, <span class="hljs-string">&quot;wiki&quot;</span>, <span class="hljs-string">&quot;https://blog.csdn.net/m0_51220742?spm=1010.2135.3001.5343&quot;</span>);<br>    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\n%s\r\n&quot;</span>, cJSON_Print(root));    cJSON_Delete(root);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>将程序下载到开发板，效果如下</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/509377ed2729fdd268e95c513398296a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="3、读取json数据"><a href="#3、读取json数据" class="headerlink" title="3、读取json数据"></a>3、读取json数据</h2><blockquote>
+<p>读取相对简单点，只要我们稍微进行设置即可</p>
+</blockquote>
+<p>这里我用到了空闲中断+DMA的方式来处理数据，关于处理方法，在我其他的博文中有相关的介绍，这里不作介绍</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/5ee67a63287db4ad9c07620af61ba0e6.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里我准备了一段数据模版</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/cfbf8b4cc17e404d26a5a93d4a367fc8.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>源代码如下</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><code class="hljs c">&#123;<br>    <span class="hljs-string">&quot;state&quot;</span>: &#123;<br>        <span class="hljs-string">&quot;desired&quot;</span>: &#123;<br>            <span class="hljs-string">&quot;hz&quot;</span>: <span class="hljs-number">5</span>,<br>            <span class="hljs-string">&quot;temp_comp&quot;</span>: <span class="hljs-number">0.1</span><br>        &#125;<br>    &#125;,<br>    <span class="hljs-string">&quot;metadata&quot;</span>: &#123;<br>        <span class="hljs-string">&quot;reported&quot;</span>: &#123;<br>            <span class="hljs-string">&quot;hz&quot;</span>: &#123;<br>                <span class="hljs-string">&quot;timestamp&quot;</span>: <span class="hljs-number">1559720433</span><br>            &#125;,<br>            <span class="hljs-string">&quot;temp_comp&quot;</span>: &#123;<br>                <span class="hljs-string">&quot;timestamp&quot;</span>: <span class="hljs-number">1559720433</span><br>            &#125;<br>        &#125;,<br>        <span class="hljs-string">&quot;desired&quot;</span>: &#123;<br>            <span class="hljs-string">&quot;hz&quot;</span>: &#123;<br>                <span class="hljs-string">&quot;timestamp&quot;</span>: <span class="hljs-number">1559720433</span><br>            &#125;,<br>            <span class="hljs-string">&quot;temp_comp&quot;</span>: &#123;<br>                <span class="hljs-string">&quot;timestamp&quot;</span>: <span class="hljs-number">1559720433</span><br>            &#125;<br>        &#125;<br>    &#125;,<br>    <span class="hljs-string">&quot;timestamp&quot;</span>: <span class="hljs-number">1559720433</span>,<br>    <span class="hljs-string">&quot;version&quot;</span>: <span class="hljs-number">3</span><br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>将程序下载到开发板，效果如下所示，可以看到数据已经成功的打印出来了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/1357a9a1b317df4d73cd2fe9fdc6c3aa.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里还有一点很重要的就是每次用完之后就要吧这个清理掉，不然程序跑一段时间就会莫名其妙出错，据说是动态内存产生的问题</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/20ace4f2d02e1d4090a5b664ce8e6a7e.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="4、解析心知天气"><a href="#4、解析心知天气" class="headerlink" title="4、解析心知天气"></a>4、解析心知天气</h2><blockquote>
+<p>很多创客项目都会一些桌面天气项目之类的，这个目前资料也比较齐全，使用也很方便，就是去百度搜索然后注册个账号就行了</p>
+</blockquote>
+<p><strong>这里我声明下，看到我博客的请不要用我的私钥，因为一定时间限制使用次数的，虽然免费但不是高频使用的</strong></p>
+<blockquote>
+<p>获取私钥的方法如下所示</p>
+</blockquote>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/26a9efbc6733edefa85e299878543c27.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>使用API的方法如下。官方提供了说明文档 <a target="_blank" rel="noopener" href="https://seniverse.yuque.com/books/share/e52aa43f-8fe9-4ffa-860d-96c0f3cf1c49/nyiu3t">https://seniverse.yuque.com/books/share/e52aa43f-8fe9-4ffa-860d-96c0f3cf1c49/nyiu3t</a></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b35388d5c2a643591c492c954ea45c34.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>简单说就是把下面的APIke替换为你自己的然后城市也变为自己的，城市只要是名字改用英文名即可，比如合肥 -&gt; hefei</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">https:<span class="hljs-comment">//api.seniverse.com/v3/weather/now.json?key=your_api_key&amp;location=beijing&amp;language=zh-Hans&amp;unit=c</span><br></code></pre></td></tr></table></figure>
+
+<p>之后可以测试下输入，最方便的就是浏览器直接输入<br><img src="https://i-blog.csdnimg.cn/blog_migrate/d1a806d089652935856ee704a95d2351.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>将返回的数据放到VSCODE里面解析就这样了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/0c188acac571b8bd80648ff429ad9528.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="5、ESP01S获取数据"><a href="#5、ESP01S获取数据" class="headerlink" title="5、ESP01S获取数据"></a>5、ESP01S获取数据</h2><p>那么下面我们用ESP01S来连上获取设备试试</p>
+<p>首先第一步还是测试AT是否能用</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/8bf7c55c70260864593ac1873a9534be.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>设置ESP01S的模式（<strong>1是当成手机用，2是路由器，3是两种兼容</strong>）</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/f141a40f8fc15d3925f6fd0c268cd3c0.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>连WIFI</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/f33fa941458d6052f7b0c6b8e70ce97e.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>连上心知天气</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/895ea0926b1cfb135ae99f5d1ac50def.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>开启透传：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/082b7d7e7c2d0646c189c5746bfb051d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>发送数据：<br><img src="https://i-blog.csdnimg.cn/blog_migrate/80cf302603f3c7c3197fd90268267607.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>向网站发起请求，就是GET加上我们前面说的那个申请的链接，可以看到数据接收OK的</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/79ade0842834404e27f97b42bb6ca835.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="6、STM32获取数据"><a href="#6、STM32获取数据" class="headerlink" title="6、STM32获取数据"></a>6、STM32获取数据</h2><p>前面的一直用的都是ESP01S的模块，这次换个模块试试，好家伙，不换不知道，一换一堆坑，所以使用的一定要注意了，本次我使用正点原子的esp8266wifi模块如下<br><img src="https://i-blog.csdnimg.cn/blog_migrate/bdabc79207a32996abd366ff0c2fde17.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>常见引脚连接如下所示：</p>
+<table>
+<thead>
+<tr>
+<th>VCC</th>
+<th>电源（3.3V 5V）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GND</td>
+<td>电源地</td>
+</tr>
+<tr>
+<td>TXD</td>
+<td>模块串口发送脚（TTL电平，不能直接接RS232电平！），可接单片机的RXD</td>
+</tr>
+<tr>
+<td>RXD</td>
+<td>模块串口接收脚（TTL电平，不能直接接RS232电平！），可接单片机的TXD</td>
+</tr>
+<tr>
+<td>RST</td>
+<td>复位（低电平有效）</td>
+</tr>
+<tr>
+<td>IO0</td>
+<td>用于进入固件烧写模式，低电平是烧写模式，高电平是运行模式（默认状态）</td>
+</tr>
+</tbody></table>
+<p>&#x3D;&#x3D;这里提个醒，一定要注意，模块上电是蓝灯常亮的，如果你的模块不亮就给他接上5v，不然固件更新不过去，会一直抱错的！&#x3D;&#x3D;</p>
+<blockquote>
+<p>这里固件更新的页面设置如下</p>
+</blockquote>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b841afb60659ffc4723c7c4cec721838.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>按照习惯还是先擦除后更新，上面的两个bin文件在官方提供的资料包里面！</p>
+<p>更新完成之后拔掉，<strong>重新上电（这里要注意啊，一定要重新上电）</strong>，然后将IO2恢复为悬空状态，这个时候我们在测试AT指令就OK了！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b1848f10ae8e943d8f98dff1ce0e8e0b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>好，那么我们下面就可以来解析天气了，首相还是一样的就是把我们的这个串口打开并开启DMA接收<br><img src="https://i-blog.csdnimg.cn/blog_migrate/c21f8574475903ab9c571ebd6e267719.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>关于串口DMA的这一部分可以看我之前的文章：<a target="_blank" rel="noopener" href="https://blog.csdn.net/m0_51220742/article/details/123568721?spm=1001.2014.3001.5502">串口通信中一些常用的小工具</a></p>
+<p>下面可以根据前面AT指令设置的进行调节：<br><img src="https://i-blog.csdnimg.cn/blog_migrate/ff4e0bb58c790f91c2f8ee4d5be76351.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面是一个要注意的地方<br><img src="https://i-blog.csdnimg.cn/blog_migrate/2f10cbe9f9f42c04626d1b3faa96d60e.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面我们就可以使用串口来查看数据了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a28ba6d22757a51cc981a677c2d1901c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面调用上面讲的进行解析：<br><img src="https://i-blog.csdnimg.cn/blog_migrate/03deeb0a117b538829000ef6b2617ff6.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>打印数据如下所示，可以看到是完全ok的！<br><img src="https://i-blog.csdnimg.cn/blog_migrate/8cd56adfedfec9dbba60f420de56c339.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/" class="print-no-link">#嵌入式硬件</a>
+      
+        <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/" class="print-no-link">#单片机</a>
+      
+        <a href="/tags/iot/" class="print-no-link">#iot</a>
+      
+        <a href="/tags/stm32/" class="print-no-link">#stm32</a>
+      
+        <a href="/tags/mcu/" class="print-no-link">#mcu</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>STM32使用CJSON获取心知天气</div>
+      <div>https://lx2035.github.io/2022/04/07/123603404_STM32使用CJSON获取心知天气/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2022年4月7日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2022/04/08/123948622_stm32%E5%86%85%E6%A0%B8%E5%AE%9A%E6%97%B6%E5%99%A8%E7%9A%84%E4%BD%BF%E7%94%A8/" title="stm32内核定时器的使用">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">stm32内核定时器的使用</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2022/04/06/123913161_c%E8%AF%AD%E8%A8%80%E9%9B%B6%E6%95%A3%E8%AE%B0%E5%BD%95/" title="c语言零散记录">
+                        <span class="hidden-mobile">c语言零散记录</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

@@ -1,0 +1,904 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="本次使用正点原子精英开发板和野火MINI开发板进行采用NRF24L01的数据收发测试，程序编写平台采用stm32cubeide  1、NRF24L01介绍我们常见的NRF24L01模块如下所示，其实一般还有更精简一点的，然后还有贴片的，还有就是加上了屏蔽外壳以及还有加上了大功率天线的那种，但其实好像本质都是这个芯片！ 引脚说明：    引脚序号 引脚名称 引脚方向 引脚用途    1 VCC –">
+<meta property="og:type" content="article">
+<meta property="og:title" content="HAL库驱动NRF24L01实现数据传输">
+<meta property="og:url" content="https://lx2035.github.io/2022/03/26/123677007_HAL%E5%BA%93%E9%A9%B1%E5%8A%A8NRF24L01%E5%AE%9E%E7%8E%B0%E6%95%B0%E6%8D%AE%E4%BC%A0%E8%BE%93/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="本次使用正点原子精英开发板和野火MINI开发板进行采用NRF24L01的数据收发测试，程序编写平台采用stm32cubeide  1、NRF24L01介绍我们常见的NRF24L01模块如下所示，其实一般还有更精简一点的，然后还有贴片的，还有就是加上了屏蔽外壳以及还有加上了大功率天线的那种，但其实好像本质都是这个芯片！ 引脚说明：    引脚序号 引脚名称 引脚方向 引脚用途    1 VCC –">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a61220cf61d52bd8ede4f14f1a918157.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b035bb3a69871d06b32ae1f21adf7870.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/2164ff333e57bc3c2ed7a8cf47da984c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a6cb88e4edf0dcff647677b54f6a22fa.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/5c21e0150f2bea518bb9b04f0fb574e3.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f564862be17d1c49fcaa2db2536355e2.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/dc105dad7418e8d45d62cf8e122bfb22.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/23fea7f77372b46bb5ecda44a72a05b3.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c9e58e884fa5e3a089556a190cf69d3b.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/91646fca6c11a7588c5b1a627c237947.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/bf278442a28fde44a0f18febc8211082.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a6c038be20e5d0dfa642b38ca3b2ee7b.png">
+<meta property="article:published_time" content="2022-03-26T15:45:00.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.817Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="c语言">
+<meta property="article:tag" content="stm32">
+<meta property="article:tag" content="单片机">
+<meta property="article:tag" content="嵌入式硬件">
+<meta property="article:tag" content="驱动开发">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/a61220cf61d52bd8ede4f14f1a918157.png">
+  
+  
+  
+  <title>HAL库驱动NRF24L01实现数据传输 - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="HAL库驱动NRF24L01实现数据传输"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2022-03-26 23:45" pubdate>
+          2022年3月26日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">HAL库驱动NRF24L01实现数据传输</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <blockquote>
+<p><strong>本次使用正点原子精英开发板和野火MINI开发板进行采用NRF24L01的数据收发测试，程序编写平台采用stm32cubeide</strong></p>
+</blockquote>
+<h2 id="1、NRF24L01介绍"><a href="#1、NRF24L01介绍" class="headerlink" title="1、NRF24L01介绍"></a>1、NRF24L01介绍</h2><p>我们常见的NRF24L01模块如下所示，其实一般还有更精简一点的，然后还有贴片的，还有就是加上了屏蔽外壳以及还有加上了大功率天线的那种，但其实好像本质都是这个芯片！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a61220cf61d52bd8ede4f14f1a918157.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>引脚说明：</p>
+<table>
+<thead>
+<tr>
+<th>引脚序号</th>
+<th>引脚名称</th>
+<th>引脚方向</th>
+<th>引脚用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>VCC</td>
+<td>–</td>
+<td>供电电源，必须在2.0-3.6V之间</td>
+</tr>
+<tr>
+<td>2</td>
+<td>CE</td>
+<td>输入</td>
+<td>模块控制引脚t</td>
+</tr>
+<tr>
+<td>3</td>
+<td>CSN</td>
+<td>输入</td>
+<td>模块片选引脚，用于开始一个 SPI 通信</td>
+</tr>
+<tr>
+<td>4</td>
+<td>SCK</td>
+<td>输入</td>
+<td>模块 SPI 总线时钟</td>
+</tr>
+<tr>
+<td>5</td>
+<td>MOSI</td>
+<td>输入</td>
+<td>模块 SPI 数据输入引脚</td>
+</tr>
+<tr>
+<td>6</td>
+<td>MISO</td>
+<td>输出</td>
+<td>模块 SPI 数据输出引脚</td>
+</tr>
+<tr>
+<td>7</td>
+<td>IRQ</td>
+<td>输出</td>
+<td>模块中断信号输出，低电平有效</td>
+</tr>
+<tr>
+<td>8</td>
+<td>GND</td>
+<td>–</td>
+<td>地线，连接到电源参考地</td>
+</tr>
+</tbody></table>
+<p>由于本文主要是介绍如何进行的通信，这里就不对详细原理进行介绍（<strong>主要是寄存器比较多，有些我也没弄明白</strong>），这里我将数据手册放到我的gitee上了，有需要的可以下载查看！ <a target="_blank" rel="noopener" href="https://gitee.com/lx2035/data-manual/blob/master/%E5%B8%B8%E8%A7%81IC/nRF24L01.pdf">NRF24L01模块数据手册</a></p>
+<p>这里把查询的入口指出来，方便大家查看：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b035bb3a69871d06b32ae1f21adf7870.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="2、驱动程序设计"><a href="#2、驱动程序设计" class="headerlink" title="2、驱动程序设计"></a>2、驱动程序设计</h2><h3 id="1、根据原理图进行封装"><a href="#1、根据原理图进行封装" class="headerlink" title="1、根据原理图进行封装"></a>1、根据原理图进行封装</h3><p>正点原子精英版接口如下所示</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/2164ff333e57bc3c2ed7a8cf47da984c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>查询对应的网络标签获取stm32对应的io口如下<br><img src="https://i-blog.csdnimg.cn/blog_migrate/a6cb88e4edf0dcff647677b54f6a22fa.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>野火开发板对应的引脚连接如下</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/5c21e0150f2bea518bb9b04f0fb574e3.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="2、cubemx配置"><a href="#2、cubemx配置" class="headerlink" title="2、cubemx配置"></a>2、cubemx配置</h3><p>配置SPI及其通信速率</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/f564862be17d1c49fcaa2db2536355e2.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>配置其他通信的辅助引脚，这里事先把CSN和CE的引脚事先拉高（CSN的最好是事先拉高下，同时引脚的通信速率可以事先设置的大一点）</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/dc105dad7418e8d45d62cf8e122bfb22.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后就可以生成代码了，配置这么多就可以了（当然也可以就是把IRQ引脚设置成中断输入，这个都无所谓的）</p>
+<h2 id="3、收发测试"><a href="#3、收发测试" class="headerlink" title="3、收发测试"></a>3、收发测试</h2><p>这里因为是通信，所以我们需要准备两个开发板</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/23fea7f77372b46bb5ecda44a72a05b3.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里我们对另一个开发板设置问哦接受模式</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c9e58e884fa5e3a089556a190cf69d3b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>开发板连接示意图如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/91646fca6c11a7588c5b1a627c237947.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>将程序下载到开发板，效果如下：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/bf278442a28fde44a0f18febc8211082.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>我们可以用逻辑分析仪来看下IRQ引脚的电平变化情况，这样我们就可以不是使用轮询的方法来接收数据而是在中断中进行接收了！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a6c038be20e5d0dfa642b38ca3b2ee7b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="4、源代码"><a href="#4、源代码" class="headerlink" title="4、源代码"></a>4、源代码</h2><p>NRF24L01.c</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br><span class="line">141</span><br><span class="line">142</span><br><span class="line">143</span><br><span class="line">144</span><br><span class="line">145</span><br><span class="line">146</span><br><span class="line">147</span><br><span class="line">148</span><br><span class="line">149</span><br><span class="line">150</span><br><span class="line">151</span><br><span class="line">152</span><br><span class="line">153</span><br><span class="line">154</span><br><span class="line">155</span><br><span class="line">156</span><br><span class="line">157</span><br><span class="line">158</span><br><span class="line">159</span><br><span class="line">160</span><br><span class="line">161</span><br><span class="line">162</span><br><span class="line">163</span><br><span class="line">164</span><br><span class="line">165</span><br><span class="line">166</span><br><span class="line">167</span><br><span class="line">168</span><br><span class="line">169</span><br><span class="line">170</span><br><span class="line">171</span><br><span class="line">172</span><br><span class="line">173</span><br><span class="line">174</span><br><span class="line">175</span><br><span class="line">176</span><br><span class="line">177</span><br><span class="line">178</span><br><span class="line">179</span><br><span class="line">180</span><br><span class="line">181</span><br><span class="line">182</span><br><span class="line">183</span><br><span class="line">184</span><br><span class="line">185</span><br><span class="line">186</span><br><span class="line">187</span><br><span class="line">188</span><br><span class="line">189</span><br><span class="line">190</span><br><span class="line">191</span><br><span class="line">192</span><br><span class="line">193</span><br><span class="line">194</span><br><span class="line">195</span><br><span class="line">196</span><br><span class="line">197</span><br><span class="line">198</span><br><span class="line">199</span><br><span class="line">200</span><br><span class="line">201</span><br><span class="line">202</span><br><span class="line">203</span><br><span class="line">204</span><br><span class="line">205</span><br><span class="line">206</span><br><span class="line">207</span><br><span class="line">208</span><br><span class="line">209</span><br><span class="line">210</span><br><span class="line">211</span><br><span class="line">212</span><br><span class="line">213</span><br><span class="line">214</span><br><span class="line">215</span><br><span class="line">216</span><br><span class="line">217</span><br><span class="line">218</span><br><span class="line">219</span><br><span class="line">220</span><br><span class="line">221</span><br><span class="line">222</span><br><span class="line">223</span><br><span class="line">224</span><br><span class="line">225</span><br><span class="line">226</span><br><span class="line">227</span><br><span class="line">228</span><br><span class="line">229</span><br><span class="line">230</span><br><span class="line">231</span><br><span class="line">232</span><br><span class="line">233</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-comment">/*</span><br><span class="hljs-comment"> * NRF24L01.c</span><br><span class="hljs-comment"> *</span><br><span class="hljs-comment"> *  Created on: Mar 5, 2022</span><br><span class="hljs-comment"> *      Author: LX</span><br><span class="hljs-comment"> */</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;NRF24L01.h&quot;</span></span><br><br><span class="hljs-comment">/* 扩展变量 ------------------------------------------------------------------*/</span><br><span class="hljs-keyword">extern</span> SPI_HandleTypeDef hspi1;<br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> CE_LOW HAL_GPIO_WritePin(CE_GPIO_Port, CE_Pin, GPIO_PIN_RESET)</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> CE_HIGH HAL_GPIO_WritePin(CE_GPIO_Port, CE_Pin, GPIO_PIN_SET)</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> CS_LOW HAL_GPIO_WritePin(CS_GPIO_Port, CS_Pin, GPIO_PIN_RESET)</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> CS_HIGH HAL_GPIO_WritePin(CS_GPIO_Port, CS_Pin, GPIO_PIN_SET)</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> IRQ_READ HAL_GPIO_ReadPin(IRQ_GPIO_Port, IRQ_Pin)</span><br><br><span class="hljs-type">const</span> <span class="hljs-type">uint8_t</span> TX_ADDRESS[TX_ADR_WIDTH] = &#123;<span class="hljs-number">0xb0</span>, <span class="hljs-number">0x43</span>, <span class="hljs-number">0x10</span>, <span class="hljs-number">0x10</span>, <span class="hljs-number">0x01</span>&#125;; <span class="hljs-comment">//发送地址</span><br><span class="hljs-type">const</span> <span class="hljs-type">uint8_t</span> RX_ADDRESS[RX_ADR_WIDTH] = &#123;<span class="hljs-number">0xb0</span>, <span class="hljs-number">0x43</span>, <span class="hljs-number">0x10</span>, <span class="hljs-number">0x10</span>, <span class="hljs-number">0x01</span>&#125;;<br><br><span class="hljs-comment">/**</span><br><span class="hljs-comment"> * 函数功能: 往串行Flash读取写入一个字节数据并接收一个字节数据</span><br><span class="hljs-comment"> * 输入参数: byte：待发送数据</span><br><span class="hljs-comment"> * 返 回 值: uint8_t：接收到的数据</span><br><span class="hljs-comment"> * 说    明：无</span><br><span class="hljs-comment"> */</span><br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">SPIx_ReadWriteByte</span><span class="hljs-params">(SPI_HandleTypeDef *hspi, <span class="hljs-type">uint8_t</span> byte)</span><br>&#123;<br>    <span class="hljs-type">uint8_t</span> d_read, d_send = byte;<br>    <span class="hljs-keyword">if</span> (HAL_SPI_TransmitReceive(hspi, &amp;d_send, &amp;d_read, <span class="hljs-number">1</span>, <span class="hljs-number">0xFF</span>) != HAL_OK)<br>    &#123;<br>        d_read = <span class="hljs-number">0xFF</span>;<br>    &#125;<br>    <span class="hljs-keyword">return</span> d_read;<br>&#125;<br><br><span class="hljs-comment">/**</span><br><span class="hljs-comment"> * 函数功能: 检测24L01是否存在</span><br><span class="hljs-comment"> * 输入参数: 无</span><br><span class="hljs-comment"> * 返 回 值: 0，成功;1，失败</span><br><span class="hljs-comment"> * 说    明：无</span><br><span class="hljs-comment"> */</span><br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">NRF24L01_Check</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>    <span class="hljs-type">uint8_t</span> buf[<span class="hljs-number">5</span>] = &#123;<span class="hljs-number">0XA5</span>, <span class="hljs-number">0XA5</span>, <span class="hljs-number">0XA5</span>, <span class="hljs-number">0XA5</span>, <span class="hljs-number">0XA5</span>&#125;;<br>    <span class="hljs-type">uint8_t</span> i;<br><br>    NRF24L01_Write_Buf(NRF_WRITE_REG + TX_ADDR, buf, <span class="hljs-number">5</span>); <span class="hljs-comment">//写入5个字节的地址.</span><br>    NRF24L01_Read_Buf(TX_ADDR, buf, <span class="hljs-number">5</span>);                  <span class="hljs-comment">//读出写入的地址</span><br>    <span class="hljs-keyword">for</span> (i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">5</span>; i++)<br>        <span class="hljs-keyword">if</span> (buf[i] != <span class="hljs-number">0XA5</span>)<br>            <span class="hljs-keyword">break</span>;<br>    <span class="hljs-keyword">if</span> (i != <span class="hljs-number">5</span>)<br>        <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>; <span class="hljs-comment">//检测24L01错误</span><br>    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;     <span class="hljs-comment">//检测到24L01</span><br>&#125;<br><br><span class="hljs-comment">/**</span><br><span class="hljs-comment"> * 函数功能: SPI写寄存器</span><br><span class="hljs-comment"> * 输入参数: 无</span><br><span class="hljs-comment"> * 返 回 值: 无</span><br><span class="hljs-comment"> * 说    明：reg:指定寄存器地址</span><br><span class="hljs-comment"> *</span><br><span class="hljs-comment"> */</span><br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">NRF24L01_Write_Reg</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> reg, <span class="hljs-type">uint8_t</span> value)</span><br>&#123;<br>    <span class="hljs-type">uint8_t</span> status;<br>    CS_LOW;                                   <span class="hljs-comment">//使能SPI传输</span><br>    status = SPIx_ReadWriteByte(&amp;hspi1, reg); <span class="hljs-comment">//发送寄存器号</span><br>    SPIx_ReadWriteByte(&amp;hspi1, value);        <span class="hljs-comment">//写入寄存器的值</span><br>    CS_HIGH;                                  <span class="hljs-comment">//禁止SPI传输</span><br>    <span class="hljs-keyword">return</span> (status);                          <span class="hljs-comment">//返回状态值</span><br>&#125;<br><br><span class="hljs-comment">/**</span><br><span class="hljs-comment"> * 函数功能: 读取SPI寄存器值</span><br><span class="hljs-comment"> * 输入参数: 无</span><br><span class="hljs-comment"> * 返 回 值: 无</span><br><span class="hljs-comment"> * 说    明：reg:要读的寄存器</span><br><span class="hljs-comment"> *</span><br><span class="hljs-comment"> */</span><br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">NRF24L01_Read_Reg</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> reg)</span><br>&#123;<br>    <span class="hljs-type">uint8_t</span> reg_val;<br>    CS_LOW;                                     <span class="hljs-comment">//使能SPI传输</span><br>    SPIx_ReadWriteByte(&amp;hspi1, reg);            <span class="hljs-comment">//发送寄存器号</span><br>    reg_val = SPIx_ReadWriteByte(&amp;hspi1, <span class="hljs-number">0XFF</span>); <span class="hljs-comment">//读取寄存器内容</span><br>    CS_HIGH;                                    <span class="hljs-comment">//禁止SPI传输</span><br>    <span class="hljs-keyword">return</span> (reg_val);                           <span class="hljs-comment">//返回状态值</span><br>&#125;<br><br><span class="hljs-comment">/**</span><br><span class="hljs-comment"> * 函数功能: 在指定位置读出指定长度的数据</span><br><span class="hljs-comment"> * 输入参数: 无</span><br><span class="hljs-comment"> * 返 回 值: 此次读到的状态寄存器值</span><br><span class="hljs-comment"> * 说    明：无</span><br><span class="hljs-comment"> *</span><br><span class="hljs-comment"> */</span><br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">NRF24L01_Read_Buf</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> reg, <span class="hljs-type">uint8_t</span> *pBuf, <span class="hljs-type">uint8_t</span> len)</span><br>&#123;<br>    <span class="hljs-type">uint8_t</span> status, uint8_t_ctr;<br><br>    CS_LOW;                                   <span class="hljs-comment">//使能SPI传输</span><br>    status = SPIx_ReadWriteByte(&amp;hspi1, reg); <span class="hljs-comment">//发送寄存器值(位置),并读取状态值</span><br>    <span class="hljs-keyword">for</span> (uint8_t_ctr = <span class="hljs-number">0</span>; uint8_t_ctr &lt; len; uint8_t_ctr++)<br>    &#123;<br>        pBuf[uint8_t_ctr] = SPIx_ReadWriteByte(&amp;hspi1, <span class="hljs-number">0XFF</span>); <span class="hljs-comment">//读出数据</span><br>    &#125;<br>    CS_HIGH;       <span class="hljs-comment">//关闭SPI传输</span><br>    <span class="hljs-keyword">return</span> status; <span class="hljs-comment">//返回读到的状态值</span><br>&#125;<br><br><span class="hljs-comment">/**</span><br><span class="hljs-comment"> * 函数功能: 在指定位置写指定长度的数据</span><br><span class="hljs-comment"> * 输入参数: 无</span><br><span class="hljs-comment"> * 返 回 值: 无</span><br><span class="hljs-comment"> * 说    明：reg:寄存器(位置)  *pBuf:数据指针  len:数据长度</span><br><span class="hljs-comment"> *</span><br><span class="hljs-comment"> */</span><br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">NRF24L01_Write_Buf</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> reg, <span class="hljs-type">uint8_t</span> *pBuf, <span class="hljs-type">uint8_t</span> len)</span><br>&#123;<br>    <span class="hljs-type">uint8_t</span> status, uint8_t_ctr;<br>    CS_LOW;                                   <span class="hljs-comment">//使能SPI传输</span><br>    status = SPIx_ReadWriteByte(&amp;hspi1, reg); <span class="hljs-comment">//发送寄存器值(位置),并读取状态值</span><br>    <span class="hljs-keyword">for</span> (uint8_t_ctr = <span class="hljs-number">0</span>; uint8_t_ctr &lt; len; uint8_t_ctr++)<br>    &#123;<br>        SPIx_ReadWriteByte(&amp;hspi1, *pBuf++); <span class="hljs-comment">//写入数据</span><br>    &#125;<br>    CS_HIGH;       <span class="hljs-comment">//关闭SPI传输</span><br>    <span class="hljs-keyword">return</span> status; <span class="hljs-comment">//返回读到的状态值</span><br>&#125;<br><br><span class="hljs-comment">/**</span><br><span class="hljs-comment"> * 函数功能: 启动NRF24L01发送一次数据</span><br><span class="hljs-comment"> * 输入参数: 无</span><br><span class="hljs-comment"> * 返 回 值: 发送完成状况</span><br><span class="hljs-comment"> * 说    明：txbuf:待发送数据首地址</span><br><span class="hljs-comment"> *</span><br><span class="hljs-comment"> */</span><br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">NRF24L01_TxPacket</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> *txbuf)</span><br>&#123;<br>    <span class="hljs-type">uint8_t</span> sta;<br>    CE_LOW;<br>    NRF24L01_Write_Buf(WR_TX_PLOAD, txbuf, TX_PLOAD_WIDTH); <span class="hljs-comment">//写数据到TX BUF  32个字节</span><br>    CE_HIGH;                                                <span class="hljs-comment">//启动发送</span><br><br>    <span class="hljs-keyword">while</span> (IRQ_READ != <span class="hljs-number">0</span>)<br>        ; <span class="hljs-comment">//等待发送完成</span><br><br>    sta = NRF24L01_Read_Reg(STATUS);                 <span class="hljs-comment">//读取状态寄存器的值</span><br>    NRF24L01_Write_Reg(NRF_WRITE_REG + STATUS, sta); <span class="hljs-comment">//清除TX_DS或MAX_RT中断标志</span><br>    <span class="hljs-keyword">if</span> (sta &amp; MAX_TX)                                <span class="hljs-comment">//达到最大重发次数</span><br>    &#123;<br>        NRF24L01_Write_Reg(FLUSH_TX, <span class="hljs-number">0xff</span>); <span class="hljs-comment">//清除TX FIFO寄存器</span><br>        <span class="hljs-keyword">return</span> MAX_TX;<br>    &#125;<br>    <span class="hljs-keyword">if</span> (sta &amp; TX_OK) <span class="hljs-comment">//发送完成</span><br>    &#123;<br>        <span class="hljs-keyword">return</span> TX_OK;<br>    &#125;<br>    <span class="hljs-keyword">return</span> <span class="hljs-number">0xff</span>; <span class="hljs-comment">//其他原因发送失败</span><br>&#125;<br><br><span class="hljs-comment">/**</span><br><span class="hljs-comment"> * 函数功能:启动NRF24L01接收一次数据</span><br><span class="hljs-comment"> * 输入参数: 无</span><br><span class="hljs-comment"> * 返 回 值: 无</span><br><span class="hljs-comment"> * 说    明：无</span><br><span class="hljs-comment"> *</span><br><span class="hljs-comment"> */</span><br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">NRF24L01_RxPacket</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> *rxbuf)</span><br>&#123;<br>    <span class="hljs-type">uint8_t</span> sta;<br>    sta = NRF24L01_Read_Reg(STATUS);                 <span class="hljs-comment">//读取状态寄存器的值</span><br>    NRF24L01_Write_Reg(NRF_WRITE_REG + STATUS, sta); <span class="hljs-comment">//清除TX_DS或MAX_RT中断标志</span><br>    <span class="hljs-keyword">if</span> (sta &amp; RX_OK)                                 <span class="hljs-comment">//接收到数据</span><br>    &#123;<br>        NRF24L01_Read_Buf(RD_RX_PLOAD, rxbuf, RX_PLOAD_WIDTH); <span class="hljs-comment">//读取数据</span><br>        NRF24L01_Write_Reg(FLUSH_RX, <span class="hljs-number">0xff</span>);                    <span class="hljs-comment">//清除RX FIFO寄存器</span><br>        <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>    &#125;<br>    <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>; <span class="hljs-comment">//没收到任何数据</span><br>&#125;<br><br><span class="hljs-comment">/**</span><br><span class="hljs-comment"> * 函数功能: 该函数初始化NRF24L01到RX模式</span><br><span class="hljs-comment"> * 输入参数: 无</span><br><span class="hljs-comment"> * 返 回 值: 无</span><br><span class="hljs-comment"> * 说    明：无</span><br><span class="hljs-comment"> *</span><br><span class="hljs-comment"> */</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">NRF24L01_RX_Mode</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>    CE_LOW;<br>    NRF24L01_Write_Reg(NRF_WRITE_REG + CONFIG, <span class="hljs-number">0x0F</span>);    <span class="hljs-comment">//配置基本工作模式的参数;PWR_UP,EN_CRC,16BIT_CRC</span><br>    NRF24L01_Write_Reg(NRF_WRITE_REG + EN_AA, <span class="hljs-number">0x01</span>);     <span class="hljs-comment">//使能通道0的自动应答</span><br>    NRF24L01_Write_Reg(NRF_WRITE_REG + EN_RXADDR, <span class="hljs-number">0x01</span>); <span class="hljs-comment">//使能通道0的接收地址</span><br>    NRF24L01_Write_Reg(NRF_WRITE_REG + RF_CH, <span class="hljs-number">40</span>);       <span class="hljs-comment">//设置RF通信频率</span><br>    NRF24L01_Write_Reg(NRF_WRITE_REG + RF_SETUP, <span class="hljs-number">0x0f</span>);  <span class="hljs-comment">//设置TX发射参数,0db增益,2Mbps,低噪声增益开启</span><br><br>    NRF24L01_Write_Reg(NRF_WRITE_REG + RX_PW_P0, RX_PLOAD_WIDTH); <span class="hljs-comment">//选择通道0的有效数据宽度</span><br><br>    NRF24L01_Write_Buf(NRF_WRITE_REG + RX_ADDR_P0, (<span class="hljs-type">uint8_t</span> *)RX_ADDRESS, RX_ADR_WIDTH); <span class="hljs-comment">//写RX节点地址</span><br><br>    CE_HIGH; <span class="hljs-comment">// CE为高,进入接收模式</span><br>    HAL_Delay(<span class="hljs-number">1</span>);<br>&#125;<br><br><span class="hljs-comment">/**</span><br><span class="hljs-comment"> * 函数功能: 该函数初始化NRF24L01到TX模式</span><br><span class="hljs-comment"> * 输入参数: 无</span><br><span class="hljs-comment"> * 返 回 值: 无</span><br><span class="hljs-comment"> * 说    明：无</span><br><span class="hljs-comment"> *</span><br><span class="hljs-comment"> */</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">NRF24L01_TX_Mode</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>    CE_LOW;<br>    NRF24L01_Write_Buf(NRF_WRITE_REG + TX_ADDR, (<span class="hljs-type">uint8_t</span> *)TX_ADDRESS, TX_ADR_WIDTH);    <span class="hljs-comment">//写TX节点地址</span><br>    NRF24L01_Write_Buf(NRF_WRITE_REG + RX_ADDR_P0, (<span class="hljs-type">uint8_t</span> *)RX_ADDRESS, RX_ADR_WIDTH); <span class="hljs-comment">//设置TX节点地址,主要为了使能ACK</span><br><br>    NRF24L01_Write_Reg(NRF_WRITE_REG + EN_AA, <span class="hljs-number">0x01</span>);      <span class="hljs-comment">//使能通道0的自动应答</span><br>    NRF24L01_Write_Reg(NRF_WRITE_REG + EN_RXADDR, <span class="hljs-number">0x01</span>);  <span class="hljs-comment">//使能通道0的接收地址</span><br>    NRF24L01_Write_Reg(NRF_WRITE_REG + SETUP_RETR, <span class="hljs-number">0xff</span>); <span class="hljs-comment">//设置自动重发间隔时间:4000us + 86us;最大自动重发次数:15次</span><br>    NRF24L01_Write_Reg(NRF_WRITE_REG + RF_CH, <span class="hljs-number">40</span>);        <span class="hljs-comment">//设置RF通道为40</span><br>    NRF24L01_Write_Reg(NRF_WRITE_REG + RF_SETUP, <span class="hljs-number">0x0f</span>);   <span class="hljs-comment">//设置TX发射参数,0db增益,2Mbps,低噪声增益开启</span><br>    NRF24L01_Write_Reg(NRF_WRITE_REG + CONFIG, <span class="hljs-number">0x0e</span>);     <span class="hljs-comment">//配置基本工作模式的参数;PWR_UP,EN_CRC,16BIT_CRC,接收模式,开启所有中断</span><br>    CE_HIGH;                                              <span class="hljs-comment">// CE为高,10us后启动发送</span><br>    HAL_Delay(<span class="hljs-number">1</span>);<br>&#125;<br><br></code></pre></td></tr></table></figure>
+
+<p>NRF24L01.h</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-comment">/*</span><br><span class="hljs-comment"> * NRF24L01.h</span><br><span class="hljs-comment"> *</span><br><span class="hljs-comment"> *  Created on: Mar 5, 2022</span><br><span class="hljs-comment"> *      Author: LX</span><br><span class="hljs-comment"> */</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">ifndef</span> NRF24L01_H_</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> NRF24L01_H_</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;main.h&quot;</span></span><br><br><span class="hljs-comment">// NRF24L01发送接收数据宽度定义</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> TX_ADR_WIDTH 5    <span class="hljs-comment">// 5字节的地址宽度</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> RX_ADR_WIDTH 5    <span class="hljs-comment">// 5字节的地址宽度</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> TX_PLOAD_WIDTH 32 <span class="hljs-comment">// 32字节的用户数据宽度</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> RX_PLOAD_WIDTH 32 <span class="hljs-comment">// 32字节的用户数据宽度</span></span><br><br><span class="hljs-comment">// NRF24L01寄存器操作命令</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> NRF_READ_REG 0x00  <span class="hljs-comment">//读配置寄存器,低5位为寄存器地址</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> NRF_WRITE_REG 0x20 <span class="hljs-comment">//写配置寄存器,低5位为寄存器地址</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> RD_RX_PLOAD 0x61   <span class="hljs-comment">//读RX有效数据,1~32字节</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> WR_TX_PLOAD 0xA0   <span class="hljs-comment">//写TX有效数据,1~32字节</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> FLUSH_TX 0xE1      <span class="hljs-comment">//清除TX FIFO寄存器.发射模式下用</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> FLUSH_RX 0xE2      <span class="hljs-comment">//清除RX FIFO寄存器.接收模式下用</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> REUSE_TX_PL 0xE3   <span class="hljs-comment">//重新使用上一包数据,CE为高,数据包被不断发送.</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> NOP 0xFF           <span class="hljs-comment">//空操作,可以用来读状态寄存器</span></span><br><span class="hljs-comment">// SPI(NRF24L01)寄存器地址</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> CONFIG 0x00     <span class="hljs-comment">//配置寄存器地址;bit0:1接收模式,0发射模式;bit1:电选择;bit2:CRC模式;bit3:CRC使能;</span></span><br>                        <span class="hljs-comment">// bit4:中断MAX_RT(达到最大重发次数中断)使能;bit5:中断TX_DS使能;bit6:中断RX_DR使能</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> EN_AA 0x01      <span class="hljs-comment">//使能自动应答功能  bit0~5,对应通道0~5</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> EN_RXADDR 0x02  <span class="hljs-comment">//接收地址允许,bit0~5,对应通道0~5</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> SETUP_AW 0x03   <span class="hljs-comment">//设置地址宽度(所有数据通道):bit1,0:00,3字节;01,4字节;02,5字节;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> SETUP_RETR 0x04 <span class="hljs-comment">//建立自动重发;bit3:0,自动重发计数器;bit7:4,自动重发延时 250*x+86us</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> RF_CH 0x05      <span class="hljs-comment">// RF通道,bit6:0,工作通道频率;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> RF_SETUP 0x06   <span class="hljs-comment">// RF寄存器;bit3:传输速率(0:1Mbps,1:2Mbps);bit2:1,发射功率;bit0:低噪声放大器增益</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> STATUS 0x07     <span class="hljs-comment">//状态寄存器;bit0:TX FIFO满标志;bit3:1,接收数据通道号(最大:6);bit4,达到最多次重发</span></span><br>                        <span class="hljs-comment">// bit5:数据发送完成中断;bit6:接收数据中断;</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MAX_TX 0x10     <span class="hljs-comment">//达到最大发送次数中断</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> TX_OK 0x20      <span class="hljs-comment">// TX发送完成中断</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> RX_OK 0x40      <span class="hljs-comment">//接收到数据中断</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> OBSERVE_TX 0x08      <span class="hljs-comment">//发送检测寄存器,bit7:4,数据包丢失计数器;bit3:0,重发计数器</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> CD 0x09              <span class="hljs-comment">//载波检测寄存器,bit0,载波检测;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> RX_ADDR_P0 0x0A      <span class="hljs-comment">//数据通道0接收地址,最大长度5个字节,低字节在前</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> RX_ADDR_P1 0x0B      <span class="hljs-comment">//数据通道1接收地址,最大长度5个字节,低字节在前</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> RX_ADDR_P2 0x0C      <span class="hljs-comment">//数据通道2接收地址,最低字节可设置,高字节,必须同RX_ADDR_P1[39:8]相等;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> RX_ADDR_P3 0x0D      <span class="hljs-comment">//数据通道3接收地址,最低字节可设置,高字节,必须同RX_ADDR_P1[39:8]相等;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> RX_ADDR_P4 0x0E      <span class="hljs-comment">//数据通道4接收地址,最低字节可设置,高字节,必须同RX_ADDR_P1[39:8]相等;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> RX_ADDR_P5 0x0F      <span class="hljs-comment">//数据通道5接收地址,最低字节可设置,高字节,必须同RX_ADDR_P1[39:8]相等;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> TX_ADDR 0x10         <span class="hljs-comment">//发送地址(低字节在前),ShockBurstTM模式下,RX_ADDR_P0与此地址相等</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> RX_PW_P0 0x11        <span class="hljs-comment">//接收数据通道0有效数据宽度(1~32字节),设置为0则非法</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> RX_PW_P1 0x12        <span class="hljs-comment">//接收数据通道1有效数据宽度(1~32字节),设置为0则非法</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> RX_PW_P2 0x13        <span class="hljs-comment">//接收数据通道2有效数据宽度(1~32字节),设置为0则非法</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> RX_PW_P3 0x14        <span class="hljs-comment">//接收数据通道3有效数据宽度(1~32字节),设置为0则非法</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> RX_PW_P4 0x15        <span class="hljs-comment">//接收数据通道4有效数据宽度(1~32字节),设置为0则非法</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> RX_PW_P5 0x16        <span class="hljs-comment">//接收数据通道5有效数据宽度(1~32字节),设置为0则非法</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> NRF_FIFO_STATUS 0x17 <span class="hljs-comment">// FIFO状态寄存器;bit0,RX FIFO寄存器空标志;bit1,RX FIFO满标志;bit2,3,保留</span></span><br>                             <span class="hljs-comment">// bit4,TX FIFO空标志;bit5,TX FIFO满标志;bit6,1,循环发送上一数据包.0,不循环;</span><br><br><span class="hljs-type">void</span> <span class="hljs-title function_">NRF24L01_SPI_Init</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>;<br><span class="hljs-type">void</span> <span class="hljs-title function_">NRF24L01_RX_Mode</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>;                                              <span class="hljs-comment">//配置为接收模式</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">NRF24L01_TX_Mode</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>;                                              <span class="hljs-comment">//配置为发送模式</span><br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">NRF24L01_Write_Buf</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> reg, <span class="hljs-type">uint8_t</span> *pBuf, <span class="hljs-type">uint8_t</span> uint8_ts)</span>; <span class="hljs-comment">//写数据区</span><br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">NRF24L01_Read_Buf</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> reg, <span class="hljs-type">uint8_t</span> *pBuf, <span class="hljs-type">uint8_t</span> uint8_ts)</span>;  <span class="hljs-comment">//读数据区</span><br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">NRF24L01_Read_Reg</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> reg)</span>;                                   <span class="hljs-comment">//读寄存器</span><br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">NRF24L01_Write_Reg</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> reg, <span class="hljs-type">uint8_t</span> value)</span>;                   <span class="hljs-comment">//写寄存器</span><br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">NRF24L01_Check</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>;                                             <span class="hljs-comment">//检查24L01是否存在</span><br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">NRF24L01_TxPacket</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> *txbuf)</span>;                                <span class="hljs-comment">//发送一个包的数据</span><br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">NRF24L01_RxPacket</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> *rxbuf)</span>;                                <span class="hljs-comment">//接收一个包的数据</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">endif</span> <span class="hljs-comment">/* NRF24L01_H_ */</span></span><br><br></code></pre></td></tr></table></figure>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/c%E8%AF%AD%E8%A8%80/" class="print-no-link">#c语言</a>
+      
+        <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/" class="print-no-link">#嵌入式硬件</a>
+      
+        <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/" class="print-no-link">#单片机</a>
+      
+        <a href="/tags/stm32/" class="print-no-link">#stm32</a>
+      
+        <a href="/tags/%E9%A9%B1%E5%8A%A8%E5%BC%80%E5%8F%91/" class="print-no-link">#驱动开发</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>HAL库驱动NRF24L01实现数据传输</div>
+      <div>https://lx2035.github.io/2022/03/26/123677007_HAL库驱动NRF24L01实现数据传输/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2022年3月26日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2022/03/27/123683745_RC522(RFID)%E8%AF%BB%E5%86%99%E9%A9%B1%E5%8A%A8/" title="RC522(RFID)读写驱动">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">RC522(RFID)读写驱动</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2022/03/25/123568721_%E4%B8%B2%E5%8F%A3%E9%80%9A%E4%BF%A1%E4%B8%AD%E4%B8%80%E4%BA%9B%E5%B8%B8%E7%94%A8%E7%9A%84%E5%B0%8F%E5%B7%A5%E5%85%B7/" title="串口通信中一些常用的小工具">
+                        <span class="hidden-mobile">串口通信中一些常用的小工具</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

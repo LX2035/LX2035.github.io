@@ -1,0 +1,938 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="EIDE介绍 一款适用于8051&#x2F;STM8&#x2F;Cortex-M&#x2F;RSCv的单片机开发环境。在 vscode上提供8051，STM8 Cortex-M，RISC-V-              项目 **              的开发编译烧录等功能。 使用文档：简介 (em-ide.com)​​​​​ 论坛地址：Embedded IDE Forum (em-ide.c">
+<meta property="og:type" content="article">
+<meta property="og:title" content="超好用的开发工具-VScode插件EIDE">
+<meta property="og:url" content="https://lx2035.github.io/2022/01/08/122344897_%E8%B6%85%E5%A5%BD%E7%94%A8%E7%9A%84%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7-VScode%E6%8F%92%E4%BB%B6EIDE/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="EIDE介绍 一款适用于8051&#x2F;STM8&#x2F;Cortex-M&#x2F;RSCv的单片机开发环境。在 vscode上提供8051，STM8 Cortex-M，RISC-V-              项目 **              的开发编译烧录等功能。 使用文档：简介 (em-ide.com)​​​​​ 论坛地址：Embedded IDE Forum (em-ide.c">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/fe23bacea9be7e8f871a53ac82994ac3.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/7ae1e4d56e86a8793d96ed4257f03365.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/aee13607e8cc2a0a552daed375fdaacd.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/4bdbc1cd008aff6513f6f7dd7ec46ddf.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b30ce6e9faebe60d7fa19570134b1cda.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/85062118faa245f6b832ceadac5ebd3f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/4bfe342b93e89c60940b7ee392e01545.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f3e350ccf60be45b92d81284854e3c4d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/bce756e0164e89e0d7085b3494141c18.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b62bb55b2731d80935825ec6fea5d657.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/01f358e1e7c58c737e1db13276a8c763.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ed6737c9eba6533410539c26cad5f641.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/45639aa79df09a5f133da79b43837e08.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/9707ed5bc6457e711a951bfcd3f85516.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/bb1a0f02e7dc218c3ec0a2887139f0aa.gif">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/7688451e2c460270bbe347ac94816aba.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ccf41834293a5d93c943c9370fa12bbd.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/0f1d70a194c1f30a1909fe82bea9038e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/0beddd9946fec5bf809ee11bf358cee0.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3dab33a1153662211b25a424d6e63b2e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/7dedf90694cbf3c7f101949c862dfeba.gif">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c16a88c894ae2fb091a5fa358b81fb35.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/67c38654c9811474b79fe1b226d9f059.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/1fcc7bdc8eef0d643e3f498065f77aae.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3abc1e1acbbbc9a87a7a6f51bccd7a2f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c9d241a644061bbf76b7de81cb0b0996.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/9f21c84fd64e3aebf894f8da5906d7ea.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/2ffcb019247782ad8a215977fd3e255e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/0d47855bffb7ab41fbf29b6125336838.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/93a316c9aee63957a59015efc8a78f66.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/229cf469bebb4ff74991477cc17e7a6f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3ae4e386dbbde9619f75e2c44bb09c50.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/dc006ba00dfac348e447c6f568b2e2d4.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3783c7b0dad384f5c2e00733d50dade7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/91faf8e9e92348ecde426c9dc5535cf3.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/66bd041b42fc2fdfb3d76b551d66a0e9.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/27a0783d0750dd2bfdbb6f3d0238f0ff.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8254e6fad9c4a7de2fecaf50a55e1d69.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ba61958b0f7390333c877e0a298dddb5.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/04eca005369e08bac5d9105160461747.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/52c5abf9b92a57d6068792aa1bffba10.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e2180e1e2f2946a2954b272d853bd823.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/cd9ee63ea234a2ccec2958c614616872.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/da209c5acd032e7c7d07c668f5aa1e06.png">
+<meta property="article:published_time" content="2022-01-08T08:12:24.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.788Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="ide">
+<meta property="article:tag" content="visual studio code">
+<meta property="article:tag" content="vscode">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/fe23bacea9be7e8f871a53ac82994ac3.png">
+  
+  
+  
+  <title>超好用的开发工具-VScode插件EIDE - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="超好用的开发工具-VScode插件EIDE"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2022-01-08 16:12" pubdate>
+          2022年1月8日 下午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">超好用的开发工具-VScode插件EIDE</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>EIDE介绍</p>
+<p>一款适用于8051&#x2F;STM8&#x2F;Cortex-M&#x2F;RSCv的单片机开发环境。在 vscode上提供8051，STM8 Cortex-M，RISC-V-<br>              项目 **<br>              的开发编译烧录等功能。</p>
+<p>使用文档：<a target="_blank" rel="noopener" href="https://docs.em-ide.com/#/README">简介 (em-ide.com)​​​​​</a></p>
+<p>论坛地址：<a target="_blank" rel="noopener" href="https://discuss.em-ide.com/">Embedded IDE Forum (em-ide.com)</a></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/fe23bacea9be7e8f871a53ac82994ac3.png" srcset="/img/loading.gif" lazyload></p>
+<p>安装之后vscode上会多一个栏目</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/7ae1e4d56e86a8793d96ed4257f03365.png" srcset="/img/loading.gif" lazyload></p>
+<p>点开查看目前支持的芯片</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/aee13607e8cc2a0a552daed375fdaacd.png" srcset="/img/loading.gif" lazyload> 点开<br>              插件 **<br>              ，可以选择keil或者新建项目，这里先试试新建项目</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/4bdbc1cd008aff6513f6f7dd7ec46ddf.png" srcset="/img/loading.gif" lazyload></p>
+<p>这里选择内置的模版<img src="https://i-blog.csdnimg.cn/blog_migrate/b30ce6e9faebe60d7fa19570134b1cda.png" srcset="/img/loading.gif" lazyload> 可以看到支持stm32，<br>              keil **<br>              ，gd32这几个系列，这里我们先试试最熟悉的32</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/85062118faa245f6b832ceadac5ebd3f.png" srcset="/img/loading.gif" lazyload></p>
+<p>会提示你需要创建项目名称，然后选择保存的文件夹，之后就可以<br>              切换 **<br>              工作区了</p>
+<p>点卡发现是熟悉的页面</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/4bfe342b93e89c60940b7ee392e01545.png" srcset="/img/loading.gif" lazyload></p>
+<p>内置项目模版可以直接编译通过</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/f3e350ccf60be45b92d81284854e3c4d.png" srcset="/img/loading.gif" lazyload></p>
+<p>下面的输出信息也是比较熟悉的</p>
+<p>这里我们看一下内部代码，是比较熟悉的标准库风格，再看下库的信息，确实如此</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/bce756e0164e89e0d7085b3494141c18.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b62bb55b2731d80935825ec6fea5d657.png" srcset="/img/loading.gif" lazyload> 可能就是标准库移植的了</p>
+<p><strong>点击插件图标可以看到配置信息，这可以帮助我们对工程进行配置</strong></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/01f358e1e7c58c737e1db13276a8c763.png" srcset="/img/loading.gif" lazyload></p>
+<p>这都是很重要的信息，比如修改<br>              编译器 **<br>              ，修改下载方式，当然我们需要定位电脑本身带的编译器位置 ，如果他本身没有找到，会提示下载或者输入本地路径，比如ac5编译器，一般就是我们的keil目录下了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/ed6737c9eba6533410539c26cad5f641.png" srcset="/img/loading.gif" lazyload></p>
+<p>我们也可以根据在线下载</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/45639aa79df09a5f133da79b43837e08.png" srcset="/img/loading.gif" lazyload></p>
+<p>点开插件设置就能看到编译器路径</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/9707ed5bc6457e711a951bfcd3f85516.png" srcset="/img/loading.gif" lazyload></p>
+<p>这里我们选择gif，烧录即可</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/bb1a0f02e7dc218c3ec0a2887139f0aa.gif" srcset="/img/loading.gif" lazyload></p>
+<p>下面我们再来试试<br>              gd32 **<br>              系列，新建一个空模版，选择GD32VF103</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/7688451e2c460270bbe347ac94816aba.png" srcset="/img/loading.gif" lazyload></p>
+<p>打开后发现是一个总的工程，基本包含了所有需要的工程</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/ccf41834293a5d93c943c9370fa12bbd.png" srcset="/img/loading.gif" lazyload></p>
+<p>这里我们先设置下,选择jlink下载，然后，芯片型号GD32VF103CBT6</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/0f1d70a194c1f30a1909fe82bea9038e.png" srcset="/img/loading.gif" lazyload></p>
+<p>当然这个好像不支持stlink，因此如果没有jlink的话，那就需要用其他方式，这里我推荐gd32官方的工具，下面的这个工具，连接串口，选择boot就能下载，在项目配置页面我们已经选定了编译输出文件的位置，可以直接使用</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/0beddd9946fec5bf809ee11bf358cee0.png" srcset="/img/loading.gif" lazyload></p>
+<p>这里我们选择最简单的点灯工程试试</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/3dab33a1153662211b25a424d6e63b2e.png" srcset="/img/loading.gif" lazyload></p>
+<p>下载运行，OK</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/7dedf90694cbf3c7f101949c862dfeba.gif" srcset="/img/loading.gif" lazyload></p>
+<h3 id="下面来试试另一个功能，导入keil工程"><a href="#下面来试试另一个功能，导入keil工程" class="headerlink" title="下面来试试另一个功能，导入keil工程"></a>下面来试试另一个功能，导入keil工程</h3><p>这个是支持<br>              cubemx<br>              的，这里我们先用cube生成一个文件</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c16a88c894ae2fb091a5fa358b81fb35.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/67c38654c9811474b79fe1b226d9f059.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/1fcc7bdc8eef0d643e3f498065f77aae.png" srcset="/img/loading.gif" lazyload></p>
+<p>这里注意，选择<br>              hal **<br>              库或者ll库都没有影响，选择keil的工程即可</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/3abc1e1acbbbc9a87a7a6f51bccd7a2f.png" srcset="/img/loading.gif" lazyload></p>
+<p>选择目录下的keil专属的那个文件，下面是我的路径</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c9d241a644061bbf76b7de81cb0b0996.png" srcset="/img/loading.gif" lazyload></p>
+<p>会提示你是否放在这个目录下，这里选否，因为cubemx生成keil文件的上一级才是要求的工程的目录</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/9f21c84fd64e3aebf894f8da5906d7ea.png" srcset="/img/loading.gif" lazyload></p>
+<p>进入工作区</p>
+<hr>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/2ffcb019247782ad8a215977fd3e255e.png" srcset="/img/loading.gif" lazyload></p>
+<p>我们对空工程编译下，好家伙，报错</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/0d47855bffb7ab41fbf29b6125336838.png" srcset="/img/loading.gif" lazyload></p>
+<p>查看保存信息，没有这个文件，有点奇怪</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/93a316c9aee63957a59015efc8a78f66.png" srcset="/img/loading.gif" lazyload> 后面查论坛，要改点东西，不使用自定义的链接脚本</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/229cf469bebb4ff74991477cc17e7a6f.png" srcset="/img/loading.gif" lazyload></p>
+<p>打开RAM布局，修改为keil工程一样的<img src="https://i-blog.csdnimg.cn/blog_migrate/3ae4e386dbbde9619f75e2c44bb09c50.png" srcset="/img/loading.gif" lazyload></p>
+<p>将下面的进行替换即可<img src="https://i-blog.csdnimg.cn/blog_migrate/dc006ba00dfac348e447c6f568b2e2d4.png" srcset="/img/loading.gif" lazyload></p>
+<p>这个时候检查下，然后清理（<strong>友情提示，养成习惯性清理的习惯，错误少</strong>）</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/3783c7b0dad384f5c2e00733d50dade7.png" srcset="/img/loading.gif" lazyload></p>
+<p>在编译就没有问题了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/91faf8e9e92348ecde426c9dc5535cf3.png" srcset="/img/loading.gif" lazyload></p>
+<p>我们再来个点灯代码，好家伙，hal库的风格，代码提示，还是很不错的<img src="https://i-blog.csdnimg.cn/blog_migrate/66bd041b42fc2fdfb3d76b551d66a0e9.png" srcset="/img/loading.gif" lazyload></p>
+<p>点击下载灯又闪起来了（前面配置了st-link为下载器，点击下载即可）</p>
+<p><strong>问题记录：</strong></p>
+<p><strong>1.使用jtag下载GD32VF103的工程出现的问题</strong></p>
+<p>我用的那款芯片不支持sw方式下载，如果使用sw的方式下载，会报如下错误</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/27a0783d0750dd2bfdbb6f3d0238f0ff.png" srcset="/img/loading.gif" lazyload></p>
+<p>使用jtag下载会直接提示不支持</p>
+<p><strong>2.切换编辑器</strong></p>
+<p>编译器介绍：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/8254e6fad9c4a7de2fecaf50a55e1d69.png" srcset="/img/loading.gif" lazyload></p>
+<p>这个是我从论坛看来的<a target="_blank" rel="noopener" href="https://docs.em-ide.com/#/zh-cn/toolchain_support">编译工具介绍 (em-ide.com)</a></p>
+<p>使用导入的或者这个插件内置的模版工程，可以看到它提供了两种模版</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/ba61958b0f7390333c877e0a298dddb5.png" srcset="/img/loading.gif" lazyload></p>
+<p>这里如果用第一种模版是无缝衔接的，还是修改这个链接脚本</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/04eca005369e08bac5d9105160461747.png" srcset="/img/loading.gif" lazyload></p>
+<p>但是修改为<br>              gcc **<br>              的方式是不行的，首先是会缺失一个文件，就是这个链接脚本路径</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/52c5abf9b92a57d6068792aa1bffba10.png" srcset="/img/loading.gif" lazyload></p>
+<p>这里我们打开一个cubeide的工程，可以看到会有一个这样后缀的文件，我尝试引用这个文件，发现不行</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/e2180e1e2f2946a2954b272d853bd823.png" srcset="/img/loading.gif" lazyload></p>
+<p>会报错说我们的启动文件有问题</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/cd9ee63ea234a2ccec2958c614616872.png" srcset="/img/loading.gif" lazyload></p>
+<p>应该是两者不匹配，之后使用gcc模版下的工程</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/da209c5acd032e7c7d07c668f5aa1e06.png" srcset="/img/loading.gif" lazyload></p>
+<p>发现他这个已经自动带好了，编译也是一路顺畅，然后切换为ac5编译器，就又会报错，感觉还是不匹配吧，论坛版主也给了我一些解答，但是没太懂，我太菜了hhh，大概就是这个样子了</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/vscode/" class="print-no-link">#vscode</a>
+      
+        <a href="/tags/ide/" class="print-no-link">#ide</a>
+      
+        <a href="/tags/visual-studio-code/" class="print-no-link">#visual studio code</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>超好用的开发工具-VScode插件EIDE</div>
+      <div>https://lx2035.github.io/2022/01/08/122344897_超好用的开发工具-VScode插件EIDE/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2022年1月8日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2022/01/09/122395533_%E6%A0%91%E8%8E%93%E6%B4%BE%E7%8E%A9%E6%9C%BA%E9%97%AE%E9%A2%98%E8%AE%B0%E5%BD%95%EF%BC%88%E6%8C%81%E7%BB%AD%E6%9B%B4%E6%96%B0%EF%BC%89/" title="树莓派玩机问题记录（持续更新）">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">树莓派玩机问题记录（持续更新）</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2022/01/07/122333938_%E6%95%A3%E7%82%B9%E6%9B%B2%E7%BA%BF%E6%8B%9F%E5%90%88%E5%B8%B8%E7%94%A8%E6%80%9D%E8%B7%AF%EF%BC%88%E8%AF%BE%E8%AE%BE%E8%A2%AB%E9%80%BC%E6%97%A0%E5%A5%88%EF%BC%89/" title="散点曲线拟合常用思路（课设被逼无奈）">
+                        <span class="hidden-mobile">散点曲线拟合常用思路（课设被逼无奈）</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

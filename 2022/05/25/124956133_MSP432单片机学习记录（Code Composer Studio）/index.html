@@ -1,0 +1,874 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="1、Code Composer Studio上手官网地址如下，可自行下载安装，这个是免费的  https:&#x2F;&#x2F;www.ti.com.cn&#x2F;tool&#x2F;cn&#x2F;CCSTUDIO  下面打开之后是下面这样的页面，下面是红色标志是一个图形化配置的页面，但是今天我要用的P401R这个板卡的图形化工具好像被下架了，因此这里只是展示下，打开就能看到的。 打开如下，输入432就可以看到一些相关的资源，然后就可以下载">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MSP432单片机学习记录（Code Composer Studio）">
+<meta property="og:url" content="https://lx2035.github.io/2022/05/25/124956133_MSP432%E5%8D%95%E7%89%87%E6%9C%BA%E5%AD%A6%E4%B9%A0%E8%AE%B0%E5%BD%95%EF%BC%88Code%20Composer%20Studio%EF%BC%89/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="1、Code Composer Studio上手官网地址如下，可自行下载安装，这个是免费的  https:&#x2F;&#x2F;www.ti.com.cn&#x2F;tool&#x2F;cn&#x2F;CCSTUDIO  下面打开之后是下面这样的页面，下面是红色标志是一个图形化配置的页面，但是今天我要用的P401R这个板卡的图形化工具好像被下架了，因此这里只是展示下，打开就能看到的。 打开如下，输入432就可以看到一些相关的资源，然后就可以下载">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/99c0f3a1760d5108c297c7b17b9149e4.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/91645a76b16bb582250a85ff479546b6.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e20d14ab6752a4febd2830d7031dfb7d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e60fb7c55b85d73c9931cbe80421b9ce.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/da1e9e36fe8f5fc1cbd144690171f381.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/8fba6570e432676b7d30b74e7c3602db.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e66a3660f4ab1b5d0eccf6a9bc9f872d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/320f800862c57976fd664863cdac1f51.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/6e9cd51ccf34b45f2ad4e9ceea9814e6.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/1ef1d52c9fbe267df0f3ad0459368316.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e5d90b0f90121708c1a248ff13b8b450.gif">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/1ba793791a2d5ca4d0128a9654105d29.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/20bb1ee93c7a72d32c9e27bbce53b2ec.gif">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ef78b1544e8ef1cd73580be13d2315fa.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f4e5e1c25b26672042e92f410aa40f78.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/6bd70081acaab327426e94d6c85105b2.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/439690fc812d39969279f16c97aee534.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f58fdb548b10c5fd3f462c20c5c4002d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/5e8051cc08b06958f4784b4a6ffdf5f6.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/5fae20cb18ae4f43a2e5cfbf1c42fadb.png">
+<meta property="article:published_time" content="2022-05-25T07:12:30.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.841Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="arm">
+<meta property="article:tag" content="composer">
+<meta property="article:tag" content="单片机">
+<meta property="article:tag" content="学习">
+<meta property="article:tag" content="嵌入式硬件">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/99c0f3a1760d5108c297c7b17b9149e4.png">
+  
+  
+  
+  <title>MSP432单片机学习记录（Code Composer Studio） - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="MSP432单片机学习记录（Code Composer Studio）"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2022-05-25 15:12" pubdate>
+          2022年5月25日 下午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">MSP432单片机学习记录（Code Composer Studio）</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h1 id="1、Code-Composer-Studio上手"><a href="#1、Code-Composer-Studio上手" class="headerlink" title="1、Code Composer Studio上手"></a>1、Code Composer Studio上手</h1><p>官网地址如下，可自行下载安装，这个是免费的</p>
+<blockquote>
+<p><a target="_blank" rel="noopener" href="https://www.ti.com.cn/tool/cn/CCSTUDIO">https://www.ti.com.cn/tool/cn/CCSTUDIO</a></p>
+</blockquote>
+<p>下面打开之后是下面这样的页面，下面是红色标志是一个图形化配置的页面，但是今天我要用的P401R这个板卡的图形化工具好像被下架了，因此这里只是展示下，打开就能看到的。</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/99c0f3a1760d5108c297c7b17b9149e4.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>打开如下，输入432就可以看到一些相关的资源，然后就可以下载库了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/91645a76b16bb582250a85ff479546b6.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>也可以去官网下载SDK，位置如下</p>
+<blockquote>
+<p><a target="_blank" rel="noopener" href="https://www.ti.com/tool/SIMPLELINK-MSP432-SDK">https://www.ti.com/tool/SIMPLELINK-MSP432-SDK</a></p>
+</blockquote>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/e20d14ab6752a4febd2830d7031dfb7d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面是新建工程，这里可以直接新建一个工程（&#x3D;&#x3D;在上面说的图形化配置里面找不到432P系列的板子选项了，就暂时不用图形化吧！&#x3D;&#x3D;）</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/e60fb7c55b85d73c9931cbe80421b9ce.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>每次要新建的话按照下面的步骤即可</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/da1e9e36fe8f5fc1cbd144690171f381.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>新建比较简单，直接填写即可，输入工程名就可以进入了（这里我用已有的工程新建了一个闪灯的工程）</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/8fba6570e432676b7d30b74e7c3602db.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>如果是导入工程的话也差不多，进入我们的库路径就可以看到很多例程，如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/e66a3660f4ab1b5d0eccf6a9bc9f872d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h1 id="2、新建工程和下载"><a href="#2、新建工程和下载" class="headerlink" title="2、新建工程和下载"></a>2、新建工程和下载</h1><p>库的下载位置在这里</p>
+<blockquote>
+<p><a target="_blank" rel="noopener" href="https://www.ti.com.cn/tool/cn/download/SIMPLELINK-MSP432-SDK/3.40.01.02">https://www.ti.com.cn/tool/cn/download/SIMPLELINK-MSP432-SDK/3.40.01.02</a></p>
+</blockquote>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/320f800862c57976fd664863cdac1f51.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>第一个工程之间编译就可以下载，下载器额固件也会自动升级的，直接进行即可</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/6e9cd51ccf34b45f2ad4e9ceea9814e6.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>闪灯的代码直接输入就行了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/1ef1d52c9fbe267df0f3ad0459368316.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下载后的效果如下所示：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/e5d90b0f90121708c1a248ff13b8b450.gif" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面增加一个按键部分的读取</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/1ba793791a2d5ca4d0128a9654105d29.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>效果如下，加的延时不是很理想，一般般<br><img src="https://i-blog.csdnimg.cn/blog_migrate/20bb1ee93c7a72d32c9e27bbce53b2ec.gif" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>关于driverlib库的使用说明，官方工程如下：</p>
+<blockquote>
+<p><a target="_blank" rel="noopener" href="https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSP432_Driver_Library/latest/exports/driverlib/msp432_driverlib_3_21_00_05/doc/MSP432P4xx/html/driverlib_html/index.html">https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSP432_Driver_Library/latest/exports/driverlib/msp432_driverlib_3_21_00_05/doc/MSP432P4xx/html/driverlib_html/index.html</a></p>
+</blockquote>
+<p>打开是这样</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/ef78b1544e8ef1cd73580be13d2315fa.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>打开下图中指示的地方就可以看到外设相关的配置</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/f4e5e1c25b26672042e92f410aa40f78.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里点开GPIO就可以看到相关信息了</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/6bd70081acaab327426e94d6c85105b2.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h1 id="3、增加自定义文件"><a href="#3、增加自定义文件" class="headerlink" title="3、增加自定义文件"></a>3、增加自定义文件</h1><p>下面对代码进行改良，准备一套适合自己的代码，这里借鉴了这个大佬的工程</p>
+<blockquote>
+<p><a target="_blank" rel="noopener" href="https://bbs.21ic.com/icview-3001794-1-1.html">https://bbs.21ic.com/icview-3001794-1-1.html</a></p>
+</blockquote>
+<p>加入下面的几个部分</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/439690fc812d39969279f16c97aee534.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里添加代码直接在工程右键即可，这里就不贴代码了，后续将工程都会放到我的gitee上面</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/f58fdb548b10c5fd3f462c20c5c4002d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里放一下嘀嗒定时器的延时函数吧</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;delay.h&quot;</span></span><br><br>u32 fac_us;<br>u32 fac_ms;<br><br><span class="hljs-type">void</span> <span class="hljs-title function_">delay_init</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> SYSCLK)</span><br>&#123;<br>    fac_us = SYSCLK;<br>    fac_ms = (<span class="hljs-type">uint16_t</span>) fac_us * <span class="hljs-number">1000</span>;<span class="hljs-comment">//ms是us的1000倍</span><br>&#125;<br><br><span class="hljs-type">void</span> <span class="hljs-title function_">delay_ms</span><span class="hljs-params">(<span class="hljs-type">uint16_t</span> nms)</span><br>&#123;<br>    <span class="hljs-type">uint32_t</span> temp;<br>    SysTick-&gt;LOAD = (<span class="hljs-type">uint32_t</span>) nms * fac_ms;<br>    SysTick-&gt;VAL = <span class="hljs-number">0x00</span>;<br>    SysTick-&gt;CTRL = SysTick_CTRL_ENABLE_Msk | SysTick_CTRL_CLKSOURCE_Msk;<br>    <span class="hljs-keyword">do</span><br>    &#123;<br>        temp = SysTick-&gt;CTRL;<br>    &#125;<br>    <span class="hljs-keyword">while</span> (temp &amp; <span class="hljs-number">0x01</span> &amp;&amp; !(temp &amp; (<span class="hljs-number">1</span> &lt;&lt; <span class="hljs-number">16</span>)));<br>    SysTick-&gt;CTRL &amp;= ~SysTick_CTRL_CLKSOURCE_Msk;<br>    SysTick-&gt;VAL = <span class="hljs-number">0X00</span>;<br>&#125;<br><br><span class="hljs-type">void</span> <span class="hljs-title function_">delay_us</span><span class="hljs-params">(<span class="hljs-type">uint32_t</span> nus)</span><br>&#123;<br>    <span class="hljs-type">uint32_t</span> temp;<br>    SysTick-&gt;LOAD = nus * fac_us;<br>    SysTick-&gt;VAL = <span class="hljs-number">0x00</span>;<br>    SysTick-&gt;CTRL = SysTick_CTRL_ENABLE_Msk | SysTick_CTRL_CLKSOURCE_Msk;<br>    <span class="hljs-keyword">do</span><br>    &#123;<br>        temp = SysTick-&gt;CTRL;<br>    &#125;<br>    <span class="hljs-keyword">while</span> (temp &amp; <span class="hljs-number">0x01</span> &amp;&amp; !(temp &amp; (<span class="hljs-number">1</span> &lt;&lt; <span class="hljs-number">16</span>)));<br>    SysTick-&gt;CTRL &amp;= ~SysTick_CTRL_CLKSOURCE_Msk;<br>    SysTick-&gt;VAL = <span class="hljs-number">0X00</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>下面进行一下延时函数的测试</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/5e8051cc08b06958f4784b4a6ffdf5f6.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>使用逻辑分析仪读取一下，还是可以的</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/5fae20cb18ae4f43a2e5cfbf1c42fadb.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>后续的学习记录都将在下面的gitee上更新<br><a target="_blank" rel="noopener" href="https://gitee.com/lx2035/msp432_work">git博客更新MSP432</a></p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/arm/" class="print-no-link">#arm</a>
+      
+        <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/" class="print-no-link">#嵌入式硬件</a>
+      
+        <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/" class="print-no-link">#单片机</a>
+      
+        <a href="/tags/%E5%AD%A6%E4%B9%A0/" class="print-no-link">#学习</a>
+      
+        <a href="/tags/composer/" class="print-no-link">#composer</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>MSP432单片机学习记录（Code Composer Studio）</div>
+      <div>https://lx2035.github.io/2022/05/25/124956133_MSP432单片机学习记录（Code Composer Studio）/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2022年5月25日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2022/05/25/124966851_MSP432%E5%8D%95%E7%89%87%E6%9C%BA%E5%AD%A6%E4%B9%A0%E8%AE%B0%E5%BD%95%EF%BC%88%E4%BA%8C%EF%BC%89/" title="MSP432单片机学习记录（二）">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">MSP432单片机学习记录（二）</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2022/05/21/124891666_ROS%E5%AD%A6%E4%B9%A0%E8%AE%B0%E5%BD%95%EF%BC%88%E4%B8%80%EF%BC%89/" title="ROS学习记录（一）">
+                        <span class="hidden-mobile">ROS学习记录（一）</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

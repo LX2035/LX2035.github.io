@@ -1,0 +1,1037 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="1、assert_param 断言异常处理用，断言表示为一些布尔表达式，程序员相信在程序中的某个特定点该表达式值为真。可以在任何时候启用和禁用断言验证，因此可以在测试时启用断言，而在部署时禁用断言。同样，程序投入运行后，最终用户在遇到问题时可以重新启用断言。  断言使用示例  12345678910111213#include &lt;stdio.h&gt;#include &lt;assert.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="c语言零散记录">
+<meta property="og:url" content="https://lx2035.github.io/2022/04/06/123913161_c%E8%AF%AD%E8%A8%80%E9%9B%B6%E6%95%A3%E8%AE%B0%E5%BD%95/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="1、assert_param 断言异常处理用，断言表示为一些布尔表达式，程序员相信在程序中的某个特定点该表达式值为真。可以在任何时候启用和禁用断言验证，因此可以在测试时启用断言，而在部署时禁用断言。同样，程序投入运行后，最终用户在遇到问题时可以重新启用断言。  断言使用示例  12345678910111213#include &lt;stdio.h&gt;#include &lt;assert.">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/19bf4e8d7d9a8662d54404c51f264980.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e5e2f6201528661197f1dc4d29aecda7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/38eedbff727e5f001aa8cd2249f02bdc.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b6b33c328b0ab56d913670d405cca6fe.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/81adce6ae867be6146a57ab7909801db.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/48824985d10b25815469d425e0fdcac2.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c9f460424223a43921604a9621790959.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/76a8d35b7fa2d062ec3cfd2ee32fd354.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f2ac03c40cdb4510707549fe8f699721.png">
+<meta property="article:published_time" content="2022-04-06T11:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.825Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="arm">
+<meta property="article:tag" content="c语言">
+<meta property="article:tag" content="stm32">
+<meta property="article:tag" content="单片机">
+<meta property="article:tag" content="嵌入式硬件">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/19bf4e8d7d9a8662d54404c51f264980.png">
+  
+  
+  
+  <title>c语言零散记录 - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="c语言零散记录"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2022-04-06 19:00" pubdate>
+          2022年4月6日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">c语言零散记录</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h2 id="1、assert-param-断言"><a href="#1、assert-param-断言" class="headerlink" title="1、assert_param 断言"></a>1、assert_param 断言</h2><p><font color=#FF0000 >异常处理用，断言表示为一些布尔表达式，程序员相信在程序中的某个特定点该表达式值为真。可以在任何时候启用和禁用断言验证，因此可以在测试时启用断言，而在<strong>部署时禁用断言</strong>。同样，程序投入运行后，最终用户在遇到问题时可以重新启用断言。</p>
+<blockquote>
+<p>断言使用示例</p>
+</blockquote>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;assert.h&gt;</span></span><br>    <br><span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>    <span class="hljs-type">int</span> a, b, c;<br>    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;请输入b, c的值：&quot;</span>);<br>    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d %d&quot;</span>, &amp;b, &amp;c);<br>    assert(c);<br>    a = b / c;<br>    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;a = %d&quot;</span>, a);<br>    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p><font color=#23238E >这里c是不能输出为0的，会报错，但是如果加上了assert（c）检查下c的合法性，就会在报错之前打印下报错信息。比如我在下面将分母赋值为0，他运行起来就会提示我们输入的参数有问题</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/19bf4e8d7d9a8662d54404c51f264980.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="2、提示报错信息-error"><a href="#2、提示报错信息-error" class="headerlink" title="2、提示报错信息 #error"></a>2、提示报错信息 #error</h2><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span><br>​<br><span class="hljs-meta">#<span class="hljs-keyword">define</span>  RX_BUF_IDX  100</span><br>​<br><span class="hljs-meta">#<span class="hljs-keyword">if</span> RX_BUF_IDX == 0</span><br><span class="hljs-type">static</span> <span class="hljs-type">const</span> <span class="hljs-type">unsigned</span> <span class="hljs-type">int</span> rtl8139_rx_config = <span class="hljs-number">0</span>;<br><span class="hljs-meta">#<span class="hljs-keyword">elif</span> RX_BUF_IDX == 1</span><br><span class="hljs-type">static</span> <span class="hljs-type">const</span> <span class="hljs-type">unsigned</span> <span class="hljs-type">int</span> rtl8139_rx_config = <span class="hljs-number">1</span>;<br><span class="hljs-meta">#<span class="hljs-keyword">elif</span> RX_BUF_IDX == 2</span><br><span class="hljs-type">static</span> <span class="hljs-type">const</span> <span class="hljs-type">unsigned</span> <span class="hljs-type">int</span> rtl8139_rx_config = <span class="hljs-number">2</span>;<br><span class="hljs-meta">#<span class="hljs-keyword">elif</span> RX_BUF_IDX == 3</span><br><span class="hljs-type">static</span> <span class="hljs-type">const</span> <span class="hljs-type">unsigned</span> <span class="hljs-type">int</span> rtl8139_rx_config = <span class="hljs-number">3</span>;<br><br><span class="hljs-meta">#<span class="hljs-keyword">else</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">error</span> <span class="hljs-string">&quot;Invalid configuration for 8139_RXBUF_IDX&quot;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">endif</span></span><br>​<br><span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;hello world\n&quot;</span>);<br>    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p><font color=#23238E >这里error是配合if elif使用的，可以看出如果编译的参数不为100，就会在编译的时候进行报错，报错信息就是error引号的内容</p>
+<h2 id="3、程序断执行if-elif-else-endif"><a href="#3、程序断执行if-elif-else-endif" class="headerlink" title="3、程序断执行if elif else endif"></a>3、程序断执行if elif else endif</h2><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">if</span> 整型常量表达式1</span><br>  程序段<span class="hljs-number">1</span><br><span class="hljs-meta">#<span class="hljs-keyword">elif</span> 整型常量表达式2</span><br>  程序段<span class="hljs-number">2</span><br><span class="hljs-meta">#<span class="hljs-keyword">else</span></span><br>  程序段<span class="hljs-number">3</span><br><span class="hljs-meta">#<span class="hljs-keyword">endif</span></span><br></code></pre></td></tr></table></figure>
+
+<p><font color=#23238E >根据常量表达式的值来选择执行那段程序，这方面比较常见的就是我们在写程序的视乎有可能有些功能是旧版的，然后短期内不需要的时候注释的话很麻烦，就可以在他前面用这种方式来注释，就是直接不执行了！</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/e5e2f6201528661197f1dc4d29aecda7.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="4、带参宏"><a href="#4、带参宏" class="headerlink" title="4、带参宏"></a>4、带参宏</h2><p>一般我们在宏里面写一个计算式，可以采用下面的方法</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;stdio.h&quot;</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> ADD(A,B) printf(<span class="hljs-string">&quot;A+B=%d\n&quot;</span>,((A)+(B)));</span><br><br><span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>  ADD(<span class="hljs-number">5</span>,<span class="hljs-number">20</span>);<br>  ADD(<span class="hljs-number">13</span>,<span class="hljs-number">14</span>);<br><br>  <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>但是可以看到就是这样的话AB两个一直是字符，因为这两个无法处理</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/38eedbff727e5f001aa8cd2249f02bdc.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>处理这种帯參宏的比较好的方法就是在前面加上#，修改后如下，就是把他们看成变量，其他的还是字符</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;stdio.h&quot;</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> ADD(A,B) printf(#A<span class="hljs-string">&quot;+&quot;</span>#B<span class="hljs-string">&quot;=%d\n&quot;</span>,((A)+(B)));</span><br><br><span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>  ADD(<span class="hljs-number">5</span>,<span class="hljs-number">20</span>);<br>  ADD(<span class="hljs-number">13</span>,<span class="hljs-number">14</span>);<br><br>  <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>再次运行，可以看到相关的AB两个字符的参数已经被替换为我们输入的变量</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b6b33c328b0ab56d913670d405cca6fe.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="5、-IO、-I、-O、volatile"><a href="#5、-IO、-I、-O、volatile" class="headerlink" title="5、_IO、 _I、 _O、volatile"></a>5、_IO、 _I、 _O、volatile</h2><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">define</span>     __I     volatile             <span class="hljs-comment">/*!&lt; Defines &#x27;read only&#x27; permissions */</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     __O     volatile             <span class="hljs-comment">/*!&lt; Defines &#x27;write only&#x27; permissions */</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>     __IO    volatile             <span class="hljs-comment">/*!&lt; Defines &#x27;read / write&#x27; permissions */</span></span><br></code></pre></td></tr></table></figure>
+
+<p>&#x3D;&#x3D;这个符号的变量编译器不会优化，每次读取都需要在内存或者寄存器中读取或者修改，常见的应用如下：&#x3D;&#x3D;<br><font color=#999AAA ></p>
+<ul>
+<li>中断服务程序中修改的供其它程序检测的变量需要加 volatile；</li>
+<li>多任务环境下各任务间共享的标志应该加 volatile；</li>
+<li>存储器映射的硬件寄存器通常也要加 volatile 说明，因为每次对它的读写都可能由不同意义；</li>
+</ul>
+<blockquote>
+<p>说到这里就像先讲下二进制：</p>
+</blockquote>
+<p><strong>平时使用的数字都是由 0~9 共十个数字组成的，例如 1、9、10、297、952 等，一个数字最多能表示九，如果要表示十、十一、二十九、一百等，就需要多个数字组合起来，就像小时候做的加法一样的，1+1&#x3D;2,2+3&#x3D;5，这个可能就是称为十以内的加法了，还记得就是小时候就要扳着手指头来数才能知道这些数的运算结果。</strong></p>
+<p>突然有一刻就会出现5+6这样的结果，我们只有十个手指头怎么也数不下了，于是就出现了进位的事情了，原来的10个手指头全部被清空，变成了余下的数的前面的一个1，这就是逢十进一，所以十进制的数字运算，就不管是加法还是减法，就都是这样的逢十进一，<strong>但是在计算机中其实是由一个个电子元器件组成的，最小的元器件都只有0和1两种状态，所以计算机只能逢二进一，这样就是二进制，二进制只有0和1两种状态，但是耐不住他数量多，这样一排摆起来就是一个个位，位的状态不同就是不同的结果！</strong></p>
+<p>二进制和常见的十进制对照表如下：</p>
+<table>
+<thead>
+<tr>
+<th>二进制</th>
+<th>0</th>
+<th>1</th>
+<th>10</th>
+<th>11</th>
+<th>100</th>
+<th>101</th>
+<th>110</th>
+<th>111</th>
+<th>1000</th>
+<th>1001</th>
+<th>1010</th>
+<th>1011</th>
+<th>1100</th>
+<th>1101</th>
+<th>1110</th>
+<th>1111</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>十进制</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td>7</td>
+<td>8</td>
+<td>9</td>
+<td>10</td>
+<td>11</td>
+<td>12</td>
+<td>13</td>
+<td>14</td>
+<td>15</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>下面说下二进制的一些常见内容：</p>
+</blockquote>
+<ul>
+<li>首先是计算机的表示，常说有什么32位，64位的系统，那么他们数据的表示肯定也是有区别的<br>比如就表示9，9直接用1001就可以表示了，但这样这个机器岂不是最大只能表示15，这肯定是不行的，所以一般他的常用表示为0000 0000 – 0000 0000 – 0000 0000 – 0000 1001，这样就是一个32位的表示方法了</li>
+<li>然后是进制的运算，这里我下面举几个例子，可以根据例子来看下：<br>1+0&#x3D;1、1+1&#x3D;10、10+110&#x3D;1000、111+111&#x3D;1110<br>1-0&#x3D;1、10-1&#x3D;1、100-11&#x3D;1、1010-101&#x3D;101<br>这里就是千万不要带上十进制的思想，来看这个运算，用固有的思维就肯定觉得结果不可思议，但是这里计算的进退位思想就还是一样的，进位退位的过程还是跟十进制一样的！</li>
+</ul>
+<h2 id="6、位操作"><a href="#6、位操作" class="headerlink" title="6、位操作"></a>6、位操作</h2><p><font color=#23238E >常见的位操作运算符如下</p>
+<table>
+<thead>
+<tr>
+<th>运算符</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&amp;</td>
+<td>按位与</td>
+</tr>
+<tr>
+<td>l</td>
+<td>按位或</td>
+</tr>
+<tr>
+<td>^</td>
+<td>按异或</td>
+</tr>
+<tr>
+<td>~</td>
+<td>取反</td>
+</tr>
+<tr>
+<td>&lt;&lt;</td>
+<td>左移</td>
+</tr>
+<tr>
+<td>&gt;&gt;</td>
+<td>右移</td>
+</tr>
+</tbody></table>
+<p><strong>具体的含义如下：</strong></p>
+<table>
+<thead>
+<tr>
+<th>位操作</th>
+<th>具体含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&amp;</td>
+<td>不管该位原来的值是0还是1，它跟0进行&amp;运算，得到的结果都是0,而跟1进行&amp;运算，将保持原来的值不变</td>
+</tr>
+<tr>
+<td>l</td>
+<td>不管该位原来的值是0还是1，它跟1进行l运算，得到的结果都是1,而跟0进行l运算，将保持原来的值不变</td>
+</tr>
+<tr>
+<td>^</td>
+<td>两个不同的进行异或运算，结果为1，相同的结果为0</td>
+</tr>
+<tr>
+<td>~</td>
+<td>对运算的每个位取反，类似逻辑运算符里面的！</td>
+</tr>
+</tbody></table>
+<p><strong>知道了这些，我们再用win计算器的时候就应该明白了吧：</strong></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/81adce6ae867be6146a57ab7909801db.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br><strong>然后是移位操作：</strong></p>
+<ul>
+<li>左移运算符&lt;&lt;用来把操作数的各个二进制位全部左移若干位，&#x3D;&#x3D;高位丢弃，低位补0。&#x3D;&#x3D;<br><strong>这里注意就是如果数据较小，被丢弃的高位不包含 1，那么左移 n 位相当于乘以 2 的 n 次方。</strong></li>
+<li>右移运算符&gt;&gt;用来把操作数的各个二进制位全部右移若干位，&#x3D;&#x3D;低位丢弃，高位补 0 或 1&#x3D;&#x3D;。如果数据的最高位是 0，那么就补 0；如果最高位是 1，那么就补 1。<br><strong>这里注意就是如果被丢弃的低位不包含 1，那么右移 n 位相当于除以 2 的 n 次方（但被移除的位中经常会包含 1）。</strong></li>
+</ul>
+<blockquote>
+<p>在我们学习寄存器操作的时候会经常性的遇到寄存器的操作，举例如下所示：</p>
+</blockquote>
+<p><strong>以对一个8位寄存器操作为例</strong>，<font color=#23238E >设置第0位为1</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">TEST = <span class="hljs-number">0x01</span>;<br></code></pre></td></tr></table></figure>
+
+<p>但是这样同时也把前面的7位操作掉了，如果前面7位正在起作用那就对整个系统有影响，这样不行,因此我们常用</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">TEST = TEST | <span class="hljs-number">0x01</span>;<br></code></pre></td></tr></table></figure>
+
+<p>这样就没问题了，这样是高七位不变，最低点一位变为1，因为或运算遇0不变，遇1才置为1<br>另一种等价方法</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">TEST |= (<span class="hljs-number">0x01</span> &lt;&lt; <span class="hljs-number">0</span>);<br></code></pre></td></tr></table></figure>
+
+<p>这种移位操作也是可以的，就是哪个位要置为1就左移几位<br><strong>下面看对某些位清零</strong>，低四位清零</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">TEST &amp;= <span class="hljs-number">0xF0</span>;<br></code></pre></td></tr></table></figure>
+
+<p>与运算碰到0就变为0，碰到1不变，故而实现了清零操作</p>
+<h2 id="7、位操作常用用法"><a href="#7、位操作常用用法" class="headerlink" title="7、位操作常用用法"></a>7、位操作常用用法</h2><h3 id="1、32bit数据位，字节操作"><a href="#1、32bit数据位，字节操作" class="headerlink" title="1、32bit数据位，字节操作"></a>1、32bit数据位，字节操作</h3><p><strong>字节获取</strong></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">define</span>	GET_LOW_BYTE0(x)	((x &gt;&gt;  0) &amp; 0x000000ff)	<span class="hljs-comment">/* 获取第0个字节 */</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>	GET_LOW_BYTE1(x)	((x &gt;&gt;  8) &amp; 0x000000ff)	<span class="hljs-comment">/* 获取第1个字节 */</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>	GET_LOW_BYTE2(x)	((x &gt;&gt; 16) &amp; 0x000000ff)	<span class="hljs-comment">/* 获取第2个字节 */</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>	GET_LOW_BYTE3(x)	((x &gt;&gt; 24) &amp; 0x000000ff)	<span class="hljs-comment">/* 获取第3个字节 */</span></span><br></code></pre></td></tr></table></figure>
+
+<p><strong>获取某一位</strong></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">define</span>	GET_BIT(x, bit)	((x &amp; (1 <span class="hljs-string">&lt;&lt; bit)) &gt;</span>&gt; bit)	<span class="hljs-comment">/* 获取第bit位 */</span></span><br></code></pre></td></tr></table></figure>
+
+<h3 id="2、32bit数据位，字节清零"><a href="#2、32bit数据位，字节清零" class="headerlink" title="2、32bit数据位，字节清零"></a>2、32bit数据位，字节清零</h3><p><strong>清零字节</strong></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">define</span>	CLEAR_LOW_BYTE0(x)	(x &amp;= 0xffffff00)	<span class="hljs-comment">/* 清零第0个字节 */</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>	CLEAR_LOW_BYTE1(x)	(x &amp;= 0xffff00ff)	<span class="hljs-comment">/* 清零第1个字节 */</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>	CLEAR_LOW_BYTE2(x)	(x &amp;= 0xff00ffff)	<span class="hljs-comment">/* 清零第2个字节 */</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>	CLEAR_LOW_BYTE3(x)	(x &amp;= 0x00ffffff)	<span class="hljs-comment">/* 清零第3个字节 */</span></span><br></code></pre></td></tr></table></figure>
+
+<p><strong>清零位</strong></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">define</span>	CLEAR_BIT(x, bit)	(x &amp;= ~(1 &lt;&lt; bit))	<span class="hljs-comment">/* 清零第bit位 */</span></span><br></code></pre></td></tr></table></figure>
+
+<h3 id="3、32bit数据位，字节置位"><a href="#3、32bit数据位，字节置位" class="headerlink" title="3、32bit数据位，字节置位"></a>3、32bit数据位，字节置位</h3><p><strong>字节置位</strong></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">define</span>	SET_LOW_BYTE0(x)  (x |= 0x000000ff)	<span class="hljs-comment">/* 第0个字节置1 */</span>	</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>	SET_LOW_BYTE1(x)  (x |= 0x0000ff00)	<span class="hljs-comment">/* 第1个字节置1 */</span>	</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>	SET_LOW_BYTE2(x)  (x |= 0x00ff0000)	<span class="hljs-comment">/* 第2个字节置1 */</span>	</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span>	SET_LOW_BYTE3(x)  (x |= 0xff000000)	<span class="hljs-comment">/* 第3个字节置1 */</span></span><br></code></pre></td></tr></table></figure>
+
+<p><strong>置位</strong></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">define</span>	SET_BIT(x, bit)	(x |= (1 &lt;&lt; bit))	<span class="hljs-comment">/* 置位第bit位 */</span></span><br></code></pre></td></tr></table></figure>
+
+<h3 id="4、判断某一位或者连续几位的值"><a href="#4、判断某一位或者连续几位的值" class="headerlink" title="4、判断某一位或者连续几位的值"></a>4、判断某一位或者连续几位的值</h3><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-comment">/* 获取第[n:m]位的值 */</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> BIT_M_TO_N(x, m, n)  ((unsigned int)(x <span class="hljs-string">&lt;&lt; (31-(n))) &gt;</span>&gt; ((31 - (n)) + (m)))</span><br></code></pre></td></tr></table></figure>
+
+<h3 id="5、寄存器配置"><a href="#5、寄存器配置" class="headerlink" title="5、寄存器配置"></a>5、寄存器配置</h3><p>使用寄存器的方式编程无非就是往寄存器的某些位置1、清零以及对寄存器一些状态位进行判断、读取寄存器的内容等。<strong>以stm32的gpio端口配置寄存器为例</strong>：</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/48824985d10b25815469d425e0fdcac2.png" srcset="/img/loading.gif" lazyload><br>可以看出是由端口输出数据库寄存器ODR来实现的，PA10输出高低电平<br><font color=#6B8E23 >使用移位操作</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs c">GPIOA-&gt;ODR |= <span class="hljs-number">1</span> &lt;&lt; <span class="hljs-number">10</span>;      <span class="hljs-comment">/* PA10输出高（置1操作） */</span><br>GPIOA-&gt;ODR &amp;= ~（<span class="hljs-number">1</span> &lt;&lt; <span class="hljs-number">10</span>）;  <span class="hljs-comment">/* PA10输出低（清0操作） */</span><br></code></pre></td></tr></table></figure>
+
+<p>使用置位操作</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs c">SET_BIT(GPIOA-&gt;ODR, <span class="hljs-number">10</span>);    <span class="hljs-comment">/* PA10输出高（置1操作） */</span><br>CLEAR_BIT(GPIOA-&gt;ODR, <span class="hljs-number">10</span>);  <span class="hljs-comment">/* PA10输出低（清0操作） */</span><br></code></pre></td></tr></table></figure>
+
+<p>构造数据(st官方库使用的方法)</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs c">GPIOA-&gt;ODR |= (<span class="hljs-type">uint16_t</span>)<span class="hljs-number">0x0400</span>;   <span class="hljs-comment">/* PA10输出高（置1操作） */</span><br>GPIOA-&gt;ODR &amp;= ~(<span class="hljs-type">uint16_t</span>)<span class="hljs-number">0x0400</span>;  <span class="hljs-comment">/* PA10输出低（清0操作） */</span><br></code></pre></td></tr></table></figure>
+
+<p>但是在st官方库已经配好了，就等价于</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs c">GPIOA-&gt;ODR |= GPIO_ODR_ODR10;   <span class="hljs-comment">/* PA10输出高（置1操作） */</span><br>GPIOA-&gt;ODR &amp;= ~GPIO_ODR_ODR10;  <span class="hljs-comment">/* PA10输出低（清0操作） */</span><br></code></pre></td></tr></table></figure>
+
+<p>官方库如下</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c9f460424223a43921604a9621790959.png" srcset="/img/loading.gif" lazyload></p>
+<p><strong>多个位置位</strong>,以定时器的寄存器为例</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/76a8d35b7fa2d062ec3cfd2ee32fd354.png" srcset="/img/loading.gif" lazyload><br>设置CEN位为1、设置CMS[1:0]位为01、设置CKD[1:0]位为10：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">TIM1-&gt;CR1 |= （<span class="hljs-number">0x1</span> &lt;&lt; <span class="hljs-number">1</span>)| (<span class="hljs-number">0x1</span> &lt;&lt; <span class="hljs-number">5</span>) |(<span class="hljs-number">0x2</span> &lt;&lt; <span class="hljs-number">8</span>);<br></code></pre></td></tr></table></figure>
+
+<p><strong>判断标志位</strong>,以串口的寄存器为例</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/f2ac03c40cdb4510707549fe8f699721.png" srcset="/img/loading.gif" lazyload><br>判断RXNE是否被置位：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-comment">/* 数据寄存器非空，RXNE标志置位 */</span><br><span class="hljs-keyword">if</span> (USART1-&gt;SR &amp; (<span class="hljs-number">1</span> &lt;&lt; <span class="hljs-number">5</span>))<br>&#123;<br>	<span class="hljs-comment">/* 其它代码 */</span><br>    <br>    USART1-&gt;SR &amp;= ~(<span class="hljs-number">1</span> &lt;&lt; <span class="hljs-number">5</span>);  <span class="hljs-comment">/* 清零RXNE标志 */</span><br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>或者,这就是用st官方的方案了</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-comment">/* 数据寄存器非空，RXNE标志置位 */</span><br><span class="hljs-keyword">if</span> (USART1-&gt;SR &amp; USART_SR_RXNE)<br>&#123;<br>	<span class="hljs-comment">/* 其它代码 */</span><br>    <br>    USART1-&gt;SR &amp;= ~USART_SR_RXNE;  <span class="hljs-comment">/* 清零RXNE标志 */</span><br>&#125;<br></code></pre></td></tr></table></figure>
+
+<h2 id="8、几个常用的c库函数"><a href="#8、几个常用的c库函数" class="headerlink" title="8、几个常用的c库函数"></a>8、几个常用的c库函数</h2><h3 id="1、strcat函数，字符串拼接-字符串1，字符串2"><a href="#1、strcat函数，字符串拼接-字符串1，字符串2" class="headerlink" title="1、strcat函数，字符串拼接(字符串1，字符串2)"></a>1、strcat函数，字符串拼接(字符串1，字符串2)</h3><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span><br> <br><span class="hljs-type">int</span> <span class="hljs-title function_">main</span> <span class="hljs-params">()</span><br>&#123;<br>   <span class="hljs-type">char</span> src[<span class="hljs-number">50</span>], dest[<span class="hljs-number">50</span>];<br> <br>   <span class="hljs-built_in">strcpy</span>(src,  <span class="hljs-string">&quot;This is source&quot;</span>);<br>   <span class="hljs-built_in">strcpy</span>(dest, <span class="hljs-string">&quot;This is destination&quot;</span>);<br> <br>   <span class="hljs-built_in">strcat</span>(dest, src);<br> <br>   <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;最终的目标字符串： |%s|&quot;</span>, dest);<br>   <br>   <span class="hljs-keyword">return</span>(<span class="hljs-number">0</span>);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<h3 id="2、strcpy-函数，（目标数组，字符串）"><a href="#2、strcpy-函数，（目标数组，字符串）" class="headerlink" title="2、strcpy()函数，（目标数组，字符串）"></a>2、strcpy()函数，（目标数组，字符串）</h3><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span><br> <br><span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">()</span><br>&#123;<br>   <span class="hljs-type">char</span> src[<span class="hljs-number">40</span>];<br>   <span class="hljs-type">char</span> dest[<span class="hljs-number">100</span>];<br>  <br>   <span class="hljs-built_in">memset</span>(dest, <span class="hljs-string">&#x27;\0&#x27;</span>, <span class="hljs-keyword">sizeof</span>(dest)); <span class="hljs-comment">//这里menset用于填充字符串</span><br>   <span class="hljs-built_in">strcpy</span>(src, <span class="hljs-string">&quot;This is runoob.com&quot;</span>);<br>   <span class="hljs-built_in">strcpy</span>(dest, src);<br> <br>   <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;最终的目标字符串： %s\n&quot;</span>, dest);<br>   <br>   <span class="hljs-keyword">return</span>(<span class="hljs-number">0</span>);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<h3 id="3、strcmp-函数"><a href="#3、strcmp-函数" class="headerlink" title="3、strcmp() 函数"></a>3、strcmp() 函数</h3><p>字符串函数，只是返回一个布尔值，如果第一个参数大于2就是1，否则就是0,这里的比较是按照ascll吗值来进行比较。</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span><br> <br><span class="hljs-type">int</span> <span class="hljs-title function_">main</span> <span class="hljs-params">()</span><br>&#123;<br>   <span class="hljs-type">char</span> str1[<span class="hljs-number">15</span>];<br>   <span class="hljs-type">char</span> str2[<span class="hljs-number">15</span>];<br>   <span class="hljs-type">int</span> ret;<br> <br> <br>   <span class="hljs-built_in">strcpy</span>(str1, <span class="hljs-string">&quot;abcdef&quot;</span>);<br>   <span class="hljs-built_in">strcpy</span>(str2, <span class="hljs-string">&quot;ABCDEF&quot;</span>);<br> <br>   ret = <span class="hljs-built_in">strcmp</span>(str1, str2);<br> <br>   <span class="hljs-keyword">if</span>(ret &lt; <span class="hljs-number">0</span>)<br>   &#123;<br>      <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;str1 小于 str2&quot;</span>);<br>   &#125;<br>   <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span>(ret &gt; <span class="hljs-number">0</span>) <br>   &#123;<br>      <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;str1 大于 str2&quot;</span>);<br>   &#125;<br>   <span class="hljs-keyword">else</span> <br>   &#123;<br>      <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;str1 等于 str2&quot;</span>);<br>   &#125;<br>   <br>   <span class="hljs-keyword">return</span>(<span class="hljs-number">0</span>);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/c%E8%AF%AD%E8%A8%80/" class="print-no-link">#c语言</a>
+      
+        <a href="/tags/arm/" class="print-no-link">#arm</a>
+      
+        <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/" class="print-no-link">#嵌入式硬件</a>
+      
+        <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/" class="print-no-link">#单片机</a>
+      
+        <a href="/tags/stm32/" class="print-no-link">#stm32</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>c语言零散记录</div>
+      <div>https://lx2035.github.io/2022/04/06/123913161_c语言零散记录/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2022年4月6日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2022/04/07/123603404_STM32%E4%BD%BF%E7%94%A8CJSON%E8%8E%B7%E5%8F%96%E5%BF%83%E7%9F%A5%E5%A4%A9%E6%B0%94/" title="STM32使用CJSON获取心知天气">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">STM32使用CJSON获取心知天气</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2022/04/05/123880490_%E6%B0%B4%E6%AF%94%E8%B5%9B%E4%B8%93%E7%94%A8-%E8%93%9D%E7%89%99%E8%B0%83%E8%AF%95%E5%99%A8/" title="水比赛专用-蓝牙调试器">
+                        <span class="hidden-mobile">水比赛专用-蓝牙调试器</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

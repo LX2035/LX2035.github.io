@@ -1,0 +1,942 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="本文用到的实验平台：  野火MINI-stm32开发板 STM32CUBE-IDE开发工具  1、iic及时序 关于iic的读法，一般说是I²C，就是i to c的意思，意思就是低速设备到高速设备的通信方法，iic一般用于设备与设备之间的低速短距离通信，相比其他总线设备而言就是占用资源少，只需要两根线即可完成数据通信。  一般我们用一个总线通过物理层和协议层来解读，物理层就是这个总线上的设备连接情">
+<meta property="og:type" content="article">
+<meta property="og:title" content="stm32配置总结-iic的使用">
+<meta property="og:url" content="https://lx2035.github.io/2022/03/09/123054244_stm32%E9%85%8D%E7%BD%AE%E6%80%BB%E7%BB%93-iic%E7%9A%84%E4%BD%BF%E7%94%A8/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="本文用到的实验平台：  野火MINI-stm32开发板 STM32CUBE-IDE开发工具  1、iic及时序 关于iic的读法，一般说是I²C，就是i to c的意思，意思就是低速设备到高速设备的通信方法，iic一般用于设备与设备之间的低速短距离通信，相比其他总线设备而言就是占用资源少，只需要两根线即可完成数据通信。  一般我们用一个总线通过物理层和协议层来解读，物理层就是这个总线上的设备连接情">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/922db6bb798fb9c9d2ae7a6645bc5efe.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/42101036dddb55529af40f823bca0a3c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/893e4f83ad599081a614b8d5e1ff14d6.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/fb826f1c6220b280ea5cf690c9afedbd.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c7c385de26dbdfcb47942d6b7b741202.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ee762e0d345fbae45504011464d50527.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/a1e2240de79e61bcf344516162b117fe.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c2d3e4033c6ffc805bc19486aee93d5c.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/38dbcfab2405c1aa7e7856b75f0f768d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/5a060694cdd2501edf494709ea43a414.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3144fa50bf822743019b79fd7b73ae19.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/6a1d0269b92330db3420aa3993d1e4fa.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b350a99271c9659465b69985719f7103.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c5c58f566c5535fd496c5cac44954f15.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/c72312995ab049158047a1d9cc52b17a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/fff8f3b6c1d6fcee21096a6f2e33a513.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/0496fb9329acdfc496ee65478747bdf2.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3cb94f48c8edc8a42d8320d656f42c85.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/4bc1e9908389a73c6a1977e88f12cc20.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/ffba453a520148233e1a7f90f74aacb2.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/4d5c6d878d28d33570dd17708d147af8.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/10f6fc357b0453cdfc53f56c6812c55d.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/57304799e6afa6951d85dd77c103c63a.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/f2c4d4f3b61b870d8fa9ef6c7e7905fa.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3a27fb8340896f8af214e9cbf5c18230.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/b4ec15c2e25fc296f2a5d392bb664af6.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/3ad60dfde3808fdc9cc3cab864baccdb.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e8cf9918c545e9a34d649286ce016e2e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/dc85db0e0fad2e545f7c4b720a51bc81.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/aa1d802e6c5262f2172e51468e8cf80f.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/7be078a26c417a91f0052615250bb22e.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/blog_migrate/e55721093cc4696e0f2a2a7bd017628b.png">
+<meta property="article:published_time" content="2022-03-09T15:30:00.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:01:23.806Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="stm32">
+<meta property="article:tag" content="单片机">
+<meta property="article:tag" content="物联网">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/blog_migrate/922db6bb798fb9c9d2ae7a6645bc5efe.png">
+  
+  
+  
+  <title>stm32配置总结-iic的使用 - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="stm32配置总结-iic的使用"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2022-03-09 23:30" pubdate>
+          2022年3月9日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          59 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          1 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">stm32配置总结-iic的使用</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p><strong>本文用到的实验平台：</strong></p>
+<ul>
+<li>野火MINI-stm32开发板</li>
+<li>STM32CUBE-IDE开发工具</li>
+</ul>
+<h2 id="1、iic及时序"><a href="#1、iic及时序" class="headerlink" title="1、iic及时序"></a>1、iic及时序</h2><blockquote>
+<p>关于iic的读法，一般说是I²C，就是i to c的意思，意思就是低速设备到高速设备的通信方法，iic一般用于设备与设备之间的低速短距离通信，相比其他总线设备而言就是占用资源少，只需要两根线即可完成数据通信。</p>
+</blockquote>
+<p><strong>一般我们用一个总线通过物理层和协议层来解读，物理层就是这个总线上的设备连接情况，协议层则是通讯逻辑，说的直白点就是电平怎样变化认为是1，怎样变化认为是0。</strong></p>
+<blockquote>
+<p>iic物理层</p>
+</blockquote>
+<p>物理层的连接框图如下所示</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/922db6bb798fb9c9d2ae7a6645bc5efe.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<ul>
+<li>其中SDA为双向串行数据线，SCL为串行时钟线，数据线就是收发数据，时钟线就是用于数据收发同步。</li>
+<li>可以看到iic是多机连接的，因此就需要地址来区分不同的设备，每个连接到总线的设备都有一个独立的地址，主机可以利用这个地址进行不同设备之间的访问，一般从机（大部分是传感器）地址是厂家设定的，但是为了能够多个地址使用，厂家也会预留一些选择，比如设置三个开关，开关的01状态变化就可以使得该传感器可以设置8个不同的地址。</li>
+<li>关于总线传输速率，一般iic是有三种速率模式的，但是cubemx上只显示了两种，标准模式传输速率为100kbit&#x2F;s，快速模式为400kbit&#x2F;s，高速模式下可达3.4Mbit&#x2F;s，可能不支持高速模式吧。</li>
+</ul>
+<blockquote>
+<p>iic协议层</p>
+</blockquote>
+<p>I2C总线上的每个设备都有自己的独立地址，主机发起通讯时，通过SDA信号线发送设备地址(SLAVE_ADDRESS)来查找从机。I2C协议规定设备地址可以是7位或10位，实际中7位的地址应用比较广泛。I2C使用SDA信号线来传输数据，使用SCL信号线进行数据同步。SDA数据线在SCL的每个时钟周期传输一位数据。传输时，SCL为高电平的时候SDA表示的数据有效，即此时的SDA为高电平时表示数据“1”，为低电平时表示数据“0”。当SCL为低电平时，SDA的数据无效，一般在这个时候SDA进行电平切换，为下一次表示数据做好准备。</p>
+<p><strong>以主机向从机写数据为例</strong></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/42101036dddb55529af40f823bca0a3c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>从上面图来看就是：<strong>起始信号——从机地址——读写信号——数据位——应答位——… … ——停止位</strong>，其中数据位还有应答在不断循环进行，最后是停止<br><strong>主机向从机中读数据</strong></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/893e4f83ad599081a614b8d5e1ff14d6.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>分析流程就是：<strong>起始信号——从机地址——读写信号——应答位——数据位… … ——停止位</strong>，其中数据位还有应答在不断循环进行，最后是停止</p>
+<blockquote>
+<p>关于起始和终止信号：</p>
+</blockquote>
+<p>可以根据这张图来编写起始和终止信号</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/fb826f1c6220b280ea5cf690c9afedbd.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<blockquote>
+<p>关于应答和非应答</p>
+</blockquote>
+<p>每当主机向从机发送完一个字节的数据，<strong>主机总是需要等待从机给出一个应答信号</strong>，以确认从机是否成功接收到了数据，从机应答主机所需要的时钟仍是主机提供的，应答出现在每一次主机完成8个数据位传输后紧跟着的时钟周期，低电平0表示应答，高电平1表示非应答注意这个应答是主机发送的）</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c7c385de26dbdfcb47942d6b7b741202.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<blockquote>
+<p>关于数据的有效性</p>
+</blockquote>
+<p>SDA数据线在SCL的每个时钟周期传输一位数据。传输时，<strong>SCL为高电平的时候SDA表示的数据有效</strong>，即此时的SDA为高电平时表示数据“1”，为低电平时表示数据“0”。<strong>当SCL为低电平时，SDA的数据无效</strong>，一般在这个时候SDA进行电平切换，为下一次表示数据做好准备。<br><img src="https://i-blog.csdnimg.cn/blog_migrate/ee762e0d345fbae45504011464d50527.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="2、使用io口模拟产生iic"><a href="#2、使用io口模拟产生iic" class="headerlink" title="2、使用io口模拟产生iic"></a>2、使用io口模拟产生iic</h2><p>根据前面的内容，我们可以使用软件来模拟iic，不过根据上面的时序，需要us级延时函数，关于us级延时函数可以参考 <a target="_blank" rel="noopener" href="https://blog.csdn.net/m0_51220742/article/details/122982267?spm=1001.2014.3001.5501">stm32嘀嗒定时器的使用</a>，下面挑几个重要的介绍下</p>
+<p>高低电平的变化可以直接操作寄存器，但是可能被编译器优化，不过cubeide默认情况不开启优化（一定程度的优化可以压缩代码量），右键工程可以查看优化，优化设置如下，默认是最低的优化。</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/a1e2240de79e61bcf344516162b117fe.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>代码如下</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c2d3e4033c6ffc805bc19486aee93d5c.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>数据线需要写数据读数据，所以需要改变其模式，配置数据线输入输出模式</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/38dbcfab2405c1aa7e7856b75f0f768d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之后只需要按照要求写起始信号，应答信号，停止信号等即可</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/5a060694cdd2501edf494709ea43a414.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>具体代码如下</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;iic.h&quot;</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> fac_us 72   <span class="hljs-comment">//时钟频率，单位MHZ</span></span><br><br><span class="hljs-comment">/*微秒级延时函数*/</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">delay_us</span><span class="hljs-params">(<span class="hljs-type">uint32_t</span> nus)</span><br>&#123;<br>	<span class="hljs-type">uint32_t</span> ticks;<br>	<span class="hljs-type">uint32_t</span> told,tnow,tcnt=<span class="hljs-number">0</span>;<br>	<span class="hljs-type">uint32_t</span> reload=SysTick-&gt;LOAD;			<span class="hljs-comment">//LOAD的值</span><br>	ticks=nus*fac_us; 						<span class="hljs-comment">//需要的节拍数</span><br>	told=SysTick-&gt;VAL;        				<span class="hljs-comment">//刚进入时的计数器值</span><br>	<span class="hljs-keyword">while</span>(<span class="hljs-number">1</span>)<br>	&#123;<br>		tnow=SysTick-&gt;VAL;<br>		<span class="hljs-keyword">if</span>(tnow!=told)<br>		&#123;<br>			<span class="hljs-keyword">if</span>(tnow&lt;told)tcnt+=told-tnow;	<span class="hljs-comment">//这里注意一下SYSTICK是一个递减的计数器就可以了.</span><br>			<span class="hljs-keyword">else</span> tcnt+=reload-tnow+told;<br>			told=tnow;<br>			<span class="hljs-keyword">if</span>(tcnt&gt;=ticks)<span class="hljs-keyword">break</span>;			<span class="hljs-comment">//时间超过/等于要延迟的时间,则退出.</span><br>		&#125;<br>	&#125;<br>&#125;<br><br><span class="hljs-type">void</span> <span class="hljs-title function_">I2C_SDA_Mode</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> addr)</span> <span class="hljs-comment">//数据线输入输出</span><br>&#123;<br>	GPIO_InitTypeDef GPIO_InitStruct;<br><br>	<span class="hljs-keyword">if</span>(addr) <span class="hljs-comment">//为1的时候是输出模式</span><br>	&#123;<br>		  GPIO_InitStruct.Pin = SDA_Pin;<br>		  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;<br>		  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;<br>		  HAL_GPIO_Init(GPIOC, &amp;GPIO_InitStruct);<br>	&#125;<br>	<span class="hljs-keyword">else</span> <span class="hljs-comment">// 为0的时候上拉输入</span><br>	&#123;<br>		  GPIO_InitStruct.Pin = SDA_Pin;<br>		  GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;<br>		  HAL_GPIO_Init(GPIOC, &amp;GPIO_InitStruct);<br>	&#125;<br>&#125;<br><br><span class="hljs-comment">//启动信号</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">I2C_Start</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>	I2C_SDA_Mode(<span class="hljs-number">1</span>);<span class="hljs-comment">//配置为输出模式</span><br><br>	SCL_HIGH;<br>	delay_us(<span class="hljs-number">5</span>);<br>	SDA_LOW;<br>	delay_us(<span class="hljs-number">5</span>);<br>	SCL_LOW;<br>&#125;<br><span class="hljs-comment">//停止信号</span><br><span class="hljs-type">void</span> <span class="hljs-title function_">I2C_Stop</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>	I2C_SDA_Mode(<span class="hljs-number">1</span>);<span class="hljs-comment">//配置为输出模式</span><br><br>	SDA_LOW;<br>	delay_us(<span class="hljs-number">5</span>);<br>	SCL_HIGH;<br>	delay_us(<span class="hljs-number">5</span>);<br>	SDA_HIGH;<br>&#125;<br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">I2C_Write_ACK</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><span class="hljs-comment">//写应答</span><br>&#123;<br>	<span class="hljs-type">uint8_t</span> timeACK;<br><br>	I2C_SDA_Mode(<span class="hljs-number">0</span>);<span class="hljs-comment">//配置为输入模式</span><br><br>	SCL_HIGH;<br>	delay_us(<span class="hljs-number">4</span>);<br>	<span class="hljs-keyword">while</span>(HAL_GPIO_ReadPin(SDA_GPIO_Port, SDA_Pin)) <span class="hljs-comment">//等待应答</span><br>	&#123;<br>		<span class="hljs-keyword">if</span>(++timeACK &gt; <span class="hljs-number">250</span>)<span class="hljs-comment">//避免死机，加入避免长时间不应答的函数</span><br>		&#123;<br>			I2C_Stop();<br>			<span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;<br>		&#125;<br>	&#125;<br>	SCL_LOW;<span class="hljs-comment">//正常收到应答信号，拉低</span><br>	delay_us(<span class="hljs-number">4</span>);<br>	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br><br><span class="hljs-type">void</span> <span class="hljs-title function_">I2C_Write_Byte</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> data)</span><br>&#123;<br>	SCL_LOW;<span class="hljs-comment">//时钟为低的时候才可以开始写数据</span><br>	delay_us(<span class="hljs-number">4</span>);<br>	<span class="hljs-keyword">for</span>(<span class="hljs-type">uint8_t</span> i = <span class="hljs-number">0</span>;i&lt;<span class="hljs-number">8</span>;i++)<span class="hljs-comment">//循环八次</span><br>	&#123;<br>		I2C_SDA_Mode(<span class="hljs-number">1</span>);<span class="hljs-comment">//配置为输出模式</span><br>		<span class="hljs-keyword">if</span>((data&lt;&lt;i) &amp; <span class="hljs-number">0x80</span>)<span class="hljs-comment">//判断是0还是1</span><br>			SDA_HIGH;<br>		<span class="hljs-keyword">else</span><br>			SDA_LOW;<br>		SCL_HIGH;<br>		delay_us(<span class="hljs-number">4</span>);<br>		SCL_LOW;<br>		delay_us(<span class="hljs-number">4</span>);<br>	&#125;<br>&#125;<br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">I2C_Read_Byte</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>	<span class="hljs-type">uint8_t</span> data;<br>	<span class="hljs-keyword">for</span>(<span class="hljs-type">uint8_t</span> i = <span class="hljs-number">0</span>;i&lt;<span class="hljs-number">8</span>;i++) <span class="hljs-comment">//循环八次</span><br>	&#123;<br>		I2C_SDA_Mode(<span class="hljs-number">0</span>); <span class="hljs-comment">//配置为输入模式</span><br>		SCL_HIGH;<br>		delay_us(<span class="hljs-number">4</span>);<br>		data &lt;&lt;= <span class="hljs-number">1</span>; <span class="hljs-comment">//数据一位位的往前读</span><br>		<span class="hljs-keyword">if</span>(HAL_GPIO_ReadPin(SDA_GPIO_Port, SDA_Pin) == GPIO_PIN_SET)<br>		&#123;<br>			data |= <span class="hljs-number">0x01</span>;<br>		&#125;<br>		SCL_LOW;<br>		delay_us(<span class="hljs-number">4</span>);<br>	&#125;<br>	<span class="hljs-keyword">return</span> data;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<h2 id="3、使用iic来控制oled显示"><a href="#3、使用iic来控制oled显示" class="headerlink" title="3、使用iic来控制oled显示"></a>3、使用iic来控制oled显示</h2><blockquote>
+<p>下面们来尝试用配置好的iic来配置oled，我使用的为0.96寸OLED显示屏</p>
+</blockquote>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/3144fa50bf822743019b79fd7b73ae19.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>可通过查看背面丝印获取其出厂地址<br><img src="https://i-blog.csdnimg.cn/blog_migrate/6a1d0269b92330db3420aa3993d1e4fa.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>关于这个oled屏幕，为128*64，就是宽128bit高64bit，分为8页，所以一页的宽度就是128bit高，8bit宽，如下所示</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/b350a99271c9659465b69985719f7103.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>关于oled的时序，因为我们用的是中景园的屏幕，驱动芯片是SSD1306，所以其实就是看SSD1306的驱动时序，这个数据手册我也上传到我的gitee上，想详细了解可以直接去查看<a target="_blank" rel="noopener" href="https://gitee.com/lx2035/data-manual/blob/master/%E5%B8%B8%E8%A7%81IC/%E4%B8%AD%E6%99%AF%E5%9B%AD%E7%94%B5%E5%AD%900.96OLED%E6%98%BE%E7%A4%BA%E5%B1%8F_%E9%A9%B1%E5%8A%A8%E8%8A%AF%E7%89%87%E6%89%8B%E5%86%8C.pdf">SSD1306数据手册</a></p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c5c58f566c5535fd496c5cac44954f15.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>关于这个时序的说明：</p>
+<ul>
+<li>Co这一位一般是0</li>
+<li>D&#x2F;C是数据和命令选择位，命令是0，数据是1</li>
+<li>因此可以说，命令寄存器的地址是：00000000,也就是0x00，数据寄存器的地址是:01000000,也就是0x40</li>
+</ul>
+<p>所以操作就是</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/c72312995ab049158047a1d9cc52b17a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>用流程来解答就是：<strong>IIC起始信号 - IIC发送OLED地址 - 应答信号 - IIC发送寄存器地址（命令或数据）- 应答信号-IIC发送命令或数据 - 应答信号 - IIC结束信号</strong></p>
+<blockquote>
+<p>编写程序如下：</p>
+</blockquote>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">void</span> <span class="hljs-title function_">oled_Write_cmd</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> cmd)</span> <span class="hljs-comment">//写指令</span><br>&#123;<br>	I2C_Start();<br>	I2C_Write_Byte(oled_addr);<br>	I2C_Write_ACK();<br>	I2C_Write_Byte(<span class="hljs-number">0x00</span>);<br>	I2C_Write_ACK();<br>	I2C_Write_Byte(cmd);<br>	I2C_Write_ACK();<br>	I2C_Stop();<br>&#125;<br><span class="hljs-type">void</span> <span class="hljs-title function_">oled_Write_data</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> cmd)</span> <span class="hljs-comment">//写数据</span><br>&#123;<br>	I2C_Start();<br>	I2C_Write_Byte(oled_addr);<br>	I2C_Write_ACK();<br>	I2C_Write_Byte(<span class="hljs-number">0x40</span>);<br>	I2C_Write_ACK();<br>	I2C_Write_Byte(cmd);<br>	I2C_Write_ACK();<br>	I2C_Stop();<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>下面就可以根据数据手册的内容（<strong>其实我是抄的例程</strong>）来编写一些oled的操作函数了，打开和关闭oled</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">void</span> <span class="hljs-title function_">oled_Clear</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>	<span class="hljs-keyword">for</span>(<span class="hljs-type">uint8_t</span> i=<span class="hljs-number">0</span>;i&lt;<span class="hljs-number">8</span>;i++)<span class="hljs-comment">//写页</span><br>	&#123;<br>		oled_Write_cmd(<span class="hljs-number">0xB0</span>|i);<br>		oled_Write_cmd(<span class="hljs-number">0x00</span>);<br>		oled_Write_cmd(<span class="hljs-number">0x10</span>);<br>		<span class="hljs-keyword">for</span>(<span class="hljs-type">uint8_t</span> n=<span class="hljs-number">0</span>;n&lt;<span class="hljs-number">128</span>;n++)<span class="hljs-comment">//写行</span><br>		&#123;<br>			oled_Write_data(<span class="hljs-number">0x00</span>);<span class="hljs-comment">//写0xff为全部点亮</span><br>		&#125;<br>	&#125;<br>&#125;<br><span class="hljs-type">void</span> <span class="hljs-title function_">oled_Write_On</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>	oled_Write_cmd(<span class="hljs-number">0x8D</span>);<br>	oled_Write_cmd(<span class="hljs-number">0x14</span>);<br>	oled_Write_cmd(<span class="hljs-number">0xAF</span>);<br>&#125;<br><span class="hljs-type">void</span> <span class="hljs-title function_">oled_Write_Off</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>	oled_Write_cmd(<span class="hljs-number">0x8D</span>);<br>	oled_Write_cmd(<span class="hljs-number">0xA0</span>);<br>	oled_Write_cmd(<span class="hljs-number">0xAE</span>);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>初始化oled，这些函数有一点意思可以行搜索，比如0xAE就是开显示的意思<br><img src="https://i-blog.csdnimg.cn/blog_migrate/fff8f3b6c1d6fcee21096a6f2e33a513.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面是初始化代码</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">void</span> <span class="hljs-title function_">oled_init</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>	HAL_Delay(<span class="hljs-number">200</span>);<br><br>	oled_Write_cmd(<span class="hljs-number">0xAE</span>);<br>	oled_Write_cmd(<span class="hljs-number">0x00</span>);<br>	oled_Write_cmd(<span class="hljs-number">0x10</span>);<br>	oled_Write_cmd(<span class="hljs-number">0x40</span>);<br>	oled_Write_cmd(<span class="hljs-number">0x81</span>);<br>	oled_Write_cmd(<span class="hljs-number">0xCF</span>);<br>	oled_Write_cmd(<span class="hljs-number">0xA1</span>);<br>	oled_Write_cmd(<span class="hljs-number">0xC8</span>);<br>	oled_Write_cmd(<span class="hljs-number">0xA6</span>);<br>	oled_Write_cmd(<span class="hljs-number">0xA8</span>);<br>	oled_Write_cmd(<span class="hljs-number">0x3f</span>);<br>	oled_Write_cmd(<span class="hljs-number">0xD3</span>);<br>	oled_Write_cmd(<span class="hljs-number">0x00</span>);<br>	oled_Write_cmd(<span class="hljs-number">0xd5</span>);<br>	oled_Write_cmd(<span class="hljs-number">0x80</span>);<br>	oled_Write_cmd(<span class="hljs-number">0xD9</span>);<br>	oled_Write_cmd(<span class="hljs-number">0xF1</span>);<br>	oled_Write_cmd(<span class="hljs-number">0xDA</span>);<br>	oled_Write_cmd(<span class="hljs-number">0x12</span>);<br>	oled_Write_cmd(<span class="hljs-number">0xDB</span>);<br>	oled_Write_cmd(<span class="hljs-number">0x40</span>);<br>	oled_Write_cmd(<span class="hljs-number">0x20</span>);<br>	oled_Write_cmd(<span class="hljs-number">0x02</span>);<br>	oled_Write_cmd(<span class="hljs-number">0x8D</span>);<br>	oled_Write_cmd(<span class="hljs-number">0x14</span>);<br>	oled_Write_cmd(<span class="hljs-number">0xA4</span>);<br>	oled_Write_cmd(<span class="hljs-number">0xA6</span>);<br>	oled_Write_cmd(<span class="hljs-number">0xAF</span>);<br><br>	oled_Clear();<span class="hljs-comment">//最后来一个清屏</span><br>&#125;<br></code></pre></td></tr></table></figure>
+
+<h2 id="4、使用逻辑分析仪查看iic效果"><a href="#4、使用逻辑分析仪查看iic效果" class="headerlink" title="4、使用逻辑分析仪查看iic效果"></a>4、使用逻辑分析仪查看iic效果</h2><p>我们尝试初始化oled并用逻辑分析仪查看效果，编辑逻辑分析仪的时钟功能，并选定scl和sda线<br><img src="https://i-blog.csdnimg.cn/blog_migrate/0496fb9329acdfc496ee65478747bdf2.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>查看效果如下，首先是开始的延时</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/3cb94f48c8edc8a42d8320d656f42c85.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>可以看到命令发送十分成功，基本都很正确<br><img src="https://i-blog.csdnimg.cn/blog_migrate/4bc1e9908389a73c6a1977e88f12cc20.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="5、扩展oled显示"><a href="#5、扩展oled显示" class="headerlink" title="5、扩展oled显示"></a>5、扩展oled显示</h2><p>使用oled写文字和数据（这部分只要去看下例程，照着来就差不多，它其实也是行列扫描的方式来控制的）</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">void</span> <span class="hljs-title function_">oled_Display</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> x,<span class="hljs-type">uint8_t</span> y,<span class="hljs-type">uint8_t</span> length,<span class="hljs-type">uint8_t</span> widgh,<span class="hljs-type">uint8_t</span> *data)</span><span class="hljs-comment">//位置坐标还有高宽，以及数据</span><br>&#123;<br>	<span class="hljs-keyword">for</span>(<span class="hljs-type">uint8_t</span> i=<span class="hljs-number">0</span>;i&lt;length;i++)<span class="hljs-comment">//写页</span><br>	&#123;<br>		oled_Write_cmd((<span class="hljs-number">0xB0</span>|i) + x);<br>		oled_Write_cmd(<span class="hljs-number">0x10</span> + (y&gt;&gt;<span class="hljs-number">4</span>&amp;<span class="hljs-number">0x0f</span>));<br>		oled_Write_cmd(y&amp;<span class="hljs-number">0x0f</span>);<br><br>		<span class="hljs-keyword">for</span>(<span class="hljs-type">uint8_t</span> n=<span class="hljs-number">0</span>;n&lt;widgh;n++)<span class="hljs-comment">//写行</span><br>		&#123;<br>			oled_Write_data(*data++);<span class="hljs-comment">//把数据写入</span><br>		&#125;<br>	&#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>这里采用的字模软件为PCtoLCD2002，字模软件设置如下<br><img src="https://i-blog.csdnimg.cn/blog_migrate/ffba453a520148233e1a7f90f74aacb2.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>生成字模</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/4d5c6d878d28d33570dd17708d147af8.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>显示函数如下</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/10f6fc357b0453cdfc53f56c6812c55d.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="6、使用自己写的oled驱动移植一些中景园的例程"><a href="#6、使用自己写的oled驱动移植一些中景园的例程" class="headerlink" title="6、使用自己写的oled驱动移植一些中景园的例程"></a>6、使用自己写的oled驱动移植一些中景园的例程</h2><p>首先是最基本的字符函数</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">void</span> <span class="hljs-title function_">OLED_ShowChar</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> x, <span class="hljs-type">uint8_t</span> y, <span class="hljs-type">uint8_t</span> chr, <span class="hljs-type">uint8_t</span> Char_Size)</span><br>&#123;<br>  <span class="hljs-type">uint8_t</span> c = <span class="hljs-number">0</span>, i = <span class="hljs-number">0</span>;<br>  c = chr - <span class="hljs-string">&#x27; &#x27;</span>;<br>  <span class="hljs-keyword">if</span>(x &gt; <span class="hljs-number">128</span> - <span class="hljs-number">1</span>)<br>  &#123;<br>    x = <span class="hljs-number">0</span>;<br>    y = y + <span class="hljs-number">2</span>;<br>  &#125;<br>  <span class="hljs-keyword">if</span>(Char_Size == <span class="hljs-number">16</span>)<br>  &#123;<br>    OLED_Set_Pos(x, y);<br>    <span class="hljs-keyword">for</span>(i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">8</span>; i++)<br>    	oled_Write_data(F8X16[c * <span class="hljs-number">16</span> + i]);<br>    OLED_Set_Pos(x, y + <span class="hljs-number">1</span>);<br>    <span class="hljs-keyword">for</span>(i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">8</span>; i++)<br>    	oled_Write_data(F8X16[c * <span class="hljs-number">16</span> + i + <span class="hljs-number">8</span>]);<br>  &#125;<br>  <span class="hljs-keyword">else</span><br>  &#123;<br>    OLED_Set_Pos(x, y);<br>    <span class="hljs-keyword">for</span>(i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">6</span>; i++)<br>    	oled_Write_data(F6x8[c][i]);<br>  &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>这里<strong>他巧妙的将字符和ascll码相对应</strong>，从而实现字符匹配对应的点阵的效果，并提供了6<em>8还有12</em>8两种点阵，从偷懒的角度来看，我决定直接用他的。</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br><span class="line">141</span><br><span class="line">142</span><br><span class="line">143</span><br><span class="line">144</span><br><span class="line">145</span><br><span class="line">146</span><br><span class="line">147</span><br><span class="line">148</span><br><span class="line">149</span><br><span class="line">150</span><br><span class="line">151</span><br><span class="line">152</span><br><span class="line">153</span><br><span class="line">154</span><br><span class="line">155</span><br><span class="line">156</span><br><span class="line">157</span><br><span class="line">158</span><br><span class="line">159</span><br><span class="line">160</span><br><span class="line">161</span><br><span class="line">162</span><br><span class="line">163</span><br><span class="line">164</span><br><span class="line">165</span><br><span class="line">166</span><br><span class="line">167</span><br><span class="line">168</span><br><span class="line">169</span><br><span class="line">170</span><br><span class="line">171</span><br><span class="line">172</span><br><span class="line">173</span><br><span class="line">174</span><br><span class="line">175</span><br><span class="line">176</span><br><span class="line">177</span><br><span class="line">178</span><br><span class="line">179</span><br><span class="line">180</span><br><span class="line">181</span><br><span class="line">182</span><br><span class="line">183</span><br><span class="line">184</span><br><span class="line">185</span><br><span class="line">186</span><br><span class="line">187</span><br><span class="line">188</span><br><span class="line">189</span><br><span class="line">190</span><br><span class="line">191</span><br><span class="line">192</span><br><span class="line">193</span><br><span class="line">194</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">const</span> <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> F6x8[][<span class="hljs-number">6</span>] =<br>&#123;<br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// sp</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x2f</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// !</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x07</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x07</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// &quot;</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x14</span>, <span class="hljs-number">0x7f</span>, <span class="hljs-number">0x14</span>, <span class="hljs-number">0x7f</span>, <span class="hljs-number">0x14</span>, <span class="hljs-comment">// #</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x24</span>, <span class="hljs-number">0x2a</span>, <span class="hljs-number">0x7f</span>, <span class="hljs-number">0x2a</span>, <span class="hljs-number">0x12</span>, <span class="hljs-comment">// $</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x62</span>, <span class="hljs-number">0x64</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x13</span>, <span class="hljs-number">0x23</span>, <span class="hljs-comment">// %</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x36</span>, <span class="hljs-number">0x49</span>, <span class="hljs-number">0x55</span>, <span class="hljs-number">0x22</span>, <span class="hljs-number">0x50</span>, <span class="hljs-comment">// &amp;</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x05</span>, <span class="hljs-number">0x03</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// &#x27;</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x1c</span>, <span class="hljs-number">0x22</span>, <span class="hljs-number">0x41</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// (</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x41</span>, <span class="hljs-number">0x22</span>, <span class="hljs-number">0x1c</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// )</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x14</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x3E</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x14</span>, <span class="hljs-comment">// *</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x3E</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-comment">// +</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0xA0</span>, <span class="hljs-number">0x60</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// ,</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-comment">// -</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x60</span>, <span class="hljs-number">0x60</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// .</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x10</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x04</span>, <span class="hljs-number">0x02</span>, <span class="hljs-comment">// /</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x3E</span>, <span class="hljs-number">0x51</span>, <span class="hljs-number">0x49</span>, <span class="hljs-number">0x45</span>, <span class="hljs-number">0x3E</span>, <span class="hljs-comment">// 0</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x42</span>, <span class="hljs-number">0x7F</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// 1</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x42</span>, <span class="hljs-number">0x61</span>, <span class="hljs-number">0x51</span>, <span class="hljs-number">0x49</span>, <span class="hljs-number">0x46</span>, <span class="hljs-comment">// 2</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x21</span>, <span class="hljs-number">0x41</span>, <span class="hljs-number">0x45</span>, <span class="hljs-number">0x4B</span>, <span class="hljs-number">0x31</span>, <span class="hljs-comment">// 3</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x18</span>, <span class="hljs-number">0x14</span>, <span class="hljs-number">0x12</span>, <span class="hljs-number">0x7F</span>, <span class="hljs-number">0x10</span>, <span class="hljs-comment">// 4</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x27</span>, <span class="hljs-number">0x45</span>, <span class="hljs-number">0x45</span>, <span class="hljs-number">0x45</span>, <span class="hljs-number">0x39</span>, <span class="hljs-comment">// 5</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x3C</span>, <span class="hljs-number">0x4A</span>, <span class="hljs-number">0x49</span>, <span class="hljs-number">0x49</span>, <span class="hljs-number">0x30</span>, <span class="hljs-comment">// 6</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x01</span>, <span class="hljs-number">0x71</span>, <span class="hljs-number">0x09</span>, <span class="hljs-number">0x05</span>, <span class="hljs-number">0x03</span>, <span class="hljs-comment">// 7</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x36</span>, <span class="hljs-number">0x49</span>, <span class="hljs-number">0x49</span>, <span class="hljs-number">0x49</span>, <span class="hljs-number">0x36</span>, <span class="hljs-comment">// 8</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x06</span>, <span class="hljs-number">0x49</span>, <span class="hljs-number">0x49</span>, <span class="hljs-number">0x29</span>, <span class="hljs-number">0x1E</span>, <span class="hljs-comment">// 9</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x36</span>, <span class="hljs-number">0x36</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// :</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x56</span>, <span class="hljs-number">0x36</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// ;</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x14</span>, <span class="hljs-number">0x22</span>, <span class="hljs-number">0x41</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// &lt;</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x14</span>, <span class="hljs-number">0x14</span>, <span class="hljs-number">0x14</span>, <span class="hljs-number">0x14</span>, <span class="hljs-number">0x14</span>, <span class="hljs-comment">// =</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x41</span>, <span class="hljs-number">0x22</span>, <span class="hljs-number">0x14</span>, <span class="hljs-number">0x08</span>, <span class="hljs-comment">// &gt;</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x02</span>, <span class="hljs-number">0x01</span>, <span class="hljs-number">0x51</span>, <span class="hljs-number">0x09</span>, <span class="hljs-number">0x06</span>, <span class="hljs-comment">// ?</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x32</span>, <span class="hljs-number">0x49</span>, <span class="hljs-number">0x59</span>, <span class="hljs-number">0x51</span>, <span class="hljs-number">0x3E</span>, <span class="hljs-comment">// @</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x7C</span>, <span class="hljs-number">0x12</span>, <span class="hljs-number">0x11</span>, <span class="hljs-number">0x12</span>, <span class="hljs-number">0x7C</span>, <span class="hljs-comment">// A</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x7F</span>, <span class="hljs-number">0x49</span>, <span class="hljs-number">0x49</span>, <span class="hljs-number">0x49</span>, <span class="hljs-number">0x36</span>, <span class="hljs-comment">// B</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x3E</span>, <span class="hljs-number">0x41</span>, <span class="hljs-number">0x41</span>, <span class="hljs-number">0x41</span>, <span class="hljs-number">0x22</span>, <span class="hljs-comment">// C</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x7F</span>, <span class="hljs-number">0x41</span>, <span class="hljs-number">0x41</span>, <span class="hljs-number">0x22</span>, <span class="hljs-number">0x1C</span>, <span class="hljs-comment">// D</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x7F</span>, <span class="hljs-number">0x49</span>, <span class="hljs-number">0x49</span>, <span class="hljs-number">0x49</span>, <span class="hljs-number">0x41</span>, <span class="hljs-comment">// E</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x7F</span>, <span class="hljs-number">0x09</span>, <span class="hljs-number">0x09</span>, <span class="hljs-number">0x09</span>, <span class="hljs-number">0x01</span>, <span class="hljs-comment">// F</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x3E</span>, <span class="hljs-number">0x41</span>, <span class="hljs-number">0x49</span>, <span class="hljs-number">0x49</span>, <span class="hljs-number">0x7A</span>, <span class="hljs-comment">// G</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x7F</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x7F</span>, <span class="hljs-comment">// H</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x41</span>, <span class="hljs-number">0x7F</span>, <span class="hljs-number">0x41</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// I</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x41</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x01</span>, <span class="hljs-comment">// J</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x7F</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x14</span>, <span class="hljs-number">0x22</span>, <span class="hljs-number">0x41</span>, <span class="hljs-comment">// K</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x7F</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x40</span>, <span class="hljs-comment">// L</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x7F</span>, <span class="hljs-number">0x02</span>, <span class="hljs-number">0x0C</span>, <span class="hljs-number">0x02</span>, <span class="hljs-number">0x7F</span>, <span class="hljs-comment">// M</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x7F</span>, <span class="hljs-number">0x04</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x10</span>, <span class="hljs-number">0x7F</span>, <span class="hljs-comment">// N</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x3E</span>, <span class="hljs-number">0x41</span>, <span class="hljs-number">0x41</span>, <span class="hljs-number">0x41</span>, <span class="hljs-number">0x3E</span>, <span class="hljs-comment">// O</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x7F</span>, <span class="hljs-number">0x09</span>, <span class="hljs-number">0x09</span>, <span class="hljs-number">0x09</span>, <span class="hljs-number">0x06</span>, <span class="hljs-comment">// P</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x3E</span>, <span class="hljs-number">0x41</span>, <span class="hljs-number">0x51</span>, <span class="hljs-number">0x21</span>, <span class="hljs-number">0x5E</span>, <span class="hljs-comment">// Q</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x7F</span>, <span class="hljs-number">0x09</span>, <span class="hljs-number">0x19</span>, <span class="hljs-number">0x29</span>, <span class="hljs-number">0x46</span>, <span class="hljs-comment">// R</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x46</span>, <span class="hljs-number">0x49</span>, <span class="hljs-number">0x49</span>, <span class="hljs-number">0x49</span>, <span class="hljs-number">0x31</span>, <span class="hljs-comment">// S</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x01</span>, <span class="hljs-number">0x01</span>, <span class="hljs-number">0x7F</span>, <span class="hljs-number">0x01</span>, <span class="hljs-number">0x01</span>, <span class="hljs-comment">// T</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-comment">// U</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x1F</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x1F</span>, <span class="hljs-comment">// V</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x38</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-comment">// W</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x63</span>, <span class="hljs-number">0x14</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x14</span>, <span class="hljs-number">0x63</span>, <span class="hljs-comment">// X</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x07</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x70</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x07</span>, <span class="hljs-comment">// Y</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x61</span>, <span class="hljs-number">0x51</span>, <span class="hljs-number">0x49</span>, <span class="hljs-number">0x45</span>, <span class="hljs-number">0x43</span>, <span class="hljs-comment">// Z</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x7F</span>, <span class="hljs-number">0x41</span>, <span class="hljs-number">0x41</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// [</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x55</span>, <span class="hljs-number">0x2A</span>, <span class="hljs-number">0x55</span>, <span class="hljs-number">0x2A</span>, <span class="hljs-number">0x55</span>, <span class="hljs-comment">// 55</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x41</span>, <span class="hljs-number">0x41</span>, <span class="hljs-number">0x7F</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// ]</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x04</span>, <span class="hljs-number">0x02</span>, <span class="hljs-number">0x01</span>, <span class="hljs-number">0x02</span>, <span class="hljs-number">0x04</span>, <span class="hljs-comment">// ^</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x40</span>, <span class="hljs-comment">// _</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x01</span>, <span class="hljs-number">0x02</span>, <span class="hljs-number">0x04</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// &#x27;</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x54</span>, <span class="hljs-number">0x54</span>, <span class="hljs-number">0x54</span>, <span class="hljs-number">0x78</span>, <span class="hljs-comment">// a</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x7F</span>, <span class="hljs-number">0x48</span>, <span class="hljs-number">0x44</span>, <span class="hljs-number">0x44</span>, <span class="hljs-number">0x38</span>, <span class="hljs-comment">// b</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x38</span>, <span class="hljs-number">0x44</span>, <span class="hljs-number">0x44</span>, <span class="hljs-number">0x44</span>, <span class="hljs-number">0x20</span>, <span class="hljs-comment">// c</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x38</span>, <span class="hljs-number">0x44</span>, <span class="hljs-number">0x44</span>, <span class="hljs-number">0x48</span>, <span class="hljs-number">0x7F</span>, <span class="hljs-comment">// d</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x38</span>, <span class="hljs-number">0x54</span>, <span class="hljs-number">0x54</span>, <span class="hljs-number">0x54</span>, <span class="hljs-number">0x18</span>, <span class="hljs-comment">// e</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x7E</span>, <span class="hljs-number">0x09</span>, <span class="hljs-number">0x01</span>, <span class="hljs-number">0x02</span>, <span class="hljs-comment">// f</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x18</span>, <span class="hljs-number">0xA4</span>, <span class="hljs-number">0xA4</span>, <span class="hljs-number">0xA4</span>, <span class="hljs-number">0x7C</span>, <span class="hljs-comment">// g</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x7F</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x04</span>, <span class="hljs-number">0x04</span>, <span class="hljs-number">0x78</span>, <span class="hljs-comment">// h</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x44</span>, <span class="hljs-number">0x7D</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// i</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x84</span>, <span class="hljs-number">0x7D</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// j</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x7F</span>, <span class="hljs-number">0x10</span>, <span class="hljs-number">0x28</span>, <span class="hljs-number">0x44</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// k</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x41</span>, <span class="hljs-number">0x7F</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// l</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x7C</span>, <span class="hljs-number">0x04</span>, <span class="hljs-number">0x18</span>, <span class="hljs-number">0x04</span>, <span class="hljs-number">0x78</span>, <span class="hljs-comment">// m</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x7C</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x04</span>, <span class="hljs-number">0x04</span>, <span class="hljs-number">0x78</span>, <span class="hljs-comment">// n</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x38</span>, <span class="hljs-number">0x44</span>, <span class="hljs-number">0x44</span>, <span class="hljs-number">0x44</span>, <span class="hljs-number">0x38</span>, <span class="hljs-comment">// o</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0xFC</span>, <span class="hljs-number">0x24</span>, <span class="hljs-number">0x24</span>, <span class="hljs-number">0x24</span>, <span class="hljs-number">0x18</span>, <span class="hljs-comment">// p</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x18</span>, <span class="hljs-number">0x24</span>, <span class="hljs-number">0x24</span>, <span class="hljs-number">0x18</span>, <span class="hljs-number">0xFC</span>, <span class="hljs-comment">// q</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x7C</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x04</span>, <span class="hljs-number">0x04</span>, <span class="hljs-number">0x08</span>, <span class="hljs-comment">// r</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x48</span>, <span class="hljs-number">0x54</span>, <span class="hljs-number">0x54</span>, <span class="hljs-number">0x54</span>, <span class="hljs-number">0x20</span>, <span class="hljs-comment">// s</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x04</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x44</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x20</span>, <span class="hljs-comment">// t</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x3C</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x7C</span>, <span class="hljs-comment">// u</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x1C</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x1C</span>, <span class="hljs-comment">// v</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x3C</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x30</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x3C</span>, <span class="hljs-comment">// w</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x44</span>, <span class="hljs-number">0x28</span>, <span class="hljs-number">0x10</span>, <span class="hljs-number">0x28</span>, <span class="hljs-number">0x44</span>, <span class="hljs-comment">// x</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x1C</span>, <span class="hljs-number">0xA0</span>, <span class="hljs-number">0xA0</span>, <span class="hljs-number">0xA0</span>, <span class="hljs-number">0x7C</span>, <span class="hljs-comment">// y</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x44</span>, <span class="hljs-number">0x64</span>, <span class="hljs-number">0x54</span>, <span class="hljs-number">0x4C</span>, <span class="hljs-number">0x44</span>, <span class="hljs-comment">// z</span><br>        <span class="hljs-number">0x14</span>, <span class="hljs-number">0x14</span>, <span class="hljs-number">0x14</span>, <span class="hljs-number">0x14</span>, <span class="hljs-number">0x14</span>, <span class="hljs-number">0x14</span>, <span class="hljs-comment">// horiz lines</span><br>&#125;;<br><span class="hljs-comment">///****************************************8*16的点阵************************************/</span><br><span class="hljs-type">const</span> <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> F8X16[] =<br>&#123;<br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// 0</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0xF8</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x33</span>, <span class="hljs-number">0x30</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">//! 1</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x10</span>, <span class="hljs-number">0x0C</span>, <span class="hljs-number">0x06</span>, <span class="hljs-number">0x10</span>, <span class="hljs-number">0x0C</span>, <span class="hljs-number">0x06</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">//&quot; 2</span><br>        <span class="hljs-number">0x40</span>, <span class="hljs-number">0xC0</span>, <span class="hljs-number">0x78</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0xC0</span>, <span class="hljs-number">0x78</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x04</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x04</span>, <span class="hljs-number">0x04</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x04</span>, <span class="hljs-number">0x04</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">//# 3</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x70</span>, <span class="hljs-number">0x88</span>, <span class="hljs-number">0xFC</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x30</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x18</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0xFF</span>, <span class="hljs-number">0x21</span>, <span class="hljs-number">0x1E</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">//$ 4</span><br>        <span class="hljs-number">0xF0</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0xF0</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0xE0</span>, <span class="hljs-number">0x18</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x21</span>, <span class="hljs-number">0x1C</span>, <span class="hljs-number">0x03</span>, <span class="hljs-number">0x1E</span>, <span class="hljs-number">0x21</span>, <span class="hljs-number">0x1E</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">//% 5</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0xF0</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x88</span>, <span class="hljs-number">0x70</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x1E</span>, <span class="hljs-number">0x21</span>, <span class="hljs-number">0x23</span>, <span class="hljs-number">0x24</span>, <span class="hljs-number">0x19</span>, <span class="hljs-number">0x27</span>, <span class="hljs-number">0x21</span>, <span class="hljs-number">0x10</span>, <span class="hljs-comment">//&amp; 6</span><br>        <span class="hljs-number">0x10</span>, <span class="hljs-number">0x16</span>, <span class="hljs-number">0x0E</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">//&#x27; 7</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0xE0</span>, <span class="hljs-number">0x18</span>, <span class="hljs-number">0x04</span>, <span class="hljs-number">0x02</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x07</span>, <span class="hljs-number">0x18</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">//( 8</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x02</span>, <span class="hljs-number">0x04</span>, <span class="hljs-number">0x18</span>, <span class="hljs-number">0xE0</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x18</span>, <span class="hljs-number">0x07</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">//) 9</span><br>        <span class="hljs-number">0x40</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0xF0</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x02</span>, <span class="hljs-number">0x02</span>, <span class="hljs-number">0x01</span>, <span class="hljs-number">0x0F</span>, <span class="hljs-number">0x01</span>, <span class="hljs-number">0x02</span>, <span class="hljs-number">0x02</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">//* 10</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0xF0</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x01</span>, <span class="hljs-number">0x01</span>, <span class="hljs-number">0x01</span>, <span class="hljs-number">0x1F</span>, <span class="hljs-number">0x01</span>, <span class="hljs-number">0x01</span>, <span class="hljs-number">0x01</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">//+ 11</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0xB0</span>, <span class="hljs-number">0x70</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">//, 12</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x01</span>, <span class="hljs-number">0x01</span>, <span class="hljs-number">0x01</span>, <span class="hljs-number">0x01</span>, <span class="hljs-number">0x01</span>, <span class="hljs-number">0x01</span>, <span class="hljs-number">0x01</span>, <span class="hljs-comment">//- 13</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x30</span>, <span class="hljs-number">0x30</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">//. 14</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x60</span>, <span class="hljs-number">0x18</span>, <span class="hljs-number">0x04</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x60</span>, <span class="hljs-number">0x18</span>, <span class="hljs-number">0x06</span>, <span class="hljs-number">0x01</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">/// 15</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0xE0</span>, <span class="hljs-number">0x10</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x10</span>, <span class="hljs-number">0xE0</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x0F</span>, <span class="hljs-number">0x10</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x10</span>, <span class="hljs-number">0x0F</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// 0 16</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x10</span>, <span class="hljs-number">0x10</span>, <span class="hljs-number">0xF8</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// 1 17</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x70</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x88</span>, <span class="hljs-number">0x70</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x30</span>, <span class="hljs-number">0x28</span>, <span class="hljs-number">0x24</span>, <span class="hljs-number">0x22</span>, <span class="hljs-number">0x21</span>, <span class="hljs-number">0x30</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// 2 18</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x30</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x88</span>, <span class="hljs-number">0x88</span>, <span class="hljs-number">0x48</span>, <span class="hljs-number">0x30</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x18</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x11</span>, <span class="hljs-number">0x0E</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// 3 19</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0xC0</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x10</span>, <span class="hljs-number">0xF8</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x07</span>, <span class="hljs-number">0x04</span>, <span class="hljs-number">0x24</span>, <span class="hljs-number">0x24</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x24</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// 4 20</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0xF8</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x88</span>, <span class="hljs-number">0x88</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x19</span>, <span class="hljs-number">0x21</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x11</span>, <span class="hljs-number">0x0E</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// 5 21</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0xE0</span>, <span class="hljs-number">0x10</span>, <span class="hljs-number">0x88</span>, <span class="hljs-number">0x88</span>, <span class="hljs-number">0x18</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x0F</span>, <span class="hljs-number">0x11</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x11</span>, <span class="hljs-number">0x0E</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// 6 22</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x38</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0xC8</span>, <span class="hljs-number">0x38</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// 7 23</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x70</span>, <span class="hljs-number">0x88</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x88</span>, <span class="hljs-number">0x70</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x1C</span>, <span class="hljs-number">0x22</span>, <span class="hljs-number">0x21</span>, <span class="hljs-number">0x21</span>, <span class="hljs-number">0x22</span>, <span class="hljs-number">0x1C</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// 8 24</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0xE0</span>, <span class="hljs-number">0x10</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x10</span>, <span class="hljs-number">0xE0</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x31</span>, <span class="hljs-number">0x22</span>, <span class="hljs-number">0x22</span>, <span class="hljs-number">0x11</span>, <span class="hljs-number">0x0F</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// 9 25</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0xC0</span>, <span class="hljs-number">0xC0</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x30</span>, <span class="hljs-number">0x30</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">//: 26</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x60</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">//; 27</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x10</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x01</span>, <span class="hljs-number">0x02</span>, <span class="hljs-number">0x04</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x10</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">//&lt; 28</span><br>        <span class="hljs-number">0x40</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x04</span>, <span class="hljs-number">0x04</span>, <span class="hljs-number">0x04</span>, <span class="hljs-number">0x04</span>, <span class="hljs-number">0x04</span>, <span class="hljs-number">0x04</span>, <span class="hljs-number">0x04</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">//= 29</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x10</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x10</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x04</span>, <span class="hljs-number">0x02</span>, <span class="hljs-number">0x01</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">//&gt; 30</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x70</span>, <span class="hljs-number">0x48</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0xF0</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x30</span>, <span class="hljs-number">0x36</span>, <span class="hljs-number">0x01</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">//? 31</span><br>        <span class="hljs-number">0xC0</span>, <span class="hljs-number">0x30</span>, <span class="hljs-number">0xC8</span>, <span class="hljs-number">0x28</span>, <span class="hljs-number">0xE8</span>, <span class="hljs-number">0x10</span>, <span class="hljs-number">0xE0</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x07</span>, <span class="hljs-number">0x18</span>, <span class="hljs-number">0x27</span>, <span class="hljs-number">0x24</span>, <span class="hljs-number">0x23</span>, <span class="hljs-number">0x14</span>, <span class="hljs-number">0x0B</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">//@ 32</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0xC0</span>, <span class="hljs-number">0x38</span>, <span class="hljs-number">0xE0</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x3C</span>, <span class="hljs-number">0x23</span>, <span class="hljs-number">0x02</span>, <span class="hljs-number">0x02</span>, <span class="hljs-number">0x27</span>, <span class="hljs-number">0x38</span>, <span class="hljs-number">0x20</span>, <span class="hljs-comment">// A 33</span><br>        <span class="hljs-number">0x08</span>, <span class="hljs-number">0xF8</span>, <span class="hljs-number">0x88</span>, <span class="hljs-number">0x88</span>, <span class="hljs-number">0x88</span>, <span class="hljs-number">0x70</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x11</span>, <span class="hljs-number">0x0E</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// B 34</span><br>        <span class="hljs-number">0xC0</span>, <span class="hljs-number">0x30</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x38</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x07</span>, <span class="hljs-number">0x18</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x10</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// C 35</span><br>        <span class="hljs-number">0x08</span>, <span class="hljs-number">0xF8</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x10</span>, <span class="hljs-number">0xE0</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x10</span>, <span class="hljs-number">0x0F</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// D 36</span><br>        <span class="hljs-number">0x08</span>, <span class="hljs-number">0xF8</span>, <span class="hljs-number">0x88</span>, <span class="hljs-number">0x88</span>, <span class="hljs-number">0xE8</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x10</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x23</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x18</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// E 37</span><br>        <span class="hljs-number">0x08</span>, <span class="hljs-number">0xF8</span>, <span class="hljs-number">0x88</span>, <span class="hljs-number">0x88</span>, <span class="hljs-number">0xE8</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x10</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x03</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// F 38</span><br>        <span class="hljs-number">0xC0</span>, <span class="hljs-number">0x30</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x38</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x07</span>, <span class="hljs-number">0x18</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x22</span>, <span class="hljs-number">0x1E</span>, <span class="hljs-number">0x02</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// G 39</span><br>        <span class="hljs-number">0x08</span>, <span class="hljs-number">0xF8</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0xF8</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x21</span>, <span class="hljs-number">0x01</span>, <span class="hljs-number">0x01</span>, <span class="hljs-number">0x21</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x20</span>, <span class="hljs-comment">// H 40</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0xF8</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// I 41</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0xF8</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0xC0</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x7F</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// J 42</span><br>        <span class="hljs-number">0x08</span>, <span class="hljs-number">0xF8</span>, <span class="hljs-number">0x88</span>, <span class="hljs-number">0xC0</span>, <span class="hljs-number">0x28</span>, <span class="hljs-number">0x18</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x01</span>, <span class="hljs-number">0x26</span>, <span class="hljs-number">0x38</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// K 43</span><br>        <span class="hljs-number">0x08</span>, <span class="hljs-number">0xF8</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x30</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// L 44</span><br>        <span class="hljs-number">0x08</span>, <span class="hljs-number">0xF8</span>, <span class="hljs-number">0xF8</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0xF8</span>, <span class="hljs-number">0xF8</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// M 45</span><br>        <span class="hljs-number">0x08</span>, <span class="hljs-number">0xF8</span>, <span class="hljs-number">0x30</span>, <span class="hljs-number">0xC0</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0xF8</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x07</span>, <span class="hljs-number">0x18</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// N 46</span><br>        <span class="hljs-number">0xE0</span>, <span class="hljs-number">0x10</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x10</span>, <span class="hljs-number">0xE0</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x0F</span>, <span class="hljs-number">0x10</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x10</span>, <span class="hljs-number">0x0F</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// O 47</span><br>        <span class="hljs-number">0x08</span>, <span class="hljs-number">0xF8</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0xF0</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x21</span>, <span class="hljs-number">0x01</span>, <span class="hljs-number">0x01</span>, <span class="hljs-number">0x01</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// P 48</span><br>        <span class="hljs-number">0xE0</span>, <span class="hljs-number">0x10</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x10</span>, <span class="hljs-number">0xE0</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x0F</span>, <span class="hljs-number">0x18</span>, <span class="hljs-number">0x24</span>, <span class="hljs-number">0x24</span>, <span class="hljs-number">0x38</span>, <span class="hljs-number">0x50</span>, <span class="hljs-number">0x4F</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// Q 49</span><br>        <span class="hljs-number">0x08</span>, <span class="hljs-number">0xF8</span>, <span class="hljs-number">0x88</span>, <span class="hljs-number">0x88</span>, <span class="hljs-number">0x88</span>, <span class="hljs-number">0x88</span>, <span class="hljs-number">0x70</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x03</span>, <span class="hljs-number">0x0C</span>, <span class="hljs-number">0x30</span>, <span class="hljs-number">0x20</span>, <span class="hljs-comment">// R 50</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x70</span>, <span class="hljs-number">0x88</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x38</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x38</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x21</span>, <span class="hljs-number">0x21</span>, <span class="hljs-number">0x22</span>, <span class="hljs-number">0x1C</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// S 51</span><br>        <span class="hljs-number">0x18</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0xF8</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x18</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// T 52</span><br>        <span class="hljs-number">0x08</span>, <span class="hljs-number">0xF8</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0xF8</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x1F</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x1F</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// U 53</span><br>        <span class="hljs-number">0x08</span>, <span class="hljs-number">0x78</span>, <span class="hljs-number">0x88</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0xC8</span>, <span class="hljs-number">0x38</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x07</span>, <span class="hljs-number">0x38</span>, <span class="hljs-number">0x0E</span>, <span class="hljs-number">0x01</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// V 54</span><br>        <span class="hljs-number">0xF8</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0xF8</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0xF8</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x03</span>, <span class="hljs-number">0x3C</span>, <span class="hljs-number">0x07</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x07</span>, <span class="hljs-number">0x3C</span>, <span class="hljs-number">0x03</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// W 55</span><br>        <span class="hljs-number">0x08</span>, <span class="hljs-number">0x18</span>, <span class="hljs-number">0x68</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x68</span>, <span class="hljs-number">0x18</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x30</span>, <span class="hljs-number">0x2C</span>, <span class="hljs-number">0x03</span>, <span class="hljs-number">0x03</span>, <span class="hljs-number">0x2C</span>, <span class="hljs-number">0x30</span>, <span class="hljs-number">0x20</span>, <span class="hljs-comment">// X 56</span><br>        <span class="hljs-number">0x08</span>, <span class="hljs-number">0x38</span>, <span class="hljs-number">0xC8</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0xC8</span>, <span class="hljs-number">0x38</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// Y 57</span><br>        <span class="hljs-number">0x10</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0xC8</span>, <span class="hljs-number">0x38</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x38</span>, <span class="hljs-number">0x26</span>, <span class="hljs-number">0x21</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x18</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// Z 58</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0xFE</span>, <span class="hljs-number">0x02</span>, <span class="hljs-number">0x02</span>, <span class="hljs-number">0x02</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x7F</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">//[ 59</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x0C</span>, <span class="hljs-number">0x30</span>, <span class="hljs-number">0xC0</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x01</span>, <span class="hljs-number">0x06</span>, <span class="hljs-number">0x38</span>, <span class="hljs-number">0xC0</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">//\ 60</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x02</span>, <span class="hljs-number">0x02</span>, <span class="hljs-number">0x02</span>, <span class="hljs-number">0xFE</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x7F</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">//] 61</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x04</span>, <span class="hljs-number">0x02</span>, <span class="hljs-number">0x02</span>, <span class="hljs-number">0x02</span>, <span class="hljs-number">0x04</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">//^ 62</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-comment">//_ 63</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x02</span>, <span class="hljs-number">0x02</span>, <span class="hljs-number">0x04</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">//` 64</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x19</span>, <span class="hljs-number">0x24</span>, <span class="hljs-number">0x22</span>, <span class="hljs-number">0x22</span>, <span class="hljs-number">0x22</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x20</span>, <span class="hljs-comment">// a 65</span><br>        <span class="hljs-number">0x08</span>, <span class="hljs-number">0xF8</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x11</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x11</span>, <span class="hljs-number">0x0E</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// b 66</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x0E</span>, <span class="hljs-number">0x11</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x11</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// c 67</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x88</span>, <span class="hljs-number">0xF8</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x0E</span>, <span class="hljs-number">0x11</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x10</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x20</span>, <span class="hljs-comment">// d 68</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x1F</span>, <span class="hljs-number">0x22</span>, <span class="hljs-number">0x22</span>, <span class="hljs-number">0x22</span>, <span class="hljs-number">0x22</span>, <span class="hljs-number">0x13</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// e 69</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0xF0</span>, <span class="hljs-number">0x88</span>, <span class="hljs-number">0x88</span>, <span class="hljs-number">0x88</span>, <span class="hljs-number">0x18</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// f 70</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x6B</span>, <span class="hljs-number">0x94</span>, <span class="hljs-number">0x94</span>, <span class="hljs-number">0x94</span>, <span class="hljs-number">0x93</span>, <span class="hljs-number">0x60</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// g 71</span><br>        <span class="hljs-number">0x08</span>, <span class="hljs-number">0xF8</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x21</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x20</span>, <span class="hljs-comment">// h 72</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x98</span>, <span class="hljs-number">0x98</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// i 73</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x98</span>, <span class="hljs-number">0x98</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0xC0</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x7F</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// j 74</span><br>        <span class="hljs-number">0x08</span>, <span class="hljs-number">0xF8</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x24</span>, <span class="hljs-number">0x02</span>, <span class="hljs-number">0x2D</span>, <span class="hljs-number">0x30</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// k 75</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0xF8</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// l 76</span><br>        <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-comment">// m 77</span><br>        <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x21</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x20</span>, <span class="hljs-comment">// n 78</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x1F</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x1F</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// o 79</span><br>        <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0xFF</span>, <span class="hljs-number">0xA1</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x11</span>, <span class="hljs-number">0x0E</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// p 80</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x0E</span>, <span class="hljs-number">0x11</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0xA0</span>, <span class="hljs-number">0xFF</span>, <span class="hljs-number">0x80</span>, <span class="hljs-comment">// q 81</span><br>        <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x21</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x01</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// r 82</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x33</span>, <span class="hljs-number">0x24</span>, <span class="hljs-number">0x24</span>, <span class="hljs-number">0x24</span>, <span class="hljs-number">0x24</span>, <span class="hljs-number">0x19</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// s 83</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0xE0</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x1F</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// t 84</span><br>        <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x1F</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x10</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x20</span>, <span class="hljs-comment">// u 85</span><br>        <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x01</span>, <span class="hljs-number">0x0E</span>, <span class="hljs-number">0x30</span>, <span class="hljs-number">0x08</span>, <span class="hljs-number">0x06</span>, <span class="hljs-number">0x01</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// v 86</span><br>        <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x0F</span>, <span class="hljs-number">0x30</span>, <span class="hljs-number">0x0C</span>, <span class="hljs-number">0x03</span>, <span class="hljs-number">0x0C</span>, <span class="hljs-number">0x30</span>, <span class="hljs-number">0x0F</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// w 87</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x31</span>, <span class="hljs-number">0x2E</span>, <span class="hljs-number">0x0E</span>, <span class="hljs-number">0x31</span>, <span class="hljs-number">0x20</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// x 88</span><br>        <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x81</span>, <span class="hljs-number">0x8E</span>, <span class="hljs-number">0x70</span>, <span class="hljs-number">0x18</span>, <span class="hljs-number">0x06</span>, <span class="hljs-number">0x01</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// y 89</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x21</span>, <span class="hljs-number">0x30</span>, <span class="hljs-number">0x2C</span>, <span class="hljs-number">0x22</span>, <span class="hljs-number">0x21</span>, <span class="hljs-number">0x30</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">// z 90</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x7C</span>, <span class="hljs-number">0x02</span>, <span class="hljs-number">0x02</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x40</span>, <span class="hljs-comment">//&#123; 91</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0xFF</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0xFF</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">//| 92</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x02</span>, <span class="hljs-number">0x02</span>, <span class="hljs-number">0x7C</span>, <span class="hljs-number">0x80</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x40</span>, <span class="hljs-number">0x3F</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">//&#125; 93</span><br>        <span class="hljs-number">0x00</span>, <span class="hljs-number">0x06</span>, <span class="hljs-number">0x01</span>, <span class="hljs-number">0x01</span>, <span class="hljs-number">0x02</span>, <span class="hljs-number">0x02</span>, <span class="hljs-number">0x04</span>, <span class="hljs-number">0x04</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-comment">//~ 94</span><br>&#125;;<br></code></pre></td></tr></table></figure>
+
+<p>他这里的OLED_Set_Pos函数就是我们前面的display函数的精简版，要注意他这这个里面x,y和我们采用的不一样，正好是相反的所以我修改x和y的位置</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">void</span> <span class="hljs-title function_">OLED_Set_Pos</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> y, <span class="hljs-type">uint8_t</span> x)</span><br>&#123;<br>	oled_Write_cmd(<span class="hljs-number">0xB0</span> + x);<br>	oled_Write_cmd(<span class="hljs-number">0x10</span> + (y&gt;&gt;<span class="hljs-number">4</span>&amp;<span class="hljs-number">0x0f</span>));<br>	oled_Write_cmd(y&amp;<span class="hljs-number">0x0f</span>);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>下面就是基于这个来写的字符串函数，数字显示函数，图片显示函数</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">void</span> <span class="hljs-title function_">OLED_ShowString</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> x, <span class="hljs-type">uint8_t</span> y, <span class="hljs-type">uint8_t</span> *chr, <span class="hljs-type">uint8_t</span> Char_Size)</span><br>&#123;<br>  <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> j = <span class="hljs-number">0</span>;<br>  <span class="hljs-keyword">while</span> (chr[j] != <span class="hljs-string">&#x27;\0&#x27;</span>)<br>  &#123;<br>    OLED_ShowChar(x, y, chr[j], Char_Size);<br>    x += <span class="hljs-number">8</span>;<br>    <span class="hljs-keyword">if</span>(x &gt; <span class="hljs-number">120</span>)<br>    &#123;<br>      x = <span class="hljs-number">0</span>;<br>      y += <span class="hljs-number">2</span>;<br>    &#125;<br>    j++;<br>  &#125;<br>&#125;<br><span class="hljs-type">uint32_t</span> <span class="hljs-title function_">oled_pow</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> m, <span class="hljs-type">uint8_t</span> n)</span><br>&#123;<br>  <span class="hljs-type">uint32_t</span> result = <span class="hljs-number">1</span>;<br>  <span class="hljs-keyword">while</span>(n--)result *= m;<br>  <span class="hljs-keyword">return</span> result;<br>&#125;<br><span class="hljs-type">void</span> <span class="hljs-title function_">OLED_ShowNum</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> x, <span class="hljs-type">uint8_t</span> y, <span class="hljs-type">uint32_t</span> num, <span class="hljs-type">uint8_t</span> len, <span class="hljs-type">uint8_t</span> size)</span><br>&#123;<br>  <span class="hljs-type">uint8_t</span> t, temp;<br>  <span class="hljs-type">uint8_t</span> enshow = <span class="hljs-number">0</span>;<br>  <span class="hljs-keyword">for</span>(t = <span class="hljs-number">0</span>; t &lt; len; t++)<br>  &#123;<br>    temp = (num / oled_pow(<span class="hljs-number">10</span>, len - t - <span class="hljs-number">1</span>)) % <span class="hljs-number">10</span>;<br>    <span class="hljs-keyword">if</span>(enshow == <span class="hljs-number">0</span> &amp;&amp; t &lt; (len - <span class="hljs-number">1</span>))<br>    &#123;<br>      <span class="hljs-keyword">if</span>(temp == <span class="hljs-number">0</span>)<br>      &#123;<br>        OLED_ShowChar(x + (size / <span class="hljs-number">2</span>)*t, y, <span class="hljs-string">&#x27; &#x27;</span>, size);<br>        <span class="hljs-keyword">continue</span>;<br>      &#125;<br>      <span class="hljs-keyword">else</span> enshow = <span class="hljs-number">1</span>;<br>    &#125;<br>    OLED_ShowChar(x + (size / <span class="hljs-number">2</span>)*t, y, temp + <span class="hljs-string">&#x27;0&#x27;</span>, size);<br>  &#125;<br>&#125;<br><span class="hljs-type">void</span> <span class="hljs-title function_">OLED_DrawBMP</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> x0, <span class="hljs-type">uint8_t</span> y0, <span class="hljs-type">uint8_t</span> x1, <span class="hljs-type">uint8_t</span> y1, <span class="hljs-type">uint8_t</span> BMP[])</span><br>&#123;<br>	<span class="hljs-type">uint32_t</span> j = <span class="hljs-number">0</span>;<br>	<span class="hljs-type">uint8_t</span> x, y;<br><br>	<span class="hljs-keyword">if</span>(y1 % <span class="hljs-number">8</span> == <span class="hljs-number">0</span>)<br>		y = y1 / <span class="hljs-number">8</span>;<br>	<span class="hljs-keyword">else</span><br>		y = y1 / <span class="hljs-number">8</span> + <span class="hljs-number">1</span>;<br>	<span class="hljs-keyword">for</span>(y = y0; y &lt; y1; y++)<br>	&#123;<br>		OLED_Set_Pos(x0, y);<br>		<span class="hljs-keyword">for</span>(x = x0; x &lt; x1; x++)<br>		&#123;<br>			oled_Write_data(BMP[j++]);<br>		&#125;<br>	&#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>在函数中调用如下</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs c">OLED_ShowString(<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-string">&quot;fdsfsd&quot;</span>,<span class="hljs-number">16</span>);<br>OLED_ShowNum(<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">16</span>,<span class="hljs-number">2</span>,<span class="hljs-number">16</span>);<br>OLED_DrawBMP(<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">128</span>,<span class="hljs-number">8</span>,(<span class="hljs-type">uint8_t</span> *)BMP1);<br><span class="hljs-keyword">for</span>(<span class="hljs-type">uint8_t</span> i=<span class="hljs-number">0</span>;i&lt;<span class="hljs-number">6</span>;i++)<br>&#123;<br> oled_Display(<span class="hljs-number">0</span>,i*<span class="hljs-number">16</span>,<span class="hljs-number">2</span>,<span class="hljs-number">16</span>,text[i]);<br>&#125;<br><span class="hljs-keyword">for</span>(<span class="hljs-type">uint8_t</span> i=<span class="hljs-number">0</span>;i&lt;<span class="hljs-number">10</span>;i++)<br>&#123;<br> oled_Display(<span class="hljs-number">2</span>,i*<span class="hljs-number">8</span>,<span class="hljs-number">2</span>,<span class="hljs-number">8</span>,Num[i]);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>还有就是这个关于点阵数组的问题，这里需要使用外部声明<br><img src="https://i-blog.csdnimg.cn/blog_migrate/57304799e6afa6951d85dd77c103c63a.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h2 id="7、改用硬件iic来去驱动oled"><a href="#7、改用硬件iic来去驱动oled" class="headerlink" title="7、改用硬件iic来去驱动oled"></a>7、改用硬件iic来去驱动oled</h2><p>好家伙，那就简单了，硬件iic就不需要我们自己去写iic的函数了，直接使用硬件，调用函数就行了，如图这里直接打开就行（<strong>备注：这里使用标准和快速模式都没有影响</strong>）<br><img src="https://i-blog.csdnimg.cn/blog_migrate/f2c4d4f3b61b870d8fa9ef6c7e7905fa.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下面修改写命令和写数据韩式，其他一模一样就行，如下所示，使用之前的函数也是一切OK的，不得不说硬件iic的感觉是真的方便！！！</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">void</span> <span class="hljs-title function_">oled_Write_cmd</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> cmd)</span> <span class="hljs-comment">//写指令</span><br>&#123;<br>	<span class="hljs-type">uint8_t</span> *pData;<br>	pData = &amp;cmd;<br>	HAL_I2C_Mem_Write(&amp;hi2c2,oled_addr,<span class="hljs-number">0x00</span>,I2C_MEMADD_SIZE_8BIT,pData,<span class="hljs-number">1</span>,<span class="hljs-number">100</span>);<br>&#125;<br><span class="hljs-type">void</span> <span class="hljs-title function_">oled_Write_data</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> data)</span> <span class="hljs-comment">//写数据</span><br>&#123;<br>	<span class="hljs-type">uint8_t</span> *pData;<br>	pData = &amp;data;<br>	HAL_I2C_Mem_Write(&amp;hi2c2,oled_addr,<span class="hljs-number">0x40</span>,I2C_MEMADD_SIZE_8BIT,pData,<span class="hljs-number">1</span>,<span class="hljs-number">100</span>);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<h2 id="8、模拟iic驱动at24c20芯片读写"><a href="#8、模拟iic驱动at24c20芯片读写" class="headerlink" title="8、模拟iic驱动at24c20芯片读写"></a>8、模拟iic驱动at24c20芯片读写</h2><blockquote>
+<p><strong>24C02是一个2KBit的串行EEPROM存储器（掉电不丢失）内部含有256个字节、在24C02里面有一个8字节的页写缓冲器，容量大小为256*8&#x3D;2048&#x2F;2k。</strong></p>
+</blockquote>
+<p>在原理图上可以查到该芯片的引脚如下所示</p>
+<p><img src="https://i-blog.csdnimg.cn/blog_migrate/3a27fb8340896f8af214e9cbf5c18230.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>官方手册同样有他的数据操作说明，本文只研究读取一个位，数据手册我已经放到我的gitee <a target="_blank" rel="noopener" href="https://gitee.com/lx2035/data-manual/blob/master/%E5%B8%B8%E8%A7%81IC/AT24C02.pdf">at24c02数据手册</a><br><img src="https://i-blog.csdnimg.cn/blog_migrate/b4ec15c2e25fc296f2a5d392bb664af6.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>关于他的设备地址，根据官方描述为：A0、A1、A2 这些输入脚用于多个器件级联时设置器件地址，当这些脚悬空时默认值为0当使用AT24C02 时最大可级联8个器件。如果只有一个AT24C02被总线寻址，这三个地址输入脚（A0、A1、A2 ）可悬空或连接到VCC&#x2F; GND，这里根据硬件连接为0XA0。<br><img src="https://i-blog.csdnimg.cn/blog_migrate/3ad60dfde3808fdc9cc3cab864baccdb.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>这里我们新建两个文件<br><img src="https://i-blog.csdnimg.cn/blog_migrate/e8cf9918c545e9a34d649286ce016e2e.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>编写读写函数</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;at24c02.h&quot;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;../../BSP/iic.h&quot;</span></span><br><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> AT24C02 0XA0</span><br><br><span class="hljs-type">void</span> <span class="hljs-title function_">AT24C02_Write</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> addr,<span class="hljs-type">uint8_t</span> data)</span><br>&#123;<br>	I2C_Start();<br>	I2C_Write_Byte(AT24C02|<span class="hljs-number">0x00</span>);<br>	I2C_Write_ACK();<br>	I2C_Write_Byte(addr); <span class="hljs-comment">//器件地址</span><br>	I2C_Write_ACK();<br>	I2C_Write_Byte(data); <span class="hljs-comment">//写入数据</span><br>	I2C_Write_ACK();<br>	I2C_Stop();<br>	HAL_Delay(<span class="hljs-number">10</span>);<br>&#125;<br><span class="hljs-type">uint8_t</span> <span class="hljs-title function_">AT24C02_Read</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> addr)</span><br>&#123;<br>	<span class="hljs-type">uint8_t</span> data;<br><br>	I2C_Start();<br>	I2C_Write_Byte(AT24C02|<span class="hljs-number">0x00</span>);<br>	I2C_Write_ACK();<br>	I2C_Write_Byte(addr); <span class="hljs-comment">//器件地址</span><br>	I2C_Write_ACK();<br><br>	I2C_Start();<br>	I2C_Write_Byte(AT24C02|<span class="hljs-number">0x01</span>);<br>	I2C_Write_ACK();<br>	data = I2C_Read_Byte();<br>	I2C_Write_ACK();<br>	I2C_Stop();<br><br>	<span class="hljs-keyword">return</span> data;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>测试读写<br><img src="https://i-blog.csdnimg.cn/blog_migrate/dc85db0e0fad2e545f7c4b720a51bc81.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>下载到开发板后打印结果如下所示<br><img src="https://i-blog.csdnimg.cn/blog_migrate/aa1d802e6c5262f2172e51468e8cf80f.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>使用逻辑分析仪查看读写情况，可以看到都是成功写入的<br><img src="https://i-blog.csdnimg.cn/blog_migrate/7be078a26c417a91f0052615250bb22e.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>之前有一次我SDA没设置好，一直读取错误，读取错误就是应答会一直不对，就如下图所示<br><img src="https://i-blog.csdnimg.cn/blog_migrate/e55721093cc4696e0f2a2a7bd017628b.png" srcset="/img/loading.gif" lazyload alt="在这里插入图片描述"><br>好了，因为这个没有和硬件iic的引脚关联，所以用硬件iic来做测试就不方便，不过后续还将继续用这套iic来测试更多的设备！！！</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/" class="print-no-link">#单片机</a>
+      
+        <a href="/tags/stm32/" class="print-no-link">#stm32</a>
+      
+        <a href="/tags/%E7%89%A9%E8%81%94%E7%BD%91/" class="print-no-link">#物联网</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>stm32配置总结-iic的使用</div>
+      <div>https://lx2035.github.io/2022/03/09/123054244_stm32配置总结-iic的使用/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2022年3月9日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2022/03/11/122908190_stm32%E4%BD%BF%E7%94%A8%E6%95%B0%E5%AD%A6%E5%BA%93-%E5%9F%BA%E4%BA%8Estm32cubeide/" title="stm32使用数学库-基于stm32cubeide">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">stm32使用数学库-基于stm32cubeide</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2022/03/08/122982267_Systick%E5%AE%9A%E6%97%B6%E5%99%A8%E4%BD%BF%E7%94%A8%E4%BB%A5%E5%8F%8A%E4%B8%80%E4%BA%9B%E9%97%AE%E9%A2%98%E8%AE%B0%E5%BD%95/" title="Systick定时器使用以及一些问题记录">
+                        <span class="hidden-mobile">Systick定时器使用以及一些问题记录</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
