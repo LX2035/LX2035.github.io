@@ -717,7 +717,7 @@
     
     <categories>
       
-      <category>工具软件</category>
+      <category>工具软件体验</category>
       
     </categories>
     
@@ -798,7 +798,7 @@
     
     <categories>
       
-      <category>工具软件</category>
+      <category>工具软件体验</category>
       
     </categories>
     
@@ -960,7 +960,7 @@
     
     <categories>
       
-      <category>工具软件</category>
+      <category>工具软件体验</category>
       
     </categories>
     
@@ -1723,13 +1723,13 @@
     
     <tags>
       
-      <tag>嵌入式硬件</tag>
-      
       <tag>c语言</tag>
       
-      <tag>vscode</tag>
+      <tag>嵌入式硬件</tag>
       
       <tag>linux</tag>
+      
+      <tag>vscode</tag>
       
       <tag>ssh</tag>
       
@@ -2129,9 +2129,9 @@
     
     <tags>
       
-      <tag>嵌入式硬件</tag>
-      
       <tag>c语言</tag>
+      
+      <tag>嵌入式硬件</tag>
       
       <tag>单片机</tag>
       
@@ -2193,9 +2193,9 @@
       
       <tag>单片机</tag>
       
-      <tag>学习</tag>
-      
       <tag>51单片机</tag>
+      
+      <tag>学习</tag>
       
     </tags>
     
@@ -2220,15 +2220,15 @@
     
     <tags>
       
-      <tag>嵌入式硬件</tag>
-      
       <tag>c语言</tag>
+      
+      <tag>嵌入式硬件</tag>
       
       <tag>单片机</tag>
       
-      <tag>学习</tag>
-      
       <tag>51单片机</tag>
+      
+      <tag>学习</tag>
       
     </tags>
     
@@ -2253,15 +2253,15 @@
     
     <tags>
       
-      <tag>嵌入式硬件</tag>
-      
       <tag>c语言</tag>
+      
+      <tag>嵌入式硬件</tag>
       
       <tag>单片机</tag>
       
-      <tag>学习</tag>
-      
       <tag>51单片机</tag>
+      
+      <tag>学习</tag>
       
     </tags>
     
@@ -2286,15 +2286,15 @@
     
     <tags>
       
-      <tag>嵌入式硬件</tag>
-      
       <tag>c语言</tag>
+      
+      <tag>嵌入式硬件</tag>
       
       <tag>单片机</tag>
       
-      <tag>学习</tag>
-      
       <tag>51单片机</tag>
+      
+      <tag>学习</tag>
       
     </tags>
     
@@ -2319,15 +2319,15 @@
     
     <tags>
       
-      <tag>嵌入式硬件</tag>
-      
       <tag>c语言</tag>
+      
+      <tag>嵌入式硬件</tag>
       
       <tag>单片机</tag>
       
-      <tag>学习</tag>
-      
       <tag>51单片机</tag>
+      
+      <tag>学习</tag>
       
     </tags>
     
@@ -2385,15 +2385,15 @@
     
     <tags>
       
-      <tag>嵌入式硬件</tag>
-      
       <tag>c语言</tag>
+      
+      <tag>嵌入式硬件</tag>
       
       <tag>单片机</tag>
       
-      <tag>学习</tag>
-      
       <tag>51单片机</tag>
+      
+      <tag>学习</tag>
       
     </tags>
     
@@ -2422,9 +2422,9 @@
       
       <tag>单片机</tag>
       
-      <tag>学习</tag>
-      
       <tag>51单片机</tag>
+      
+      <tag>学习</tag>
       
     </tags>
     
@@ -2449,9 +2449,9 @@
     
     <tags>
       
-      <tag>opencv</tag>
-      
       <tag>c++</tag>
+      
+      <tag>opencv</tag>
       
       <tag>学习</tag>
       
@@ -2672,6 +2672,8 @@
     
     <tags>
       
+      <tag>python</tag>
+      
       <tag>arm</tag>
       
       <tag>深度学习</tag>
@@ -2679,8 +2681,6 @@
       <tag>嵌入式硬件</tag>
       
       <tag>人工智能</tag>
-      
-      <tag>python</tag>
       
     </tags>
     
@@ -2693,7 +2693,7 @@
     <link href="/2022/05/08/124581990_YOLOV5%E7%9B%AE%E6%A0%87%E6%A3%80%E6%B5%8B%E8%AE%B0%E5%BD%95/"/>
     <url>/2022/05/08/124581990_YOLOV5%E7%9B%AE%E6%A0%87%E6%A3%80%E6%B5%8B%E8%AE%B0%E5%BD%95/</url>
     
-    <content type="html"><![CDATA[<p>本文仅讨论YOLOV5的目标检测使用过程的一些记录，不涉及CUDA的配置，以及一些环境的配置问题，相关问题可以参考我的其他博客。</p><h1 id="1、运行官网YOLOV5代码"><a href="#1、运行官网YOLOV5代码" class="headerlink" title="1、运行官网YOLOV5代码"></a>1、运行官网YOLOV5代码</h1><h2 id="1、下载源代码"><a href="#1、下载源代码" class="headerlink" title="1、下载源代码"></a>1、下载源代码</h2><blockquote><p>首先肯定找开源代码，目前似乎大部分代码都是在下面的代码修改而来的，我们从git上找到大神的开源代码：</p></blockquote><p><a href="https://github.com/ultralytics/yolov5/tree/v5.0">ultralytics&#x2F;yolov5 at v5.0 (github.com)</a></p><p>这里在旁边的分支这里选择v5.0的分支，全文下载也可以，或者电脑如果有git，也可以下面的命令来获取</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">git <span class="hljs-built_in">clone</span> xxx<br></code></pre></td></tr></table></figure><p>下载页如图所示</p><p><img src="https://i-blog.csdnimg.cn/blog_migrate/fd7d21f605e0899b00f69c3101f1b20b.png" alt="在这里插入图片描述"><br>这个下完只有1.4M，直觉高速我们肯定不对，所以我们需要看看缺了啥，没错还需要把权重下载下来，打开这个sh文件就可以看到了，这里我们可以之间点到这个链接里面去下载</p><p><img src="https://i-blog.csdnimg.cn/blog_migrate/82cb5b6882b8aa0d0245ca6b0ae348d4.png" alt="在这里插入图片描述"><br>进去之后页面下拉，找到需要的版本下载权重，因为下面的无论是训练还是进行目标检测都需要这个权重，这个也可以理解为就是一个模型文件，一个训练好的模型文件</p><p><img src="https://i-blog.csdnimg.cn/blog_migrate/1b180a5cde9af92af35c6ea1c7918702.png" alt="在这里插入图片描述"><br>其实官方模型是一个20类物体的目标见的模型，是比较常见的模型，在data的voc的配置文件里面我们可以看到里面的内容，下面的修改也是基于这个进行的</p><p><img src="https://i-blog.csdnimg.cn/blog_migrate/3cb86ae235908a7b2241c8d97e5f5bac.png" alt="在这里插入图片描述"></p><h2 id="2、文件夹解析"><a href="#2、文件夹解析" class="headerlink" title="2、文件夹解析"></a>2、文件夹解析</h2><p>这里参考了：<a href="https://blog.csdn.net/didiaopao/article/details/119954291?ops_request_misc=%257B%2522request%255Fid%2522%253A%2522165175320516782395370243%2522%252C%2522scm%2522%253A%252220140713.130102334..%2522%257D&request_id=165175320516782395370243&biz_id=0&utm_medium=distribute.pc_search_result.none-task-blog-2~all~top_positive~default-1-119954291.142%5Ev9%5Epc_search_result_control_group,157%5Ev4%5Econtrol&utm_term=%E7%82%AE%E5%93%A5%E5%B8%A6%E4%BD%A0%E5%AD%A6yolo5&spm=1018.2226.3001.4187">目标检测—教你利用yolov5训练自己的目标检测模型</a></p><blockquote><p>下面对一些重要的文件夹做下说明</p></blockquote><p><img src="https://i-blog.csdnimg.cn/blog_migrate/898133b04e67552f6b2e7a1faa681754.png" alt="在这里插入图片描述"></p><blockquote><p><strong>data文件夹</strong>：</p></blockquote><ul><li>主要是存放一些超参数的配置文件，就是yaml文件，就是一些数据集的配置文件。</li><li>官方提供测试的图片，当然自己的测试图片也可以使用的。</li><li>如果是训练自己的数据集的话，那么就需要修改其中的yaml文件。</li></ul><p><img src="https://i-blog.csdnimg.cn/blog_migrate/b4e86834348f505ef89a451c53d24ce4.png" alt="在这里插入图片描述"><br>这里其实其他文件没什么用。.sh是用来下载的，所以干脆就都删掉，只留下一个</p><p><img src="https://i-blog.csdnimg.cn/blog_migrate/712a87dec1b93d4f397bfda1edc4f86a.png" alt="在这里插入图片描述"></p><blockquote><p><strong>models文件夹：</strong></p></blockquote><ul><li>里面主要是一些网络构建的配置文件和函数，其中包含了该项目的四个不同的版本，分别为是s、m、l、x。</li><li>因此就是前面变了这里也要做相应的改变<br><img src="https://i-blog.csdnimg.cn/blog_migrate/7901cb5eaff9cadbe9c6dbb62750cdd5.png" alt="在这里插入图片描述"></li></ul><blockquote><p><strong>utils文件夹：</strong></p></blockquote><ul><li>存放的是工具类的函数，里面有loss函数，metrics函数，plots函数等等。<br><img src="https://i-blog.csdnimg.cn/blog_migrate/82dd383d756139e14738cd13856dc900.png" alt="在这里插入图片描述"></li></ul><blockquote><p><strong>weights文件夹：</strong></p></blockquote><ul><li>放置训练好的权重参数，这里默认也是一个sh文件，就是下载链接，如果网速不行就先下载好吧，这样就不用下载了</li></ul><blockquote><p>下面是一些重要的py文件的介绍</p></blockquote><ul><li>detect.py：利用训练好的权重参数进行目标检测，可以进行图像、视频和摄像头的检测。</li><li>train.py：训练自己的数据集的函数。</li><li>test.py：测试训练的结果的函数。</li></ul><h2 id="3、开始测试"><a href="#3、开始测试" class="headerlink" title="3、开始测试"></a>3、开始测试</h2><p>&#x3D;&#x3D;官方文件下载之后就可以直接进行测试的，这里主要是图片，视频还有摄像头部分的测试&#x3D;&#x3D;</p><h3 id="1、图片测试"><a href="#1、图片测试" class="headerlink" title="1、图片测试"></a>1、图片测试</h3><p>这里修改下预设的参数即可，就是jpg文件<br><img src="https://i-blog.csdnimg.cn/blog_migrate/3512e437f64f2d6c7e3611c7b7b0f611.png" alt="在这里插入图片描述"><br>然后将我们之前准备好的权重文件放到同一路径下，这里选了什么权重路径上就写什么，下面的测试都是基于这个权重来进行的<br><img src="https://i-blog.csdnimg.cn/blog_migrate/6ce6ca01a90111a692f5f0d1b2d75d52.png" alt="在这里插入图片描述"><br>图片用的是官方的图片，运行之后会run这个文件下面显示出相关的结果</p><p><img src="https://i-blog.csdnimg.cn/blog_migrate/0d240ed5cf0371b47bfdeb373423d937.png" alt="在这里插入图片描述"><br>结果如下，还是比较准确的<br><img src="https://i-blog.csdnimg.cn/blog_migrate/eb3c376c347f1d6ac838c7affadf5b7a.png" alt="在这里插入图片描述"></p><h3 id="2、视频测试"><a href="#2、视频测试" class="headerlink" title="2、视频测试"></a>2、视频测试</h3><p>视频的部分这个就是将图片修改为对应的视频即可<br><img src="https://i-blog.csdnimg.cn/blog_migrate/ecc1f2738d208311b8f37b25be6259b6.png" alt="在这里插入图片描述"><br>这里我用了一张道路行车的视频，运行的结果如下<br><img src="https://i-blog.csdnimg.cn/blog_migrate/fc41ae6f43d9beaca43431d7344fb9c3.png" alt="在这里插入图片描述"></p><h3 id="3、摄像头实时测试"><a href="#3、摄像头实时测试" class="headerlink" title="3、摄像头实时测试"></a>3、摄像头实时测试</h3><p>实时检测这里需要我们将路径修改为自己的摄像头号码，比如电脑默认的摄像头就是0，这里我用的外接的摄像头，就是1了<br><img src="https://i-blog.csdnimg.cn/blog_migrate/9c0d0e1f6fc42194c93cf531b4301abd.png" alt="在这里插入图片描述"></p><blockquote><p>但是经过实测好像运行不起来，因为我是去年就跑过这个，所以我之前也下过相应的权重文件，然后这次写这篇文章也下了一次权重文件，我发现两个权重文件报错不太一样，具体请看下面的描述：</p></blockquote><p>第一是使用最新的权重存在的问题，报错信息如下，据说是新的加上了这个SPPF的模块，所以需要到源文件里面加上这个部分</p><p><img src="https://i-blog.csdnimg.cn/blog_migrate/afeb935cfd9bf941ce5c8d2135755ef0.png" alt="在这里插入图片描述"><br>这里其他博主的建议是加上这个，就是缺失的SPPF加上，因为这个权重其实是yolov5-6.0版本的权重了，yolov5更新的很快，据官方描述使用这个模块检测速度提升了很多，但是咱这里用不到，所以就试试吧</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><code class="hljs bash">import warnings<br><br>class SPPF(nn.Module):<br>    <span class="hljs-comment"># Spatial Pyramid Pooling - Fast (SPPF) layer for YOLOv5 by Glenn Jocher</span><br>    def __init__(self, c1, c2, k=5):  <span class="hljs-comment"># equivalent to SPP(k=(5, 9, 13))</span><br>        super().__init__()<br>        c_ = c1 // 2  <span class="hljs-comment"># hidden channels</span><br>        self.cv1 = Conv(c1, c_, 1, 1)<br>        self.cv2 = Conv(c_ * 4, c2, 1, 1)<br>        self.m = nn.MaxPool2d(kernel_size=k, stride=1, padding=k // 2)<br><br>    def forward(self, x):<br>        x = self.cv1(x)<br>        with warnings.catch_warnings():<br>            warnings.simplefilter(<span class="hljs-string">&#x27;ignore&#x27;</span>)  <span class="hljs-comment"># suppress torch 1.9.0 max_pool2d() warning</span><br>            y1 = self.m(x)<br>            y2 = self.m(y1)<br>            <span class="hljs-built_in">return</span> self.cv2(torch.cat([x, y1, y2, self.m(y2)], 1))<br></code></pre></td></tr></table></figure><p>但是修改后就会报这个错误，又要去改其他的，干脆就不用这个6.0版本的权重了，直接换到下面的5.0版本的，就是下面的一种方案了<br><img src="https://i-blog.csdnimg.cn/blog_migrate/3e5ad6241d0d412f1d745137cddede37.png" alt="在这里插入图片描述"></p><p>第二是旧的模型会出现的问题，会报这样一个错误，但是还是可以运行，不过只有一张图显示出来，后面的就卡住了，网上说原因是数据集制作的问题，就是数据集里面有的数据集是空的，没标注就会出现这样的问题</p><p><img src="https://i-blog.csdnimg.cn/blog_migrate/b27a6474763f3c933ea2c280db507c02.png" alt="在这里插入图片描述"><br>网上提出的解决办法是需要对数据集重新处理，就是标注的数据集出现了没有标注框的情况，需要把这个部分给他清理掉，但是这样就需要重新训练了，太蛮烦了，这里我觉得不如直接就给他处理掉，把这一行代码注释掉即可<br><img src="https://i-blog.csdnimg.cn/blog_migrate/236f6a815fd48ed292abc1646aecb956.png" alt="在这里插入图片描述"><br>注释掉就可以进行实时的摄像头检测了</p><h1 id="2、训练自己的神经网络模型"><a href="#2、训练自己的神经网络模型" class="headerlink" title="2、训练自己的神经网络模型"></a>2、训练自己的神经网络模型</h1><h2 id="1、数据集制作"><a href="#1、数据集制作" class="headerlink" title="1、数据集制作"></a>1、数据集制作</h2><p>制作软件：<strong>labellmg</strong>，这里这个软件觉得比较重要的就是快捷键，快捷键很重要啊，一定要看一看，不然标到怀疑人生，其他的就没什么重要的了，软件基本就是导入图片，然后画框，会导出一个xml文件，这个xml文件就是框的一些信息，位置大小之类的，这样就可以给后面的数据集训练使用了。<br><img src="https://i-blog.csdnimg.cn/blog_migrate/2a183d459692f88d2a1e87d70e32596e.png" alt="在这里插入图片描述"></p><blockquote><p><strong>快捷键如下所示：</strong></p></blockquote><ul><li>A：切换到上一张图片</li><li>D：切换到下一张图片</li><li>W：调出标注十字架</li><li>del ：删除标注框框</li><li>Ctrl+u：选择标注的图片文件夹</li><li>Ctrl+r：选择标注好的label标签存在的文件夹</li></ul><p>我们经常从网上获取一些目标检测的数据集资源标签的格式都是VOC(xml格式)的，而yolov5训练所需要的文件格式是yolo(txt格式)的，这里就需要对xml格式的标签文件转换为txt文件。同时训练自己的yolov5检测模型的时候，数据集需要划分为训练集和验证集。这里提供了一份代码将xml格式的标注文件转换为txt格式的标注文件，并按比例划分为训练集和验证集。先上代码再讲解代码的注意事项。</p><h2 id="2、划分数据集"><a href="#2、划分数据集" class="headerlink" title="2、划分数据集"></a>2、划分数据集</h2><p>这里采用的voc2007的数据集格式，参考文章如下：</p><blockquote><p><a href="https://blog.csdn.net/didiaopao/article/details/120022845?spm=1001.2014.3001.5501">https://blog.csdn.net/didiaopao/article/details/120022845?spm=1001.2014.3001.5501</a></p></blockquote><p>首先是修改配置文件，需要修改的如下所示<br><img src="https://i-blog.csdnimg.cn/blog_migrate/6aebf0cd0913263c2130e147d82899b6.png" alt="在这里插入图片描述"><br>这里再次修改训练用的配置文件，其实都是一些必要的信息还有路径什么的<br><img src="https://i-blog.csdnimg.cn/blog_migrate/30bb5a000158aeadef2938f9da237f79.png" alt="在这里插入图片描述"><br>之后就是数据集部分了，这里先进行新建文件夹<br><img src="https://i-blog.csdnimg.cn/blog_migrate/c4a1818f28a4437cefd8f513867dc5b0.png" alt="在这里插入图片描述"><br>这里上面的博主提供了将我们的标号的数据集转成voc格式的代码，修改一点参数就可以使用了，可以在这里看到标签种类和一些训练集占比的修改<br><img src="https://i-blog.csdnimg.cn/blog_migrate/963b598f7f6396b530ff1e978b54eac3.png" alt="在这里插入图片描述"><br>输出的yolo使用的txt文件</p><p><img src="https://i-blog.csdnimg.cn/blog_migrate/e71172f2b124a6805a0a27c81fe76fe4.png" alt="在这里插入图片描述"><br>运行之后可以看到生成了我们训练需要的文件<br><img src="https://i-blog.csdnimg.cn/blog_migrate/7019b35831b88dd79e5bad7b01f7b0f5.png" alt="在这里插入图片描述"></p><p>源代码如下：<strong>本处代码来源</strong></p><blockquote><p><a href="https://blog.csdn.net/didiaopao/article/details/120022845?spm=1001.2014.3001.5501">https://blog.csdn.net/didiaopao/article/details/120022845?spm=1001.2014.3001.5501</a></p></blockquote><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br></pre></td><td class="code"><pre><code class="hljs bash">import xml.etree.ElementTree as ET<br>import os<br>import random<br>from shutil import copyfile<br><br>classes = [<span class="hljs-string">&quot;hat&quot;</span>, <span class="hljs-string">&quot;person&quot;</span>]<br>TRAIN_RATIO = 80<br><br>def clear_hidden_files(path):<br>    dir_list = os.listdir(path)<br>    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> dir_list:<br>        abspath = os.path.join(os.path.abspath(path), i)<br>        <span class="hljs-keyword">if</span> os.path.isfile(abspath):<br>            <span class="hljs-keyword">if</span> i.startswith(<span class="hljs-string">&quot;._&quot;</span>):<br>                os.remove(abspath)<br>        <span class="hljs-keyword">else</span>:<br>            clear_hidden_files(abspath)<br><br>def convert(size, box):<br>    dw = 1. / size[0]<br>    dh = 1. / size[1]<br>    x = (box[0] + box[1]) / 2.0<br>    y = (box[2] + box[3]) / 2.0<br>    w = box[1] - box[0]<br>    h = box[3] - box[2]<br>    x = x * dw<br>    w = w * dw<br>    y = y * dh<br>    h = h * dh<br>    <span class="hljs-built_in">return</span> (x, y, w, h)<br><br>def convert_annotation(image_id):<br>    in_file = open(<span class="hljs-string">&#x27;VOCdevkit/VOC2007/Annotations/%s.xml&#x27;</span> % image_id)<br>    out_file = open(<span class="hljs-string">&#x27;VOCdevkit/VOC2007/YOLOLabels/%s.txt&#x27;</span> % image_id, <span class="hljs-string">&#x27;w&#x27;</span>)<br>    tree = ET.parse(in_file)<br>    root = tree.getroot()<br>    size = root.find(<span class="hljs-string">&#x27;size&#x27;</span>)<br>    w = int(size.find(<span class="hljs-string">&#x27;width&#x27;</span>).text)<br>    h = int(size.find(<span class="hljs-string">&#x27;height&#x27;</span>).text)<br><br>    <span class="hljs-keyword">for</span> obj <span class="hljs-keyword">in</span> root.iter(<span class="hljs-string">&#x27;object&#x27;</span>):<br>        difficult = obj.find(<span class="hljs-string">&#x27;difficult&#x27;</span>).text<br>        cls = obj.find(<span class="hljs-string">&#x27;name&#x27;</span>).text<br>        <span class="hljs-keyword">if</span> cls not <span class="hljs-keyword">in</span> classes or int(difficult) == 1:<br>            <span class="hljs-built_in">continue</span><br>        cls_id = classes.index(cls)<br>        xmlbox = obj.find(<span class="hljs-string">&#x27;bndbox&#x27;</span>)<br>        b = (<span class="hljs-built_in">float</span>(xmlbox.find(<span class="hljs-string">&#x27;xmin&#x27;</span>).text), <span class="hljs-built_in">float</span>(xmlbox.find(<span class="hljs-string">&#x27;xmax&#x27;</span>).text), <span class="hljs-built_in">float</span>(xmlbox.find(<span class="hljs-string">&#x27;ymin&#x27;</span>).text),<br>             <span class="hljs-built_in">float</span>(xmlbox.find(<span class="hljs-string">&#x27;ymax&#x27;</span>).text))<br>        bb = convert((w, h), b)<br>        out_file.write(str(cls_id) + &quot; &quot; + &quot; &quot;.join([str(a) for a in bb]) + &#x27;\n&#x27;)<br>    in_file.close()<br>    out_file.close()<br><br>wd = os.getcwd()<br>wd = os.getcwd()<br>data_base_dir = os.path.join(wd, &quot;VOCdevkit/&quot;)<br>if not os.path.isdir(data_base_dir):<br>    os.mkdir(data_base_dir)<br>work_sapce_dir = os.path.join(data_base_dir, &quot;VOC2007/&quot;)<br>if not os.path.isdir(work_sapce_dir):<br>    os.mkdir(work_sapce_dir)<br>annotation_dir = os.path.join(work_sapce_dir, &quot;Annotations/&quot;)<br>if not os.path.isdir(annotation_dir):<br>    os.mkdir(annotation_dir)<br>clear_hidden_files(annotation_dir)<br>image_dir = os.path.join(work_sapce_dir, &quot;JPEGImages/&quot;)<br>if not os.path.isdir(image_dir):<br>    os.mkdir(image_dir)<br>clear_hidden_files(image_dir)<br>yolo_labels_dir = os.path.join(work_sapce_dir, &quot;YOLOLabels/&quot;)<br>if not os.path.isdir(yolo_labels_dir):<br>    os.mkdir(yolo_labels_dir)<br>clear_hidden_files(yolo_labels_dir)<br>yolov5_images_dir = os.path.join(data_base_dir, &quot;images/&quot;)<br>if not os.path.isdir(yolov5_images_dir):<br>    os.mkdir(yolov5_images_dir)<br>clear_hidden_files(yolov5_images_dir)<br>yolov5_labels_dir = os.path.join(data_base_dir, &quot;labels/&quot;)<br>if not os.path.isdir(yolov5_labels_dir):<br>    os.mkdir(yolov5_labels_dir)<br>clear_hidden_files(yolov5_labels_dir)<br>yolov5_images_train_dir = os.path.join(yolov5_images_dir, &quot;train/&quot;)<br>if not os.path.isdir(yolov5_images_train_dir):<br>    os.mkdir(yolov5_images_train_dir)<br>clear_hidden_files(yolov5_images_train_dir)<br>yolov5_images_test_dir = os.path.join(yolov5_images_dir, &quot;val/&quot;)<br>if not os.path.isdir(yolov5_images_test_dir):<br>    os.mkdir(yolov5_images_test_dir)<br>clear_hidden_files(yolov5_images_test_dir)<br>yolov5_labels_train_dir = os.path.join(yolov5_labels_dir, &quot;train/&quot;)<br>if not os.path.isdir(yolov5_labels_train_dir):<br>    os.mkdir(yolov5_labels_train_dir)<br>clear_hidden_files(yolov5_labels_train_dir)<br>yolov5_labels_test_dir = os.path.join(yolov5_labels_dir, &quot;val/&quot;)<br>if not os.path.isdir(yolov5_labels_test_dir):<br>    os.mkdir(yolov5_labels_test_dir)<br>clear_hidden_files(yolov5_labels_test_dir)<br><br>train_file = open(os.path.join(wd, &quot;yolov5_train.txt&quot;), &#x27;w&#x27;)<br>test_file = open(os.path.join(wd, &quot;yolov5_val.txt&quot;), &#x27;w&#x27;)<br>train_file.close()<br>test_file.close()<br>train_file = open(os.path.join(wd, &quot;yolov5_train.txt&quot;), &#x27;a&#x27;)<br>test_file = open(os.path.join(wd, &quot;yolov5_val.txt&quot;), &#x27;a&#x27;)<br>list_imgs = os.listdir(image_dir)  # list image files<br>prob = random.randint(<span class="hljs-number">1</span>, <span class="hljs-number">100</span>)<br>print(&quot;Probability: %d&quot; % prob)<br>for i in range(<span class="hljs-number">0</span>, len(list_imgs)):<br>    path = os.path.join(image_dir, list_imgs[i])<br>    <span class="hljs-keyword">if</span> os.path.isfile(path):<br>        image_path = image_dir + list_imgs[i]<br>        voc_path = list_imgs[i]<br>        (nameWithoutExtention, extention) = os.path.splitext(os.path.basename(image_path))<br>        (voc_nameWithoutExtention, voc_extention) = os.path.splitext(os.path.basename(voc_path))<br>        annotation_name = nameWithoutExtention + <span class="hljs-string">&#x27;.xml&#x27;</span><br>        annotation_path = os.path.join(annotation_dir, annotation_name)<br>        label_name = nameWithoutExtention + <span class="hljs-string">&#x27;.txt&#x27;</span><br>        label_path = os.path.join(yolo_labels_dir, label_name)<br>    prob = random.randint(1, 100)<br>    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Probability: %d&quot;</span> % prob)<br>    <span class="hljs-keyword">if</span> (prob &lt; TRAIN_RATIO):  <span class="hljs-comment"># train dataset</span><br>        <span class="hljs-keyword">if</span> os.path.exists(annotation_path):<br>            train_file.write(image_path + <span class="hljs-string">&#x27;\n&#x27;</span>)<br>            convert_annotation(nameWithoutExtention)  <span class="hljs-comment"># convert label</span><br>            copyfile(image_path, yolov5_images_train_dir + voc_path)<br>            copyfile(label_path, yolov5_labels_train_dir + label_name)<br>    <span class="hljs-keyword">else</span>:  <span class="hljs-comment"># test dataset</span><br>        <span class="hljs-keyword">if</span> os.path.exists(annotation_path):<br>            test_file.write(image_path + <span class="hljs-string">&#x27;\n&#x27;</span>)<br>            convert_annotation(nameWithoutExtention)  <span class="hljs-comment"># convert label</span><br>            copyfile(image_path, yolov5_images_test_dir + voc_path)<br>            copyfile(label_path, yolov5_labels_test_dir + label_name)<br>train_file.close()<br>test_file.close()<br></code></pre></td></tr></table></figure><p>运行就可以将我们标好的数据转成我们需要的格式了！</p><h2 id="3、开始训练"><a href="#3、开始训练" class="headerlink" title="3、开始训练"></a>3、开始训练</h2><p>训练就进入到train.py这里了，还是一样的，先进行参数修改<br><img src="https://i-blog.csdnimg.cn/blog_migrate/8653a21083019d25d0b4a27f72816720.png" alt="在这里插入图片描述"><br>下面还有一些比较重要的参数吧，可以参考的看一看（<strong>根据实际情况进行修改</strong>）<br><img src="https://i-blog.csdnimg.cn/blog_migrate/f5a16ba27651b9cf35474e93b303c9a5.png" alt="在这里插入图片描述"><br>之后就可以运行代码了，可以使用tensorboard 实时查看训练过程，输入下面的命令（当然这个要提前安装好）</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">tensorboard --logdir=runs/train<br></code></pre></td></tr></table></figure><p>点开下面的网址就可以查看了</p><p><img src="https://i-blog.csdnimg.cn/blog_migrate/a8f19fd0a4fa21a4d6d07021acc38a27.png" alt="在这里插入图片描述"><br>主要是map，准确率和召回率</p><p><img src="https://i-blog.csdnimg.cn/blog_migrate/23bd72da77e59a3d0d1dfaeeb9186f7d.png" alt="在这里插入图片描述"></p><h2 id="4、训练参数"><a href="#4、训练参数" class="headerlink" title="4、训练参数"></a>4、训练参数</h2><p>训练完成后会输出一个文件夹，可以在文件夹里面看一些训练的参数，文件夹打开如下所示<br><img src="https://i-blog.csdnimg.cn/blog_migrate/c3bf3141a06c8a611f238b673d821db2.png" alt="在这里插入图片描述"><br>我个人的话主要看这个图吧<br><img src="https://i-blog.csdnimg.cn/blog_migrate/b53a551a7b900847f6c556b9da9af4a2.png" alt="在这里插入图片描述"></p><blockquote><p>这部分参数的含义如下所示：</p></blockquote><ul><li>边框检测的损失，越小越准确</li><li>Objectness：推测为目标检测loss均值，越小目标检测越准</li><li>Classification：推测为分类loss均值，越小分类越准</li><li>Precision：准确率（找对的&#x2F;找到的）</li><li>Recall：召回率（找对的&#x2F;该找对的）</li><li><a href="mailto:&#x6d;&#x41;&#80;&#64;&#48;&#x2e;&#x35;">mAP@0.5</a> &amp; <a href="mailto:&#x6d;&#65;&#x50;&#x40;&#x30;&#x2e;&#53;">mAP@0.5</a>:0.95：AP是用Precision和Recall作为两轴作图后围成的面积，m表示平均，@后面的数表示判定iou为正负样本的阈值，@0.5:0.95表示阈值取0.5:0.05:0.95后取均值。</li></ul><p><strong>本处参考：</strong></p><blockquote><p><a href="https://blog.csdn.net/flyfish1986/article/details/118858068">https://blog.csdn.net/flyfish1986/article/details/118858068</a></p></blockquote><h2 id="5、使用训练好的模型进行预测"><a href="#5、使用训练好的模型进行预测" class="headerlink" title="5、使用训练好的模型进行预测"></a>5、使用训练好的模型进行预测</h2><p>这里其实就是跑到原来那块检测那里了，就是修改下模型文件就行了<br><img src="https://i-blog.csdnimg.cn/blog_migrate/5bf347275d387947f936625ad051ead9.png" alt="在这里插入图片描述"></p><h1 id="3、获取目标中心坐标"><a href="#3、获取目标中心坐标" class="headerlink" title="3、获取目标中心坐标"></a>3、获取目标中心坐标</h1><p>一般用yolo进行目标追踪的话，需要进行查找中心位置，当然这是很传统的方法了，所以下面就看看这种经典的方案<br><img src="https://i-blog.csdnimg.cn/blog_migrate/39c362487ce7c81c61197cea8a461428.png" alt="在这里插入图片描述"><br>我们进入这个函数就能看到画框函数<br><img src="https://i-blog.csdnimg.cn/blog_migrate/f1ff2babd6d832c607fde9fb6f856e45.png" alt="在这里插入图片描述"><br>在里面加上一句</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;中心位置的坐标为&quot;</span>+str((c1[<span class="hljs-number">0</span>]+c2[<span class="hljs-number">0</span>])/<span class="hljs-number">2</span>)+&#x27;,&#x27;+str((c1[<span class="hljs-number">1</span>]+c2[<span class="hljs-number">1</span>])/<span class="hljs-number">2</span>))<br></code></pre></td></tr></table></figure><p>这样就可以了，运行即可看到结果<br><img src="https://i-blog.csdnimg.cn/blog_migrate/490e92919c11097d1feb7e3df3ac0a40.png" alt="在这里插入图片描述"></p>]]></content>
+    <content type="html"><![CDATA[<p>本文仅讨论YOLOV5的目标检测使用过程的一些记录，不涉及CUDA的配置，以及一些环境的配置问题，相关问题可以参考我的其他博客。</p><h1 id="1、运行官网YOLOV5代码"><a href="#1、运行官网YOLOV5代码" class="headerlink" title="1、运行官网YOLOV5代码"></a>1、运行官网YOLOV5代码</h1><h2 id="1、下载源代码"><a href="#1、下载源代码" class="headerlink" title="1、下载源代码"></a>1、下载源代码</h2><blockquote><p>首先肯定找开源代码，目前似乎大部分代码都是在下面的代码修改而来的，我们从git上找到大神的开源代码：</p></blockquote><p><a href="https://github.com/ultralytics/yolov5/tree/v5.0">ultralytics&#x2F;yolov5 at v5.0 (github.com)</a></p><p>这里在旁边的分支这里选择v5.0的分支，全文下载也可以，或者电脑如果有git，也可以下面的命令来获取</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">git <span class="hljs-built_in">clone</span> xxx<br></code></pre></td></tr></table></figure><p>下载页如图所示</p><p><img src="https://i-blog.csdnimg.cn/blog_migrate/fd7d21f605e0899b00f69c3101f1b20b.png" alt="在这里插入图片描述"><br>这个下完只有1.4M，直觉高速我们肯定不对，所以我们需要看看缺了啥，没错还需要把权重下载下来，打开这个sh文件就可以看到了，这里我们可以之间点到这个链接里面去下载</p><p><img src="https://i-blog.csdnimg.cn/blog_migrate/82cb5b6882b8aa0d0245ca6b0ae348d4.png" alt="在这里插入图片描述"><br>进去之后页面下拉，找到需要的版本下载权重，因为下面的无论是训练还是进行目标检测都需要这个权重，这个也可以理解为就是一个模型文件，一个训练好的模型文件</p><p><img src="https://i-blog.csdnimg.cn/blog_migrate/1b180a5cde9af92af35c6ea1c7918702.png" alt="在这里插入图片描述"><br>其实官方模型是一个20类物体的目标见的模型，是比较常见的模型，在data的voc的配置文件里面我们可以看到里面的内容，下面的修改也是基于这个进行的</p><p><img src="https://i-blog.csdnimg.cn/blog_migrate/3cb86ae235908a7b2241c8d97e5f5bac.png" alt="在这里插入图片描述"></p><h2 id="2、文件夹解析"><a href="#2、文件夹解析" class="headerlink" title="2、文件夹解析"></a>2、文件夹解析</h2><p>这里参考了：<a href="https://blog.csdn.net/didiaopao/article/details/119954291?ops_request_misc=%257B%2522request%255Fid%2522%253A%2522165175320516782395370243%2522%252C%2522scm%2522%253A%252220140713.130102334..%2522%257D&request_id=165175320516782395370243&biz_id=0&utm_medium=distribute.pc_search_result.none-task-blog-2~all~top_positive~default-1-119954291.142%5Ev9%5Epc_search_result_control_group,157%5Ev4%5Econtrol&utm_term=%E7%82%AE%E5%93%A5%E5%B8%A6%E4%BD%A0%E5%AD%A6yolo5&spm=1018.2226.3001.4187">目标检测—教你利用yolov5训练自己的目标检测模型</a></p><blockquote><p>下面对一些重要的文件夹做下说明</p></blockquote><p><img src="https://i-blog.csdnimg.cn/blog_migrate/898133b04e67552f6b2e7a1faa681754.png" alt="在这里插入图片描述"></p><blockquote><p><strong>data文件夹</strong>：</p></blockquote><ul><li>主要是存放一些超参数的配置文件，就是yaml文件，就是一些数据集的配置文件。</li><li>官方提供测试的图片，当然自己的测试图片也可以使用的。</li><li>如果是训练自己的数据集的话，那么就需要修改其中的yaml文件。</li></ul><p><img src="https://i-blog.csdnimg.cn/blog_migrate/b4e86834348f505ef89a451c53d24ce4.png" alt="在这里插入图片描述"><br>这里其实其他文件没什么用。.sh是用来下载的，所以干脆就都删掉，只留下一个</p><p><img src="https://i-blog.csdnimg.cn/blog_migrate/712a87dec1b93d4f397bfda1edc4f86a.png" alt="在这里插入图片描述"></p><blockquote><p><strong>models文件夹：</strong></p></blockquote><ul><li>里面主要是一些网络构建的配置文件和函数，其中包含了该项目的四个不同的版本，分别为是s、m、l、x。</li><li>因此就是前面变了这里也要做相应的改变<br><img src="https://i-blog.csdnimg.cn/blog_migrate/7901cb5eaff9cadbe9c6dbb62750cdd5.png" alt="在这里插入图片描述"></li></ul><blockquote><p><strong>utils文件夹：</strong></p></blockquote><ul><li>存放的是工具类的函数，里面有loss函数，metrics函数，plots函数等等。<br><img src="https://i-blog.csdnimg.cn/blog_migrate/82dd383d756139e14738cd13856dc900.png" alt="在这里插入图片描述"></li></ul><blockquote><p><strong>weights文件夹：</strong></p></blockquote><ul><li>放置训练好的权重参数，这里默认也是一个sh文件，就是下载链接，如果网速不行就先下载好吧，这样就不用下载了</li></ul><blockquote><p>下面是一些重要的py文件的介绍</p></blockquote><ul><li>detect.py：利用训练好的权重参数进行目标检测，可以进行图像、视频和摄像头的检测。</li><li>train.py：训练自己的数据集的函数。</li><li>test.py：测试训练的结果的函数。</li></ul><h2 id="3、开始测试"><a href="#3、开始测试" class="headerlink" title="3、开始测试"></a>3、开始测试</h2><p>&#x3D;&#x3D;官方文件下载之后就可以直接进行测试的，这里主要是图片，视频还有摄像头部分的测试&#x3D;&#x3D;</p><h3 id="1、图片测试"><a href="#1、图片测试" class="headerlink" title="1、图片测试"></a>1、图片测试</h3><p>这里修改下预设的参数即可，就是jpg文件<br><img src="https://i-blog.csdnimg.cn/blog_migrate/3512e437f64f2d6c7e3611c7b7b0f611.png" alt="在这里插入图片描述"><br>然后将我们之前准备好的权重文件放到同一路径下，这里选了什么权重路径上就写什么，下面的测试都是基于这个权重来进行的<br><img src="https://i-blog.csdnimg.cn/blog_migrate/6ce6ca01a90111a692f5f0d1b2d75d52.png" alt="在这里插入图片描述"><br>图片用的是官方的图片，运行之后会run这个文件下面显示出相关的结果</p><p><img src="https://i-blog.csdnimg.cn/blog_migrate/0d240ed5cf0371b47bfdeb373423d937.png" alt="在这里插入图片描述"><br>结果如下，还是比较准确的<br><img src="https://i-blog.csdnimg.cn/blog_migrate/eb3c376c347f1d6ac838c7affadf5b7a.png" alt="在这里插入图片描述"></p><h3 id="2、视频测试"><a href="#2、视频测试" class="headerlink" title="2、视频测试"></a>2、视频测试</h3><p>视频的部分这个就是将图片修改为对应的视频即可<br><img src="https://i-blog.csdnimg.cn/blog_migrate/ecc1f2738d208311b8f37b25be6259b6.png" alt="在这里插入图片描述"><br>这里我用了一张道路行车的视频，运行的结果如下<br><img src="https://i-blog.csdnimg.cn/blog_migrate/fc41ae6f43d9beaca43431d7344fb9c3.png" alt="在这里插入图片描述"></p><h3 id="3、摄像头实时测试"><a href="#3、摄像头实时测试" class="headerlink" title="3、摄像头实时测试"></a>3、摄像头实时测试</h3><p>实时检测这里需要我们将路径修改为自己的摄像头号码，比如电脑默认的摄像头就是0，这里我用的外接的摄像头，就是1了<br><img src="https://i-blog.csdnimg.cn/blog_migrate/9c0d0e1f6fc42194c93cf531b4301abd.png" alt="在这里插入图片描述"></p><blockquote><p>但是经过实测好像运行不起来，因为我是去年就跑过这个，所以我之前也下过相应的权重文件，然后这次写这篇文章也下了一次权重文件，我发现两个权重文件报错不太一样，具体请看下面的描述：</p></blockquote><p>第一是使用最新的权重存在的问题，报错信息如下，据说是新的加上了这个SPPF的模块，所以需要到源文件里面加上这个部分</p><p><img src="https://i-blog.csdnimg.cn/blog_migrate/afeb935cfd9bf941ce5c8d2135755ef0.png" alt="在这里插入图片描述"><br>这里其他博主的建议是加上这个，就是缺失的SPPF加上，因为这个权重其实是yolov5-6.0版本的权重了，yolov5更新的很快，据官方描述使用这个模块检测速度提升了很多，但是咱这里用不到，所以就试试吧</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><code class="hljs bash">import warnings<br><br>class SPPF(nn.Module):<br>    <span class="hljs-comment"># Spatial Pyramid Pooling - Fast (SPPF) layer for YOLOv5 by Glenn Jocher</span><br>    def __init__(self, c1, c2, k=5):  <span class="hljs-comment"># equivalent to SPP(k=(5, 9, 13))</span><br>        super().__init__()<br>        c_ = c1 // 2  <span class="hljs-comment"># hidden channels</span><br>        self.cv1 = Conv(c1, c_, 1, 1)<br>        self.cv2 = Conv(c_ * 4, c2, 1, 1)<br>        self.m = nn.MaxPool2d(kernel_size=k, stride=1, padding=k // 2)<br><br>    def forward(self, x):<br>        x = self.cv1(x)<br>        with warnings.catch_warnings():<br>            warnings.simplefilter(<span class="hljs-string">&#x27;ignore&#x27;</span>)  <span class="hljs-comment"># suppress torch 1.9.0 max_pool2d() warning</span><br>            y1 = self.m(x)<br>            y2 = self.m(y1)<br>            <span class="hljs-built_in">return</span> self.cv2(torch.cat([x, y1, y2, self.m(y2)], 1))<br></code></pre></td></tr></table></figure><p>但是修改后就会报这个错误，又要去改其他的，干脆就不用这个6.0版本的权重了，直接换到下面的5.0版本的，就是下面的一种方案了<br><img src="https://i-blog.csdnimg.cn/blog_migrate/3e5ad6241d0d412f1d745137cddede37.png" alt="在这里插入图片描述"></p><p>第二是旧的模型会出现的问题，会报这样一个错误，但是还是可以运行，不过只有一张图显示出来，后面的就卡住了，网上说原因是数据集制作的问题，就是数据集里面有的数据集是空的，没标注就会出现这样的问题</p><p><img src="https://i-blog.csdnimg.cn/blog_migrate/b27a6474763f3c933ea2c280db507c02.png" alt="在这里插入图片描述"><br>网上提出的解决办法是需要对数据集重新处理，就是标注的数据集出现了没有标注框的情况，需要把这个部分给他清理掉，但是这样就需要重新训练了，太蛮烦了，这里我觉得不如直接就给他处理掉，把这一行代码注释掉即可<br><img src="https://i-blog.csdnimg.cn/blog_migrate/236f6a815fd48ed292abc1646aecb956.png" alt="在这里插入图片描述"><br>注释掉就可以进行实时的摄像头检测了</p><h1 id="2、训练自己的神经网络模型"><a href="#2、训练自己的神经网络模型" class="headerlink" title="2、训练自己的神经网络模型"></a>2、训练自己的神经网络模型</h1><h2 id="1、数据集制作"><a href="#1、数据集制作" class="headerlink" title="1、数据集制作"></a>1、数据集制作</h2><p>制作软件：<strong>labellmg</strong>，这里这个软件觉得比较重要的就是快捷键，快捷键很重要啊，一定要看一看，不然标到怀疑人生，其他的就没什么重要的了，软件基本就是导入图片，然后画框，会导出一个xml文件，这个xml文件就是框的一些信息，位置大小之类的，这样就可以给后面的数据集训练使用了。<br><img src="https://i-blog.csdnimg.cn/blog_migrate/2a183d459692f88d2a1e87d70e32596e.png" alt="在这里插入图片描述"></p><blockquote><p><strong>快捷键如下所示：</strong></p></blockquote><ul><li>A：切换到上一张图片</li><li>D：切换到下一张图片</li><li>W：调出标注十字架</li><li>del ：删除标注框框</li><li>Ctrl+u：选择标注的图片文件夹</li><li>Ctrl+r：选择标注好的label标签存在的文件夹</li></ul><p>我们经常从网上获取一些目标检测的数据集资源标签的格式都是VOC(xml格式)的，而yolov5训练所需要的文件格式是yolo(txt格式)的，这里就需要对xml格式的标签文件转换为txt文件。同时训练自己的yolov5检测模型的时候，数据集需要划分为训练集和验证集。这里提供了一份代码将xml格式的标注文件转换为txt格式的标注文件，并按比例划分为训练集和验证集。先上代码再讲解代码的注意事项。</p><h2 id="2、划分数据集"><a href="#2、划分数据集" class="headerlink" title="2、划分数据集"></a>2、划分数据集</h2><p>这里采用的voc2007的数据集格式，参考文章如下：</p><blockquote><p><a href="https://blog.csdn.net/didiaopao/article/details/120022845?spm=1001.2014.3001.5501">https://blog.csdn.net/didiaopao/article/details/120022845?spm=1001.2014.3001.5501</a></p></blockquote><p>首先是修改配置文件，需要修改的如下所示<br><img src="https://i-blog.csdnimg.cn/blog_migrate/6aebf0cd0913263c2130e147d82899b6.png" alt="在这里插入图片描述"><br>这里再次修改训练用的配置文件，其实都是一些必要的信息还有路径什么的<br><img src="https://i-blog.csdnimg.cn/blog_migrate/30bb5a000158aeadef2938f9da237f79.png" alt="在这里插入图片描述"><br>之后就是数据集部分了，这里先进行新建文件夹<br><img src="https://i-blog.csdnimg.cn/blog_migrate/c4a1818f28a4437cefd8f513867dc5b0.png" alt="在这里插入图片描述"><br>这里上面的博主提供了将我们的标号的数据集转成voc格式的代码，修改一点参数就可以使用了，可以在这里看到标签种类和一些训练集占比的修改<br><img src="https://i-blog.csdnimg.cn/blog_migrate/963b598f7f6396b530ff1e978b54eac3.png" alt="在这里插入图片描述"><br>输出的yolo使用的txt文件</p><p><img src="https://i-blog.csdnimg.cn/blog_migrate/e71172f2b124a6805a0a27c81fe76fe4.png" alt="在这里插入图片描述"><br>运行之后可以看到生成了我们训练需要的文件<br><img src="https://i-blog.csdnimg.cn/blog_migrate/7019b35831b88dd79e5bad7b01f7b0f5.png" alt="在这里插入图片描述"></p><p>源代码如下：<strong>本处代码来源</strong></p><blockquote><p><a href="https://blog.csdn.net/didiaopao/article/details/120022845?spm=1001.2014.3001.5501">https://blog.csdn.net/didiaopao/article/details/120022845?spm=1001.2014.3001.5501</a></p></blockquote><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br></pre></td><td class="code"><pre><code class="hljs bash">import xml.etree.ElementTree as ET<br>import os<br>import random<br>from shutil import copyfile<br><br>classes = [<span class="hljs-string">&quot;hat&quot;</span>, <span class="hljs-string">&quot;person&quot;</span>]<br>TRAIN_RATIO = 80<br><br>def clear_hidden_files(path):<br>    dir_list = os.listdir(path)<br>    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> dir_list:<br>        abspath = os.path.join(os.path.abspath(path), i)<br>        <span class="hljs-keyword">if</span> os.path.isfile(abspath):<br>            <span class="hljs-keyword">if</span> i.startswith(<span class="hljs-string">&quot;._&quot;</span>):<br>                os.remove(abspath)<br>        <span class="hljs-keyword">else</span>:<br>            clear_hidden_files(abspath)<br><br>def convert(size, box):<br>    dw = 1. / size[0]<br>    dh = 1. / size[1]<br>    x = (box[0] + box[1]) / 2.0<br>    y = (box[2] + box[3]) / 2.0<br>    w = box[1] - box[0]<br>    h = box[3] - box[2]<br>    x = x * dw<br>    w = w * dw<br>    y = y * dh<br>    h = h * dh<br>    <span class="hljs-built_in">return</span> (x, y, w, h)<br><br>def convert_annotation(image_id):<br>    in_file = open(<span class="hljs-string">&#x27;VOCdevkit/VOC2007/Annotations/%s.xml&#x27;</span> % image_id)<br>    out_file = open(<span class="hljs-string">&#x27;VOCdevkit/VOC2007/YOLOLabels/%s.txt&#x27;</span> % image_id, <span class="hljs-string">&#x27;w&#x27;</span>)<br>    tree = ET.parse(in_file)<br>    root = tree.getroot()<br>    size = root.find(<span class="hljs-string">&#x27;size&#x27;</span>)<br>    w = int(size.find(<span class="hljs-string">&#x27;width&#x27;</span>).text)<br>    h = int(size.find(<span class="hljs-string">&#x27;height&#x27;</span>).text)<br><br>    <span class="hljs-keyword">for</span> obj <span class="hljs-keyword">in</span> root.iter(<span class="hljs-string">&#x27;object&#x27;</span>):<br>        difficult = obj.find(<span class="hljs-string">&#x27;difficult&#x27;</span>).text<br>        cls = obj.find(<span class="hljs-string">&#x27;name&#x27;</span>).text<br>        <span class="hljs-keyword">if</span> cls not <span class="hljs-keyword">in</span> classes or int(difficult) == 1:<br>            <span class="hljs-built_in">continue</span><br>        cls_id = classes.index(cls)<br>        xmlbox = obj.find(<span class="hljs-string">&#x27;bndbox&#x27;</span>)<br>        b = (<span class="hljs-built_in">float</span>(xmlbox.find(<span class="hljs-string">&#x27;xmin&#x27;</span>).text), <span class="hljs-built_in">float</span>(xmlbox.find(<span class="hljs-string">&#x27;xmax&#x27;</span>).text), <span class="hljs-built_in">float</span>(xmlbox.find(<span class="hljs-string">&#x27;ymin&#x27;</span>).text),<br>             <span class="hljs-built_in">float</span>(xmlbox.find(<span class="hljs-string">&#x27;ymax&#x27;</span>).text))<br>        bb = convert((w, h), b)<br>        out_file.write(str(cls_id) + &quot; &quot; + &quot; &quot;.join([str(a) for a in bb]) + &#x27;\n&#x27;)<br>    in_file.close()<br>    out_file.close()<br><br>wd = os.getcwd()<br>wd = os.getcwd()<br>data_base_dir = os.path.join(wd, &quot;VOCdevkit/&quot;)<br>if not os.path.isdir(data_base_dir):<br>    os.mkdir(data_base_dir)<br>work_sapce_dir = os.path.join(data_base_dir, &quot;VOC2007/&quot;)<br>if not os.path.isdir(work_sapce_dir):<br>    os.mkdir(work_sapce_dir)<br>annotation_dir = os.path.join(work_sapce_dir, &quot;Annotations/&quot;)<br>if not os.path.isdir(annotation_dir):<br>    os.mkdir(annotation_dir)<br>clear_hidden_files(annotation_dir)<br>image_dir = os.path.join(work_sapce_dir, &quot;JPEGImages/&quot;)<br>if not os.path.isdir(image_dir):<br>    os.mkdir(image_dir)<br>clear_hidden_files(image_dir)<br>yolo_labels_dir = os.path.join(work_sapce_dir, &quot;YOLOLabels/&quot;)<br>if not os.path.isdir(yolo_labels_dir):<br>    os.mkdir(yolo_labels_dir)<br>clear_hidden_files(yolo_labels_dir)<br>yolov5_images_dir = os.path.join(data_base_dir, &quot;images/&quot;)<br>if not os.path.isdir(yolov5_images_dir):<br>    os.mkdir(yolov5_images_dir)<br>clear_hidden_files(yolov5_images_dir)<br>yolov5_labels_dir = os.path.join(data_base_dir, &quot;labels/&quot;)<br>if not os.path.isdir(yolov5_labels_dir):<br>    os.mkdir(yolov5_labels_dir)<br>clear_hidden_files(yolov5_labels_dir)<br>yolov5_images_train_dir = os.path.join(yolov5_images_dir, &quot;train/&quot;)<br>if not os.path.isdir(yolov5_images_train_dir):<br>    os.mkdir(yolov5_images_train_dir)<br>clear_hidden_files(yolov5_images_train_dir)<br>yolov5_images_test_dir = os.path.join(yolov5_images_dir, &quot;val/&quot;)<br>if not os.path.isdir(yolov5_images_test_dir):<br>    os.mkdir(yolov5_images_test_dir)<br>clear_hidden_files(yolov5_images_test_dir)<br>yolov5_labels_train_dir = os.path.join(yolov5_labels_dir, &quot;train/&quot;)<br>if not os.path.isdir(yolov5_labels_train_dir):<br>    os.mkdir(yolov5_labels_train_dir)<br>clear_hidden_files(yolov5_labels_train_dir)<br>yolov5_labels_test_dir = os.path.join(yolov5_labels_dir, &quot;val/&quot;)<br>if not os.path.isdir(yolov5_labels_test_dir):<br>    os.mkdir(yolov5_labels_test_dir)<br>clear_hidden_files(yolov5_labels_test_dir)<br><br>train_file = open(os.path.join(wd, &quot;yolov5_train.txt&quot;), &#x27;w&#x27;)<br>test_file = open(os.path.join(wd, &quot;yolov5_val.txt&quot;), &#x27;w&#x27;)<br>train_file.close()<br>test_file.close()<br>train_file = open(os.path.join(wd, &quot;yolov5_train.txt&quot;), &#x27;a&#x27;)<br>test_file = open(os.path.join(wd, &quot;yolov5_val.txt&quot;), &#x27;a&#x27;)<br>list_imgs = os.listdir(image_dir)  # list image files<br>prob = random.randint(<span class="hljs-number">1</span>, <span class="hljs-number">100</span>)<br>print(&quot;Probability: %d&quot; % prob)<br>for i in range(<span class="hljs-number">0</span>, len(list_imgs)):<br>    path = os.path.join(image_dir, list_imgs[i])<br>    <span class="hljs-keyword">if</span> os.path.isfile(path):<br>        image_path = image_dir + list_imgs[i]<br>        voc_path = list_imgs[i]<br>        (nameWithoutExtention, extention) = os.path.splitext(os.path.basename(image_path))<br>        (voc_nameWithoutExtention, voc_extention) = os.path.splitext(os.path.basename(voc_path))<br>        annotation_name = nameWithoutExtention + <span class="hljs-string">&#x27;.xml&#x27;</span><br>        annotation_path = os.path.join(annotation_dir, annotation_name)<br>        label_name = nameWithoutExtention + <span class="hljs-string">&#x27;.txt&#x27;</span><br>        label_path = os.path.join(yolo_labels_dir, label_name)<br>    prob = random.randint(1, 100)<br>    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Probability: %d&quot;</span> % prob)<br>    <span class="hljs-keyword">if</span> (prob &lt; TRAIN_RATIO):  <span class="hljs-comment"># train dataset</span><br>        <span class="hljs-keyword">if</span> os.path.exists(annotation_path):<br>            train_file.write(image_path + <span class="hljs-string">&#x27;\n&#x27;</span>)<br>            convert_annotation(nameWithoutExtention)  <span class="hljs-comment"># convert label</span><br>            copyfile(image_path, yolov5_images_train_dir + voc_path)<br>            copyfile(label_path, yolov5_labels_train_dir + label_name)<br>    <span class="hljs-keyword">else</span>:  <span class="hljs-comment"># test dataset</span><br>        <span class="hljs-keyword">if</span> os.path.exists(annotation_path):<br>            test_file.write(image_path + <span class="hljs-string">&#x27;\n&#x27;</span>)<br>            convert_annotation(nameWithoutExtention)  <span class="hljs-comment"># convert label</span><br>            copyfile(image_path, yolov5_images_test_dir + voc_path)<br>            copyfile(label_path, yolov5_labels_test_dir + label_name)<br>train_file.close()<br>test_file.close()<br></code></pre></td></tr></table></figure><p>运行就可以将我们标好的数据转成我们需要的格式了！</p><h2 id="3、开始训练"><a href="#3、开始训练" class="headerlink" title="3、开始训练"></a>3、开始训练</h2><p>训练就进入到train.py这里了，还是一样的，先进行参数修改<br><img src="https://i-blog.csdnimg.cn/blog_migrate/8653a21083019d25d0b4a27f72816720.png" alt="在这里插入图片描述"><br>下面还有一些比较重要的参数吧，可以参考的看一看（<strong>根据实际情况进行修改</strong>）<br><img src="https://i-blog.csdnimg.cn/blog_migrate/f5a16ba27651b9cf35474e93b303c9a5.png" alt="在这里插入图片描述"><br>之后就可以运行代码了，可以使用tensorboard 实时查看训练过程，输入下面的命令（当然这个要提前安装好）</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">tensorboard --logdir=runs/train<br></code></pre></td></tr></table></figure><p>点开下面的网址就可以查看了</p><p><img src="https://i-blog.csdnimg.cn/blog_migrate/a8f19fd0a4fa21a4d6d07021acc38a27.png" alt="在这里插入图片描述"><br>主要是map，准确率和召回率</p><p><img src="https://i-blog.csdnimg.cn/blog_migrate/23bd72da77e59a3d0d1dfaeeb9186f7d.png" alt="在这里插入图片描述"></p><h2 id="4、训练参数"><a href="#4、训练参数" class="headerlink" title="4、训练参数"></a>4、训练参数</h2><p>训练完成后会输出一个文件夹，可以在文件夹里面看一些训练的参数，文件夹打开如下所示<br><img src="https://i-blog.csdnimg.cn/blog_migrate/c3bf3141a06c8a611f238b673d821db2.png" alt="在这里插入图片描述"><br>我个人的话主要看这个图吧<br><img src="https://i-blog.csdnimg.cn/blog_migrate/b53a551a7b900847f6c556b9da9af4a2.png" alt="在这里插入图片描述"></p><blockquote><p>这部分参数的含义如下所示：</p></blockquote><ul><li>边框检测的损失，越小越准确</li><li>Objectness：推测为目标检测loss均值，越小目标检测越准</li><li>Classification：推测为分类loss均值，越小分类越准</li><li>Precision：准确率（找对的&#x2F;找到的）</li><li>Recall：召回率（找对的&#x2F;该找对的）</li><li><a href="mailto:&#109;&#65;&#x50;&#x40;&#x30;&#x2e;&#53;">mAP@0.5</a> &amp; <a href="mailto:&#x6d;&#65;&#80;&#x40;&#x30;&#46;&#53;">mAP@0.5</a>:0.95：AP是用Precision和Recall作为两轴作图后围成的面积，m表示平均，@后面的数表示判定iou为正负样本的阈值，@0.5:0.95表示阈值取0.5:0.05:0.95后取均值。</li></ul><p><strong>本处参考：</strong></p><blockquote><p><a href="https://blog.csdn.net/flyfish1986/article/details/118858068">https://blog.csdn.net/flyfish1986/article/details/118858068</a></p></blockquote><h2 id="5、使用训练好的模型进行预测"><a href="#5、使用训练好的模型进行预测" class="headerlink" title="5、使用训练好的模型进行预测"></a>5、使用训练好的模型进行预测</h2><p>这里其实就是跑到原来那块检测那里了，就是修改下模型文件就行了<br><img src="https://i-blog.csdnimg.cn/blog_migrate/5bf347275d387947f936625ad051ead9.png" alt="在这里插入图片描述"></p><h1 id="3、获取目标中心坐标"><a href="#3、获取目标中心坐标" class="headerlink" title="3、获取目标中心坐标"></a>3、获取目标中心坐标</h1><p>一般用yolo进行目标追踪的话，需要进行查找中心位置，当然这是很传统的方法了，所以下面就看看这种经典的方案<br><img src="https://i-blog.csdnimg.cn/blog_migrate/39c362487ce7c81c61197cea8a461428.png" alt="在这里插入图片描述"><br>我们进入这个函数就能看到画框函数<br><img src="https://i-blog.csdnimg.cn/blog_migrate/f1ff2babd6d832c607fde9fb6f856e45.png" alt="在这里插入图片描述"><br>在里面加上一句</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;中心位置的坐标为&quot;</span>+str((c1[<span class="hljs-number">0</span>]+c2[<span class="hljs-number">0</span>])/<span class="hljs-number">2</span>)+&#x27;,&#x27;+str((c1[<span class="hljs-number">1</span>]+c2[<span class="hljs-number">1</span>])/<span class="hljs-number">2</span>))<br></code></pre></td></tr></table></figure><p>这样就可以了，运行即可看到结果<br><img src="https://i-blog.csdnimg.cn/blog_migrate/490e92919c11097d1feb7e3df3ac0a40.png" alt="在这里插入图片描述"></p>]]></content>
     
     
     <categories>
@@ -2796,9 +2796,9 @@
     
     <tags>
       
-      <tag>嵌入式硬件</tag>
-      
       <tag>python</tag>
+      
+      <tag>嵌入式硬件</tag>
       
       <tag>ubuntu</tag>
       
@@ -2825,9 +2825,9 @@
     
     <tags>
       
-      <tag>嵌入式硬件</tag>
-      
       <tag>python</tag>
+      
+      <tag>嵌入式硬件</tag>
       
       <tag>网络协议</tag>
       
@@ -2858,9 +2858,9 @@
     
     <tags>
       
-      <tag>嵌入式硬件</tag>
-      
       <tag>python</tag>
+      
+      <tag>嵌入式硬件</tag>
       
       <tag>网络</tag>
       
@@ -2982,11 +2982,11 @@
     
     <tags>
       
+      <tag>python</tag>
+      
       <tag>嵌入式硬件</tag>
       
       <tag>opencv</tag>
-      
-      <tag>python</tag>
       
       <tag>matlab</tag>
       
@@ -3535,11 +3535,11 @@
     
     <tags>
       
+      <tag>c语言</tag>
+      
       <tag>arm</tag>
       
       <tag>嵌入式硬件</tag>
-      
-      <tag>c语言</tag>
       
       <tag>单片机</tag>
       
@@ -3568,9 +3568,9 @@
     
     <tags>
       
-      <tag>嵌入式硬件</tag>
-      
       <tag>c语言</tag>
+      
+      <tag>嵌入式硬件</tag>
       
       <tag>单片机</tag>
       
@@ -3795,11 +3795,11 @@
     
     <tags>
       
+      <tag>c语言</tag>
+      
       <tag>arm</tag>
       
       <tag>嵌入式硬件</tag>
-      
-      <tag>c语言</tag>
       
       <tag>单片机</tag>
       
@@ -3828,11 +3828,11 @@
     
     <tags>
       
+      <tag>c语言</tag>
+      
       <tag>arm</tag>
       
       <tag>嵌入式硬件</tag>
-      
-      <tag>c语言</tag>
       
       <tag>单片机</tag>
       
@@ -3927,9 +3927,9 @@
     
     <tags>
       
-      <tag>嵌入式硬件</tag>
-      
       <tag>c语言</tag>
+      
+      <tag>嵌入式硬件</tag>
       
       <tag>单片机</tag>
       
@@ -3960,11 +3960,11 @@
     
     <tags>
       
+      <tag>c语言</tag>
+      
       <tag>arm</tag>
       
       <tag>嵌入式硬件</tag>
-      
-      <tag>c语言</tag>
       
       <tag>单片机</tag>
       
@@ -3993,9 +3993,9 @@
     
     <tags>
       
-      <tag>嵌入式硬件</tag>
-      
       <tag>c语言</tag>
+      
+      <tag>嵌入式硬件</tag>
       
       <tag>单片机</tag>
       
@@ -4024,11 +4024,11 @@
     
     <tags>
       
+      <tag>c语言</tag>
+      
       <tag>arm</tag>
       
       <tag>嵌入式硬件</tag>
-      
-      <tag>c语言</tag>
       
       <tag>单片机</tag>
       
@@ -4057,11 +4057,11 @@
     
     <tags>
       
+      <tag>c语言</tag>
+      
       <tag>arm</tag>
       
       <tag>嵌入式硬件</tag>
-      
-      <tag>c语言</tag>
       
       <tag>单片机</tag>
       
@@ -4183,11 +4183,11 @@
     
     <tags>
       
+      <tag>c语言</tag>
+      
       <tag>arm</tag>
       
       <tag>嵌入式硬件</tag>
-      
-      <tag>c语言</tag>
       
       <tag>单片机</tag>
       
@@ -4216,9 +4216,9 @@
     
     <tags>
       
-      <tag>嵌入式硬件</tag>
-      
       <tag>c语言</tag>
+      
+      <tag>嵌入式硬件</tag>
       
       <tag>单片机</tag>
       
@@ -4249,11 +4249,11 @@
     
     <tags>
       
+      <tag>c语言</tag>
+      
       <tag>arm</tag>
       
       <tag>嵌入式硬件</tag>
-      
-      <tag>c语言</tag>
       
       <tag>单片机</tag>
       
@@ -4282,11 +4282,11 @@
     
     <tags>
       
+      <tag>c语言</tag>
+      
       <tag>arm</tag>
       
       <tag>嵌入式硬件</tag>
-      
-      <tag>c语言</tag>
       
       <tag>单片机</tag>
       
@@ -4348,9 +4348,9 @@
     
     <tags>
       
-      <tag>嵌入式硬件</tag>
-      
       <tag>c语言</tag>
+      
+      <tag>嵌入式硬件</tag>
       
       <tag>单片机</tag>
       
@@ -4381,9 +4381,9 @@
     
     <tags>
       
-      <tag>嵌入式硬件</tag>
-      
       <tag>c语言</tag>
+      
+      <tag>嵌入式硬件</tag>
       
       <tag>单片机</tag>
       
@@ -4761,7 +4761,7 @@
     
     <categories>
       
-      <category>其他笔记</category>
+      <category>编程语言学习记录</category>
       
     </categories>
     
@@ -4998,11 +4998,11 @@
     
     <tags>
       
+      <tag>python</tag>
+      
       <tag>opencv</tag>
       
       <tag>计算机视觉</tag>
-      
-      <tag>python</tag>
       
     </tags>
     
@@ -5224,11 +5224,11 @@
     
     <tags>
       
+      <tag>python</tag>
+      
       <tag>嵌入式硬件</tag>
       
       <tag>单片机</tag>
-      
-      <tag>python</tag>
       
     </tags>
     
@@ -5253,9 +5253,9 @@
     
     <tags>
       
-      <tag>嵌入式硬件</tag>
-      
       <tag>python</tag>
+      
+      <tag>嵌入式硬件</tag>
       
       <tag>linux</tag>
       
@@ -5533,9 +5533,9 @@
       
       <tag>c语言</tag>
       
-      <tag>python</tag>
-      
       <tag>c++</tag>
+      
+      <tag>python</tag>
       
     </tags>
     
