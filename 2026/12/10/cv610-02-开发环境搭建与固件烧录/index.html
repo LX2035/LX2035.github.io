@@ -1,0 +1,1363 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="最近拿到了芯查查提供的 CV610 开发板，想跑一下官方的 hi_aiot_solution 源码。这里记录一下 Linux 下的环境搭建、编译和烧录过程。环境是 Windows 11 + WSL2 Ubuntu 22.04，官方文档也是按这个写的。 1、先把 WSL 的网络修好这里先说个坑。板子的固件要在 WSL 里编译，第一步就得能上网。我进系统一看，只有 lo，没有 eth0，&#x2F;etc&#x2F;re">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CV610 开发环境搭建与固件烧录">
+<meta property="og:url" content="https://lx2035.github.io/2026/12/10/cv610-02-%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA%E4%B8%8E%E5%9B%BA%E4%BB%B6%E7%83%A7%E5%BD%95/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="最近拿到了芯查查提供的 CV610 开发板，想跑一下官方的 hi_aiot_solution 源码。这里记录一下 Linux 下的环境搭建、编译和烧录过程。环境是 Windows 11 + WSL2 Ubuntu 22.04，官方文档也是按这个写的。 1、先把 WSL 的网络修好这里先说个坑。板子的固件要在 WSL 里编译，第一步就得能上网。我进系统一看，只有 lo，没有 eth0，&#x2F;etc&#x2F;re">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/3516093f567d514827e698900bed306f.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/341699ec9d6db7175b937d60684f6495.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/e2024e4e10e281c9a10ae5cdaadb07de.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/7acf9d952bbd31e3ec7c3886d8e8dc11.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/5d02333a2f44900b4453d02704e79b37.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/5783cf20cba2939334582c42d2040e15.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/6be5a6cb2802146b2d3d7de5ea6c63c3.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/68084278663280f976ba875ec38bff41.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/bf97ef98e00d505dc41d7dc53ea7368b.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/e0d4837990e5b1db2a1fa3d00ac704b6.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/6a06fcb7fc7b1b777d5de99c7e9108ba.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/f743852ea418c7b948163ac25655227c.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/87ec905321847755e83bce98ce33f302.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/a4d8693b3f04f75deeaa2934ad0a0a92.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/f4277463d1aa5cfdb8263a4b72b57b6f.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/97c9eaee2443f831cddeaee27863eee5.png">
+<meta property="article:published_time" content="2026-12-10T13:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-13T13:12:19.509Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="CV610">
+<meta property="article:tag" content="linux">
+<meta property="article:tag" content="嵌入式硬件">
+<meta property="article:tag" content="开发板测评">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://typoralx2035.s3.bitiful.net/2026/12/3516093f567d514827e698900bed306f.png">
+  
+  
+  
+  <title>CV610 开发环境搭建与固件烧录 - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="CV610 开发环境搭建与固件烧录"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-10 21:00" pubdate>
+          2026年12月10日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          9.5k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          80 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">CV610 开发环境搭建与固件烧录</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>最近拿到了芯查查提供的 CV610 开发板，想跑一下官方的 hi_aiot_solution 源码。这里记录一下 Linux 下的环境搭建、编译和烧录过程。环境是 Windows 11 + WSL2 Ubuntu 22.04，官方文档也是按这个写的。</p>
+<h2 id="1、先把-WSL-的网络修好"><a href="#1、先把-WSL-的网络修好" class="headerlink" title="1、先把 WSL 的网络修好"></a>1、先把 WSL 的网络修好</h2><p>这里先说个坑。板子的固件要在 WSL 里编译，第一步就得能上网。我进系统一看，只有 lo，没有 eth0，<code>/etc/resolv.conf</code> 也不存在。</p>
+<p>一开始以为是 DNS 的事，换了几个公共 DNS 还是不通。后来在 <code>C:\Users\lx\.wslconfig</code> 里看到这么一行：</p>
+<figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs ini"><span class="hljs-section">[wsl2]</span><br><span class="hljs-attr">networkingMode</span>=None<br></code></pre></td></tr></table></figure>
+
+<p>这个模式直接把 WSL 的网络关掉了，难怪连网卡都没有。改成默认 NAT，顺手打开 DNS 隧道：</p>
+<figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs ini"><span class="hljs-section">[wsl2]</span><br><span class="hljs-attr">dnsTunneling</span>=<span class="hljs-literal">true</span><br><br><span class="hljs-section">[experimental]</span><br><span class="hljs-attr">sparseVhd</span>=<span class="hljs-literal">true</span><br></code></pre></td></tr></table></figure>
+
+<p>然后 <code>wsl --shutdown</code> 重启，eth0 就出来了，地址是 172.25.44.247&#x2F;20。<code>gitcode.com</code> 也能解析了。</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/3516093f567d514827e698900bed306f.png" srcset="/img/loading.gif" lazyload alt="image-20261210225313918"></p>
+<p>官方文档里的 mirrored 镜像网络要 Windows 11 22H2 以上，而且依赖 IPv6。我这边 IPv6 是关的，就没折腾，NAT 编译够用。</p>
+<h2 id="2、换掉不通的-apt-源"><a href="#2、换掉不通的-apt-源" class="headerlink" title="2、换掉不通的 apt 源"></a>2、换掉不通的 apt 源</h2><p>WSL 里原来是清华源，<code>apt-get update</code> 全部 403，InRelease 拉不下来。</p>
+<p>测了几个国内源，华为云和阿里云是通的，就换成华为云：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">cp</span> /etc/apt/sources.list /etc/apt/sources.list.bak<br><span class="hljs-built_in">cat</span> &gt; /etc/apt/sources.list &lt;&lt;<span class="hljs-string">&#x27;SRC&#x27;</span><br>deb https://mirrors.huaweicloud.com/ubuntu/ jammy main restricted universe multiverse<br>deb https://mirrors.huaweicloud.com/ubuntu/ jammy-updates main restricted universe multiverse<br>deb https://mirrors.huaweicloud.com/ubuntu/ jammy-backports main restricted universe multiverse<br>deb https://mirrors.huaweicloud.com/ubuntu/ jammy-security main restricted universe multiverse<br>SRC<br>apt-get update<br></code></pre></td></tr></table></figure>
+
+<p>换完 11MB&#x2F;s，51MB 的索引 5 秒就下完了。</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/341699ec9d6db7175b937d60684f6495.png" srcset="/img/loading.gif" lazyload alt="image-20261210221237038"></p>
+<h2 id="3、装系统依赖"><a href="#3、装系统依赖" class="headerlink" title="3、装系统依赖"></a>3、装系统依赖</h2><p>照官方 scenario-1 的清单装，texlive 有几百兆，我这里没装：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><code class="hljs bash">apt-get install -y \<br>    apt-utils make \<br>    libc6-i386 lib32z1 lib32stdc++6 \<br>    zlib1g-dev liblzo2-dev rename pigz \<br>    libncurses5-dev libncursesw5-dev ncurses-term \<br>    ffmpeg autopoint g++ u-boot-tools texinfo gawk \<br>    libssl-dev openssl bc p7zip-full gperf \<br>    bison flex diffutils git git-lfs openssh-client unzip \<br>    libffi-dev libtool libfreetype6 dos2unix \<br>    uuid-dev pkg-config automake unrar \<br>    vim <span class="hljs-built_in">sudo</span> curl wget po4a fakeroot \<br>    python3-pip cmake ninja-build meson \<br>    libmpc-dev picocom net-tools iputils-ping \<br>    device-tree-compiler mtd-utils \<br>    python3-gi python3-dbus gir1.2-glib-2.0<br>git lfs install --system<br></code></pre></td></tr></table></figure>
+
+<p>40 秒装完。<code>device-tree-compiler</code> 和 <code>mtd-utils</code> 别漏，后面打包根文件系统要用到 <code>mkfs.ubifs</code> 和 <code>ubinize</code>。</p>
+<p>Python 包也一起装上：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash">pip3 install -i https://repo.huaweicloud.com/repository/pypi/simple \<br>    wheel pycryptodome pyelftools cryptography kconfiglib requests openpyxl pdfplumber<br></code></pre></td></tr></table></figure>
+
+<h2 id="4、装交叉工具链"><a href="#4、装交叉工具链" class="headerlink" title="4、装交叉工具链"></a>4、装交叉工具链</h2><p>工具链在 gitcode 的 LFS 里，包只有 88MB。官方给的是两步：先取 LFS 指针，再拿临时下载链接。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs bash">POINTER=$(curl -sL <span class="hljs-string">&quot;https://gitcode.com/api/v5/repos/HiSpark/Hi3516CV610/raw/prebuilts/gcc-10.3-arm-musl-x86-linux-26.06.1-codesize.tgz?ref=main&quot;</span>)<br>OID=$(<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;<span class="hljs-variable">$POINTER</span>&quot;</span> | grep -oE <span class="hljs-string">&#x27;oid sha256:[a-f0-9]+&#x27;</span> | <span class="hljs-built_in">cut</span> -d: -f2)<br>SIZE=$(<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;<span class="hljs-variable">$POINTER</span>&quot;</span> | grep -oE <span class="hljs-string">&#x27;size [0-9]+&#x27;</span> | awk <span class="hljs-string">&#x27;&#123;print $2&#125;&#x27;</span>)<br>DL_URL=$(curl -s -X POST <span class="hljs-string">&#x27;https://gitcode.com/HiSpark/Hi3516CV610.git/info/lfs/objects/batch&#x27;</span> \<br>    -H <span class="hljs-string">&#x27;Content-Type: application/vnd.git-lfs+json&#x27;</span> \<br>    -d <span class="hljs-string">&quot;&#123;\&quot;operation\&quot;:\&quot;download\&quot;,\&quot;objects\&quot;:[&#123;\&quot;oid\&quot;:\&quot;<span class="hljs-variable">$OID</span>\&quot;,\&quot;size\&quot;:<span class="hljs-variable">$SIZE</span>&#125;]&#125;&quot;</span> \<br>    | grep -oE <span class="hljs-string">&#x27;&quot;href&quot;:&quot;[^&quot;]*&quot;&#x27;</span> | <span class="hljs-built_in">head</span> -1 | sed <span class="hljs-string">&#x27;s/&quot;href&quot;:&quot;//;s/&quot;$//&#x27;</span> | sed <span class="hljs-string">&#x27;s/\\u0026/\&amp;/g&#x27;</span>)<br>wget -O /tmp/gcc-toolchain.tgz <span class="hljs-string">&quot;<span class="hljs-variable">$DL_URL</span>&quot;</span><br></code></pre></td></tr></table></figure>
+
+<p>然后解压，跑官方的安装脚本：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">mkdir</span> -p /opt/toolchains<br>tar -xzf /tmp/gcc-toolchain.tgz -C /opt/toolchains/<br><span class="hljs-built_in">cd</span> /opt/toolchains/gcc-10.3-arm-musl-x86-linux-26.06.1<br>bash install_gcc_toolchain.sh<br><span class="hljs-built_in">source</span> /etc/profile<br></code></pre></td></tr></table></figure>
+
+<p>装完在 <code>/opt/linux/x86-arm/</code>，PATH 写进了 <code>/etc/profile</code>。验证一下：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">arm-v01c02-linux-musleabi-gcc --version<br></code></pre></td></tr></table></figure>
+
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/e2024e4e10e281c9a10ae5cdaadb07de.png" srcset="/img/loading.gif" lazyload alt="image-20261210221336502"></p>
+<p>输出 10.3.0 就对了。再编个 hello 试试，看看是不是 ARM 的：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">echo</span> <span class="hljs-string">&#x27;int main(void)&#123;return 0;&#125;&#x27;</span> &gt; /tmp/t.c<br>arm-v01c02-linux-musleabi-gcc -static -o /tmp/t /tmp/t.c<br>file /tmp/t<br></code></pre></td></tr></table></figure>
+
+<p>看到 <code>ELF 32-bit LSB executable, ARM, EABI5</code> 就说明工具链没问题。</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/7acf9d952bbd31e3ec7c3886d8e8dc11.png" srcset="/img/loading.gif" lazyload alt="image-20261210221404500"></p>
+<h2 id="5、装-repo-工具"><a href="#5、装-repo-工具" class="headerlink" title="5、装 repo 工具"></a>5、装 repo 工具</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">mkdir</span> -p /root/bin<br>curl -s https://raw.gitcode.com/gitcode-dev/repo/raw/main/repo-py3 -o /root/bin/repo<br><span class="hljs-built_in">chmod</span> a+x /root/bin/repo<br>pip3 install -i https://repo.huaweicloud.com/repository/pypi/simple requests<br></code></pre></td></tr></table></figure>
+
+<p>这里踩了个小坑：<code>/root</code> 的权限是 700，普通用户读不到 <code>/root/bin/repo</code>。后面我用 lx 用户拉源码，就把它挪到了 <code>/usr/local/bin</code>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">install -m 755 /root/bin/repo /usr/local/bin/repo<br></code></pre></td></tr></table></figure>
+
+<h2 id="6、拉多仓源码"><a href="#6、拉多仓源码" class="headerlink" title="6、拉多仓源码"></a>6、拉多仓源码</h2><p>工程用 repo 管理，不是一个仓库，用 <code>-g linux</code> 只拉 Linux 构建需要的部分，OHOS 的代码不要：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">mkdir</span> -p /home/lx/my_work/cv610 &amp;&amp; <span class="hljs-built_in">cd</span> /home/lx/my_work/cv610<br>repo init -u https://gitcode.com/HiSpark/hi_aiot_solution_manifest -b main -g linux<br>repo <span class="hljs-built_in">sync</span> -j8<br></code></pre></td></tr></table></figure>
+
+<p>同步下来，整个工作区 6GB 左右。这里有个容易看错的地方：<code>.repo</code> 和工程目录是<strong>平级</strong>的，都放在 <code>my_work/cv610</code> 下面。</p>
+<figure class="highlight nix"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs nix">my_work<span class="hljs-symbol">/</span><br>└── cv610<span class="hljs-symbol">/</span>                  <span class="hljs-comment"># 一个项目一个工作区</span><br>    ├── .repo               <span class="hljs-comment"># repo 的元数据和镜像</span><br>    └── hi_aiot_solution<span class="hljs-symbol">/</span>   <span class="hljs-comment"># 工程本身</span><br></code></pre></td></tr></table></figure>
+
+<p>所以在工程里执行 <code>du -sh .</code>，只会看到 3.3G 左右，看不到 <code>.repo</code>。编完 base 之后工程会涨到 3.6G，主要是 <code>sdk/Hi3516CV610</code> 的编译树变大了。</p>
+<p>工程根目录是 <code>my_work/cv610/hi_aiot_solution</code>，比预想的多一层。</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/5d02333a2f44900b4453d02704e79b37.png" srcset="/img/loading.gif" lazyload alt="image-20261210221506381"></p>
+<p><code>repo init</code> 会提示 <code>verification of repo code has been disabled</code>，这是没配 gpg 公钥，不影响使用。</p>
+<h3 id="6-1-目录结构"><a href="#6-1-目录结构" class="headerlink" title="6.1 目录结构"></a>6.1 目录结构</h3><p>源码拉下来 6GB，先看看目录：</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/5783cf20cba2939334582c42d2040e15.png" srcset="/img/loading.gif" lazyload alt="image-20261210223350637"></p>
+<p>顶层是这些：</p>
+<table>
+<thead>
+<tr>
+<th>目录</th>
+<th>放什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>apps/</code></td>
+<td>板卡应用，<code>apps/cv610_ev_board/</code> 就是这块板子</td>
+</tr>
+<tr>
+<td><code>components/</code></td>
+<td>公共组件：<code>adapter</code> 是屏&#x2F;触摸&#x2F;WiFi 的驱动适配，<code>media</code> 管媒体和显示，<code>hiai</code> 是 AI 能力，还有 <code>hichannel</code> 和 <code>network</code></td>
+</tr>
+<tr>
+<td><code>sdk/</code></td>
+<td>海思芯片 SDK，<code>sdk/Hi3516CV610</code> 就是 BSP 和 MPP</td>
+</tr>
+<tr>
+<td><code>configs/</code></td>
+<td>统一构建配置，cmake 和 Kconfig 都在这</td>
+</tr>
+<tr>
+<td><code>scripts/</code></td>
+<td>构建脚本，<code>build.sh</code> 就在里面</td>
+</tr>
+<tr>
+<td><code>open_source/</code></td>
+<td>第三方库，openssl、lvgl 这些</td>
+</tr>
+<tr>
+<td><code>docs/</code></td>
+<td>官方文档</td>
+</tr>
+<tr>
+<td><code>tools/</code></td>
+<td>工具，配网 App 就在 <code>tools/ble_cfg_wifi/</code></td>
+</tr>
+<tr>
+<td><code>vendor/</code></td>
+<td>厂商适配</td>
+</tr>
+<tr>
+<td><code>.agents/</code></td>
+<td>AI 编程用的技能包，编译用不到</td>
+</tr>
+</tbody></table>
+<p>对应的是cv610_ev_board这个板子</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/6be5a6cb2802146b2d3d7de5ea6c63c3.png" srcset="/img/loading.gif" lazyload alt="image-20261210223440137"></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs text">apps/cv610_ev_board/<br>├── samples/       # 功能示例<br>├── references/    # 整机参考方案<br>├── solutions/     # 解决方案<br>├── bsp/           # 板级配置<br>└── hardware/      # 原理图、装配图、Datasheet<br></code></pre></td></tr></table></figure>
+
+<p>编译命令里的 <code>--target</code>，就是从下面这两个目录来的：</p>
+<ul>
+<li><code>samples</code> 是单个功能示例，现在有 22 个。</li>
+<li><code>references</code> 是整机方案，有 <code>factory_demo</code>、<code>zeroclaw_base</code>、<code>ai_table_lamp</code>、<code>cloud_agent</code>、<code>home_robot</code>、<code>offline_voice_ac_control</code>。</li>
+</ul>
+<p>samples 里每个案例的作用 ：</p>
+<table>
+<thead>
+<tr>
+<th>案例</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>base</code></td>
+<td>最小基础镜像，验证编译、烧录和串口登录</td>
+</tr>
+<tr>
+<td><code>framework_media</code></td>
+<td>应用框架的媒体流示例，启动后循环取流</td>
+</tr>
+<tr>
+<td><code>capture_picture</code></td>
+<td>单帧 JPEG 抓拍，走 VI → VPSS → VENC</td>
+</tr>
+<tr>
+<td><code>h264_decoder</code></td>
+<td>H.264 纯软件解码，不占硬件解码器</td>
+</tr>
+<tr>
+<td><code>push_stream</code></td>
+<td>RTMP 推到 ZLMediaKit，H.265 加 AAC</td>
+</tr>
+<tr>
+<td><code>webrtc</code></td>
+<td>点对点音视频对讲，板对板或板对浏览器</td>
+</tr>
+<tr>
+<td><code>micropython_sample</code></td>
+<td>MicroPython 的 <code>hi_media_encode</code> 模块测试脚本</td>
+</tr>
+<tr>
+<td><code>fastboot</code></td>
+<td>冷启动优化，覆盖 SPI-NAND &#x2F; NOR &#x2F; eMMC</td>
+</tr>
+<tr>
+<td><code>ai_component</code></td>
+<td>AIComponent 子 SDK 的检测与识别示例，输入是静态图</td>
+</tr>
+<tr>
+<td><code>sample_stream_ai</code></td>
+<td>人脸检测识别的实时视频流</td>
+</tr>
+<tr>
+<td><code>aidetect_multi_demo</code></td>
+<td>包裹、宠物实时检测视频流</td>
+</tr>
+<tr>
+<td><code>handgesture_detect_sample</code></td>
+<td>手势检测，画面上叠框和置信度</td>
+</tr>
+<tr>
+<td><code>agent_audio_sample</code></td>
+<td>端云 Agent 的双向语音对话</td>
+</tr>
+<tr>
+<td><code>local_voice_process</code></td>
+<td>本地语音输入输出，全双工单进程</td>
+</tr>
+<tr>
+<td><code>panel</code></td>
+<td>SPI LCD 屏方案，DRM 加 LVGL 9.x</td>
+</tr>
+<tr>
+<td><code>gui</code></td>
+<td>GUI 示例集，LCD 显示、LVGL 和视频叠加</td>
+</tr>
+<tr>
+<td><code>dialog_fullscreen_ui</code></td>
+<td>全屏聊天界面，气泡加大表情</td>
+</tr>
+<tr>
+<td><code>ble_wifi</code></td>
+<td>手机 BLE 下发 2.4G WiFi 凭据</td>
+</tr>
+<tr>
+<td><code>at_tool</code></td>
+<td>USB 4G 模块 AT 通信和一键配网</td>
+</tr>
+<tr>
+<td><code>autorate</code></td>
+<td>按空口状况动态调 VENC 码率</td>
+</tr>
+<tr>
+<td><code>sle_connect</code></td>
+<td>SLE 自定义安全数据收发</td>
+</tr>
+<tr>
+<td><code>sensor</code></td>
+<td>单目、双目摄像头，在 <code>sensor/single</code> 和 <code>sensor/dual</code> 下</td>
+</tr>
+</tbody></table>
+<p>后面要测哪个，按名字直接编就行，比如：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">bash scripts/build.sh build --target cv610_ev_board samples push_stream<br></code></pre></td></tr></table></figure>
+
+<p>每个案例目录里都有一个 <code>app.defconfig</code>，<code>build.sh</code> 就是靠它确定这个案例编什么、开哪些组件。以 base 为例：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs text">apps/cv610_ev_board/samples/base/<br>├── app.defconfig   # 案例配置<br>├── CMakeLists.txt<br>├── source/         # 源码<br>├── patch/          # 要打到 BSP 上的补丁<br>└── rootfs/         # 根文件系统叠加文件<br></code></pre></td></tr></table></figure>
+
+<p>另外这是多仓结构，<code>apps/cv610_ev_board</code>、<code>components/adapter</code>、<code>sdk/Hi3516CV610</code> 各自是独立的 git 仓库，单独更新某一个用 <code>repo sync HiSpark/Hi3516CV610</code> 就行，不用全量同步。</p>
+<h3 id="6-2-出厂案例"><a href="#6-2-出厂案例" class="headerlink" title="6.2 出厂案例"></a>6.2 出厂案例</h3><p>板子出厂已经烧好系统，第一次上电就能用。跑的是 <code>references</code> 下的 <code>factory_demo/ws73_lcd</code>，官方叫”开箱即用整机方案”。</p>
+<p>从板端能看到的东西，一个个都对得上：</p>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>是什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/root/factory_demo_main</code></td>
+<td>主应用，进程一直在跑</td>
+</tr>
+<tr>
+<td><code>/root/start_ws73_lcd.sh</code></td>
+<td>启动脚本，加载驱动后拉起主应用</td>
+</tr>
+<tr>
+<td><code>/etc/init.d/S90ws73_lcd</code></td>
+<td>开机自启脚本</td>
+</tr>
+<tr>
+<td><code>/ws73/wpa_supplicant</code>、<code>/ws73/wpa_cli</code></td>
+<td>WS73 的 WiFi 组件</td>
+</tr>
+<tr>
+<td><code>/root/sdk_server</code></td>
+<td>MPP 的 UDS 服务</td>
+</tr>
+<tr>
+<td><code>/root/fw_cli</code></td>
+<td>和主应用 IPC 的工具</td>
+</tr>
+<tr>
+<td><code>/root/ble_conf</code>、<code>/root/det_hvf_hor.bin</code></td>
+<td>BLE 配网配置和人形检测模型</td>
+</tr>
+</tbody></table>
+<p>开机日志也对得上，里面有 <code>sensor0: os04d10</code> 和 <code>jd9853 panel probe done, 240x320</code>。</p>
+<p>它的 <code>app.defconfig</code> 里开了这些组件：</p>
+<table>
+<thead>
+<tr>
+<th>配置</th>
+<th>值</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>CONFIG_SENSOR0_TYPE</code></td>
+<td><code>OS04D10_MIPI_4M_30FPS_10BIT</code></td>
+<td>默认 sensor</td>
+</tr>
+<tr>
+<td><code>CONFIG_OS_ZEROCLAW</code></td>
+<td>y</td>
+<td>AI Agent</td>
+</tr>
+<tr>
+<td><code>CONFIG_OS_LVGL</code>、<code>CONFIG_OS_DRM</code></td>
+<td>y</td>
+<td>触摸 UI 和屏显</td>
+</tr>
+<tr>
+<td><code>CONFIG_OS_DROPBEAR</code></td>
+<td>y</td>
+<td>SSH</td>
+</tr>
+<tr>
+<td><code>CONFIG_OS_WPA_SUPPLICANT</code></td>
+<td>y</td>
+<td>WiFi</td>
+</tr>
+<tr>
+<td><code>CONFIG_OS_MICROPYTHON</code></td>
+<td>y</td>
+<td>MicroPython</td>
+</tr>
+<tr>
+<td><code>CONFIG_SDK_BUILD_BSP</code>、<code>CONFIG_SDK_BUILD_MPP</code></td>
+<td>y</td>
+<td>BSP 和 MPP</td>
+</tr>
+<tr>
+<td><code>CONFIG_OS_OPENSSL</code>、<code>CONFIG_OS_CURL</code>、<code>CONFIG_OS_MQTT</code></td>
+<td>没开</td>
+<td></td>
+</tr>
+</tbody></table>
+<p>所以这个镜像里同时有屏显、配网、ZeroClaw 和 SSH。前面编的 base 案例只有一个 hello，两个完全不是一回事。</p>
+<h2 id="7、编译"><a href="#7、编译" class="headerlink" title="7、编译"></a>7、编译</h2><p>先编最简单的 base 案例：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">cd</span> /home/lx/my_work/cv610/hi_aiot_solution<br>bash scripts/build.sh build --target cv610_ev_board samples base<br></code></pre></td></tr></table></figure>
+
+<p>这条命令的参数拆开看：</p>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>含义</th>
+<th>这里填的值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>bash scripts/build.sh</code></td>
+<td>统一构建入口</td>
+<td>项目根目录下的脚本</td>
+</tr>
+<tr>
+<td><code>build</code></td>
+<td>子命令，配置加编译，不写也行，默认就是它</td>
+<td></td>
+</tr>
+<tr>
+<td><code>--target</code></td>
+<td>指定目标应用，后面要跟三个参数</td>
+<td></td>
+</tr>
+<tr>
+<td><code>cv610_ev_board</code></td>
+<td>BOARD，<code>apps/</code> 下的板卡目录</td>
+<td><code>apps/cv610_ev_board</code></td>
+</tr>
+<tr>
+<td><code>samples</code></td>
+<td>APP_TYPE，应用分类，只有 references &#x2F; samples &#x2F; solutions 三种</td>
+<td>功能示例</td>
+</tr>
+<tr>
+<td><code>base</code></td>
+<td>APP_NAME，分类下的案例目录</td>
+<td>HelloWorld</td>
+</tr>
+</tbody></table>
+<p>所以脚本实际去找的是这个文件：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs text">apps/cv610_ev_board/samples/base/app.defconfig<br></code></pre></td></tr></table></figure>
+
+<p>读到 defconfig 之后，先生成 <code>.config</code> 和 <code>.config.cmake</code>，然后分三段走：</p>
+<ol>
+<li><strong>prepare</strong>：先给 SDK 打补丁、准备源码，再拷贝第三方库。配置里开了 WiFi 的话，还要按 ws53 &#x2F; ws73 跑一次 prepare。</li>
+<li><strong>build</strong>：CMake 配置加 <code>cmake --build</code>，按依赖顺序先编组件库，再编应用。</li>
+<li><strong>rootfs</strong>：把应用放进根文件系统，打包成 UBIFS。最后生成 uImage、boot_image、env 和分区表。</li>
+</ol>
+<p>其它常用参数：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--jobs N</code></td>
+<td>并行数，默认 <code>nproc</code></td>
+</tr>
+<tr>
+<td><code>--build-type Debug</code></td>
+<td>构建类型，默认 Release</td>
+</tr>
+<tr>
+<td><code>-DKEY=VALUE</code></td>
+<td>透传任意 CMake 变量，可以重复用</td>
+</tr>
+</tbody></table>
+<p>比如编单目 sensor 案例要指定型号：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">bash scripts/build.sh build --target cv610_ev_board samples sensor/single -DSENSOR=os04d10<br></code></pre></td></tr></table></figure>
+
+<p>这里 <code>-DSENSOR=os04d10</code> 就是透传给 CMake，决定编哪颗 sensor 的驱动和参数。型号编错了，板端加载时对不上，就出不了图。</p>
+<p>本来以为要一两个小时，结果 3 分钟就编完了。</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/68084278663280f976ba875ec38bff41.png" srcset="/img/loading.gif" lazyload alt="image-20261210221603572"></p>
+<p>主要是 20 个线程，加上内核用的是最小配置（日志里是 <code>build kernel zImage only</code>）。另外 BSP 的编译树在 <code>sdk/Hi3516CV610</code> 下，有 2.3G。<code>_build</code> 里只有应用和根文件系统，54M。别看到 <code>_build</code> 小就以为没编。</p>
+<p>工程里各目录的实际占用：</p>
+<table>
+<thead>
+<tr>
+<th>目录</th>
+<th>体积</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>sdk/Hi3516CV610</code></td>
+<td>2.3G（编译树，编之前没这么大）</td>
+</tr>
+<tr>
+<td><code>open_source</code></td>
+<td>986M（第三方库）</td>
+</tr>
+<tr>
+<td><code>apps</code></td>
+<td>227M</td>
+</tr>
+<tr>
+<td><code>components</code></td>
+<td>53M</td>
+</tr>
+<tr>
+<td><code>_build</code></td>
+<td>52M</td>
+</tr>
+</tbody></table>
+<p>加起来 3.6G 左右，和 <code>du -sh .</code> 的结果对得上。</p>
+<p>产物在 <code>_build/install/image/base/</code>：</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/bf97ef98e00d505dc41d7dc53ea7368b.png" srcset="/img/loading.gif" lazyload alt="image-20261210225458940"></p>
+<p>描述如下：</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>大小</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>boot_image.bin</code></td>
+<td>221K</td>
+<td>U-Boot</td>
+</tr>
+<tr>
+<td><code>uImage</code></td>
+<td>3.2M</td>
+<td>内核（FIT 格式，内核加设备树打在一起）</td>
+</tr>
+<tr>
+<td><code>rootfs_hi3516cv610_2k_128k_251M.ubifs</code></td>
+<td>13M</td>
+<td>根文件系统</td>
+</tr>
+<tr>
+<td><code>nand_env.bin</code></td>
+<td>256K</td>
+<td>环境变量</td>
+</tr>
+<tr>
+<td><code>nand_burn_table.xml</code></td>
+<td>582B</td>
+<td>分区表</td>
+</tr>
+</tbody></table>
+<p><code>uImage</code> 用 <code>file</code> 看会显示 <code>Device Tree Blob</code>，这是正常的。日志里能看到它是 <code>zImage</code> 加 <code>hi3516cv610-demb.dtb</code> 用 <code>mkimage -f</code> 打成的 FIT 镜像，内核在里面。</p>
+<p>编译脚本还有两个清理命令，容易混：</p>
+<table>
+<thead>
+<tr>
+<th>子命令</th>
+<th>清什么</th>
+<th>什么时候用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>clean</code></td>
+<td>组件、应用、SDK 子系统的编译产物；保留 <code>_build/</code>、第三方库、SDK 源码树和 <code>.config</code></td>
+<td>不换案例，只改代码重编</td>
+</tr>
+<tr>
+<td><code>distclean</code></td>
+<td>在 clean 基础上再删整个 <code>_build/</code>，反打补丁，删掉 <code>.config</code>、<code>.target</code>，回到没构建过的状态</td>
+<td>切换案例之前</td>
+</tr>
+</tbody></table>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 同一个案例，改了几行代码重编</span><br>bash scripts/build.sh clean<br>bash scripts/build.sh build<br><br><span class="hljs-comment"># 换案例，比如从 base 换到单目 sensor</span><br>bash scripts/build.sh distclean<br>bash scripts/build.sh build --target cv610_ev_board samples sensor/single -DSENSOR=os04d10<br></code></pre></td></tr></table></figure>
+
+<p>换案例前先 distclean。不切直接编，上一个案例的配置和产物会残留，编出来的东西对不上。</p>
+<h2 id="8、固件烧录"><a href="#8、固件烧录" class="headerlink" title="8、固件烧录"></a>8、固件烧录</h2><p>板子出厂已经烧好了系统，镜像的编译时间是 2026-09-08，第一次上电直接就能用。要跑自己编的程序，才需要重新烧。</p>
+<p>烧录有两个路子，一个是 BurnTool，一个是脚本。</p>
+<p><strong>BurnTool</strong></p>
+<p>图形化工具，走串口和芯片的 ROM Boot，不依赖板子上的 U-Boot。类似瑞芯微的rvtool。在这里下载：</p>
+<p><a target="_blank" rel="noopener" href="https://gitcode.com/HiSpark/Hi3516CV610/releases/download/Tools_V1.0.1/ToolPlatform.tar.gz">https://gitcode.com/HiSpark/Hi3516CV610/releases/download/Tools_V1.0.1/ToolPlatform.tar.gz</a></p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/e0d4837990e5b1db2a1fa3d00ac704b6.png" srcset="/img/loading.gif" lazyload alt="image-20261210225953492"></p>
+<p>用法：</p>
+<ol>
+<li>把 <code>_build/install/image/base/</code> 整个目录拷到 Windows；</li>
+<li>打开 <code>ToolPlatform.exe</code>，芯片选 Hi3516CV610；</li>
+<li>串口选 115200，按分区烧写，加载 <code>nand_burn_table.xml</code>；</li>
+<li>按提示断电再上电，等进度条走完。</li>
+</ol>
+<p>注意烧写过程中不要断电，不然可能把 Flash 写坏。</p>
+<p>在软件里面先选芯片</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/6a06fcb7fc7b1b777d5de99c7e9108ba.png" srcset="/img/loading.gif" lazyload alt="image-20261210230037915"></p>
+<p>然后选择这个xml，选择串口烧录</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/f743852ea418c7b948163ac25655227c.png" srcset="/img/loading.gif" lazyload alt="image-20261210233930854"></p>
+<p>之后是漫长的等待，居然烧了26分钟，串口确实太慢了</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/87ec905321847755e83bce98ce33f302.png" srcset="/img/loading.gif" lazyload alt="image-20261210233944452"></p>
+<p>烧录完的提示如下：</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/a4d8693b3f04f75deeaa2934ad0a0a92.png" srcset="/img/loading.gif" lazyload alt="image-20261210233908356"></p>
+<p><strong>脚本烧录</strong></p>
+<p>U-Boot 正常的时候用这个，在 WSL 里跑。前提是 WSL 能直接访问串口，或者板子能从 WSL 的 TFTP 服务器下载镜像。</p>
+<p>WSL2 默认访问不了宿主机的 USB 设备，要用 usbipd-win 把串口透传进去。CH343P 透传后是 <code>/dev/ttyACM0</code>，不是 <code>ttyUSB0</code>，脚本里别写错。</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs powershell">usbipd list<br>usbipd bind <span class="hljs-literal">--busid</span> &lt;BUSID&gt;<br>usbipd attach <span class="hljs-literal">--wsl</span> <span class="hljs-literal">--busid</span> &lt;BUSID&gt;<br></code></pre></td></tr></table></figure>
+
+<p>透传之后 WSL 里就能看到：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">ls</span> /dev/ttyACM*<br></code></pre></td></tr></table></figure>
+
+<p>TFTP 这块，WSL 用 NAT 的话板子访问不到 WSL 里的服务。要么把 WSL 切成镜像网络，这需要 Windows 11 22H2 以上，还要开 IPv6。要么在 Windows 侧跑个 TFTP 服务器，根目录设成 <code>D:\tftp</code>。板子 U-Boot 里的 <code>serverip</code> 填 Windows 的 IP。</p>
+<p>烧录完是这样的，可以看到uboot是最新的</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/f4277463d1aa5cfdb8263a4b72b57b6f.png" srcset="/img/loading.gif" lazyload alt="image-20261210234105582"></p>
+<p>然后是helloword的打印</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/97c9eaee2443f831cddeaee27863eee5.png" srcset="/img/loading.gif" lazyload alt="image-20261210234049836"></p>
+<h2 id="参考"><a href="#参考" class="headerlink" title="参考"></a>参考</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://gitcode.com/HiSpark/hi_aiot_solution/blob/master/README.md">Hi-AIoT Solution SDK 开发指南</a></li>
+<li><a target="_blank" rel="noopener" href="https://gitcode.com/HiSpark/hi_aiot_solution_cv610_ev_board/blob/master/README.md">CV610 案例开发指南</a></li>
+<li><a target="_blank" rel="noopener" href="https://gitcode.com/HiSpark/hi_aiot_solution/blob/master/docs/zh-CN/software-guide/environment-setup/scenario-1-windows-wsl.md">开发环境搭建（Windows WSL）</a></li>
+</ul>
+<p>有问题欢迎指出，仅供个人学习参考。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%BC%80%E5%8F%91%E6%9D%BF%E6%B5%8B%E8%AF%84/" class="category-chain-item">开发板测评</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/" class="print-no-link">#嵌入式硬件</a>
+      
+        <a href="/tags/linux/" class="print-no-link">#linux</a>
+      
+        <a href="/tags/CV610/" class="print-no-link">#CV610</a>
+      
+        <a href="/tags/%E5%BC%80%E5%8F%91%E6%9D%BF%E6%B5%8B%E8%AF%84/" class="print-no-link">#开发板测评</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>CV610 开发环境搭建与固件烧录</div>
+      <div>https://lx2035.github.io/2026/12/10/cv610-02-开发环境搭建与固件烧录/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月10日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2026/12/12/cv610-03-IPC%E5%8A%9F%E8%83%BD%E5%BC%80%E5%8F%91/" title="CV610 IPC 功能开发">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">CV610 IPC 功能开发</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/12/08/cv610-01-%E5%BC%80%E7%AE%B1%E4%BD%93%E9%AA%8C/" title="CV610 开箱体验">
+                        <span class="hidden-mobile">CV610 开箱体验</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

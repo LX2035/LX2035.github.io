@@ -1,0 +1,1283 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="本文主要介绍开发板开箱与开发环境搭建 1、开箱与组装感谢芯查查和海思，给了这个测评的机会，这次拿到的是Sunniwell CV610 开发套件，外观如下：  内部也很豪华  搜了一下淘宝，对应这个：Sunniwell CV610 DevBoard-淘宝网  代码资料在gitcode上 hi_aiot_solution_cv610_ev_board:基于海思Hi3516CV610的AIoT解决方案项">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CV610 开箱体验">
+<meta property="og:url" content="https://lx2035.github.io/2026/12/08/cv610-01-%E5%BC%80%E7%AE%B1%E4%BD%93%E9%AA%8C/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="本文主要介绍开发板开箱与开发环境搭建 1、开箱与组装感谢芯查查和海思，给了这个测评的机会，这次拿到的是Sunniwell CV610 开发套件，外观如下：  内部也很豪华  搜了一下淘宝，对应这个：Sunniwell CV610 DevBoard-淘宝网  代码资料在gitcode上 hi_aiot_solution_cv610_ev_board:基于海思Hi3516CV610的AIoT解决方案项">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/b74b91abd26f0c7e0f9169f9b915e554.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/bf0a98c1381bbd4c66d29dce073f0e3a.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/afd091fbab773399a50ffbb127e47aba.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/26455c7fbf20a2dfcdf117d3f6605be5.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/8ee00697f1f408b750a63a77cf26968e.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/042d4e0378da2d46ba0a0b93921e444a.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/b00288e4c340fad54c24a45b07efc142.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/ee25c866a2b11de21d64745fc63057be.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/6fc04af6ac0bc44ba81c4535a0e21d5c.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/ace8aa4974948d540d3c4d15dc0d63d7.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/0d65e5677568560e965d2931cfff23ab.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/12da7f43ee70e60c78fdec296c960071.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/7ec2cf76b2fe5b6ac9c967b3053be686.jpg">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/b577f8552085b2cd1e8522e09080837a.jpg">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/719bb7695c091d82b30e3c490bd0940d.jpg">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/7cf53945f79341e0e311a1dbc43e304d.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/b831c870aeed2b6e77dbb94f2fb7dcf3.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/005ef3854a71c4c9b2e5dd870a002f61.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/661b7ca1a621b722c3f7d7e070eff719.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/3dfe48fb26f79c3d70435b7447096f49.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/4a006ef512a8c92118234ed2fe9b6b50.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/14d31100416d9ff73ee26a8853d0f4a7.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/3dfc1b89a3887c5440ba4d17a1207e08.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/fea8c060f114e2b5b50d043fcb4a8cd0.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/591ad96e1830cad028628e0de7385cdf.jpg">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/2be8586bd133c16206dffa0055754bd8.jpg">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/57f0a52b2b3fe12eb34bea5d749c3601.jpg">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/8234d2d5845781ab1a850ffe616fe7f9.png">
+<meta property="article:published_time" content="2026-12-08T13:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-13T13:12:19.507Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="CV610">
+<meta property="article:tag" content="嵌入式硬件">
+<meta property="article:tag" content="开发板测评">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://typoralx2035.s3.bitiful.net/2026/12/b74b91abd26f0c7e0f9169f9b915e554.png">
+  
+  
+  
+  <title>CV610 开箱体验 - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="CV610 开箱体验"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-08 21:00" pubdate>
+          2026年12月8日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          9.4k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          79 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">CV610 开箱体验</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>本文主要介绍开发板开箱与开发环境搭建</p>
+<h2 id="1、开箱与组装"><a href="#1、开箱与组装" class="headerlink" title="1、开箱与组装"></a>1、开箱与组装</h2><p>感谢芯查查和海思，给了这个测评的机会，这次拿到的是<strong>Sunniwell CV610 开发套件</strong>，外观如下：</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/b74b91abd26f0c7e0f9169f9b915e554.png" srcset="/img/loading.gif" lazyload alt="image-20261208221305552"></p>
+<p>内部也很豪华</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/bf0a98c1381bbd4c66d29dce073f0e3a.png" srcset="/img/loading.gif" lazyload alt="image-20261208221448834"></p>
+<p>搜了一下淘宝，对应这个：<a target="_blank" rel="noopener" href="https://item.taobao.com/item.htm?id=1072742743399&skuId=6299924726707">Sunniwell CV610 DevBoard-淘宝网</a></p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/afd091fbab773399a50ffbb127e47aba.png" srcset="/img/loading.gif" lazyload alt="image-20261208222656610"></p>
+<p>代码资料在gitcode上</p>
+<p><a target="_blank" rel="noopener" href="https://gitcode.com/HiSpark/hi_aiot_solution_cv610_ev_board">hi_aiot_solution_cv610_ev_board:基于海思Hi3516CV610的AIoT解决方案项目 - AtomGit</a></p>
+<p>有官方维护</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/26455c7fbf20a2dfcdf117d3f6605be5.png" srcset="/img/loading.gif" lazyload alt="image-20261208221737313"></p>
+<p>官方资料网站：</p>
+<p><a target="_blank" rel="noopener" href="https://docs.hisilicon.com/projects/hi_aiot_solution/master/hardware-guide/hi3516cv610/sunniwell-cv610/product-introduction.html">Sunniwell CV610 DevBoard — Hi-AIoT Solution 文档</a></p>
+<p>这个板子的资料非常详细：</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/8ee00697f1f408b750a63a77cf26968e.png" srcset="/img/loading.gif" lazyload alt="image-20261208221913506"></p>
+<h2 id="2、开发板硬件资源"><a href="#2、开发板硬件资源" class="headerlink" title="2、开发板硬件资源"></a>2、开发板硬件资源</h2><p>本节记录开发板的硬件资源，规格数据来自官方硬件使用指南与器件规格书。</p>
+<h3 id="2-1-主控：Hi3516CV610"><a href="#2-1-主控：Hi3516CV610" class="headerlink" title="2.1 主控：Hi3516CV610"></a>2.1 主控：Hi3516CV610</h3><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>规格</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CPU</td>
+<td>ARM Cortex-A7 双核（MP2），950MHz，32KB I-Cache + 32KB D-Cache + 128KB L2，带 NEON &#x2F; FPU</td>
+</tr>
+<tr>
+<td>NPU</td>
+<td><strong>1 TOPS</strong>，支持 Transformer 网络加速</td>
+</tr>
+<tr>
+<td>内置算法</td>
+<td>人脸 &#x2F; 人形 &#x2F; 车形 &#x2F; 包裹 &#x2F; 宠物检测；IVE2.5 视觉算子（运动侦测、周界、跟踪、透视变换）</td>
+</tr>
+<tr>
+<td>AI ISP</td>
+<td>两帧 WDR（32 倍曝光比）、3A 可调、时域 + 空域降噪、去雾、去紫边 2.0、分区增强</td>
+</tr>
+<tr>
+<td>视频编码</td>
+<td>H.265 Main L5 &#x2F; H.264 BP&#x2F;MP&#x2F;HP L5.1，最大 3840×2160；多码流；8 区域 ROI + 8 区域 OSD</td>
+</tr>
+<tr>
+<td>内存</td>
+<td>芯片内置 <strong>1Gb DDR3L（128MB）</strong>，2133Mbps</td>
+</tr>
+<tr>
+<td>外设接口</td>
+<td>2×2-Lane 或 4-Lane MIPI &#x2F; LVDS；集成百兆 PHY（TSO）；USB2.0；SDIO2.0 ×2；内置 Audio Codec；多路 UART &#x2F; I2C &#x2F; SPI &#x2F; PWM</td>
+</tr>
+<tr>
+<td>安全</td>
+<td>安全启动、TrustZone；AES &#x2F; RSA &#x2F; ECC &#x2F; SHA + 国密 SM2 &#x2F; SM3 &#x2F; SM4</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>注：内存 128MB；官方双目示例中 4K 的 CS5186 因内存限制不启用 LCD 显示。</p>
+</blockquote>
+<h3 id="2-2-主板本体"><a href="#2-2-主板本体" class="headerlink" title="2.2 主板本体"></a>2.2 主板本体</h3><p>接口按功能分组看：</p>
+<table>
+<thead>
+<tr>
+<th>分类</th>
+<th>接口</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>供电</td>
+<td>Type-C 电源口</td>
+<td>5V&#x2F;2A，只做输入</td>
+</tr>
+<tr>
+<td></td>
+<td>电源开关 &#x2F; 指示灯</td>
+<td>向上 OFF、向下 ON；红灯通电即亮</td>
+</tr>
+<tr>
+<td>调试</td>
+<td>Type-C Debug 口</td>
+<td><strong>CH343P</strong> 转 UART，串口参数 <strong>115200-8N1</strong></td>
+</tr>
+<tr>
+<td></td>
+<td>升级键 &#x2F; 复位键</td>
+<td>升级键按住再上电进入烧录模式</td>
+</tr>
+<tr>
+<td>通信</td>
+<td>USB2.0 Type-C</td>
+<td>主从模式，也可供电</td>
+</tr>
+<tr>
+<td></td>
+<td>100M 网口</td>
+<td>10&#x2F;100M 自适应</td>
+</tr>
+<tr>
+<td>视频输入</td>
+<td>Sensor0 &#x2F; Sensor1</td>
+<td>30P FPC、0.5mm 间距、2-Lane MIPI，<strong>不可热插拔</strong></td>
+</tr>
+<tr>
+<td>扩展</td>
+<td>40PIN 排针</td>
+<td><strong>3.3V 电平</strong>，扩展板叠插，功能由 SW1301 切换</td>
+</tr>
+<tr>
+<td>音频</td>
+<td>模拟硅麦 ×2</td>
+<td>ML-3729-T1M1，左右声道，板载</td>
+</tr>
+<tr>
+<td></td>
+<td>喇叭接口</td>
+<td>8Ω&#x2F;2W</td>
+</tr>
+<tr>
+<td></td>
+<td>音频回采接口</td>
+<td>接通讯扩展板，走外置 ADC</td>
+</tr>
+<tr>
+<td>其他</td>
+<td>RTC 电池座</td>
+<td>1.0mm 间距 2P</td>
+</tr>
+<tr>
+<td></td>
+<td>TF 卡槽</td>
+<td>与 40PIN 的 SDIO0 复用，由 SW1301-1 切换</td>
+</tr>
+</tbody></table>
+<p>物理规格：5V&#x2F;2A 供电，工作温度 -10℃ ~ 55℃。</p>
+<p>正面</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/042d4e0378da2d46ba0a0b93921e444a.png" srcset="/img/loading.gif" lazyload alt="image-20261208222624482"></p>
+<p>背面：</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/b00288e4c340fad54c24a45b07efc142.png" srcset="/img/loading.gif" lazyload alt="image-20261208224310953"></p>
+<h3 id="2-3-存储"><a href="#2-3-存储" class="headerlink" title="2.3 存储"></a>2.3 存储</h3><table>
+<thead>
+<tr>
+<th>存储器</th>
+<th>容量</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SPI NAND（默认）</td>
+<td><strong>256MB</strong></td>
+<td>DS35Q2GB-IB，1&#x2F;2&#x2F;4bit，最高 99MHz（默认 75MHz）</td>
+</tr>
+<tr>
+<td>SPI NOR（可选）</td>
+<td>≤32MB</td>
+<td></td>
+</tr>
+<tr>
+<td>eMMC（可选）</td>
+<td>≤8GB</td>
+<td>通过 SD 卡槽接入</td>
+</tr>
+</tbody></table>
+<p>出厂默认 SPI NAND 256MB。</p>
+<h3 id="2-4-扩展板"><a href="#2-4-扩展板" class="headerlink" title="2.4 扩展板"></a>2.4 扩展板</h3><p>整套由六部分组成，除主板外都是叠在 40PIN 上的：</p>
+<table>
+<thead>
+<tr>
+<th>扩展板</th>
+<th>方案</th>
+<th>关键参数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>WiFi 板 WSx3</td>
+<td>海思凌霄 Hi3873（WS73 为常电版）</td>
+<td>Wi-Fi 6（2.4G）+ BLE + 星闪 SLE 三模，物理层最高 150Mbps，SDIO2.0 接入</td>
+</tr>
+<tr>
+<td>4G Cat1 板</td>
+<td>Hi2131</td>
+<td>国内全网通 FDD B1&#x2F;3&#x2F;5&#x2F;8 + TDD B34&#x2F;38&#x2F;39&#x2F;40&#x2F;41，上行 5M &#x2F; 下行 10Mbps，IPEX 天线</td>
+</tr>
+<tr>
+<td>MCU 板</td>
+<td>Hi3061</td>
+<td>面向马达控制场景</td>
+</tr>
+<tr>
+<td>屏接口板</td>
+<td>只支持 SPI 屏</td>
+<td>已适配 1.28 寸双圆、2.1 寸单圆、2.8 寸单方</td>
+</tr>
+<tr>
+<td>Sensor 板</td>
+<td>豪威 OS04D10</td>
+<td>4MP、2-Lane MIPI，可接 1 片或 2 片</td>
+</tr>
+</tbody></table>
+<p>我这套配的是 <strong>WS73 + 2.8 寸方屏 + OS04D10 + 喇叭</strong>，正好是官方组装文档里的标准配置。</p>
+<p>屏幕型号 M028-0603-1B0，规格书里的参数：</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>参数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>分辨率</td>
+<td><strong>240×RGB×320</strong></td>
+</tr>
+<tr>
+<td>尺寸</td>
+<td>2.83 英寸，LCM 46.50×64.41×2.5mm</td>
+</tr>
+<tr>
+<td>驱动 IC</td>
+<td><strong>JD9853A-U1</strong></td>
+</tr>
+<tr>
+<td>接口</td>
+<td>SPI</td>
+</tr>
+<tr>
+<td>触摸</td>
+<td>电容触摸，IC <strong>CST3530</strong>（I2C1，地址 0x1A）</td>
+</tr>
+</tbody></table>
+<p>Sensor 是豪威 OS04D10，4MP CMOS、MIPI 2-Lane、I2C 地址 0x3C；官方单目示例里配置为 2560×1440@30。</p>
+<h3 id="2-5-拨码开关-SW1301"><a href="#2-5-拨码开关-SW1301" class="headerlink" title="2.5 拨码开关 SW1301"></a>2.5 拨码开关 SW1301</h3><p>SW1301 两位拨码用于切换 40PIN 上的复用功能：</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>SW1301-1</th>
+<th>SW1301-2</th>
+<th>能力</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>场景一</td>
+<td>OFF</td>
+<td>OFF</td>
+<td>双屏显示（屏1带触摸）+ 音频回采 + WiFi + <strong>单摄</strong> + UART</td>
+</tr>
+<tr>
+<td>场景二</td>
+<td>OFF</td>
+<td>ON</td>
+<td>单屏显示 + 音频回采 + WiFi + <strong>双摄</strong> + UART</td>
+</tr>
+<tr>
+<td>场景三</td>
+<td>ON</td>
+<td>ON</td>
+<td>WiFi + 双摄 + UART + <strong>TF 卡</strong></td>
+</tr>
+</tbody></table>
+<p>OS04D10 为 2-Lane，接 Sensor0；官方单目示例要求 SW1301 两位均为 OFF（场景一）。</p>
+<h3 id="2-6-I2C-地址分配"><a href="#2-6-I2C-地址分配" class="headerlink" title="2.6 I2C 地址分配"></a>2.6 I2C 地址分配</h3><table>
+<thead>
+<tr>
+<th>I2C</th>
+<th>引脚</th>
+<th>设备</th>
+<th>7 位地址</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>I2C0</td>
+<td>GPIO6_6 &#x2F; GPIO6_7</td>
+<td>OS04D10 Sensor</td>
+<td>0x3C</td>
+</tr>
+<tr>
+<td>I2C0</td>
+<td>同上</td>
+<td>I2C 扩展器 GXA543U</td>
+<td>0x70</td>
+</tr>
+<tr>
+<td>I2C1</td>
+<td>GPIO1_5 &#x2F; GPIO1_4</td>
+<td>电容触摸 CST3530</td>
+<td>0x1A</td>
+</tr>
+<tr>
+<td>I2C1</td>
+<td>同上</td>
+<td>外置 ADC ES7210（音频回采）</td>
+<td>0x40</td>
+</tr>
+<tr>
+<td>I2C2</td>
+<td>—</td>
+<td>未接设备（引到 40PIN）</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h3 id="2-7-40PIN-关键引脚"><a href="#2-7-40PIN-关键引脚" class="headerlink" title="2.7 40PIN 关键引脚"></a>2.7 40PIN 关键引脚</h3><p>常用引脚如下：</p>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>引脚</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>电源</td>
+<td>1 &#x2F; 17 &#x3D; 3.3V，2 &#x2F; 4 &#x3D; 5V，多路 GND</td>
+<td>排针电平 <strong>3.3V</strong></td>
+</tr>
+<tr>
+<td>WiFi（WS73）</td>
+<td>13 &#x2F; 15 &#x2F; 16 &#x2F; 18 &#x2F; 22 &#x2F; 37</td>
+<td>SDIO1_D3 &#x2F; CLK &#x2F; CMD &#x2F; D0 &#x2F; D1 &#x2F; D2</td>
+</tr>
+<tr>
+<td>屏（SPI0）</td>
+<td>19 &#x2F; 21 &#x2F; 23 &#x2F; 24 &#x2F; 26 &#x2F; 27 &#x2F; 28</td>
+<td>SDO &#x2F; SDI &#x2F; CLK &#x2F; CSN1 &#x2F; CSN0 &#x2F; Dis_RST0 &#x2F; BL_PWM</td>
+</tr>
+<tr>
+<td>触摸</td>
+<td>7（TP_INT）、40（TP_RST）、3 &#x2F; 5（I2C1）</td>
+<td></td>
+</tr>
+<tr>
+<td>音频回采</td>
+<td>12（I2S_CLK）、35（I2S_WS）、38（I2S_RX）</td>
+<td></td>
+</tr>
+<tr>
+<td>串口</td>
+<td>8（UART1_TX）、10（UART1_RX）</td>
+<td></td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>40PIN 排针电平为 3.3V。</p>
+</blockquote>
+<h3 id="2-8-小结"><a href="#2-8-小结" class="headerlink" title="2.8 小结"></a>2.8 小结</h3><p>硬件层面这块板子给得很足：双 MIPI、双屏、双摄、WiFi6 + 星闪、4G、音频回采都留了接口，原理图、装配图、DXF 和爆炸图在官方仓库里也都能找到。</p>
+<p>安装好了这样的：</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/ee25c866a2b11de21d64745fc63057be.png" srcset="/img/loading.gif" lazyload alt="image-20261208225604383"></p>
+<h2 id="3、上电实测"><a href="#3、上电实测" class="headerlink" title="3、上电实测"></a>3、上电实测</h2><p>板子内置系统，接上串口上电后可以看到：</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/6fc04af6ac0bc44ba81c4535a0e21d5c.png" srcset="/img/loading.gif" lazyload alt="image-20261208223345634"></p>
+<p>完全起来是这样，接下来查看系统信息</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/ace8aa4974948d540d3c4d15dc0d63d7.png" srcset="/img/loading.gif" lazyload alt="image-20261208223434011"></p>
+<h3 id="3-1-系统信息"><a href="#3-1-系统信息" class="headerlink" title="3.1 系统信息"></a>3.1 系统信息</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs text">~ # uname -a<br>Linux (none) 5.10.221 #1 SMP Tue Sep 8 01:39:39 Asia 2026 armv7l GNU/Linux<br><br>~ # cat /proc/version<br>Linux version 5.10.221 (root@9ea2d3ad7108) (arm-v01c02-linux-musleabi-gcc (musl-1.2.3 linux-5.10 CS71.26.06.1  2026-06-09 12:00:00) 10.3.0, GNU ld (GNU Binutils) 2.41) #1 SMP Tue Sep 8 01:39:39 Asia 2026<br><br>~ # hostname<br>(none)<br><br>~ # cat /proc/cmdline<br>mem=56M console=ttyAMA0,115200 clk_ignore_unused root=ubi0:ubifs rootfstype=ubifs rw ubi.mtd=3 mtdparts=nand:512K(boot),512K(env),4M(kernel),198M(rootfs)<br></code></pre></td></tr></table></figure>
+
+<h3 id="3-2-CPU-与内存"><a href="#3-2-CPU-与内存" class="headerlink" title="3.2 CPU 与内存"></a>3.2 CPU 与内存</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br></pre></td><td class="code"><pre><code class="hljs text">~ # cat /proc/cpuinfo<br>processor       : 0<br>model name      : ARMv7 Processor rev 5 (v7l)<br>BogoMIPS        : 48.00<br>Features        : half thumb fastmult vfp edsp neon vfpv3 tls vfpv4 idiva idivt vfpd32 lpae<br>CPU implementer : 0x41<br>CPU architecture: 7<br>CPU variant     : 0x0<br>CPU part        : 0xc07<br>CPU revision    : 5<br><br>processor       : 1<br>model name      : ARMv7 Processor rev 5 (v7l)<br>BogoMIPS        : 48.00<br>Features        : half thumb fastmult vfp edsp neon vfpv3 tls vfpv4 idiva idivt vfpd32 lpae<br>CPU implementer : 0x41<br>CPU architecture: 7<br>CPU variant     : 0x0<br>CPU part        : 0xc07<br>CPU revision    : 5<br><br>Hardware        : HI35XX<br>Revision        : 0000<br>Serial          : 0000000000000000<br><br>~ # free -m<br>              total        used        free      shared  buff/cache   available<br>Mem:             49          21          17           0          11          25<br>Swap:             0           0           0<br><br>~ # head -20 /proc/meminfo<br>MemTotal:          50100 kB<br>MemFree:           16888 kB<br>MemAvailable:      25132 kB<br>Buffers:               0 kB<br>Cached:            10696 kB<br>SwapCached:            0 kB<br>Active:              984 kB<br>Inactive:          15744 kB<br>Active(anon):         44 kB<br>Inactive(anon):     5924 kB<br>Active(file):        940 kB<br>Inactive(file):     9820 kB<br>Unevictable:           0 kB<br>Mlocked:               0 kB<br>SwapTotal:             0 kB<br>SwapFree:              0 kB<br>Dirty:                 4 kB<br>Writeback:             0 kB<br>AnonPages:          6032 kB<br>Mapped:             7516 kB<br></code></pre></td></tr></table></figure>
+
+<p>芯片标称内置 128MB DDR3L，内核命令行 <code>mem=56M</code>，Linux 侧 MemTotal 为 50100 kB。</p>
+<h3 id="3-3-存储与分区"><a href="#3-3-存储与分区" class="headerlink" title="3.3 存储与分区"></a>3.3 存储与分区</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs text">~ # cat /proc/mtd<br>dev:    size   erasesize  name<br>mtd0: 00080000 00020000 &quot;boot&quot;<br>mtd1: 00080000 00020000 &quot;env&quot;<br>mtd2: 00400000 00020000 &quot;kernel&quot;<br>mtd3: 0c600000 00020000 &quot;rootfs&quot;<br><br>~ # df -h<br>Filesystem                Size      Used Available Use% Mounted on<br>ubi0:ubifs              170.6M     29.6M    141.0M  17% /<br>devtmpfs                 24.0M         0     24.0M   0% /dev<br>tmpfs                    24.5M         0     24.5M   0% /run<br></code></pre></td></tr></table></figure>
+
+<p>擦除块 0x20000（128KB）；mtd3 为 198MB，UBI 卷容量 170.6MB。</p>
+<h3 id="3-4-网络"><a href="#3-4-网络" class="headerlink" title="3.4 网络"></a>3.4 网络</h3><p><code>ifconfig -a</code> 输出较长，以下保留各接口标识行与地址行：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><code class="hljs text">~ # ifconfig -a<br>Featureid0 Link encap:Ethernet  HWaddr 00:00:00:00:00:00<br>          BROADCAST MULTICAST  MTU:1500  Metric:1<br>eth0      Link encap:Ethernet  HWaddr DA:8C:E2:C5:A2:B4<br>          UP BROADCAST MULTICAST  MTU:1500  Metric:1<br>          Interrupt:29<br>lo        Link encap:Local Loopback<br>          inet addr:127.0.0.1  Mask:255.0.0.0<br>          UP LOOPBACK RUNNING  MTU:65536  Metric:1<br>wlan0     Link encap:Ethernet  HWaddr 14:80:1F:51:F1:6E<br>          UP BROADCAST MULTICAST  MTU:1500  Metric:1<br>wlan1     Link encap:Ethernet  HWaddr 14:80:1F:51:F3:6E<br>          UP BROADCAST MULTICAST  MTU:1500  Metric:1<br><br>~ # cat /sys/class/net/eth0/address<br>da:8c:e2:c5:a2:b4<br></code></pre></td></tr></table></figure>
+
+<p>开机自动拉起：<code>wpa_supplicant -i wlan0</code>、<code>wpa_cli -a /root/wifi_event_handler.sh</code>、<code>udhcpc -i wlan0</code>、<code>/root/eth_dhcp_monitor.sh eth0</code>、<code>busybox ntpd -p ntp.aliyun.com -N</code>。</p>
+<h3 id="3-5-系统时间"><a href="#3-5-系统时间" class="headerlink" title="3.5 系统时间"></a>3.5 系统时间</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs text">~ # date<br>Thu Jan  1 08:05:56 CST 1970<br><br>~ # cat /proc/uptime<br>356.31 592.04<br></code></pre></td></tr></table></figure>
+
+<p>系统时间为 1970-01-01，与 uptime（356 秒）一致，说明未接 RTC 电池、网络未通时 NTP 无法校时。</p>
+<h3 id="3-6-驱动与设备"><a href="#3-6-驱动与设备" class="headerlink" title="3.6 驱动与设备"></a>3.6 驱动与设备</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br></pre></td><td class="code"><pre><code class="hljs text">~ # lsmod<br>Module                  Size  Used by    Tainted: P<br>ble_soc                16384  1<br>sle_soc                16384  0<br>wifi_soc              442368  0<br>plat_soc               94208  3 ble_soc,sle_soc,wifi_soc<br>ot_es_drv              16384  0<br>hynitron_touch        430080  0<br>jd9853                 16384  1<br>board_io_cfg           16384  0<br>ot_cipher             135168  0<br>ot_km                  32768  1 ot_cipher<br>ot_user_irq_mmap       16384  0<br>ot_mipi_rx             49152  0<br>ot_acodec              32768  0<br>ot_adec                16384  0<br>ot_aenc                28672  0<br>ot_ao                  57344  0<br>ot_ai                  81920  0<br>ot_aio                 53248  1 ot_acodec<br>ot_sys                 36864  0<br>ot_user_proc           16384  0<br>ot_user_irq            20480  0<br>ot_base                20480  9 ot_cipher,ot_mipi_rx,ot_acodec,ot_adec,ot_aenc,ot_ao,ot_ai,ot_aio,ot_sys<br>ot_mmz                 36864 10 ot_cipher,ot_aenc,ot_ao,ot_ai,ot_aio,ot_sys,ot_base<br>ot_osal                61440 37 ot_cipher,ot_km,ot_user_irq_mmap,ot_mipi_rx,ot_acodec,ot_adec,ot_aenc,ot_ao,ot_ai,ot_aio,ot_sys,ot_user_proc,ot_user_irq,ot_base,ot_mmz<br>sys_config             16384  1 ot_sys<br><br>~ # ls /dev | grep -iE &quot;ot_|mipi|mmz|fb|dri&quot;<br>dri<br>mmz_userdev<br>ot_irq<br>ot_irq_mmapdev<br>ot_mipi_rx<br>ot_proc<br><br>~ # ls /proc/umap<br>ab           aio          isp          media-mem    svp_npu      vi<br>acodec       ao           ive          mipi_rx      sys          vpp<br>adec         chnl         jpege        pm           sys_user     vpss<br>aenc         cipher       logmpp       rc           vb<br>ai           h264e        logmpp_user  rgn          venc<br>aiisp        h265e        md           svac3e       vgs<br></code></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs text">~ # dmesg | grep -iE &quot;jd9853|panel|drm|os04d10|sensor|mipi|mmz&quot; | head -50<br>sensor_cfg,439: ==========sensor0: os04d10==========<br>sensor_cfg,439: ==========sensor1: os04d10==========<br>load mmz ....OK!<br>load mipirx_dev.ko ....OK!<br>[drm] Initialized jd9853 1.0.0 20260526 for spi0.0 on minor 0<br>jd9853 spi0.0: JD9853 panel probe done, 240x320 rotation=0<br>[Func]:hal_mipirx_phy_set_skew [Line]:224 [Info]:sys_entry or sys_get_mipirx_ext_cfg doesn&#x27;t exist.<br></code></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs text">~ # cat /proc/umap/sys<br>[SYS] Version: [HI3516CV610_MPP_V1.0.0.0 B010 Release], Build Time[Sep  8 2026, 01:50:15]<br><br>----------------------------------------module param--------------------------------------------------------------------<br>   profile<br>         0<br><br>----------------------------------------module status-------------------------------------------------------------------<br>  sys_status  audio_status  3dnr_pos<br>         run           run       n/a<br></code></pre></td></tr></table></figure>
+
+<h3 id="3-7-运行中的服务"><a href="#3-7-运行中的服务" class="headerlink" title="3.7 运行中的服务"></a>3.7 运行中的服务</h3><p><code>ps</code> 输出含大量内核线程，以下为用户态进程（部分命令行因串口宽度换行被截断）：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs text">~ # ps<br>    1 root      0:01 init<br>  798 root      0:00 &#123;eth_dhcp_monito&#125; /bin/sh /root/eth_dhcp_monitor.sh eth0<br>  810 root      0:00 dropbear -R<br>  811 root      0:00 udpsvd -vE 0.0.0.0 69 tftpd -c -l -u root /mnt<br>  813 root      0:00 busybox ntpd -p ntp.aliyun.com -N<br> 1017 root      0:00 /ws73/wpa_supplicant -B -i wlan0<br> 1021 root      0:00 /ws73/wpa_cli -i wlan0 -a /root/wifi_event_handler.sh -B<br> 1030 root      2:02 /root/sdk_server<br> 1056 root      3:10 /root/factory_demo_main<br> 1057 root      0:00 -sh<br> 1133 root      0:00 udhcpc -b -i wlan0 -p /var/run/udhcpc.wlan0.pid<br></code></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs text">~ # ls /root<br>ble_conf               fw_cli                 start_wifi.sh<br>det_hvf_hor.bin        log                    start_ws73_lcd.sh<br>eth_dhcp_monitor.sh    param                  wifi_event_handler.sh<br>factory_demo_main      sdk_server<br></code></pre></td></tr></table></figure>
+
+<h2 id="4、ZeroClaw"><a href="#4、ZeroClaw" class="headerlink" title="4、ZeroClaw"></a>4、ZeroClaw</h2><p>板子上跑了一个 ZeroClaw，是一个轻量的agent，可以在cv610这样资源较低的板子上运行</p>
+<p>它有三种用法：</p>
+<ul>
+<li><code>agent</code>：在板子上直接对话；</li>
+<li><code>daemon</code>：连 QQ、飞书、钉钉，让机器人帮你回消息；</li>
+<li><code>gateway</code>：开一个网页界面，就是浏览器里访问的 <code>设备IP:3000</code>。</li>
+</ul>
+<p>三种可以同时开，重复启动也没关系，主程序会自己管它们的启动和退出。</p>
+<p>不过程序跑起来，不等于机器人就能收消息。QQ、飞书这些渠道要各自登录服务器，daemon 会隔一阵检查一次登录状态和模型能不能用，再把结果显示到板子屏幕上。</p>
+<p>板子上还给它配了三个技能：</p>
+<ul>
+<li><code>aidetect_skill</code>：用 NPU 识别画面里的人、人脸、车辆；</li>
+<li><code>capture_picture_skill</code>：控制摄像头拍一张照片；</li>
+<li><code>feishu_send_image_skill</code>：把图片发到飞书。</li>
+</ul>
+<h3 id="4-1-开机引导"><a href="#4-1-开机引导" class="headerlink" title="4.1 开机引导"></a>4.1 开机引导</h3><p>上电后主界面为「设备安装」页：WiFi 显示「未连接」，ZeroClaw 显示「未配置」，分别提供「配网」和「配置」入口，底部为「完成&#x2F;跳过」。</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/0d65e5677568560e965d2931cfff23ab.png" srcset="/img/loading.gif" lazyload alt="image-20261208225215139"></p>
+<p>下面开始配网，配网需要下载这个app</p>
+<p><a target="_blank" rel="noopener" href="https://gitcode.com/HiSpark/hi_aiot_solution/tree/master/tools/ble_cfg_wifi">hi_aiot_solution&#x2F;tools&#x2F;ble_cfg_wifi · HiSpark&#x2F;hi_aiot_solution - AtomGit</a></p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/12da7f43ee70e60c78fdec296c960071.png" srcset="/img/loading.gif" lazyload alt="image-20261209234527605"></p>
+<p>之后在屏幕点击配网，然后app这边也是点击扫描</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/7ec2cf76b2fe5b6ac9c967b3053be686.jpg" srcset="/img/loading.gif" lazyload alt="59c6fe42c166edf77caf4641f7bc6077"></p>
+<p>找到一个叫blewifi的，之后选择wifi，然后输入账密就可以了，配网完成后，板端「配网」页显示：设备名 <code>HI3516CV610</code>，WiFi 状态「已连接」，配网进度「配网成功」。</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/b577f8552085b2cd1e8522e09080837a.jpg" srcset="/img/loading.gif" lazyload alt="4512f33e2552ed0ec2c90f586bbdd3d7"></p>
+<p>配网成功之后就可以启动zeroclaw了，页显示地址 <code>192.168.10.169</code>（WiFi）、端口 <code>3000</code>、WebUI「已启动」；登录与 LLM 状态为空，配对码需点击「获取」。</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/719bb7695c091d82b30e3c490bd0940d.jpg" srcset="/img/loading.gif" lazyload alt="e4a1b19f2f654206b14d50bcecb85bea"></p>
+<p>浏览器访问 <code>http://&lt;设备IP&gt;:3000</code> 进入 WebUI 仪表盘。此时「提供者&#x2F;模型」显示为占位符 <code>Custom:https://Xx...</code> &#x2F; <code>xxxxxxxxxx</code>，组件健康中 ChannelQq 为 Error（重启 4 次）。</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/7cf53945f79341e0e311a1dbc43e304d.png" srcset="/img/loading.gif" lazyload alt="image-20261208231132632"></p>
+<p>接下来是配置模型，在 WebUI 的 <code>Config → Providers → DeepSeek</code> 页面填写 <code>api-key</code>，模型使用 <code>deepseek-flash</code>。</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/b831c870aeed2b6e77dbb94f2fb7dcf3.png" srcset="/img/loading.gif" lazyload alt="image-20261208231431285"></p>
+<p>下面验证模型，在 WebUI 对话页依次发送「你好」「你是什么模型」，回复内容为：</p>
+<blockquote>
+<p>我当前运行的是 deepseek-flash 模型，部署在 Hi3516CV610 开发板上。</p>
+</blockquote>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/005ef3854a71c4c9b2e5dd870a002f61.png" srcset="/img/loading.gif" lazyload alt="image-20261208233531820"></p>
+<p>配置生效后，仪表盘显示提供者&#x2F;模型 <code>Deepseek / deepseek-flash</code>，频道 <code>QQ Official</code> 活跃，组件健康 <code>Gateway</code> Ok，已配对。</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/661b7ca1a621b722c3f7d7e070eff719.png" srcset="/img/loading.gif" lazyload alt="image-20261208233545886"></p>
+<p>下面尝试接入QQ，在 <a target="_blank" rel="noopener" href="https://q.qq.com/#/apps">QQ开放平台</a> 创建机器人，昵称 <code>cv610</code>、简介 <code>zeroclaw</code>。</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/3dfe48fb26f79c3d70435b7447096f49.png" srcset="/img/loading.gif" lazyload alt="image-20261208233704194"></p>
+<p>这里随便写</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/4a006ef512a8c92118234ed2fe9b6b50.png" srcset="/img/loading.gif" lazyload alt="image-20261208233742393"></p>
+<p>创建完成后，机器人管理后台显示状态「在线」。</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/14d31100416d9ff73ee26a8853d0f4a7.png" srcset="/img/loading.gif" lazyload alt="image-20261208234615808"></p>
+<p>在这里配置qq</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/3dfc1b89a3887c5440ba4d17a1207e08.png" srcset="/img/loading.gif" lazyload alt="image-20261209235112413"></p>
+<p>配置完成后显示在线，可以对话了</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/fea8c060f114e2b5b50d043fcb4a8cd0.png" srcset="/img/loading.gif" lazyload alt="image-20261209232442102"></p>
+<h3 id="4-2-设置页"><a href="#4-2-设置页" class="headerlink" title="4.2 设置页"></a>4.2 设置页</h3><p>设置页还有很多其他功能</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/591ad96e1830cad028628e0de7385cdf.jpg" srcset="/img/loading.gif" lazyload alt="29b4b6a82f66fa0e7756203463b91aa3"></p>
+<h3 id="4-3-视频预览"><a href="#4-3-视频预览" class="headerlink" title="4.3 视频预览"></a>4.3 视频预览</h3><p>可以实时查看画面</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/2be8586bd133c16206dffa0055754bd8.jpg" srcset="/img/loading.gif" lazyload alt="11c4fd04fa301e4ec5747ba051cf76b6"></p>
+<h3 id="4-4-RTSP拉流"><a href="#4-4-RTSP拉流" class="headerlink" title="4.4 RTSP拉流"></a>4.4 RTSP拉流</h3><p>可以实时看到码率等信息</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/57f0a52b2b3fe12eb34bea5d749c3601.jpg" srcset="/img/loading.gif" lazyload alt="620e2b1ee9c9d9a5461a475c16ae77cc"></p>
+<p>摄像头画面通过 RTSP 点播，地址为 <code>rtsp://&lt;设备IP&gt;:554/livestream/0</code>，VLC 可直接播放实时画面。</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/8234d2d5845781ab1a850ffe616fe7f9.png" srcset="/img/loading.gif" lazyload alt="image-20261209235423753"></p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%BC%80%E5%8F%91%E6%9D%BF%E6%B5%8B%E8%AF%84/" class="category-chain-item">开发板测评</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/" class="print-no-link">#嵌入式硬件</a>
+      
+        <a href="/tags/CV610/" class="print-no-link">#CV610</a>
+      
+        <a href="/tags/%E5%BC%80%E5%8F%91%E6%9D%BF%E6%B5%8B%E8%AF%84/" class="print-no-link">#开发板测评</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>CV610 开箱体验</div>
+      <div>https://lx2035.github.io/2026/12/08/cv610-01-开箱体验/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月8日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2026/12/10/cv610-02-%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA%E4%B8%8E%E5%9B%BA%E4%BB%B6%E7%83%A7%E5%BD%95/" title="CV610 开发环境搭建与固件烧录">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">CV610 开发环境搭建与固件烧录</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/06/28/rt-thread/" title="rt_thread">
+                        <span class="hidden-mobile">rt_thread</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

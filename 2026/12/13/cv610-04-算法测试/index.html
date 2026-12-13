@@ -1,0 +1,1406 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="CV610 的 NPU 是 1 TOPS。这块我想把链路拆开看，不只看结果：软件栈怎么分层，检测组件怎么调，模型怎么加载，输出怎么解析。 板子是芯查查给的测评，算法这块单独拎出来测了一轮。 这次在实机上跑了 aidetect、aivsr、ResNet50 和 YOLOv8 端到端。YOLOv8 改完传感器配置、再把 MMZ 加大到 96M 之后跑通了，717 帧推理零错误。sample_strea">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CV610 算法测试（NPU）">
+<meta property="og:url" content="https://lx2035.github.io/2026/12/13/cv610-04-%E7%AE%97%E6%B3%95%E6%B5%8B%E8%AF%95/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="CV610 的 NPU 是 1 TOPS。这块我想把链路拆开看，不只看结果：软件栈怎么分层，检测组件怎么调，模型怎么加载，输出怎么解析。 板子是芯查查给的测评，算法这块单独拎出来测了一轮。 这次在实机上跑了 aidetect、aivsr、ResNet50 和 YOLOv8 端到端。YOLOv8 改完传感器配置、再把 MMZ 加大到 96M 之后跑通了，717 帧推理零错误。sample_strea">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/67dd6a37efb70718fc84772c6cbb67fc.png">
+<meta property="og:image" content="https://lx2035.github.io/images/serial-yolo.png">
+<meta property="og:image" content="https://lx2035.github.io/images/algo-npu.png">
+<meta property="og:image" content="https://lx2035.github.io/images/algo-aidetect.png">
+<meta property="og:image" content="https://lx2035.github.io/images/algo-aidetect.png">
+<meta property="og:image" content="https://lx2035.github.io/images/algo-aidetect.png">
+<meta property="og:image" content="https://lx2035.github.io/images/algo-testdir.png">
+<meta property="og:image" content="https://lx2035.github.io/images/algo-testdir.png">
+<meta property="og:image" content="https://lx2035.github.io/images/detect-boxed.jpg">
+<meta property="og:image" content="https://lx2035.github.io/images/algo-datadir.png">
+<meta property="og:image" content="https://lx2035.github.io/images/algo-batch.png">
+<meta property="og:image" content="https://lx2035.github.io/images/algo-faces.png">
+<meta property="og:image" content="https://lx2035.github.io/images/algo-aivsr.png">
+<meta property="og:image" content="https://lx2035.github.io/images/algo-aivsr.png">
+<meta property="og:image" content="https://lx2035.github.io/images/algo-npu.png">
+<meta property="og:image" content="https://lx2035.github.io/images/algo-resnet.png">
+<meta property="og:image" content="https://lx2035.github.io/images/serial-yolo.png">
+<meta property="og:image" content="https://lx2035.github.io/images/algo-aidetect.png">
+<meta property="og:image" content="https://lx2035.github.io/images/algo-npu.png">
+<meta property="og:image" content="https://lx2035.github.io/images/algo-aivsr-flood.png">
+<meta property="article:published_time" content="2026-12-13T13:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-13T13:12:19.513Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="CV610">
+<meta property="article:tag" content="NPU">
+<meta property="article:tag" content="嵌入式硬件">
+<meta property="article:tag" content="目标检测">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://typoralx2035.s3.bitiful.net/2026/12/67dd6a37efb70718fc84772c6cbb67fc.png">
+  
+  
+  
+  <title>CV610 算法测试（NPU） - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="CV610 算法测试（NPU）"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-13 21:00" pubdate>
+          2026年12月13日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          12k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          99 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">CV610 算法测试（NPU）</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>CV610 的 NPU 是 1 TOPS。这块我想把链路拆开看，不只看结果：软件栈怎么分层，检测组件怎么调，模型怎么加载，输出怎么解析。</p>
+<p>板子是芯查查给的测评，算法这块单独拎出来测了一轮。</p>
+<p>这次在实机上跑了 aidetect、aivsr、ResNet50 和 YOLOv8 端到端。YOLOv8 改完传感器配置、再把 MMZ 加大到 96M 之后跑通了，717 帧推理零错误。<code>sample_stream_ai</code> 需要完整 UVC 镜像，没在当前 IPC 镜像上跑。能跑通的、跑不通的都按实际输出记。</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/67dd6a37efb70718fc84772c6cbb67fc.png" srcset="/img/loading.gif" lazyload alt="image-20261213195648693"></p>
+<p>跑完的结论大概是这样的：</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>状态</th>
+<th>实测结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>aidetect 离线检测</td>
+<td>通过</td>
+<td>人形 conf 0.85，单帧推理 49.7ms</td>
+</tr>
+<tr>
+<td>aivsr 人脸注册&#x2F;比对</td>
+<td>通过</td>
+<td>同图 0.999999，异人 0.100804</td>
+</tr>
+<tr>
+<td>ResNet50 单次推理</td>
+<td>通过</td>
+<td>top1 0.883301，class 399</td>
+</tr>
+<tr>
+<td>YOLOv8 端到端</td>
+<td>通过</td>
+<td>96M MMZ 下 717 帧零错误；阈值 0.3 时 559 帧有检出，NPU 硬件占用 96%</td>
+</tr>
+<tr>
+<td>sample_stream_ai 实时链路</td>
+<td>未运行</td>
+<td>需要 UVC 完整镜像和 80M MMZ</td>
+</tr>
+</tbody></table>
+<p><img src="/images/serial-yolo.png" srcset="/img/loading.gif" lazyload alt="yolov8 在 IPC 应用里启动并持续检出目标"></p>
+<h2 id="1、软件栈"><a href="#1、软件栈" class="headerlink" title="1、软件栈"></a>1、软件栈</h2><p>从上到下三层：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs text">应用层      aidetect 组件 / svp_acl 调用<br>运行时      libsvp_acl.so（模型加载、数据集、任务执行）<br>驱动层      NPU 驱动 + MMZ 内存管理<br></code></pre></td></tr></table></figure>
+
+<p>驱动层往下还有一个 <code>/dev/svp_npu</code> 设备节点。应用不直接碰它，全靠 <code>libsvp_acl.so</code> 里的 ioctl 往下走。所以应用层看到的只有 API，NPU 的中断、任务调度都在驱动里。</p>
+<p>几个概念先立住：</p>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>.om</code></td>
+<td>离线模型，ATC 转出来的，板端只认这个</td>
+</tr>
+<tr>
+<td>MMZ</td>
+<td>媒体内存区，模型和输入输出都从这里分配</td>
+</tr>
+<tr>
+<td>dataset</td>
+<td>一次推理的输入输出描述，绑定 MMZ 地址和尺寸</td>
+</tr>
+<tr>
+<td>AIPP</td>
+<td>模型前置处理，色域转换、归一化，能在 NPU 里做</td>
+</tr>
+</tbody></table>
+<p>板端两个节点能看状态：</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs sh"><span class="hljs-built_in">ls</span> /proc/umap | grep -E <span class="hljs-string">&quot;svp_npu|ive&quot;</span><br><span class="hljs-built_in">cat</span> /proc/umap/svp_npu<br></code></pre></td></tr></table></figure>
+
+<p><code>ive</code> 是视觉算子，运动侦测用它。<code>svp_npu</code> 是推理引擎。</p>
+<p><img src="/images/algo-npu.png" srcset="/img/loading.gif" lazyload alt="cat &#x2F;proc&#x2F;umap&#x2F;svp_npu：模型数、流数、中断统计"></p>
+<h2 id="2、检测组件怎么用"><a href="#2、检测组件怎么用" class="headerlink" title="2、检测组件怎么用"></a>2、检测组件怎么用</h2><p>SDK 在 svp_acl 上面封了一层 aidetect 组件。<code>ai_component</code> 样例用的就是这层。比自己拼 dataset 省事。</p>
+<p>aidetect 把模型加载、通道管理、结果解析都包好了。自己拼 svp_acl 的话这几步都得写，dataset 的地址绑定尤其烦。代价是灵活性差一些，输出结构是固定的。</p>
+<h3 id="2-1-模型加载有两种模式"><a href="#2-1-模型加载有两种模式" class="headerlink" title="2.1 模型加载有两种模式"></a>2.1 模型加载有两种模式</h3><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-keyword">typedef</span> <span class="hljs-class"><span class="hljs-keyword">enum</span> &#123;</span><br>    OT_AIDETECT_MODEL_LOAD_FROM_MEMORY = <span class="hljs-number">0</span>,<br>    OT_AIDETECT_MODEL_LOAD_FROM_PATH = <span class="hljs-number">1</span>,<br>&#125; ...<br></code></pre></td></tr></table></figure>
+
+<p><strong>从文件路径加载</strong>，最简单：把路径和字符串长度填进 <code>input_model</code>。</p>
+<p><strong>从内存加载</strong>，多两步：先在 MMZ 里分配一块和文件一样大的内存，把模型读进去，再把指针交给组件。</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs c">td_s32 ret = ss_mpi_sys_mmz_alloc(&amp;mem.phys_addr, &amp;mem.virt_addr,<br>                                  TD_NULL, TD_NULL, file_size);<br>ret = sample_common_ai_read_file(model_path, file_size, mem.virt_addr);<br>input_model.model = mem.virt_addr;<br>input_model.size = file_size;<br></code></pre></td></tr></table></figure>
+
+<p>样例默认走内存模式。好处是模型常驻 MMZ，多帧推理不用重复读盘。</p>
+<h3 id="2-2-建立通道"><a href="#2-2-建立通道" class="headerlink" title="2.2 建立通道"></a>2.2 建立通道</h3><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs c">ot_aidetect_chn_attr chn_attr = &#123;<span class="hljs-number">0</span>&#125;;<br>ret = ss_mpi_aidetect_create_chn(<span class="hljs-number">0</span>, &amp;input_model, &amp;chn_attr);<br></code></pre></td></tr></table></figure>
+
+<p>通道号从 0 开始。建完能读模型信息：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs c">ot_aidetect_model_info info;<br>ss_mpi_aidetect_get_model_info(<span class="hljs-number">0</span>, &amp;info);<br><span class="hljs-comment">/* info.size      模型支持的输入尺寸</span><br><span class="hljs-comment"> * info.class_num 类别数</span><br><span class="hljs-comment"> * info.classes[] 类别列表 */</span><br></code></pre></td></tr></table></figure>
+
+<p>这一步能直接确认模型对不对：类别数和输入尺寸和预期不一致，后面全是错的。</p>
+<p><img src="/images/algo-aidetect.png" srcset="/img/loading.gif" lazyload alt="aidetect 打印的模型类别数、通道属性和检出结果"></p>
+<h3 id="2-3-通道属性：跟踪和运动状态"><a href="#2-3-通道属性：跟踪和运动状态" class="headerlink" title="2.3 通道属性：跟踪和运动状态"></a>2.3 通道属性：跟踪和运动状态</h3><p><code>ot_aidetect_chn_attr</code> 里有两组按类别配的开关：</p>
+<table>
+<thead>
+<tr>
+<th>数组</th>
+<th>字段</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>track_class_attr[]</code></td>
+<td><code>track_en</code></td>
+<td>该类目标是否跟踪，跟踪了才有稳定 id</td>
+</tr>
+<tr>
+<td><code>motion_class_attr[]</code></td>
+<td><code>md_en</code></td>
+<td>该类目标是否判断运动&#x2F;静止</td>
+</tr>
+<tr>
+<td></td>
+<td><code>md_motion2StillThresh</code></td>
+<td>运动判静止的阈值，样例用 0.97</td>
+</tr>
+<tr>
+<td></td>
+<td><code>md_still2MotionThresh</code></td>
+<td>静止判运动的阈值，样例用 0.95</td>
+</tr>
+</tbody></table>
+<p>样例只给人形和车辆开跟踪、开运动判断。这两个阈值是经验值，阈值越低越容易判成静止。</p>
+<p><img src="/images/algo-aidetect.png" srcset="/img/loading.gif" lazyload alt="通道属性：track type 1、2 开跟踪，motion type 1、2 开运动判断"></p>
+<p>输出里的 <code>track_status</code>、<code>motion_status</code> 就是这两个开关的产物。</p>
+<h3 id="2-4-跑模型"><a href="#2-4-跑模型" class="headerlink" title="2.4 跑模型"></a>2.4 跑模型</h3><p>流程四步：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-comment">/* 1. 按图片尺寸建一个 NV21 帧（MMZ 里分配） */</span><br>sample_common_ai_create_nv21_frame(&amp;image_size, &amp;frame);<br><br><span class="hljs-comment">/* 2. 把 yuv 文件读进帧 */</span><br>sample_common_ai_read_nv21_frame(path, &amp;frame);<br><br><span class="hljs-comment">/* 3. 准备结果容器 */</span><br>sample_aidetect_init_result(&amp;result);<br><br><span class="hljs-comment">/* 4. 推理 */</span><br>ss_mpi_aidetect_process(<span class="hljs-number">0</span>, &amp;frame, &amp;result);<br></code></pre></td></tr></table></figure>
+
+<p>结果容器是按类别分组的数组：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs c">ot_aidetect_result_array result;<br>result.class_num;                 <span class="hljs-comment">/* 类别数 */</span><br>result.object_class[i].class_type;<br>result.object_class[i].object_num;   <span class="hljs-comment">/* 该类检出几个 */</span><br>result.object_class[i].objects[j];   <span class="hljs-comment">/* 每个目标的细节 */</span><br></code></pre></td></tr></table></figure>
+
+<p>每个目标的字段：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>detect_rect</code></td>
+<td>框，x&#x2F;y&#x2F;width&#x2F;height</td>
+</tr>
+<tr>
+<td><code>detect_confidence</code></td>
+<td>置信度</td>
+</tr>
+<tr>
+<td><code>track_id</code></td>
+<td>跟踪编号，同一目标连续帧不变</td>
+</tr>
+<tr>
+<td><code>track_status</code></td>
+<td>跟踪状态</td>
+</tr>
+<tr>
+<td><code>motion_status</code></td>
+<td>运动状态</td>
+</tr>
+</tbody></table>
+<p>这就是终端里那行输出的来源，实机跑出来是：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs text">type:1  id:1  conf:0.850000 [x: 645, y:  94, width: 340, height: 918] [track_status 0, motion_status 1]<br></code></pre></td></tr></table></figure>
+
+<p><img src="/images/algo-aidetect.png" srcset="/img/loading.gif" lazyload alt="实机检出：type 1，conf 0.85，框 645,94 340×918"></p>
+<h2 id="3、离线跑一遍-ai-component"><a href="#3、离线跑一遍-ai-component" class="headerlink" title="3、离线跑一遍 ai_component"></a>3、离线跑一遍 ai_component</h2><h3 id="3-1-程序和库"><a href="#3-1-程序和库" class="headerlink" title="3.1 程序和库"></a>3.1 程序和库</h3><p>SDK 里已经带了编好的 <code>sample_aidetect</code>，离线检测不依赖 OS04D10 驱动，直接用就行。要自己编，在 <code>samples/mpp/svp/ai_component/aidetect</code> 下 <code>make</code> 即可。</p>
+<p>这次没有再用 <code>build.sh</code> 切案例，避免把板上的 IPC 应用和镜像搅乱。直接用 SDK 预编译产物 + <code>soc/libs/musl</code> 下的 <code>.so</code>。</p>
+<p>预编译产物在 <code>sdk/Hi3516CV610/samples/mpp/svp/ai_component/aidetect/sample_aidetect</code>，拷上去就能跑，不用编。</p>
+<p><code>soc/libs/musl</code> 下面有 198 个文件，<code>.a</code> 和 <code>.so</code> 都在，只拷 <code>.so</code> 就够，静态库板端用不上。</p>
+<p><img src="/images/algo-testdir.png" srcset="/img/loading.gif" lazyload alt="板端 test_dir 结构，samples&#x2F;out&#x2F;soc&#x2F;svp_npu 四块"></p>
+<h3 id="3-2-组测试目录"><a href="#3-2-组测试目录" class="headerlink" title="3.2 组测试目录"></a>3.2 组测试目录</h3><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs sh">SDK_PATH=sdk/Hi3516CV610<br><span class="hljs-built_in">mkdir</span> -p test_dir/samples/mpp/svp test_dir/out test_dir/soc/libs/musl test_dir/svp_npu/data/model<br><span class="hljs-built_in">cp</span> -a <span class="hljs-string">&quot;<span class="hljs-variable">$SDK_PATH</span>/samples/mpp/svp/ai_component/aidetect&quot;</span> test_dir/samples/mpp/svp/ai_component/<br><span class="hljs-built_in">cp</span> -a <span class="hljs-string">&quot;<span class="hljs-variable">$SDK_PATH</span>/samples/mpp/svp/ai_component/aivsr&quot;</span>   test_dir/samples/mpp/svp/ai_component/<br><span class="hljs-built_in">cp</span> -a <span class="hljs-string">&quot;<span class="hljs-variable">$SDK_PATH</span>/output/mpp/model/aidetect&quot;</span> test_dir/out/model/<br><span class="hljs-built_in">cp</span> -a <span class="hljs-string">&quot;<span class="hljs-variable">$SDK_PATH</span>/output/mpp/model/aivsr&quot;</span>    test_dir/out/model/<br>find <span class="hljs-string">&quot;<span class="hljs-variable">$SDK_PATH</span>/soc/libs/musl&quot;</span> -maxdepth 1 -name <span class="hljs-string">&#x27;*.so*&#x27;</span> -<span class="hljs-built_in">exec</span> <span class="hljs-built_in">cp</span> -a &#123;&#125; test_dir/soc/libs/musl/ \;<br><span class="hljs-built_in">cp</span> <span class="hljs-string">&quot;<span class="hljs-variable">$SDK_PATH</span>/samples/mpp/svp/svp_npu/sample_svp_npu_main&quot;</span> test_dir/svp_npu/<br><span class="hljs-built_in">cp</span> <span class="hljs-string">&quot;<span class="hljs-variable">$SDK_PATH</span>/samples/mpp/svp/svp_npu/data/model/yolov8.om&quot;</span> test_dir/svp_npu/data/model/<br></code></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs text">test_dir/<br>├── samples/mpp/svp/ai_component/<br>│   ├── aidetect/          # 检测程序 + 测试图<br>│   └── aivsr/             # 识别程序<br>├── out/model/<br>│   ├── aidetect/*.bin<br>│   └── aivsr/vsr_fr.bin<br>├── soc/libs/musl/*.so*    # 198 个里只拷 .so<br>└── svp_npu/<br>    ├── sample_svp_npu_main<br>    └── data/model/yolov8.om<br></code></pre></td></tr></table></figure>
+
+<h3 id="3-3-推给板子"><a href="#3-3-推给板子" class="headerlink" title="3.3 推给板子"></a>3.3 推给板子</h3><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs sh">tar czf ai_test.tgz test_dir<br></code></pre></td></tr></table></figure>
+
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs powershell">curl.exe <span class="hljs-literal">-T</span> .\ai_test.tgz tftp://&lt;板IP&gt;/<br></code></pre></td></tr></table></figure>
+
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs sh"><span class="hljs-built_in">mkdir</span> -p /mnt/test_dir<br>tar xzf /mnt/ai_test.tgz -C /mnt/test_dir --strip-components=1<br><span class="hljs-built_in">export</span> LD_LIBRARY_PATH=/mnt/test_dir/soc/libs/musl:<span class="hljs-variable">$LD_LIBRARY_PATH</span><br></code></pre></td></tr></table></figure>
+
+<p>板子上的 tftpd 根目录是 <code>/mnt</code>，传上去直接落在 SD 卡。解包后 <code>test_dir</code> 占 53M。</p>
+<p><img src="/images/algo-testdir.png" srcset="/img/loading.gif" lazyload alt="解包后 test_dir 占用 160MB，挂在 SD 卡上"></p>
+<h3 id="3-4-跑检测结果"><a href="#3-4-跑检测结果" class="headerlink" title="3.4 跑检测结果"></a>3.4 跑检测结果</h3><p>先把 IPC 应用和它的守护循环停掉，避免抢 MPP：</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs sh">killall ipc_app<br><span class="hljs-built_in">kill</span> &lt;S99ipc 循环 PID&gt;<br></code></pre></td></tr></table></figure>
+
+<p>然后：</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs sh"><span class="hljs-built_in">cd</span> /mnt/test_dir/samples/mpp/svp/ai_component/aidetect<br><span class="hljs-built_in">chmod</span> +x sample_aidetect<br><span class="hljs-built_in">export</span> LD_LIBRARY_PATH=/mnt/test_dir/soc/libs/musl:<span class="hljs-variable">$LD_LIBRARY_PATH</span><br>./sample_aidetect -i ./data/hvf_image_hor_1920x1080.yuv \<br>  -m /mnt/test_dir/out/model/aidetect/det_hvf_hor.bin -s 1920x1080 -v<br></code></pre></td></tr></table></figure>
+
+<p>实机输出：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs text">model support frame width: 768, model support frame height: 448<br>model support class num: 3<br>model support class type:| 0 | 1 | 2 |<br>detect type:0, threshold: 0.490000, track_missing_frame_num: 30<br>detect type:1, threshold: 0.570000, track_missing_frame_num: 30<br>detect type:2, threshold: 0.610000, track_missing_frame_num: 30<br>==================== Frame ====================<br>type:1  id:1  conf:0.850000 [x: 645, y:  94, width: 340, height: 918] [track_status 0, motion_status 1]<br></code></pre></td></tr></table></figure>
+
+<p>实机是 0.85，框的位置也和示例差几十像素。模型没变，是图片和阈值共同作用的结果，以实测为准。</p>
+<p><img src="/images/detect-boxed.jpg" srcset="/img/loading.gif" lazyload alt="检测原图按实测坐标画框，645,94 340×918 正好套住人"></p>
+<p>参数：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-i</code></td>
+<td>图片路径或目录</td>
+</tr>
+<tr>
+<td><code>-m</code></td>
+<td>模型路径</td>
+</tr>
+<tr>
+<td><code>-s</code></td>
+<td>分辨率，宽 x 高</td>
+</tr>
+<tr>
+<td><code>-v</code></td>
+<td>走路径加载，不加走内存加载</td>
+</tr>
+<tr>
+<td><code>-o</code></td>
+<td>结果写文件</td>
+</tr>
+</tbody></table>
+<h3 id="3-5-模型和图片的对应关系"><a href="#3-5-模型和图片的对应关系" class="headerlink" title="3.5 模型和图片的对应关系"></a>3.5 模型和图片的对应关系</h3><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>检测目标</th>
+<th>配套图片</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>det_hvf_hor.bin</code></td>
+<td>人形+车辆+人脸（横向）</td>
+<td><code>hvf_image_hor_1920x1080.yuv</code></td>
+</tr>
+<tr>
+<td><code>det_hvf_ver.bin</code></td>
+<td>人形+车辆+人脸（纵向）</td>
+<td><code>hvf_image_ver_1080x1920.yuv</code></td>
+</tr>
+<tr>
+<td><code>det_hvf_hor_ll_lite.bin</code></td>
+<td>同上，精简版</td>
+<td>横向图</td>
+</tr>
+<tr>
+<td><code>det_hvf_ver_ll_lite.bin</code></td>
+<td>同上，纵向精简版</td>
+<td>纵向图</td>
+</tr>
+<tr>
+<td><code>det_pet_hor.bin</code></td>
+<td>宠物</td>
+<td><code>pet_image_hor_640x384.yuv</code></td>
+</tr>
+<tr>
+<td><code>det_pkg_hor.bin</code></td>
+<td>包裹</td>
+<td><code>pkg_image_hor_1920x1080.yuv</code></td>
+</tr>
+</tbody></table>
+<p>分辨率对不上或者模型配错，置信度会全乱。</p>
+<p><img src="/images/algo-datadir.png" srcset="/img/loading.gif" lazyload alt="aidetect 的 data 目录，1920×1080 和 640×384 混在一起"></p>
+<h3 id="3-6-批量"><a href="#3-6-批量" class="headerlink" title="3.6 批量"></a>3.6 批量</h3><p><code>-i</code> 传目录会按字典序全跑，但目录里所有图必须同分辨率。SDK 的 <code>data/</code> 混了 640×384、1080×1920，直接拿它批量会错，先挑同尺寸的图：</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs sh"><span class="hljs-built_in">mkdir</span> -p /mnt/test_dir/batch<br><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> $(<span class="hljs-built_in">seq</span> 0 19); <span class="hljs-keyword">do</span><br>  <span class="hljs-built_in">cp</span> ./data/hvf_image_hor_1920x1080.yuv /mnt/test_dir/batch/img<span class="hljs-variable">$i</span>.yuv<br><span class="hljs-keyword">done</span><br><span class="hljs-keyword">time</span> ./sample_aidetect -i /mnt/test_dir/batch \<br>  -m /mnt/test_dir/out/model/aidetect/det_hvf_hor.bin -s 1920x1080 -v<br></code></pre></td></tr></table></figure>
+
+<p>实机 20 帧墙钟 5.80 秒，但 <code>user 0.28s / sys 4.29s</code>，时间基本花在从 SD 卡读 20 张 3MB 的 YUV。单帧推理本身约 49.7ms，见第 6 节。</p>
+<p><img src="/images/algo-batch.png" srcset="/img/loading.gif" lazyload alt="20 帧批量：real 几秒，user 和 sys 很小，时间花在读 SD 卡"></p>
+<h2 id="4、人脸识别-aivsr"><a href="#4、人脸识别-aivsr" class="headerlink" title="4、人脸识别 aivsr"></a>4、人脸识别 aivsr</h2><h3 id="4-1-原理"><a href="#4-1-原理" class="headerlink" title="4.1 原理"></a>4.1 原理</h3><p>不是分类，是特征比对：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs text">注册图 → 特征向量 → 存文件<br>测试图 → 特征向量 → 和底库逐个算余弦相似度 → 取最高分<br></code></pre></td></tr></table></figure>
+
+<p>底库就是一个 txt，一行一个特征向量。</p>
+<p>512 维的特征存成文本，一行几百个浮点数。注册一个人写一个文件，比对的时候把目录下所有文件读一遍算余弦相似度，取最高的那个。</p>
+<h3 id="4-2-准备正脸图"><a href="#4-2-准备正脸图" class="headerlink" title="4.2 准备正脸图"></a>4.2 准备正脸图</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs bash">ffmpeg -i face1.jpg \<br>  -vf <span class="hljs-string">&quot;scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:black&quot;</span> \<br>  -pix_fmt nv21 face_1920x1080.yuv<br></code></pre></td></tr></table></figure>
+
+<p>必须 pad 保持比例。直接 scale 脸会变形，检测这步就失败了。</p>
+<p>这次用 OpenCV 自带的 <code>lena.jpg</code> 和 <code>messi5.jpg</code> 各转一张 1920×1080 NV21，分别当同一个人和陌生人：</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs sh">ffmpeg -i lena.jpg \<br>  -vf <span class="hljs-string">&quot;scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:black&quot;</span> \<br>  -pix_fmt nv21 lena_1920x1080.yuv<br></code></pre></td></tr></table></figure>
+
+<p>两张图都传到 aivsr 目录下。</p>
+<p><img src="/images/algo-faces.png" srcset="/img/loading.gif" lazyload alt="lena 和 messi 两张 1920×1080 NV21，以及注册好的 database"></p>
+<h3 id="4-3-注册和比对"><a href="#4-3-注册和比对" class="headerlink" title="4.3 注册和比对"></a>4.3 注册和比对</h3><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs sh"><span class="hljs-built_in">cd</span> /mnt/test_dir/samples/mpp/svp/ai_component/aivsr<br></code></pre></td></tr></table></figure>
+
+<p><strong>必须在 aivsr 目录里跑</strong>。程序按写死的相对路径 <code>../../../../../out/model/aivsr/vsr_fr.bin</code> 找模型，换目录会报 <code>realpath for model failed</code>。</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs sh"><span class="hljs-built_in">mkdir</span> -p ./database<br>./sample_aivsr -c 2 -p ./lena_1920x1080.yuv -s 1920x1080 \<br>  -n <span class="hljs-string">&quot;person1&quot;</span> -o ./database/person1.txt -v<br></code></pre></td></tr></table></figure>
+
+<p>实机输出：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs text">ss_mpi_aivsr_process the task_type is 2, the face recognized num is 1<br>FR [x: 870, y: 419, width: 302, height: 400], feature is:<br>-0.070749 0.035589 ...<br>==================== save face database====================<br>save the fr database name(person1) and feature into file(./database/person1.txt) success!<br></code></pre></td></tr></table></figure>
+
+<p>特征向量有 512 维，终端会刷一大段，用 <code>grep</code> 只看关键行。</p>
+<p><img src="/images/algo-aivsr.png" srcset="/img/loading.gif" lazyload alt="aivsr 注册：FR 框 870,419 302×400，特征写入 database"></p>
+<p>同一张 Lena 再比对：</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs sh">./sample_aivsr -c 3 -p ./lena_1920x1080.yuv -s 1920x1080 -d ./database -v<br></code></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs text">basedata name is person1<br>, similarity is 0.999999<br>FR match name is: person1<br>, [x: 870, y: 419, width: 302, height: 400]<br></code></pre></td></tr></table></figure>
+
+<p>换 Messi 的图：</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs sh">./sample_aivsr -c 3 -p ./messi_1920x1080.yuv -s 1920x1080 -d ./database -v<br></code></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs text">basedata name is person1<br>, similarity is 0.100804<br>FR match name is: , [x: 807, y: 286, width:  95, height: 127]<br></code></pre></td></tr></table></figure>
+
+<p>阈值：大于 0.7 同一个人。0.3 到 0.7 存疑，小于 0.3 没匹配上。同图 0.999999 是预期，只能证明注册和比对链路通；异人 0.1008 说明底库没乱认。真实水平要同一人的多张不同照片，这次没凑齐。</p>
+<p><img src="/images/algo-aivsr.png" srcset="/img/loading.gif" lazyload alt="同图 0.999999 匹配 person1，异人 0.100804 不匹配"></p>
+<h2 id="5、YOLOv8-端到端"><a href="#5、YOLOv8-端到端" class="headerlink" title="5、YOLOv8 端到端"></a>5、YOLOv8 端到端</h2><h3 id="5-1-样例和模型"><a href="#5-1-样例和模型" class="headerlink" title="5.1 样例和模型"></a>5.1 样例和模型</h3><table>
+<thead>
+<tr>
+<th>东西</th>
+<th>位置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>源码</td>
+<td><code>sdk/Hi3516CV610/samples/mpp/svp/svp_npu/</code></td>
+</tr>
+<tr>
+<td>模型</td>
+<td><code>data/model/yolov8.om</code>，3.7MB</td>
+</tr>
+<tr>
+<td>可执行文件</td>
+<td><code>sample_svp_npu_main</code>，2.1MB</td>
+</tr>
+</tbody></table>
+<p>编 SDK 时一起编出来。</p>
+<p><code>sample_svp_npu_main</code> 是 2.1MB 的产物，依赖的库大部分静态链进去了，所以拷到板子上能直接跑，不用额外带库。</p>
+<h3 id="5-2-它和-aidetect-的区别"><a href="#5-2-它和-aidetect-的区别" class="headerlink" title="5.2 它和 aidetect 的区别"></a>5.2 它和 aidetect 的区别</h3><p>aidetect 是组件封装，输入 NV21 帧，结果结构化返回。YOLOv8 这个样例走的是更底层的 svp_acl：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs text">svp_acl_init → 读模型 → 建 desc → load → 建输入输出 dataset → execute<br></code></pre></td></tr></table></figure>
+
+<p>推理完自己在代码里解析输出、做 NMS、再用 VGS 把框画到帧上。</p>
+<p>输出解析六步，每步都有坑：</p>
+<ol>
+<li>从 <code>output0_</code> 读框的数量</li>
+<li>从 <code>output0_0</code> 的四个平面读坐标，xmin、ymin、xmax、ymax</li>
+<li>坐标按 <code>stride/4</code> 步进，不是按字节连续读</li>
+<li>按 <code>640 → 主码流宽</code> 的比例缩放回主码流尺寸</li>
+<li>过 NMS，阈值 0.3</li>
+<li>调 VGS 画框</li>
+</ol>
+<p><strong>第 3 步最容易错。</strong> 输出平面是按 stride 对齐的，直接当连续数组读，框的坐标会串位。</p>
+<h3 id="5-3-输出的关键参数"><a href="#5-3-输出的关键参数" class="headerlink" title="5.3 输出的关键参数"></a>5.3 输出的关键参数</h3><p>YOLO 各版本在代码里有固定配置：</p>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>阈值（两组）</th>
+<th>输出节点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>yolov5</td>
+<td>0.8 &#x2F; 0.8</td>
+<td><code>output0_0</code> &#x2F; <code>output0_</code></td>
+</tr>
+<tr>
+<td>yolov8</td>
+<td>0.8 &#x2F; 0.8</td>
+<td><code>output0_</code> &#x2F; <code>output0_0</code></td>
+</tr>
+</tbody></table>
+<p>yolov8 用两个输出节点（<code>output0_</code> 和 <code>output0_0</code>）。具体哪个是框、哪个是类别，看转换出来的 om.json 最准。</p>
+<p>阈值表里 yolov8 这一行两组值都是 0.8。改这两个数会影响检出松紧，调之前先备份。</p>
+<p>画框用 VGS，硬件画，不占 CPU：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">sample_common_svp_vgs_fill_rect(base_frame, &amp;rect_info, RECT_COLOR);<br></code></pre></td></tr></table></figure>
+
+<h3 id="5-4-板端跑（MMZ-要加到-96M）"><a href="#5-4-板端跑（MMZ-要加到-96M）" class="headerlink" title="5.4 板端跑（MMZ 要加到 96M）"></a>5.4 板端跑（MMZ 要加到 96M）</h3><p>先算一下：VB 一块按 2560×1440 的 YVU422 算是 7.37MB，官方默认 7 块就是 51.6MB；NPU 工作缓存要 12.7MB；模型 3.9MB。56M 系统内存 &#x2F; 72M MMZ 的镜像装不下。我试了几组：</p>
+<table>
+<thead>
+<tr>
+<th>MMZ</th>
+<th>VB 大块数</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>72M</td>
+<td>7（官方）</td>
+<td>VB 池一次分配 51.6MB 失败</td>
+</tr>
+<tr>
+<td>72M</td>
+<td>3 &#x2F; 4 &#x2F; 5</td>
+<td>推理能跑，VENC 送帧报 <code>0xa0088015</code> NO_BUF</td>
+</tr>
+<tr>
+<td>80M</td>
+<td>7</td>
+<td>工作缓存 12.7MB 分配失败</td>
+</tr>
+<tr>
+<td>96M</td>
+<td>7</td>
+<td>全通，送帧零错误</td>
+</tr>
+</tbody></table>
+<p>解法是临时把 MMZ 加到 96M。u-boot 里 <code>setenv bootargs</code> 把 <code>mem=56m</code> 改成 <code>mem=32m</code>，然后 <code>boot</code>，不 <code>saveenv</code>，下次重启就回原配置。驱动加载脚本按 cmdline 选 MMZ：<code>mem=32m</code> 时用 <code>-mmz_start 0x42000000 -mmz_size 96M</code>。跑之前把 IPC 应用和 sdk_server 停掉，媒体资源不能两家抢。</p>
+<p>官方 7 块配置直接跑：</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs sh"><span class="hljs-built_in">cd</span> test_dir/svp_npu<br><span class="hljs-built_in">tail</span> -f /dev/null | ./sample_svp_npu_main a 8 &gt; /tmp/yolo.log 2&gt;&amp;1 &amp;<br></code></pre></td></tr></table></figure>
+
+<p>前面接 <code>tail -f /dev/null</code> 是防样例读 tty 被 SIGTTIN 停掉。跑起来之后：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs text">[YOLO] frame 142 rects 1<br>[YOLO] frame 143 rects 1<br>[YOLO] frame 144 rects 1<br>[YOLO] frame 145 rects 1<br></code></pre></td></tr></table></figure>
+
+<p>VI → VPSS → NPU → VGS → VENC 整条链都活着，编码出的码流文件持续增大。</p>
+<p>检出这里有个阈值的事。官方阈值表里 yolov8 两组都是 0.8，当前对着的房间场景一帧都检不出。把两组改成 0.3 重编再跑，717 帧里 559 帧有检出，连续稳定 1 个目标。说明输出解析、NMS、VGS 画框这套后处理是工作的，0.8 只是太严。</p>
+<p>0.8 这个值是在 COCO 那类通用数据集上调出来的。室内监控目标小、光线杂，置信度普遍偏低，0.8 基本检不出东西。改成 0.3 之后检出率从 0 提到 78%（559&#x2F;717）。</p>
+<p><strong>改阈值要重编</strong>，它是写进代码的常量表，不是运行时配置。</p>
+<p>板端 NPU 状态：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs text">mac_utilization 25<br>hw_utilization 96<br>timeout_err_cnt 0  hw_err_cnt 0  aicpu_err_cnt 0<br></code></pre></td></tr></table></figure>
+
+<p><code>hw_utilization</code> 是最近 1 秒硬件执行时间占比，96% 说明 NPU 基本没闲着。超时、硬件、AICPU 三类错误都是 0。</p>
+<p><img src="/images/algo-npu.png" srcset="/img/loading.gif" lazyload alt="cat &#x2F;proc&#x2F;umap&#x2F;svp_npu：模型数、流数、中断统计"></p>
+<p>同一套 svp_acl 跑 ResNet50（不需要摄像头）是通的：</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs sh">./sample_svp_npu_main 0<br></code></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs text">load model ./data/model/resnet50.om success!<br>load mem_size:26261997, id:17!<br>top 0: value[0.883301], class_id[399]!<br>top 1: value[0.040344], class_id[846]!<br>top 2: value[0.028168], class_id[501]!<br></code></pre></td></tr></table></figure>
+
+<p><img src="/images/algo-resnet.png" srcset="/img/loading.gif" lazyload alt="ResNet50 单次推理：模型加载和 top5 分类结果"></p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>a</code></td>
+<td>端到端：VI → VPSS → SVP_NPU → VGS → VENC</td>
+</tr>
+<tr>
+<td><code>8</code></td>
+<td>模型编号，代码里拼 <code>./data/model/yolov8.om</code></td>
+</tr>
+<tr>
+<td><code>0</code></td>
+<td>ResNet50 单次推理</td>
+</tr>
+<tr>
+<td>退出</td>
+<td>运行中按回车</td>
+</tr>
+</tbody></table>
+<h3 id="5-5-接进-IPC-应用"><a href="#5-5-接进-IPC-应用" class="headerlink" title="5.5 接进 IPC 应用"></a>5.5 接进 IPC 应用</h3><p>样例验证完，把 yolov8 接进了自己的 IPC 应用，做成和运动侦测互斥的可选模式。推理吃 VPSS 小流缩出来的 640×640，检出框用 VGS 画回主码流，事件录像类型记 yolo。内存靠 VPSS 在线模式省掉 VI-YUV 中间池：模型加工作缓存 16.6MB 落进 72M MMZ 后还剩 6.6MB。实测推理 51~101ms 一帧、检出约 4fps，框和事件都实机验证过。集成细节和坑见第三章第 11 节。</p>
+<p><img src="/images/serial-yolo.png" srcset="/img/loading.gif" lazyload alt="yolov8 在 IPC 应用里启动并持续检出目标"></p>
+<h3 id="5-6-跑自己的权重"><a href="#5-6-跑自己的权重" class="headerlink" title="5.6 跑自己的权重"></a>5.6 跑自己的权重</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs text">PyTorch → ONNX（固定 640×640）→ AMCT 量化 → ATC → .om<br></code></pre></td></tr></table></figure>
+
+<p>前提：</p>
+<ol>
+<li>ATC、AMCT 在海思 SVP_NPU 工具包里，Ubuntu 18.04&#x2F;22.04 x86_64，要开发者账号下载</li>
+<li>算子对着 ATC 指南核，SiLU、Split 这些不在表里的要切图或在 CPU 补</li>
+</ol>
+<p>这条路我卡在工具下载，等工具到手补实测。</p>
+<h2 id="6、性能实测"><a href="#6、性能实测" class="headerlink" title="6、性能实测"></a>6、性能实测</h2><h3 id="5-1-单次推理耗时"><a href="#5-1-单次推理耗时" class="headerlink" title="5.1 单次推理耗时"></a>5.1 单次推理耗时</h3><p>在 <code>ss_mpi_aidetect_process</code> 前后打 <code>clock_gettime</code>，打印每帧耗时。跑 20 帧，第一帧算预热：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs text">[TIME] model init 66.08 ms<br>[TIME] infer 52.84 ms<br>[TIME] infer 50.70 ms<br>[TIME] infer 49.44 ms<br>...<br>[TIME] infer 49.74 ms<br></code></pre></td></tr></table></figure>
+
+<p>稳定在 <strong>49.4 ~ 50.1ms</strong>，按 768×448 输入算，单路检测上限约 20fps。第一帧 52.84ms，模型初始化 66.08ms。</p>
+<p>第一帧比后面慢 2ms 左右，是 cache 冷启动。模型初始化那 66ms 单独算，不在推理耗时里面。</p>
+<p><img src="/images/algo-aidetect.png" srcset="/img/loading.gif" lazyload alt="打点打印的每帧推理耗时，50ms 上下"></p>
+<p>20 帧批量的墙钟是 5.80 秒，但 <code>user 0.28s / sys 4.29s</code>，时间花在读 20 张 3MB 的 YUV，不是 NPU。要从 SD 卡连续跑，瓶颈先落在存储。</p>
+<h3 id="5-2-模型加载耗时"><a href="#5-2-模型加载耗时" class="headerlink" title="5.2 模型加载耗时"></a>5.2 模型加载耗时</h3><p>aidetect 的 <code>ss_mpi_aidetect_create_chn</code> 实测 66.08ms，模型在 MMZ 里常驻后不用重复加载。</p>
+<p>ResNet50 的日志能看到模型大小：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs text">load mem_size:26261997, id:17!<br>load model ./data/model/resnet50.om success!<br></code></pre></td></tr></table></figure>
+
+<p>YOLOv8 的模型加载也成功，<code>load mem_size:3875777</code>，96M MMZ 下整条端到端链路跑通，见 5.4。</p>
+<h3 id="5-3-多线程"><a href="#5-3-多线程" class="headerlink" title="5.3 多线程"></a>5.3 多线程</h3><p>样例里 case 1 是多线程版，case 2 是动态 batch。这次没跑，当前 IPC 镜像的 MMZ 余量不够，跑之前要先停应用和 sdk_server，换大 MMZ 镜像：</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs sh">./sample_svp_npu_main 1<br>./sample_svp_npu_main 2<br></code></pre></td></tr></table></figure>
+
+<h3 id="5-4-端到端帧率"><a href="#5-4-端到端帧率" class="headerlink" title="5.4 端到端帧率"></a>5.4 端到端帧率</h3><p><code>sample_stream_ai</code> 这次没跑。YOLOv8 端到端跑通了，但帧率没单独打表，只记了 NPU 硬件占用 96%。IPC 应用自己的 RTSP 是 30fps，但那是纯编码，不含推理：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash">ffprobe -v error -select_streams v:0 -show_entries stream=avg_frame_rate \<br>  -of default=nw=1 rtsp://&lt;板IP&gt;:554/livestream/0<br></code></pre></td></tr></table></figure>
+
+<p>板端看 CPU 和内存：</p>
+<p><img src="/images/algo-npu.png" srcset="/img/loading.gif" lazyload alt="cat &#x2F;proc&#x2F;umap&#x2F;media-mem：MMZ 各块占用"></p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs sh">top -b -n 3 | <span class="hljs-built_in">head</span> -20<br><span class="hljs-built_in">cat</span> /proc/umap/media-mem<br><span class="hljs-built_in">cat</span> /proc/umap/svp_npu<br></code></pre></td></tr></table></figure>
+
+<h2 id="7、调参"><a href="#7、调参" class="headerlink" title="7、调参"></a>7、调参</h2><table>
+<thead>
+<tr>
+<th>想改</th>
+<th>改哪</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>检出松紧</td>
+<td>分数阈值，YOLO 在阈值表里，aidetect 走模型内部</td>
+</tr>
+<tr>
+<td>跟踪开关</td>
+<td><code>track_class_attr[].track_en</code></td>
+</tr>
+<tr>
+<td>运动判断</td>
+<td><code>md_en</code> + 两个阈值 0.97&#x2F;0.95</td>
+</tr>
+<tr>
+<td>输入尺寸</td>
+<td><code>.om</code> 固定的，改了要重新转模型</td>
+</tr>
+<tr>
+<td>归一化参数</td>
+<td>AIPP，色域、均值、方差</td>
+</tr>
+</tbody></table>
+<p><code>md_motion2StillThresh</code> 和 <code>md_still2MotionThresh</code> 这两个最影响误报。人站着不动被判成运动，就是阈值设高了。</p>
+<h2 id="8、踩过的坑"><a href="#8、踩过的坑" class="headerlink" title="8、踩过的坑"></a>8、踩过的坑</h2><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Run realpath for model failed</code></td>
+<td>aivsr 不在自身目录跑</td>
+</tr>
+<tr>
+<td>结果全错</td>
+<td>模型和图片不配套，或 <code>-s</code> 写错</td>
+</tr>
+<tr>
+<td>人脸检不出</td>
+<td>图片没 pad，被拉变形</td>
+</tr>
+<tr>
+<td><code>svp_acl_model_load</code> 报错</td>
+<td>模型缺失或 <code>LD_LIBRARY_PATH</code> 没设</td>
+</tr>
+<tr>
+<td><code>ldd</code> 有 not found</td>
+<td><code>libprotobuf-c</code>、<code>libot_*</code> 没带全</td>
+</tr>
+<tr>
+<td><code>hy006_3814_0011_reg_init failed</code></td>
+<td>预编译样例按 HY006 编的，板上是 OS04D10</td>
+</tr>
+<tr>
+<td><code>0xa0078016</code>，VPSS 取帧失败</td>
+<td>legacy VI 的 data_seq、MIPI RAW 位宽、pic_type 没和 sensor 对齐</td>
+</tr>
+<tr>
+<td><code>0xa0088015</code>，VENC 送帧 NO_BUF</td>
+<td>VB 块数减太多，编码器拿不到缓存；MMZ 够就用官方 7 块</td>
+</tr>
+<tr>
+<td><code>ot_mmb_alloc(svp_npu, 12705536) failed</code></td>
+<td>MMZ 不够。72M&#x2F;80M 都装不下 7 块 VB + 工作缓存，96M 才通</td>
+</tr>
+<tr>
+<td>批量结果全乱</td>
+<td><code>-i</code> 目录混了不同分辨率的图片</td>
+</tr>
+<tr>
+<td>加载模型失败</td>
+<td>MMZ 不够，模型和编码抢内存</td>
+</tr>
+<tr>
+<td>推理结果忽好忽坏</td>
+<td>输入分辨率变了没重转模型</td>
+</tr>
+<tr>
+<td>aivsr 终端刷几百行</td>
+<td>每帧都打印 512 维特征，用 grep 只看 similarity</td>
+</tr>
+</tbody></table>
+<p><img src="/images/algo-aivsr-flood.png" srcset="/img/loading.gif" lazyload alt="aivsr 每帧打印 512 维特征，终端直接刷屏"></p>
+<h2 id="参考"><a href="#参考" class="headerlink" title="参考"></a>参考</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://gitcode.com/HiSpark/hi_aiot_solution_cv610_ev_board/blob/master/samples/ai_component/README.md">Ai Component 开发指南</a></li>
+<li><a target="_blank" rel="noopener" href="https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/zh-CN/samples/Sample%E6%8C%87%E5%AF%BC%E8%AF%B4%E6%98%8E/svp/svp_quick_start.md">SVP NPU 样例说明</a></li>
+<li><a target="_blank" rel="noopener" href="https://gitcode.com/HiSpark/Hi3516CV610/blob/main/docs/zh-CN/tools/SVP_NPU/ATC%E5%B7%A5%E5%85%B7%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/ATC%E5%B7%A5%E5%85%B7%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97.md">ATC 工具使用指南</a></li>
+</ul>
+<p>有问题欢迎指出，仅供个人学习参考。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%BC%80%E5%8F%91%E6%9D%BF%E6%B5%8B%E8%AF%84/" class="category-chain-item">开发板测评</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E7%9B%AE%E6%A0%87%E6%A3%80%E6%B5%8B/" class="print-no-link">#目标检测</a>
+      
+        <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/" class="print-no-link">#嵌入式硬件</a>
+      
+        <a href="/tags/CV610/" class="print-no-link">#CV610</a>
+      
+        <a href="/tags/NPU/" class="print-no-link">#NPU</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>CV610 算法测试（NPU）</div>
+      <div>https://lx2035.github.io/2026/12/13/cv610-04-算法测试/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月13日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/12/13/libpase-PASE%E8%AE%A4%E8%AF%81%E5%8A%9F%E8%83%BD%E8%AE%BE%E8%AE%A1/" title="libpase 的 PASE 认证功能设计记录">
+                        <span class="hidden-mobile">libpase 的 PASE 认证功能设计记录</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

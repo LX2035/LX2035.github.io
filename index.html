@@ -334,6 +334,73 @@
     <article class="col-12 col-md-12 mx-auto index-info">
       <h2 class="index-header">
         
+        <a href="/2026/12/13/cv610-04-%E7%AE%97%E6%B3%95%E6%B5%8B%E8%AF%95/" target="_self">
+          CV610 算法测试（NPU）
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/2026/12/13/cv610-04-%E7%AE%97%E6%B3%95%E6%B5%8B%E8%AF%95/" target="_self">
+        <div>
+          CV610 的 NPU 是 1 TOPS。这块我想把链路拆开看，不只看结果：软件栈怎么分层，检测组件怎么调，模型怎么加载，输出怎么解析。 板子是芯查查给的测评，算法这块单独拎出来测了一轮。 这次在实机上跑了 aidetect、aivsr、ResNet50 和 YOLOv8 端到端。YOLOv8 改完传感器配置、再把 MMZ 加大到 96M 之后跑通了，717 帧推理零错误。sample_strea
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2026-12-13 21:00" pubdate>
+              2026-12-13
+            </time>
+          </div>
+        
+        
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%BC%80%E5%8F%91%E6%9D%BF%E6%B5%8B%E8%AF%84/" class="category-chain-item">开发板测评</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
+        
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            
+              <a href="/tags/%E7%9B%AE%E6%A0%87%E6%A3%80%E6%B5%8B/">#目标检测</a>
+            
+              <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/">#嵌入式硬件</a>
+            
+              <a href="/tags/CV610/">#CV610</a>
+            
+              <a href="/tags/NPU/">#NPU</a>
+            
+          </div>
+        
+      </div>
+    </article>
+  </div>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
         <a href="/2026/12/13/libpase-PASE%E8%AE%A4%E8%AF%81%E5%8A%9F%E8%83%BD%E8%AE%BE%E8%AE%A1/" target="_self">
           libpase 的 PASE 认证功能设计记录
         </a>
@@ -388,6 +455,205 @@
               <a href="/tags/spake2p/">#spake2p</a>
             
               <a href="/tags/pase/">#pase</a>
+            
+          </div>
+        
+      </div>
+    </article>
+  </div>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
+        <a href="/2026/12/12/cv610-03-IPC%E5%8A%9F%E8%83%BD%E5%BC%80%E5%8F%91/" target="_self">
+          CV610 IPC 功能开发
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/2026/12/12/cv610-03-IPC%E5%8A%9F%E8%83%BD%E5%BC%80%E5%8F%91/" target="_self">
+        <div>
+          这块板子是芯查查给的测评。感谢芯查查和海思，官方 sample 跑完之后觉得光测没意思，就动手做了一个自己的 IPC。 要的东西不少：主码流、子码流、RTSP、事件录像、抓拍、网页对讲。代码全部放在本工程里，每个功能一个文件夹，不引用其它 sample 的源文件。 从空目录到能稳定跑，前前后后折腾了一个多礼拜。方案和通道都重排过一轮，128M 内存分布是重点，这里改了好几次。，中间还因为 root
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2026-12-12 21:00" pubdate>
+              2026-12-12
+            </time>
+          </div>
+        
+        
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%BC%80%E5%8F%91%E6%9D%BF%E6%B5%8B%E8%AF%84/" class="category-chain-item">开发板测评</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
+        
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            
+              <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/">#嵌入式硬件</a>
+            
+              <a href="/tags/linux/">#linux</a>
+            
+              <a href="/tags/CV610/">#CV610</a>
+            
+              <a href="/tags/WebRTC/">#WebRTC</a>
+            
+          </div>
+        
+      </div>
+    </article>
+  </div>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
+        <a href="/2026/12/10/cv610-02-%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA%E4%B8%8E%E5%9B%BA%E4%BB%B6%E7%83%A7%E5%BD%95/" target="_self">
+          CV610 开发环境搭建与固件烧录
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/2026/12/10/cv610-02-%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA%E4%B8%8E%E5%9B%BA%E4%BB%B6%E7%83%A7%E5%BD%95/" target="_self">
+        <div>
+          最近拿到了芯查查提供的 CV610 开发板，想跑一下官方的 hi_aiot_solution 源码。这里记录一下 Linux 下的环境搭建、编译和烧录过程。环境是 Windows 11 + WSL2 Ubuntu 22.04，官方文档也是按这个写的。 1、先把 WSL 的网络修好这里先说个坑。板子的固件要在 WSL 里编译，第一步就得能上网。我进系统一看，只有 lo，没有 eth0，/etc/re
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2026-12-10 21:00" pubdate>
+              2026-12-10
+            </time>
+          </div>
+        
+        
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%BC%80%E5%8F%91%E6%9D%BF%E6%B5%8B%E8%AF%84/" class="category-chain-item">开发板测评</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
+        
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            
+              <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/">#嵌入式硬件</a>
+            
+              <a href="/tags/linux/">#linux</a>
+            
+              <a href="/tags/CV610/">#CV610</a>
+            
+              <a href="/tags/%E5%BC%80%E5%8F%91%E6%9D%BF%E6%B5%8B%E8%AF%84/">#开发板测评</a>
+            
+          </div>
+        
+      </div>
+    </article>
+  </div>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
+        <a href="/2026/12/08/cv610-01-%E5%BC%80%E7%AE%B1%E4%BD%93%E9%AA%8C/" target="_self">
+          CV610 开箱体验
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/2026/12/08/cv610-01-%E5%BC%80%E7%AE%B1%E4%BD%93%E9%AA%8C/" target="_self">
+        <div>
+          本文主要介绍开发板开箱与开发环境搭建 1、开箱与组装感谢芯查查和海思，给了这个测评的机会，这次拿到的是Sunniwell CV610 开发套件，外观如下：  内部也很豪华  搜了一下淘宝，对应这个：Sunniwell CV610 DevBoard-淘宝网  代码资料在gitcode上 hi_aiot_solution_cv610_ev_board:基于海思Hi3516CV610的AIoT解决方案项
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2026-12-08 21:00" pubdate>
+              2026-12-08
+            </time>
+          </div>
+        
+        
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%BC%80%E5%8F%91%E6%9D%BF%E6%B5%8B%E8%AF%84/" class="category-chain-item">开发板测评</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
+        
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            
+              <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/">#嵌入式硬件</a>
+            
+              <a href="/tags/CV610/">#CV610</a>
+            
+              <a href="/tags/%E5%BC%80%E5%8F%91%E6%9D%BF%E6%B5%8B%E8%AF%84/">#开发板测评</a>
             
           </div>
         
@@ -555,250 +821,6 @@
           </div>
         
         
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h2 class="index-header">
-        
-        <a href="/2026/06/27/esp-matter/" target="_self">
-          esp-matter
-        </a>
-      </h2>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/2026/06/27/esp-matter/" target="_self">
-        <div>
-          1、esp-matter对应的关系 编译前置： 12source /home/lx/my_work/esp32/esp-idf/export.shsource /home/lx/my_work/esp32/esp-matter/export.sh  编译： 123456idf.py set-target esp32-c3idf.py set-target esp32-s2idf.py set-ta
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2026-06-27 20:31" pubdate>
-              2026-06-27
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/matter/" class="category-chain-item">matter</a>
-  
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/matter/">#matter</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h2 class="index-header">
-        
-        <a href="/2026/06/27/RA4M2-SENSOR%E8%AF%95%E7%94%A8/" target="_self">
-          RA4M2-SENSOR试用
-        </a>
-      </h2>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/2026/06/27/RA4M2-SENSOR%E8%AF%95%E7%94%A8/" target="_self">
-        <div>
-          【RA4M2-SENSOR】开箱与环境搭建 1、开箱与准备首先非常感谢芯查查寄来的RA4M2开发板，由于最近工作比较忙，一直没来得及看仔细研究，最近趁着空闲鼓捣一下使用经历。 开发板大概是这样的：  网上能找的资源大概是：  这个是关于芯片的手册  RA4M2 - 100MHz Arm Cortex-M33 TrustZone, High Integration With Lowest Activ
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2026-06-27 20:24" pubdate>
-              2026-06-27
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/%E8%AF%95%E7%94%A8/" class="category-chain-item">试用</a>
-  
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/mcu/">#mcu</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h2 class="index-header">
-        
-        <a href="/2026/06/27/matter%E8%AF%B4%E6%98%8E/" target="_self">
-          matter说明
-        </a>
-      </h2>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/2026/06/27/matter%E8%AF%B4%E6%98%8E/" target="_self">
-        <div>
-          1、基础文档1. Matter-1.5-Core-Specification.pdf 核心内容： 交互模型 (Interaction Model)、核心数据模型和通信机制。 Matter 的语言和语法： 定义了 Endpoint、Cluster、Attribute 和 Command 的数据结构、编码规则和寻址方式。 交互模型： 详细描述了控制器和设备之间如何发送和接收消息（Read Attrib
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2026-06-27 16:41" pubdate>
-              2026-06-27
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/matter/" class="category-chain-item">matter</a>
-  
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/matter/">#matter</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h2 class="index-header">
-        
-        <a href="/2026/06/27/matter%E7%BC%96%E8%AF%91/" target="_self">
-          matter编译
-        </a>
-      </h2>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/2026/06/27/matter%E7%BC%96%E8%AF%91/" target="_self">
-        <div>
-          1、下载需要的包1234sudo apt-get updatesudo apt-get install -y git gcc g++ pkg-config libssl-dev libdbus-1-dev \libglib2.0-dev libavahi-client-dev ninja-build python3-venv python3-dev \python3-pip unzip libgi
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2026-06-27 16:41" pubdate>
-              2026-06-27
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/matter/" class="category-chain-item">matter</a>
-  
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/matter/">#matter</a>
-            
-          </div>
         
       </div>
     </article>

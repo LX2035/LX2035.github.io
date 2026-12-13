@@ -1,0 +1,1584 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="这块板子是芯查查给的测评。感谢芯查查和海思，官方 sample 跑完之后觉得光测没意思，就动手做了一个自己的 IPC。 要的东西不少：主码流、子码流、RTSP、事件录像、抓拍、网页对讲。代码全部放在本工程里，每个功能一个文件夹，不引用其它 sample 的源文件。 从空目录到能稳定跑，前前后后折腾了一个多礼拜。方案和通道都重排过一轮，128M 内存分布是重点，这里改了好几次。，中间还因为 root">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CV610 IPC 功能开发">
+<meta property="og:url" content="https://lx2035.github.io/2026/12/12/cv610-03-IPC%E5%8A%9F%E8%83%BD%E5%BC%80%E5%8F%91/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="这块板子是芯查查给的测评。感谢芯查查和海思，官方 sample 跑完之后觉得光测没意思，就动手做了一个自己的 IPC。 要的东西不少：主码流、子码流、RTSP、事件录像、抓拍、网页对讲。代码全部放在本工程里，每个功能一个文件夹，不引用其它 sample 的源文件。 从空目录到能稳定跑，前前后后折腾了一个多礼拜。方案和通道都重排过一轮，128M 内存分布是重点，这里改了好几次。，中间还因为 root">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/67dd6a37efb70718fc84772c6cbb67fc.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/4533c35d83c1d3cf0b46006f36b27534.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/139468bb3bdb3ac19c0ed98551b354e8.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/fd508c598c9ddfc927a3121dace22f08.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/c9012ac02ee69845f7ebcf3df6f35073.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/115aa7a8a9f208ff9279152fbc82172c.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/d179c1a05e1a9e9bd8d019855204d91f.png">
+<meta property="og:image" content="https://lx2035.github.io/images/record-frame.jpg">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/4690d9d4bf6fb1db90d9ac30cb787c5b.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/f5441b2cfc3c3286a0c9c96758887cd2.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/4c9171d04547059e9e203ee1d4bb5445.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/93951dd89647168873ff0c130ed82b8a.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/3fb963ccb1d79c7bf34d9eec1390effc.png">
+<meta property="og:image" content="https://lx2035.github.io/images/cmd-ffprobe.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/b02e8f249f1fa08fa5a2bd514b17aabc.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/f33f9fd7f14fc6f4bc49d204eb702a12.png">
+<meta property="og:image" content="https://lx2035.github.io/images/cmd-nm.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/0f2995127d35fa5c1d763516fcfb65b4.png">
+<meta property="og:image" content="https://lx2035.github.io/images/serial-boot.png">
+<meta property="og:image" content="https://lx2035.github.io/images/serial-webrtc.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/05fb67fed915c59b2da23d09cc715df1.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/c37a4266a09c86c9aa7faeb4eb2297b3.png">
+<meta property="og:image" content="https://lx2035.github.io/images/web-main.png">
+<meta property="og:image" content="https://lx2035.github.io/images/serial-libs.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/76e6efa2f8734ec379e90fed4daa2dc3.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/19533a4cc31ffa7e04dbccfe13beb66f.png">
+<meta property="og:image" content="https://lx2035.github.io/images/serial-tmpfs.png">
+<meta property="og:image" content="https://lx2035.github.io/images/serial-webrtc.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/bbf96a97d79a1ca54c2eab8efdbfb3a6.png">
+<meta property="og:image" content="https://lx2035.github.io/images/record-frame.jpg">
+<meta property="og:image" content="https://lx2035.github.io/images/serial-yolo-tmpfs.png">
+<meta property="article:published_time" content="2026-12-12T13:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-13T13:12:19.511Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="CV610">
+<meta property="article:tag" content="WebRTC">
+<meta property="article:tag" content="linux">
+<meta property="article:tag" content="嵌入式硬件">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://typoralx2035.s3.bitiful.net/2026/12/67dd6a37efb70718fc84772c6cbb67fc.png">
+  
+  
+  
+  <title>CV610 IPC 功能开发 - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="CV610 IPC 功能开发"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-12 21:00" pubdate>
+          2026年12月12日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          32k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          264 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">CV610 IPC 功能开发</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>这块板子是芯查查给的测评。感谢芯查查和海思，官方 sample 跑完之后觉得光测没意思，就动手做了一个自己的 IPC。</p>
+<p>要的东西不少：主码流、子码流、RTSP、事件录像、抓拍、网页对讲。代码全部放在本工程里，每个功能一个文件夹，不引用其它 sample 的源文件。</p>
+<p>从空目录到能稳定跑，前前后后折腾了一个多礼拜。方案和通道都重排过一轮，128M 内存分布是重点，这里改了好几次。，中间还因为 rootfs 坏块返工过一次重烧。下面按实际操作的顺序记一遍，能复现的步骤都贴了命令。</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/67dd6a37efb70718fc84772c6cbb67fc.png" srcset="/img/loading.gif" lazyload alt="image-20261213195648693"></p>
+<h2 id="1、方案和通道"><a href="#1、方案和通道" class="headerlink" title="1、方案和通道"></a>1、方案和通道</h2><p>做 IPC 先定出几路流。我按用途拆了四路：</p>
+<ul>
+<li>主码流 2560×1440 H.264，给 RTSP 和录像</li>
+<li>侦测流 768×448@10，给运动侦测</li>
+<li>对讲流 320×180@12 H.264，给 WebRTC</li>
+<li>子码流 1280×720@15 H.264，给第二路 RTSP</li>
+</ul>
+<p>主码流没得选，录像和点播都吃它，分辨率拉满。</p>
+<p>侦测流降了分辨率。IVE 只看画面有没有动，768×448 够用，省带宽也省算力。</p>
+<p>对讲流这里。浏览器那边 OpenH264 是软解，640×360 一帧要 250ms 左右。抖动缓冲撑不住，压到 320×180 才够实时。网上资料常见 640×360 的对讲方案，用在这块板子上不合适。</p>
+<p>编码统一用 H.264，也是因为浏览器对 H.265 支持参差。录像要封 MP4 直接给网页播，H.264 最省事。</p>
+<p>子码流是给远程和小屏加的。720p、800kbps，主码流不受影响。</p>
+<p>也想过砍成两路，对讲直接复用侦测流。但侦测流要小图快跑，对讲要彩色编码，帧率也对不上，合并不划算。</p>
+<p>码率是按实测定的。主码流 1440p30 给 3Mbps，实测一条 14.6 秒的事件片段 5.6MB，折算 3.07Mbps，和设定值对得上。子码流 720p15 给 800kbps，远程看够用。对讲流 320×180@12 给 400kbps，浏览器软解这个量级没问题。</p>
+<p>抓拍那路是 JPEG，不参与录像和点播，编码完自动停，用一次开一次。</p>
+<p>通道分配：</p>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>通道</th>
+<th>参数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>主码流</td>
+<td>VENC0</td>
+<td>H.264，2560×1440，3Mbps</td>
+</tr>
+<tr>
+<td>对讲流</td>
+<td>VENC2</td>
+<td>H.264，320×180@12，400kbps</td>
+</tr>
+<tr>
+<td>子码流</td>
+<td>VENC3</td>
+<td>H.264，1280×720@15，800kbps</td>
+</tr>
+<tr>
+<td>抓拍</td>
+<td>VENC1</td>
+<td>JPEG，768×448</td>
+</tr>
+<tr>
+<td>对讲</td>
+<td>AENC1</td>
+<td>OPUS，16k 单声道</td>
+</tr>
+</tbody></table>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/4533c35d83c1d3cf0b46006f36b27534.png" srcset="/img/loading.gif" lazyload alt="image-20261213195743348"></p>
+<p>屏也顺手接上了。VPSS 另开一组，从 1440p 里裁 3:4 再缩到 240×320，最后绑到 LCD。真正点亮花了不少功夫：默认内核没开 DRM，换成 <code>hi3516cv610_drm_touch_defconfig</code> 重编，再装 JD9853 驱动。结果又发现这块板的 40pin 屏和 SD 卡共用引脚，SW1301 拨到 SD 一侧时 SPI 复位直接超时；拨到 40pin 一侧，面板引脚一配，SD 就报 -110。最后只能二选一，默认关屏保录像，要看屏就拨开关并停掉 S82panel。硬件限制，软件绕不过去。</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/139468bb3bdb3ac19c0ed98551b354e8.png" srcset="/img/loading.gif" lazyload alt="image-20261213195810440"></p>
+<p>媒体通路是自己配的，没用现成的场景参数。从上往下五层，每层一段配置：</p>
+<table>
+<thead>
+<tr>
+<th>配置组</th>
+<th>接口</th>
+<th>管什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>g_sys_cfg</code></td>
+<td><code>ss_media_init</code></td>
+<td>VB 池、2 组 VPSS、RAW12、30fps</td>
+</tr>
+<tr>
+<td><code>g_vcap_cfg</code></td>
+<td><code>ss_media_init_video_in</code></td>
+<td>MIPI 2-lane、OS04D10 2560×1440</td>
+</tr>
+<tr>
+<td><code>g_vpss_cfg</code></td>
+<td><code>ss_media_init_video_in</code></td>
+<td>组 0 三路 + 扩展一路、组 1 裁 3:4 给屏</td>
+</tr>
+<tr>
+<td><code>g_venc_cfg</code></td>
+<td><code>ss_media_init_venc</code></td>
+<td>H.264 主码流、JPEG 抓拍、H.264 对讲、H.264 子码流</td>
+</tr>
+<tr>
+<td><code>g_disp_cfg</code></td>
+<td><code>ss_media_init_disp</code></td>
+<td>240×320 LCD</td>
+</tr>
+<tr>
+<td><code>g_ai_cfg</code> 等</td>
+<td><code>ss_media_init_ai/aenc/adec</code>、<code>ss_media_start_ao</code></td>
+<td>16k 单声道、OPUS、TalkVQE</td>
+</tr>
+</tbody></table>
+<p>参数都随上面四路输出定，结构体在 media 模块里。</p>
+<p>MIPI 和 ISP 不归应用配。sensor 的 lane 和位宽在驱动里。ISP 参数是 ini，跟 sensor 参数包一起走。</p>
+<p>配完要确认一遍。启动后拿 <code>/proc/umap/venc</code> 和 <code>/proc/umap/vpss</code> 对实际值。和设计值一致就过。</p>
+<p>改通路按代价从轻到重来。先用 <code>ss_media_set_venc_attr</code> 覆盖码率和 GOP。不行就改配置结构重新编译。最后才动系统层和采集层。</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/fd508c598c9ddfc927a3121dace22f08.png" srcset="/img/loading.gif" lazyload alt="image-20261213195843743"></p>
+<h2 id="2、架构设计"><a href="#2、架构设计" class="headerlink" title="2、架构设计"></a>2、架构设计</h2><p>先定结构再写代码。两条原则：一个功能一个文件夹；代码全在工程里，不引别的 sample。</p>
+<p>模块十一个，一个模块一个文件夹：</p>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>app</td>
+<td>入口和编排</td>
+</tr>
+<tr>
+<td>media</td>
+<td>通路配置、OSD、抓拍、编码回调、分发</td>
+</tr>
+<tr>
+<td>rtsp</td>
+<td>RTSP 服务，两路码流</td>
+</tr>
+<tr>
+<td>record</td>
+<td>预录、切片、索引</td>
+</tr>
+<tr>
+<td>storage</td>
+<td>SD 卡挂载</td>
+</tr>
+<tr>
+<td>motion</td>
+<td>IVE 侦测、参数与告警</td>
+</tr>
+<tr>
+<td>talk</td>
+<td>WebRTC 对讲</td>
+</tr>
+<tr>
+<td>config</td>
+<td>运行时配置</td>
+</tr>
+<tr>
+<td>net</td>
+<td>HTTP 服务与接口</td>
+</tr>
+<tr>
+<td>push</td>
+<td>上云（预留）</td>
+</tr>
+<tr>
+<td>web</td>
+<td>网页和信令</td>
+</tr>
+</tbody></table>
+<p>对应子目录</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs text">source/<br>├── app/ media/ rtsp/ record/ storage/ motion/ talk/<br>├── config/ net/<br>└── push/                 # 预留<br>web/                      # 网页与信令<br>scripts/                  # S99ipc<br></code></pre></td></tr></table></figure>
+
+<p>用qoder开发</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/c9012ac02ee69845f7ebcf3df6f35073.png" srcset="/img/loading.gif" lazyload alt="image-20261213195926457"></p>
+<p>流设置如下：</p>
+<pre><code class=" mermaid">flowchart LR
+    SENSOR[OS04D10] --&gt; VI --&gt; VPSS
+    VPSS -- chn0 1440p --&gt; VENC0[H.264]
+    VENC0 --&gt; RTSP[RTSP livestream/0]
+    VENC0 --&gt; REC[事件录像 → MP4]
+    VPSS -- chn1 768x448 --&gt; MD[IVE 侦测]
+    MD -. 触发 .-&gt; REC
+    VPSS -- chn1 768x448 --&gt; VENC1[JPEG]
+    VENC1 --&gt; SNAP[抓拍]
+    VPSS -- chn2 320x180 --&gt; VENC2[H.264]
+    VENC2 --&gt; RTC[WebRTC 对讲]
+    VPSS -- ext chn0 720p --&gt; VENC3[H.264]
+    VENC3 --&gt; RTSP1[RTSP livestream/1]
+    OSD[OSD 时间/名称] -. 叠加 .-&gt; VENC0
+</code></pre>
+
+<p>主码流回调里分发到 RTSP 和录像两路。子码流自己一个回调，只喂 RTSP。抓拍走 VENC1，编码完自动停。push 以后再加。</p>
+<p>线程也定了。主线程每秒 tick。VENC 回调只拷贝，MD 每 200ms 一轮。WebRTC 回调处理按键，HTTP 每个连接一个线程。</p>
+<p>一共六类线程：</p>
+<ul>
+<li>主线程：启动编排，每秒 tick 一次，看事件录像的 deadline 和切片</li>
+<li>VENC 回调线程：SDK 内部起的，只做拷贝和分发</li>
+<li>MD 侦测线程：200ms 一轮，取帧、DMA、比对、触发事件</li>
+<li>WebRTC 线程：组件内部的，管信令和媒体收发</li>
+<li>HTTP 线程：每个连接一个，静态文件和接口都在这</li>
+<li>录像写盘：环形缓冲和 MP4 写入</li>
+</ul>
+<p><strong>VENC 回调里绝对不能做阻塞操作。</strong> 回调返回慢会直接影响编码器取帧，实测在回调里做一次文件写盘，主码流就开始掉帧。</p>
+<p>接口、状态机、资源预算这些细节另文说明。就是配套的《IPC 应用架构设计》。</p>
+<p>这篇只讲怎么跑。</p>
+<h2 id="3、媒体初始化"><a href="#3、媒体初始化" class="headerlink" title="3、媒体初始化"></a>3、媒体初始化</h2><p>按层初始化，顺序不能乱。先起系统层，再起采集、编码、音频，最后开主码流和子码流。</p>
+<p>系统层默认按最坏情况配 VB：raw 3 块、每路 YUV 2 块。板上实测有一组 1440p 的池从头到尾没被占用过，对讲和屏显的扩展池也闲着。媒体库留了 <code>use_vb_cfg</code> 入口，应用能按池覆写块数，不用改 SDK。我把这几组减到 1 块，MMZ 从剩 11.7MB 变成剩 17.0MB。主码流 1440p30、子码流 720p15、对讲、事件录像回归都正常。省下来的留给 NPU：yolov8 模型加工作缓存要 16.6MB。</p>
+<p>VB 块大小有公式，按 YVU422 算就是宽 × 高 × 2 再加头部对齐：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs text">2560×1440 → 7.37MB<br>768×448   → 0.69MB<br>320×180   → 0.12MB<br></code></pre></td></tr></table></figure>
+
+<p>官方默认给 1440p 配 7 块，光这一组就 51.6MB，72M 的 MMZ 直接吃掉大半。</p>
+<p>实际上用不了这么多。主码流如果 VPSS 直接绑 VENC，chn0 只要 1 块；改成手动送帧（yolov8 模式）才要 2 块轮转。raw 那边 3 块是硬要求，VI 离线写 raw 少一块就丢帧。</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">static</span> td_s32 <span class="hljs-title function_">MediaApplyVbOverride</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>    <span class="hljs-comment">/* 池 1 是 1440p 主码流，绑 VENC 时 1 块够用 */</span><br>    g_sys_cfg.vb_pool[<span class="hljs-number">1</span>].blk_cnt = <span class="hljs-number">1</span>;<br>    <span class="hljs-comment">/* 池 5、6 是对讲和屏显的扩展池，实际没用到 */</span><br>    g_sys_cfg.vb_pool[<span class="hljs-number">5</span>].blk_cnt = <span class="hljs-number">1</span>;<br>    g_sys_cfg.vb_pool[<span class="hljs-number">6</span>].blk_cnt = <span class="hljs-number">1</span>;<br>    <span class="hljs-keyword">return</span> ss_media_init(&amp;g_sys_cfg);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p><strong>这一步省下来的 5MB 是 yolov8 能跑起来的前提</strong>，不省的话 72M 装不下模型。</p>
+<h3 id="3-1-128M-内存分布"><a href="#3-1-128M-内存分布" class="headerlink" title="3.1 128M 内存分布"></a>3.1 128M 内存分布</h3><p>128M DDR 切成 <code>mem=56M</code> 给 Linux、72M MMZ 给媒体和算法。56M 里内核自己保留约 7M，MemTotal 实测 49M。</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/115aa7a8a9f208ff9279152fbc82172c.png" srcset="/img/loading.gif" lazyload alt="image-20261213200015056"></p>
+<p>Linux 侧实测：ipc_app RSS 16.8MB（md 模式 15.5MB，32 线程，里面含 8MB 预录环形缓冲），sdk_server 4MB，Slab 7.5MB，内核栈 0.9MB，页表 0.5MB，cache 12MB 可回收，MemAvailable 18.8MB。ipc_app 的 VmSize 看着 316MB 别慌，那是虚拟地址含 MMZ 映射，物理占用看 RSS。</p>
+<p>MMZ 侧 yolov8 模式逐块合计 65.3MB、剩 6.7MB，各块如下：</p>
+<table>
+<thead>
+<tr>
+<th>分项</th>
+<th>实测</th>
+<th>是什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>VI raw dump 池</td>
+<td>12.1MB</td>
+<td>离线 VI 写 raw，4.1MB×3</td>
+</tr>
+<tr>
+<td>VPSS chn0 池</td>
+<td>10.5MB</td>
+<td>主码流帧 5.4MB×2，手动送帧要两块轮转</td>
+</tr>
+<tr>
+<td>VENC0 流+参考帧</td>
+<td>8.7MB</td>
+<td>码流缓冲 2.6MB + 参考帧 6MB</td>
+</tr>
+<tr>
+<td>VENC3 子码流</td>
+<td>3.0MB</td>
+<td>流 1.3MB + 参考 1.6MB</td>
+</tr>
+<tr>
+<td>NPU 模型+工作+IO</td>
+<td>16.5MB</td>
+<td>模型 3.7MB + 工作缓存 12.1MB + IO</td>
+</tr>
+<tr>
+<td>VPSS 小流&#x2F;对讲&#x2F;屏显池</td>
+<td>1.6MB</td>
+<td>768×448、320×180、屏显三路</td>
+</tr>
+<tr>
+<td>JPEG&#x2F;音频&#x2F;RGN&#x2F;杂项</td>
+<td>2.0MB</td>
+<td>抓拍、opus、OSD、IVE&#x2F;VGS</td>
+</tr>
+<tr>
+<td>app 暂存</td>
+<td>0.5MB</td>
+<td>小流 DMA 落地再缩放</td>
+</tr>
+</tbody></table>
+<p>md 模式对照：用 55.0MB、剩 17.0MB。它 VPSS 离线，多一组 10.5MB 的 VI-YUV 中间池；但 chn0 只要 1 块、也没有 NPU 那 16.5MB。</p>
+<p>所以内核参数定在 mem&#x3D;56m：yolo 模式 MMZ 余量 6.7MB 偏紧，要加功能先砍 MMZ（子码流池块数、JPEG 池、通道分辨率），别动 OS 下限。</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/d179c1a05e1a9e9bd8d019855204d91f.png" srcset="/img/loading.gif" lazyload alt="image-20261213200044600"></p>
+<p>48&#x2F;80 试过，yolo 余量能到 14MB 但 OS 只剩十几 M available，32M 时 WebRTC 就 OOM 过，不划算；32&#x2F;96 只配跑官方样例。</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">define</span> MAIN_VENC 0</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> SUB_VENC  3</span><br><br><span class="hljs-type">static</span> td_s32 <span class="hljs-title function_">MediaInit</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>    td_s32 ret;<br><br>    <span class="hljs-comment">/* WebRTC 组件的通道注册和属性查询走框架消息线程 */</span><br>    ret = hi_fw_media_direct_init();<br>    <span class="hljs-keyword">if</span> (ret != TD_SUCCESS)<br>    &#123;<br>        <span class="hljs-keyword">return</span> ret;<br>    &#125;<br><br>    ret = ss_media_init(&amp;g_sys_cfg);<br>    <span class="hljs-keyword">if</span> (ret != TD_SUCCESS)<br>    &#123;<br>        <span class="hljs-keyword">goto</span> fail_direct;<br>    &#125;<br>    ret = ss_media_init_video_in(&amp;g_vcap_cfg, &amp;g_vpss_cfg);<br>    <span class="hljs-keyword">if</span> (ret != TD_SUCCESS)<br>    &#123;<br>        <span class="hljs-keyword">goto</span> fail_sys;<br>    &#125;<br>    ret = ss_media_init_venc(&amp;g_venc_cfg);<br>    <span class="hljs-keyword">if</span> (ret != TD_SUCCESS)<br>    &#123;<br>        <span class="hljs-keyword">goto</span> fail_vi;<br>    &#125;<br>    ret = ss_media_init_ai(&amp;g_ai_cfg);<br>    <span class="hljs-keyword">if</span> (ret != TD_SUCCESS)<br>    &#123;<br>        <span class="hljs-keyword">goto</span> fail_venc;<br>    &#125;<br>    ret = ss_media_init_aenc(&amp;g_aenc_cfg);<br>    <span class="hljs-keyword">if</span> (ret != TD_SUCCESS)<br>    &#123;<br>        <span class="hljs-keyword">goto</span> fail_ai;<br>    &#125;<br>    ret = ss_media_start_ao(&amp;g_ao_cfg);<br>    <span class="hljs-keyword">if</span> (ret != TD_SUCCESS)<br>    &#123;<br>        <span class="hljs-keyword">goto</span> fail_aenc;<br>    &#125;<br>    ret = ss_media_init_adec(&amp;g_adec_cfg);<br>    <span class="hljs-keyword">if</span> (ret != TD_SUCCESS)<br>    &#123;<br>        <span class="hljs-keyword">goto</span> fail_ao;<br>    &#125;<br>    ret = ss_media_init_disp(&amp;g_disp_cfg);<br>    <span class="hljs-keyword">if</span> (ret != TD_SUCCESS)<br>    &#123;<br>        <span class="hljs-keyword">goto</span> fail_adec;<br>    &#125;<br>    <span class="hljs-keyword">if</span> (OsdStart() != TD_SUCCESS)<br>    &#123;<br>        HI_LOGW(TAG, <span class="hljs-string">&quot;osd off&quot;</span>);<br>    &#125;<br>    (<span class="hljs-type">void</span>)media_app_apply_image();<br>    ret = ss_media_start_venc(MAIN_VENC, HI_MAPI_VENC_LIMITLESS_FRAME_COUNT);<br>    <span class="hljs-keyword">if</span> (ret != TD_SUCCESS)<br>    &#123;<br>        <span class="hljs-keyword">goto</span> fail_disp;<br>    &#125;<br>    <span class="hljs-keyword">if</span> (ss_media_start_venc(SUB_VENC, HI_MAPI_VENC_LIMITLESS_FRAME_COUNT) != TD_SUCCESS)<br>    &#123;<br>        HI_LOGW(TAG, <span class="hljs-string">&quot;sub stream off&quot;</span>);<br>    &#125;<br>    <span class="hljs-keyword">return</span> TD_SUCCESS;<br><br>fail_disp:<br>    (<span class="hljs-type">void</span>)ss_media_deinit_disp();<br>fail_adec:<br>    (<span class="hljs-type">void</span>)ss_media_deinit_adec();<br>fail_ao:<br>    (<span class="hljs-type">void</span>)ss_media_stop_ao();<br>fail_aenc:<br>    (<span class="hljs-type">void</span>)ss_media_deinit_aenc();<br>fail_ai:<br>    (<span class="hljs-type">void</span>)ss_media_deinit_ai();<br>fail_venc:<br>    (<span class="hljs-type">void</span>)ss_media_deinit_venc();<br>fail_vi:<br>    (<span class="hljs-type">void</span>)ss_media_deinit_video_in();<br>fail_sys:<br>    (<span class="hljs-type">void</span>)ss_media_deinit();<br>fail_direct:<br>    hi_fw_media_direct_deinit();<br>    <span class="hljs-keyword">return</span> ret;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>对讲用的 VENC2 和 AENC1 不在这里开。WebRTC 组件 attach 模式自己注册回调并启动。</p>
+<p>VENC3 子码流也在这里起，编码 720p。OSD 挂在 VENC0 上，时间加通道名，录制和 RTSP 都带。字体是内置的 8×16 点阵，自己注册，不依赖外部字库。</p>
+<p>OSD 之前起不来，踩了两个坑。一是手动调 <code>ot_rgn_mod_init</code>，和 MPP 内部初始化重复，报 OSAL mutex invalid；二是颜色填了 <code>0xFFFFFF00</code>，RGN 只收 ARGB1555，<code>ss_mpi_rgn_create</code> 直接返回 <code>0xA0038007</code>。去掉手动初始化，颜色改成 <code>0xFFFF</code>，再把 <code>OsdStart</code> 放到 VENC 启动之后，主码流光栅上就能叠出时间和 CV610。<code>/proc/umap/rgn</code> 能看到两个 OVERLAY 区域，<code>is_show=Y</code>。</p>
+<p><img src="/images/record-frame.jpg" srcset="/img/loading.gif" lazyload alt="主码流左上角叠出的时间和 CV610"></p>
+<p>子码流暂时没 OSD。这版 MPP 的 VENC OSD 写死只挂 VENC0，低层 <code>ss_mpi_rgn_attach_to_chn</code> 挂 VENC3 返回 <code>0xA0038001</code>（INVALID_DEV_ID）；改挂 VPSS 又返回 <code>0xA003800C</code>（NOT_SUPPORT）。要带 OSD 就看主码流，子码流先保持干净画面。</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/4690d9d4bf6fb1db90d9ac30cb787c5b.png" srcset="/img/loading.gif" lazyload alt="image-20261213200117909"></p>
+<p>补充一句 <code>hi_mapi_</code> 是什么。它不是第三方库，就是海思 SDK 里自带的一层媒体封装，头文件在 <code>soc/include</code>，底下调的还是 <code>ss_mpi_*</code> 这些 MPI。这层用句柄和通道号管理设备，写业务比裸 MPI 省事，所以 IPC 应用直接用了它。MPI 那层是标准接口，MAPI 这层才是各家自己封的。</p>
+<p>子码流 OSD 这里我把 MAPI 和 MPI 都试了，问题不在我用法，记一下方便反馈给 SDK：</p>
+<ul>
+<li><code>hi_mapi_osd</code> 绑 VENC 时 dev_id 固定走 0，多路 VENC 挂不上</li>
+<li>绕过去直接 <code>ss_mpi_rgn_attach_to_chn</code> 挂 VENC3，返回 <code>0xA0038001</code> INVALID_DEV_ID</li>
+<li>改挂 VPSS，返回 <code>0xA003800C</code> NOT_SUPPORT</li>
+<li><code>ss_mpi_rgn_create</code> 的颜色只收 ARGB1555（<code>0xFFFF</code>），给 ARGB8888 的 <code>0xFFFFFF00</code> 报 <code>0xA0038007</code></li>
+<li>OSD 必须等 VENC 起来之后再建，提前建好也不显示</li>
+</ul>
+<p>主码流按上面几条调完是正常的。子码流这块如果后面对 SDK 有更新，再回来补。</p>
+<p>失败要逆序回滚，不然下一次起不来。</p>
+<h2 id="4、主码流：一个回调喂两路"><a href="#4、主码流：一个回调喂两路" class="headerlink" title="4、主码流：一个回调喂两路"></a>4、主码流：一个回调喂两路</h2><p>一开始想着 RTSP、录制各注册一个回调，结果不行。</p>
+<p>VENC 回调是单槽位，<code>ss_media_register_venc_callback</code> 只保存一个。第二次注册会返回失败。所以只能注册一个，在回调里分发：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">static</span> td_s32 <span class="hljs-title function_">OnMainFrame</span><span class="hljs-params">(td_handle venc_hdl, hi_mapi_venc_data_attr *sd, td_void *priv)</span><br>&#123;<br>    (<span class="hljs-type">void</span>)venc_hdl;<br>    (<span class="hljs-type">void</span>)priv;<br>    <span class="hljs-keyword">if</span> (sd == <span class="hljs-literal">NULL</span> || sd-&gt;pack_count == <span class="hljs-number">0</span>)<br>    &#123;<br>        <span class="hljs-keyword">return</span> TD_FAILURE;<br>    &#125;<br>    RtspFeed(sd);<br>    RecordFeed(sd);<br>    <span class="hljs-keyword">return</span> TD_SUCCESS;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>回调返回后，VENC 会复用这块 buffer。所以两路都得在回调里拷贝或者立即消费，不能留指针。</p>
+<p>这里容易忽略的是两边其实都自己拷了一份。RTSP 的 <code>ss_rtspsvr_write_frame</code> 内部会拷贝，录像的环形缓冲是 malloc 出来再 memcpy。所以两路都不持有 VENC 的 buffer，回调返回后 VENC 怎么复用都不影响。</p>
+<p>pts 没用系统时间，直接按帧序号算：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c">d.pts = (td_u64)seq * (<span class="hljs-number">1000000</span> / FRAME_FPS);<br></code></pre></td></tr></table></figure>
+
+<p>30fps 下每帧 33333 微秒。好处是时间戳严格等间隔，播放器不会因为系统时间抖动卡顿；坏处是丢帧时时间戳会跳，实际用下来不明显。</p>
+<p>客户端断开要把 I 帧标记复位，不然新客户端连上先收到一串 P 帧，画面直接花掉：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">static</span> td_s32 <span class="hljs-title function_">RtspSrcStop</span><span class="hljs-params">(OT_Track_Source_Handle src, td_void *caller)</span><br>&#123;<br>    (<span class="hljs-type">void</span>)src;<br>    (<span class="hljs-type">void</span>)caller;<br>    g_key_sent = TD_FALSE;<br>    <span class="hljs-keyword">return</span> TD_SUCCESS;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>I 帧判断：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">static</span> td_bool <span class="hljs-title function_">IsKeyFrame</span><span class="hljs-params">(<span class="hljs-type">const</span> hi_mapi_venc_data_attr *sd)</span><br>&#123;<br>    <span class="hljs-type">const</span> hi_mapi_venc_data_type *dt = &amp;sd-&gt;data_pack[sd-&gt;pack_count - <span class="hljs-number">1</span>].data_type;<br>    <span class="hljs-keyword">return</span> (dt-&gt;h264e_type == HI_MAPI_VENC_H264E_NALU_IDRSLICE ||<br>            dt-&gt;h264e_type == HI_MAPI_VENC_H264E_NALU_ISLICE ||<br>            dt-&gt;h264e_type == HI_MAPI_VENC_H264E_NALU_SPS) ? TD_TRUE : TD_FALSE;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>RTSP 用 <code>ss_rtspsvr</code>：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><code class="hljs c">OT_RTSP_CONFIG_S cfg = &#123;<span class="hljs-number">0</span>&#125;;<br>cfg.max_conn_num = <span class="hljs-number">2</span>;<br>cfg.listen_port = <span class="hljs-number">554</span>;<br>cfg.packet_len = <span class="hljs-number">1500</span>;<br>cfg.max_payload = <span class="hljs-number">8</span>;<br>cfg.timeout = <span class="hljs-number">6</span>;<br><br>ss_rtspsvr_create(&amp;g_svr, &amp;cfg);<br>ss_rtspsvr_set_listener(g_svr, &amp;listener);<br><br>g_vsrc.private_handle = (<span class="hljs-type">intptr_t</span>)MAIN_VENC;<br>g_vsrc.source_start = RtspSrcStart;<br>g_vsrc.source_stop = RtspSrcStop;<br>g_vsrc.request_keyframe = RtspReqIdr;<br>g_vsrc.track_type = OT_TRACK_SOURCE_TYPE_VIDEO;<br>g_vsrc.track_source_attr.video_info.codec_type = OT_TRACK_VIDEO_CODEC_H264;<br>g_vsrc.track_source_attr.video_info.width = FRAME_W;<br>g_vsrc.track_source_attr.video_info.height = FRAME_H;<br>g_vsrc.track_source_attr.video_info.bit_rate = BITRATE_KBPS;<br>g_vsrc.track_source_attr.video_info.frame_rate = (td_float)FRAME_FPS;<br><br>OT_RTSP_SOURCE_S src = &#123;<span class="hljs-number">0</span>&#125;;<br>src.video_src = &amp;g_vsrc;<br>ss_rtspsvr_add_media_stream(g_svr, &amp;src, <span class="hljs-string">&quot;livestream/0&quot;</span>, <span class="hljs-number">524288</span>);<br>ss_rtspsvr_start(g_svr);<br></code></pre></td></tr></table></figure>
+
+<p>喂帧时只从 I 帧开始送。没等到 I 帧就送 P 帧，客户端解不出来：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">RtspFeed</span><span class="hljs-params">(<span class="hljs-type">const</span> hi_mapi_venc_data_attr *sd)</span><br>&#123;<br>    <span class="hljs-type">static</span> td_u32 seq;<br>    td_bool is_key = IsKeyFrame(sd);<br><br>    <span class="hljs-keyword">if</span> (!is_key &amp;&amp; !g_key_sent)<br>    &#123;<br>        <span class="hljs-keyword">return</span>;<br>    &#125;<br><br>    OT_RTSP_DATA_S d = &#123;<span class="hljs-number">0</span>&#125;;<br>    <span class="hljs-keyword">for</span> (td_u32 i = <span class="hljs-number">0</span>; i &lt; sd-&gt;pack_count &amp;&amp; d.block_cnt &lt; OT_RTSPSVR_FRAME_MAX_BLOCK; i++)<br>    &#123;<br>        <span class="hljs-type">const</span> hi_mapi_venc_data_pack_attr *p = &amp;sd-&gt;data_pack[i];<br>        <span class="hljs-keyword">if</span> (p-&gt;vir_addr[<span class="hljs-number">0</span>] == TD_NULL || p-&gt;offset &gt;= p-&gt;len[<span class="hljs-number">0</span>])<br>        &#123;<br>            <span class="hljs-keyword">continue</span>;<br>        &#125;<br>        d.data_ptr[d.block_cnt] = p-&gt;vir_addr[<span class="hljs-number">0</span>] + p-&gt;offset;<br>        d.data_len[d.block_cnt] = p-&gt;len[<span class="hljs-number">0</span>] - p-&gt;offset;<br>        d.block_cnt++;<br>    &#125;<br>    <span class="hljs-keyword">if</span> (d.block_cnt == <span class="hljs-number">0</span>)<br>    &#123;<br>        <span class="hljs-keyword">return</span>;<br>    &#125;<br>    d.pts = (td_u64)seq * (<span class="hljs-number">1000000</span> / FRAME_FPS);<br>    d.seq = seq++;<br>    d.is_key_frame = is_key;<br>    ss_rtspsvr_write_frame(g_svr, &amp;g_vsrc, &amp;d);<br>    g_key_sent = TD_TRUE;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>子码流不复用这个回调。VENC3 单独注册，只喂 <code>livestream/1</code>。I 帧对齐也是分开的。</p>
+<p>拉流地址：</p>
+<figure class="highlight awk"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs awk">主码流  rtsp:<span class="hljs-regexp">//</span><span class="hljs-number">192.168</span>.<span class="hljs-number">10.123</span>:<span class="hljs-number">554</span><span class="hljs-regexp">/livestream/</span><span class="hljs-number">0</span>   <span class="hljs-number">2560</span>×<span class="hljs-number">1440</span>@<span class="hljs-number">30</span><br>子码流  rtsp:<span class="hljs-regexp">//</span><span class="hljs-number">192.168</span>.<span class="hljs-number">10.123</span>:<span class="hljs-number">554</span><span class="hljs-regexp">/livestream/</span><span class="hljs-number">1</span>   <span class="hljs-number">1280</span>×<span class="hljs-number">720</span>@<span class="hljs-number">15</span><br></code></pre></td></tr></table></figure>
+
+<p>使用VLC测试：</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/f5441b2cfc3c3286a0c9c96758887cd2.png" srcset="/img/loading.gif" lazyload alt="image-20261213202245216"></p>
+<p>拉流结果：</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/4c9171d04547059e9e203ee1d4bb5445.png" srcset="/img/loading.gif" lazyload alt="image-20261213202327136"></p>
+<h2 id="5、录像：SD-卡、事件片段、索引"><a href="#5、录像：SD-卡、事件片段、索引" class="headerlink" title="5、录像：SD 卡、事件片段、索引"></a>5、录像：SD 卡、事件片段、索引</h2><p>先定存储位置。TF 卡走 SDIO0，SW1301-1 拨到 ON 才通。挂载点用 <code>/mnt/sd</code>，起不来就退回 NAND 的 <code>/mnt/rec</code>：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">StorageInit</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>    mkdir(REC_SD_MNT, <span class="hljs-number">0777</span>);<br>    <span class="hljs-keyword">if</span> (!IsMounted(REC_SD_MNT))<br>    &#123;<br>        <span class="hljs-type">const</span> <span class="hljs-type">char</span> *devs[] = &#123; <span class="hljs-string">&quot;/dev/mmcblk0p1&quot;</span>, <span class="hljs-string">&quot;/dev/mmcblk1p1&quot;</span>,<br>                               <span class="hljs-string">&quot;/dev/mmcblk0&quot;</span>, <span class="hljs-string">&quot;/dev/mmcblk1&quot;</span> &#125;;<br>        <span class="hljs-keyword">for</span> (<span class="hljs-type">size_t</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-keyword">sizeof</span>(devs) / <span class="hljs-keyword">sizeof</span>(devs[<span class="hljs-number">0</span>]); i++)<br>        &#123;<br>            <span class="hljs-keyword">if</span> (mount(devs[i], REC_SD_MNT, <span class="hljs-string">&quot;vfat&quot;</span>, <span class="hljs-number">0</span>, <span class="hljs-literal">NULL</span>) == <span class="hljs-number">0</span>)<br>            &#123;<br>                <span class="hljs-keyword">break</span>;<br>            &#125;<br>        &#125;<br>    &#125;<br>    <span class="hljs-keyword">if</span> (IsMounted(REC_SD_MNT))<br>    &#123;<br>        <span class="hljs-built_in">snprintf</span>(g_rec_root, <span class="hljs-keyword">sizeof</span>(g_rec_root), <span class="hljs-string">&quot;%s%s&quot;</span>, REC_SD_MNT, REC_SUBDIR);<br>    &#125;<br>    <span class="hljs-keyword">else</span><br>    &#123;<br>        <span class="hljs-built_in">snprintf</span>(g_rec_root, <span class="hljs-keyword">sizeof</span>(g_rec_root), <span class="hljs-string">&quot;%s&quot;</span>, REC_FALLBACK);<br>        HI_LOGW(TAG, <span class="hljs-string">&quot;no sd card, recording to %s&quot;</span>, g_rec_root);<br>    &#125;<br>    mkdir(g_rec_root, <span class="hljs-number">0777</span>);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p><code>IsMounted</code> 就是读 <code>/proc/mounts</code> 里有没有这个目录。sd 卡的设备节点在 mmcblk0 和 mmcblk1 都见过，所以挨个试。</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/93951dd89647168873ff0c130ed82b8a.png" srcset="/img/loading.gif" lazyload alt="image-20261213200208784"></p>
+<h3 id="5-1-事件录像：先攒-8-秒预录"><a href="#5-1-事件录像：先攒-8-秒预录" class="headerlink" title="5.1 事件录像：先攒 8 秒预录"></a>5.1 事件录像：先攒 8 秒预录</h3><p>侦测录像的关键是动作发生前那几秒也得有。所以主码流回调里除了送 RTSP，还要塞进环形缓冲：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-keyword">typedef</span> <span class="hljs-class"><span class="hljs-keyword">struct</span> &#123;</span><br>    td_u8 *data;<br>    td_u32 len;<br>    td_u64 pts_ms;<br>    td_bool key;<br>&#125; RingFrame;<br><br><span class="hljs-type">static</span> RingFrame g_ring[<span class="hljs-number">512</span>];<br></code></pre></td></tr></table></figure>
+
+<p>512 个槽，总字节压到 8MB。超了从最旧的开始丢。I 帧打标记，切片时从最近的 I 帧开头，不然前几秒解不出来。</p>
+<p>8MB 是算出来的。主码流 3Mbps，每帧平均 12.5KB，8 秒预录大概 250 帧、3MB 左右。给到 8MB 是留了两倍余量，实际能存 20 秒，足够覆盖预录。</p>
+<p>切片时倒着找最近的 I 帧，从那里开始灌：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">static</span> td_u32 <span class="hljs-title function_">RingFindKeyLocked</span><span class="hljs-params">(td_u32 tail)</span><br>&#123;<br>    td_u32 i = tail;<br>    td_u32 n = <span class="hljs-number">0</span>;<br>    <span class="hljs-keyword">while</span> (n &lt; RING_SLOTS)<br>    &#123;<br>        <span class="hljs-keyword">if</span> (g_ring[i].key &amp;&amp; g_ring[i].len &gt; <span class="hljs-number">0</span>)<br>        &#123;<br>            <span class="hljs-keyword">return</span> i;<br>        &#125;<br>        i = (i + RING_SLOTS - <span class="hljs-number">1</span>) % RING_SLOTS;<br>        n++;<br>    &#125;<br>    <span class="hljs-keyword">return</span> tail;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p><strong>找不到 I 帧就退化成从最旧的帧开始</strong>，这样至少不会写出一个解不出来的文件。</p>
+<p>运动来了调 <code>record_motion_hit()</code>。开文件，把环形缓冲从最近一个 I 帧灌进去，再接着写实时帧：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">void</span> <span class="hljs-title function_">record_motion_hit</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span><br>&#123;<br>    g_deadline_ms = NowMs() + EVENT_TAIL_MS;   <span class="hljs-comment">/* 再录 10 秒 */</span><br>    <span class="hljs-keyword">if</span> (g_event)<br>    &#123;<br>        <span class="hljs-keyword">return</span>;<br>    &#125;<br>    pthread_mutex_lock(&amp;g_lock);<br>    SegmentOpen();<br>    <span class="hljs-keyword">if</span> (g_fp != <span class="hljs-literal">NULL</span>)<br>    &#123;<br>        FlushRingLocked();<br>        g_event = TD_TRUE;<br>    &#125;<br>    pthread_mutex_unlock(&amp;g_lock);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>主循环每秒看一眼：过了 deadline 就关片，超过 10 分钟也强制切一片。</p>
+<h3 id="5-2-索引：一行一个片段"><a href="#5-2-索引：一行一个片段" class="headerlink" title="5.2 索引：一行一个片段"></a>5.2 索引：一行一个片段</h3><p>不写数据库，用 JSONL。每次关片追加一行，断电最多丢最后一行：</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs json"><span class="hljs-punctuation">&#123;</span><span class="hljs-attr">&quot;file&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-string">&quot;evt_20261211_001530_004.mp4&quot;</span><span class="hljs-punctuation">,</span><span class="hljs-attr">&quot;start&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-string">&quot;2026-12-11 00:15:30&quot;</span><span class="hljs-punctuation">,</span><span class="hljs-attr">&quot;duration&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-number">12.4</span><span class="hljs-punctuation">,</span><span class="hljs-attr">&quot;size&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-number">5242880</span><span class="hljs-punctuation">,</span><span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-string">&quot;event&quot;</span><span class="hljs-punctuation">&#125;</span><br></code></pre></td></tr></table></figure>
+
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">IndexAppend</span><span class="hljs-params">(<span class="hljs-type">const</span> <span class="hljs-type">char</span> *file, <span class="hljs-type">const</span> <span class="hljs-type">char</span> *start, <span class="hljs-type">double</span> dur, <span class="hljs-type">long</span> size, <span class="hljs-type">const</span> <span class="hljs-type">char</span> *type)</span><br>&#123;<br>    <span class="hljs-type">char</span> path[<span class="hljs-number">256</span>];<br>    <span class="hljs-built_in">snprintf</span>(path, <span class="hljs-keyword">sizeof</span>(path), <span class="hljs-string">&quot;%s/index.jsonl&quot;</span>, g_rec_root);<br>    FILE *fp = fopen(path, <span class="hljs-string">&quot;a&quot;</span>);<br>    <span class="hljs-keyword">if</span> (fp == <span class="hljs-literal">NULL</span>)<br>    &#123;<br>        <span class="hljs-keyword">return</span>;<br>    &#125;<br>    <span class="hljs-built_in">fprintf</span>(fp, <span class="hljs-string">&quot;&#123;\&quot;file\&quot;:\&quot;%s\&quot;,\&quot;start\&quot;:\&quot;%s\&quot;,\&quot;duration\&quot;:%.1f,\&quot;size\&quot;:%ld,\&quot;type\&quot;:\&quot;%s\&quot;&#125;\n&quot;</span>,<br>            file, start, dur, size, type);<br>    fflush(fp);<br>    fsync(fileno(fp));<br>    fclose(fp);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>网页读这份索引就能列片段，不用扫目录。格式选 JSONL，不选一个大 JSON。追加不用重写整个文件，断电也不会把索引写坏。</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/3fb963ccb1d79c7bf34d9eec1390effc.png" srcset="/img/loading.gif" lazyload alt="image-20261213200322700"></p>
+<h3 id="5-3-空间回收"><a href="#5-3-空间回收" class="headerlink" title="5.3 空间回收"></a>5.3 空间回收</h3><p>切片前检查剩余空间，低于回收线（默认 8%）就删最旧的 <code>.mp4</code>：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-keyword">while</span> (avail * <span class="hljs-number">100</span> &lt; total * <span class="hljs-number">8</span>)<br>&#123;<br>    <span class="hljs-comment">/* 扫目录，删文件名最小的那个，再 statvfs 一次 */</span><br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>文件名是 <code>时间戳_序号</code>，字典序就是时间序，不用记创建时间。</p>
+<h3 id="5-4-录像封-MP4，网页直接播"><a href="#5-4-录像封-MP4，网页直接播" class="headerlink" title="5.4 录像封 MP4，网页直接播"></a>5.4 录像封 MP4，网页直接播</h3><p>片段不再是裸流。开片时 <code>SS_MP4_Create</code> 建封装器，<code>SS_MP4_CreateTrack</code> 建一条 H.264 视频轨，每帧拼成完整帧后调 <code>SS_MP4_WriteFrame</code>。关片时 <code>SS_MP4_DestroyAllTracks</code> + <code>SS_MP4_Destroy</code> 写 moov，文件扩展名换成 <code>.mp4</code>。</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs c">OT_MP4_CONFIG_S cfg = &#123;<span class="hljs-number">0</span>&#125;;<br>cfg.enConfigType = OT_MP4_CONFIG_MUXER;<br><span class="hljs-built_in">snprintf</span>(cfg.aszFileName, <span class="hljs-keyword">sizeof</span>(cfg.aszFileName), <span class="hljs-string">&quot;%s&quot;</span>, path);<br>cfg.stMuxerConfig.u32VBufSize = <span class="hljs-number">256</span> * <span class="hljs-number">1024</span>;<br>cfg.stMuxerConfig.bConstantFps = TD_TRUE;<br>cfg.stMuxerConfig.u32BackupUnit = <span class="hljs-number">0</span>;<br>cfg.stMuxerConfig.enFormatProfile = OT_MP4_FORMAT_MP42;<br>cfg.stMuxerConfig.moovLocation = OT_MP4_MOOV_AT_TAIL;<br><span class="hljs-built_in">snprintf</span>(cfg.stMuxerConfig.fopenMode, <span class="hljs-keyword">sizeof</span>(cfg.stMuxerConfig.fopenMode), <span class="hljs-string">&quot;wb+&quot;</span>);<br>SS_MP4_Create(&amp;g_mp4, &amp;cfg);<br></code></pre></td></tr></table></figure>
+
+<p>网页的片段表加了“播放”。点一下把 <code>/rec/&lt;文件&gt;</code> 赋给 <code>&lt;video&gt;</code>，HTTP 服务对 <code>/rec/</code> 支持 <code>Range</code>，拖进度条也能取到后面的数据。主码流是 H.264，Chrome、Edge 拿来就放，不用装 HEVC 扩展。</p>
+<p>实测一条 13 秒的事件片段，<code>ffprobe</code> 读出来 2560×1440、30fps、H.264，浏览器能直接播。</p>
+<p><img src="/images/cmd-ffprobe.png" srcset="/img/loading.gif" lazyload alt="ffprobe 读事件片段，2560×1440 H.264 30fps"></p>
+<p>封面也在事件触发时顺手抓了。<code>record_motion_hit</code> 打开 MP4 之后调一次 <code>media_app_snapshot</code>，存一张同名 768×448 JPEG；关片写索引时带上 <code>thumb</code> 和 <code>type</code>：</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs json"><span class="hljs-punctuation">&#123;</span><span class="hljs-attr">&quot;file&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-string">&quot;evt_20261212_002003_000.mp4&quot;</span><span class="hljs-punctuation">,</span><span class="hljs-attr">&quot;start&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-string">&quot;2026-12-12 00:20:03&quot;</span><span class="hljs-punctuation">,</span><span class="hljs-attr">&quot;duration&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-number">13.2</span><span class="hljs-punctuation">,</span><br> <span class="hljs-attr">&quot;size&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-number">5225501</span><span class="hljs-punctuation">,</span><span class="hljs-attr">&quot;thumb&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-string">&quot;evt_20261212_002003_000.jpg&quot;</span><span class="hljs-punctuation">,</span><span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-string">&quot;motion&quot;</span><span class="hljs-punctuation">&#125;</span><br></code></pre></td></tr></table></figure>
+
+<p>网页按 <code>type</code> 显示“移动侦测”，封面铺在卡片上，点封面直接播。</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/b02e8f249f1fa08fa5a2bd514b17aabc.png" srcset="/img/loading.gif" lazyload alt="image-20261213200344219"></p>
+<p>播放效果：</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/f33f9fd7f14fc6f4bc49d204eb702a12.png" srcset="/img/loading.gif" lazyload alt="image-20261213200412791"></p>
+<h3 id="5-5-侦测用-IVE，不用-NPU"><a href="#5-5-侦测用-IVE，不用-NPU" class="headerlink" title="5.5 侦测用 IVE，不用 NPU"></a>5.5 侦测用 IVE，不用 NPU</h3><p>运动侦测放在 <code>source/motion/motion.c</code>，用 IVS MD，纯 IVE 硬件算子，不占 NPU。</p>
+<p>流程三步。先从 VPSS chn1 取帧，DMA 拷成 U8C1 灰度图。<code>ss_ivs_md_proc</code> 和上一帧比，看连通域数量。chn1 在 VPSS 配置里 depth&#x3D;1，本来就是留给检测的。</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">static</span> <span class="hljs-type">void</span> *<span class="hljs-title function_">MdThread</span><span class="hljs-params">(<span class="hljs-type">void</span> *arg)</span><br>&#123;<br>    <span class="hljs-keyword">while</span> (!g_quit)<br>    &#123;<br>        ot_video_frame_info frm;<br>        <span class="hljs-keyword">if</span> (ss_mpi_vpss_get_chn_frame(MD_GRP, MD_VPSS_CHN, &amp;frm, MD_PERIOD_MS) != TD_SUCCESS)<br>        &#123;<br>            usleep(MD_PERIOD_MS * <span class="hljs-number">1000</span>);<br>            <span class="hljs-keyword">continue</span>;<br>        &#125;<br>        <span class="hljs-keyword">if</span> (g_first)<br>        &#123;<br>            <span class="hljs-keyword">if</span> (DmaCopy(&amp;frm, &amp;g_img[<span class="hljs-number">1</span> - g_cur]) == TD_SUCCESS)<br>            &#123;<br>                g_first = TD_FALSE;<br>            &#125;<br>        &#125;<br>        <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (DmaCopy(&amp;frm, &amp;g_img[g_cur]) == TD_SUCCESS)<br>        &#123;<br>            <span class="hljs-keyword">if</span> (ss_ivs_md_proc(MD_CHN, &amp;g_img[g_cur], &amp;g_img[<span class="hljs-number">1</span> - g_cur], TD_NULL, &amp;g_blob) == TD_SUCCESS)<br>            &#123;<br>                <span class="hljs-type">const</span> ot_ive_ccblob *blob = (<span class="hljs-type">const</span> ot_ive_ccblob *)(<span class="hljs-type">uintptr_t</span>)g_blob.virt_addr;<br>                <span class="hljs-keyword">if</span> (blob-&gt;info.bits.rgn_num &gt; <span class="hljs-number">0</span>)<br>                &#123;<br>                    record_motion_hit();<br>                &#125;<br>            &#125;<br>            g_cur = <span class="hljs-number">1</span> - g_cur;<br>        &#125;<br>        ss_mpi_vpss_release_chn_frame(MD_GRP, MD_VPSS_CHN, &amp;frm);<br>        usleep(MD_PERIOD_MS * <span class="hljs-number">1000</span>);<br>    &#125;<br>    <span class="hljs-keyword">return</span> <span class="hljs-literal">NULL</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>参数在 <code>MdInitAttr()</code> 里。4×4 SAD 块，阈值 200，4 连通域，面积阈值 64×64。灵敏度就是调这两个数。</p>
+<p>这块踩过一个链接坑。我按 <code>ot_ivs_md_*</code> 写，报未定义。查库才发现符号叫 <code>ss_ivs_md_*</code>，库是 <code>libss_ivs_md.a</code>。CMake 里加两行就好：</p>
+<figure class="highlight cmake"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs cmake">ss_ivs_md<br>ss_mpi_ive<br></code></pre></td></tr></table></figure>
+
+<p>已编进构建，<code>nm</code> 能看到 <code>ss_ivs_md_proc</code>。</p>
+<p><img src="/images/cmd-nm.png" srcset="/img/loading.gif" lazyload alt="nm 查 libss_ivs_md.a 里的 ss_ivs_md_proc 符号"></p>
+<h2 id="6、编译踩的两个坑"><a href="#6、编译踩的两个坑" class="headerlink" title="6、编译踩的两个坑"></a>6、编译踩的两个坑</h2><p>编译环境是 WSL2 Ubuntu-22.04，工具链 <code>arm-v01c02-linux-musleabi-gcc</code>，gcc 10.3，musl。SDK 在 <code>~/my_work/cv610/hi_aiot_solution</code>，用 <code>repo</code> 拉的多仓。</p>
+<p>ipc_app 用 CMake，链接的库不少：<code>svp_acl</code> 给 yolov8，<code>protobuf-c</code> 给 WebRTC 信令，<code>vgs</code> 画框，<code>ss_ivs_md</code> 运动侦测，<code>mp4</code> 录像封装。这些都在 SDK 里，不用额外装。</p>
+<p>增量编译只要 20 秒左右，第一次全量要十几分钟，时间主要花在第三方库上。</p>
+<p>第一次编译直接报错，两处。</p>
+<p>第一处，RTSP 的 source 类型写错了：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs text">error: &#x27;OT_RTSP_VIDEO_SRC_S&#x27; undeclared<br></code></pre></td></tr></table></figure>
+
+<p>我以为是个独立结构，翻了 <code>ss_rtsp_server.h</code> 才发现是一个句柄：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-keyword">typedef</span> <span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">TrackSource</span> <span class="hljs-title">OT_Track_Source_S</span>;</span><br><span class="hljs-keyword">typedef</span> OT_Track_Source_S *OT_Track_Source_Handle;<br></code></pre></td></tr></table></figure>
+
+<p>改成 <code>OT_Track_Source_S</code>，回调签名也要跟着改，多一个 <code>caller</code> 参数：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">static</span> td_s32 <span class="hljs-title function_">RtspSrcStart</span><span class="hljs-params">(OT_Track_Source_Handle src, td_void *caller)</span><br></code></pre></td></tr></table></figure>
+
+<p>第二处，WebRTC 的类型找不到：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs text">error: storage size of &#x27;param&#x27; isn&#x27;t known<br></code></pre></td></tr></table></figure>
+
+<p>只包含了 <code>api_webrtc.h</code>。结构体定义在 <code>ss_webrtc.h</code>，两个都要 include。顺手补了 <code>sys/stat.h</code>，不然 <code>mkdir</code> 是隐式声明。</p>
+<p>改完重编：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs text">[ 97%] Building C object .../ipc_app.dir/main.c.o<br>[ 97%] Linking CXX executable ../../../../../bin/ipc_app<br>[100%] Built target ipc_app<br>[OK]    构建成功！<br></code></pre></td></tr></table></figure>
+
+<p>产物：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs text">6.4M  _build/bin/ipc_app<br>ELF 32-bit LSB executable, ARM, EABI5<br></code></pre></td></tr></table></figure>
+
+<p>自己的代码零警告，剩下的警告都在 <code>components/media</code> 里，官方原有的。</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/0f2995127d35fa5c1d763516fcfb65b4.png" srcset="/img/loading.gif" lazyload alt="image-20261213200509332"></p>
+<p>还有一处不报编译错、上板才炸的。应用没带媒体组件的芯片宏，<code>ot_media_sys_cfg</code> 在应用里算出 1488 字节，库里是 576 字节。上板日志里 <code>raw_bit_width=0</code>、<code>vpss_grp_num=0</code>，MIPI 初始化直接失败。</p>
+<p>解决是把 <code>media_config</code> 和 <code>pipeline_config</code> 两个 INTERFACE 目标也链到 ipc_app，让编译宏和头文件跟库一致。改完用 <code>nm</code> 看 <code>g_sys_cfg</code> 是 576 字节，再上板就过了。</p>
+<p><img src="/images/serial-boot.png" srcset="/img/loading.gif" lazyload alt="应用启动日志，媒体初始化和编码器逐层起来"></p>
+<h2 id="7、WebRTC-对讲"><a href="#7、WebRTC-对讲" class="headerlink" title="7、WebRTC 对讲"></a>7、WebRTC 对讲</h2><p>对讲这块走 attach 模式，复用 VENC2 和 AENC1。编码不用自己动：</p>
+<p>attach 的意思是媒体资源由应用自己管，WebRTC 组件只负责把已经编好的码流打包成 RTP 发出去。好处是编码参数完全可控，坏处是通道得自己开。</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><code class="hljs c">ot_webrtc_init_param param = &#123;<span class="hljs-number">0</span>&#125;;<br><span class="hljs-built_in">snprintf</span>(param.signaling_url, <span class="hljs-keyword">sizeof</span>(param.signaling_url), <span class="hljs-string">&quot;%s&quot;</span>, g_signaling);<br><span class="hljs-built_in">snprintf</span>(param.room, <span class="hljs-keyword">sizeof</span>(param.room), <span class="hljs-string">&quot;%s&quot;</span>, g_room);<br><span class="hljs-built_in">snprintf</span>(param.stun_host, <span class="hljs-keyword">sizeof</span>(param.stun_host), <span class="hljs-string">&quot;stun.l.google.com&quot;</span>);<br>param.stun_port = <span class="hljs-number">19302</span>;<br>param.is_initiator = TD_FALSE;<br>param.attach_external_media = TD_TRUE;<br>param.venc_chn = WEBRTC_VENC;<br>param.aenc_chn = AENC_OPUS;<br><br>ot_webrtc_callback cb = &#123;<span class="hljs-number">0</span>&#125;;<br>cb.on_state = OnRtcState;<br>cb.on_data = OnRtcData;<br><br>hi_fw_webrtc_init_with_signaling(&amp;param, &amp;cb, g_signaling, g_room);<br>hi_fw_webrtc_start();<br></code></pre></td></tr></table></figure>
+
+<p>音频参数不是随手填的，单独说一下：</p>
+<table>
+<thead>
+<tr>
+<th>环节</th>
+<th>参数</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>采集 AI</td>
+<td>采样率、位宽、声道</td>
+<td>16 kHz、16 bit、单声道</td>
+</tr>
+<tr>
+<td></td>
+<td>帧长</td>
+<td>20 ms，320 个采样点</td>
+</tr>
+<tr>
+<td></td>
+<td>VQE</td>
+<td>TalkVQE，AEC、AGC、ANR、HPF</td>
+</tr>
+<tr>
+<td></td>
+<td>模拟增益</td>
+<td>38 dB</td>
+</tr>
+<tr>
+<td>编码 AENC1</td>
+<td>格式</td>
+<td>OPUS，VoIP 模式</td>
+</tr>
+<tr>
+<td></td>
+<td>码率</td>
+<td>24 kbps</td>
+</tr>
+<tr>
+<td>解码 ADEC0</td>
+<td>格式、模式</td>
+<td>OPUS、PACK</td>
+</tr>
+<tr>
+<td>播放 AO</td>
+<td>采样率、声道</td>
+<td>16 kHz、单声道</td>
+</tr>
+<tr>
+<td></td>
+<td>音量</td>
+<td>70，约 -7 dB</td>
+</tr>
+</tbody></table>
+<p>采样率选 16k。人声的有效带宽基本在 8k 以内，16k 够用。48k 只会多占带宽和 CPU，对讲用不上。</p>
+<p>声道用单声道。一个人说话，双声道翻倍没收益。</p>
+<p>帧长 20ms，16k 下就是 320 个采样点。这是 RTP 常见的打包间隔，延迟和开销比较平衡。</p>
+<p>编码用 OPUS，不用 AAC。浏览器的 WebRTC 原生只吃 OPUS，AAC 得另外解。AAC 留给云推流那一路。</p>
+<p>下行是反过来的。浏览器发来的 OPUS 进 ADEC0 解码，硬绑到 AO 播放。采样率和声道跟采集保持一致。</p>
+<p>按住说话走 WebRTC 的音频发送器：页面把本地麦克风 <code>replaceTrack</code> 到已经协商好的 sendrecv 音频轨上，松开再摘掉，不需要重新协商。板端还留了数据通道指令，收到 <code>unmute</code>&#x2F;<code>mute</code> 就开关上行音频，方便别的客户端复用：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">OnRtcData</span><span class="hljs-params">(<span class="hljs-keyword">struct</span> ot_webrtc_context *ctx, <span class="hljs-type">const</span> td_char *msg)</span><br>&#123;<br>    (<span class="hljs-type">void</span>)ctx;<br>    <span class="hljs-keyword">if</span> (msg == <span class="hljs-literal">NULL</span>)<br>    &#123;<br>        <span class="hljs-keyword">return</span>;<br>    &#125;<br>    <span class="hljs-keyword">if</span> (<span class="hljs-built_in">strcmp</span>(msg, <span class="hljs-string">&quot;unmute&quot;</span>) == <span class="hljs-number">0</span>)<br>    &#123;<br>        hi_fw_webrtc_set_audio_send_enable(TD_TRUE);<br>    &#125;<br>    <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (<span class="hljs-built_in">strcmp</span>(msg, <span class="hljs-string">&quot;mute&quot;</span>) == <span class="hljs-number">0</span>)<br>    &#123;<br>        hi_fw_webrtc_set_audio_send_enable(TD_FALSE);<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>调试协商时踩了四个坑，都在网页和板端之间：</p>
+<ul>
+<li>网页发 <code>sdp: offer</code>，<code>offer</code> 是对象，板端按字符串取出来是空，报 <code>Remote description has no ICE user fragment</code>。要发 <code>offer.sdp</code>。</li>
+<li>candidate 也发成了对象，而且字段名用了 <code>candidate</code>。板端统一从 <code>sdp</code> 字段取，网页改成 <code>sdp: ev.candidate.candidate</code>。</li>
+<li>Chrome 的 offer 只在媒体段带 <code>a=ice-ufrag</code>&#x2F;<code>a=ice-pwd</code>，这版 libdatachannel 读会话级。板端在 <code>SetRemoteSdp</code> 前把首段凭据提升到会话级。</li>
+<li>板端 answer 没有 msid，浏览器 <code>ev.streams[0]</code> 是空的。网页自己 <code>new MediaStream()</code>，把 <code>ev.track</code> 逐个加进去，画面才出来。</li>
+</ul>
+<p>预览要能切主&#x2F;子码流。WebRTC 的 attach 模式只绑一个 VENC，不能同时吃主码流和子码流，所以启动完就把 VENC2 停掉，主码流和子码流的回调自己拼整帧，按当前选择调 <code>hi_fw_webrtc_send_video</code>：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">void</span> <span class="hljs-title function_">media_app_set_preview</span><span class="hljs-params">(td_bool main_stream)</span><br>&#123;<br>    g_preview_main = main_stream;<br>    hi_mapi_venc_request_idr(main_stream ? MAIN_VENC : SUB_VENC);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>网页左上角下拉框写 <code>source=main</code> 或 <code>source=sub</code> 到 <code>/api/preview</code>，然后关掉旧 PeerConnection 重连。新连接拿到对应码流的 SPS&#x2F;PPS，主码流 2560×1440，子码流 1280×720。实测来回切都正常，声音不用重连。</p>
+<p><img src="/images/serial-webrtc.png" srcset="/img/loading.gif" lazyload alt="板端日志：信令连上、WebRTC 状态变化、RTSP 客户端接入"></p>
+<p>日夜切换这版做出来了，过程比想象曲折。OS04D10 扩展板带 IRCUT，30pin 上留了 IRCUT+&#x2F;−，主板控制脚是 GPIO3_7&#x2F;GPIO3_6。坑在于 SD 模式下这两个脚和 SDIO0 复用：卡流量会把脉冲切碎，滤光片走不到位。实测夜位脉冲 150ms 就够，日位反行程要 500ms，而且脉冲期间 SD 必须安静。</p>
+<p>偏红那次就是滤光片停在夜位（IR 通行）造成的全画面品红，不是 AWB 的锅。之前还排除过 bayer（RGGB&#x2F;BGGR 对照一致）和编码链路（JPEG 与主码流同色）。混光（镜子反射粉光房间）会让 AWB 全局折中、白墙偏淡紫，那是另一层轻微色偏，靠白平衡手动色温滑杆调（<code>HI_MAPI_VCAP_CMD_ISP_WBATTR</code>，1500~15000K）。色温语义是”场景色温”：设 6500K 反而加暖更粉，2800K 加蓝过头，实测 4200K 白柜中性。</p>
+<p>驱动方式最后落在开机脚本 S96ircut：趁应用没起、SD 没有打开文件，读配置里的 night_mode 决定脉冲方向，日位 500ms×3、夜位 150ms×3 保底。运行时切夜视走重启生效（和侦测模式一个交互），避开运行时 SD 占用的问题。夜视同时做软件档：饱和度归零、AE +0.5EV、增益上限 3200→12800。实测夜位纯黑白（R&#x3D;G&#x3D;B）、日位回彩色，往返多次稳定。没有 IR 补光灯，全黑环境仍然看不见，这条边界写清楚。</p>
+<p>回声这块，VQE 和增益都能调。实测有回声，先把模拟增益从 38 降到 35。还压不住，就把 VQE 类型换成 TalkV2。</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/05fb67fed915c59b2da23d09cc715df1.png" srcset="/img/loading.gif" lazyload alt="image-20261213200556981"></p>
+<p>对讲有个比设备选择更靠前的坑：浏览器只在安全上下文里开放麦克风。板端是 http，<code>navigator.mediaDevices</code> 直接是 undefined，按住说话永远没声音，跟有没有麦克风、默认设备是谁都无关。之前我只查了默认录音设备，方向就错了。</p>
+<p>解法是给局域网加一个 https 入口：Windows 信令机上跑一个自签证书的代理，把板端 http 包成 https、信令 ws 包成 wss，手机电脑信任一次证书就能用。本机调试还可以走 <code>http://127.0.0.1:8080</code> 的回环代理，localhost 本身算安全上下文，不用证书。</p>
+<p>麦克风也不该只认默认设备。网页预览区加了一个麦克风下拉框，授权后枚举所有 audioinput 填进去，通话时用选中的 deviceId 取流。实测上行 3 秒发 9067 字节音频，板端 ADEC 收包、解码、送 AO 的计数同步在涨，整条上行到播放的链是通的。</p>
+<p>通话改成拨号式：点一下接通，圆钮变红、图标转成挂断样子、钮上走通话计时；再点一下挂断，计时清掉、麦克风释放。接通时同时做两件事：给板端发 unmute 打开设备音频发送，把预览 video 解除静音——之前下行没声音就是这两处都没做，板端音频发送开关一直关着，video 还默认 muted。</p>
+<p>通话时左下角出音量面板，两条滑杆：听（0<del>100，改 video.volume，管设备声音在你这边的大小）、说（0</del>200，改麦克风 GainNode 增益，管你说话送出去的大小）。说的这条走 AudioContext 增益节点再进 replaceTrack，挂断时节点和上下文一起释放。实测滑杆即时生效，挂断后面板收起。</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/c37a4266a09c86c9aa7faeb4eb2297b3.png" srcset="/img/loading.gif" lazyload alt="image-20261213200614471"></p>
+<h2 id="8、网页端"><a href="#8、网页端" class="headerlink" title="8、网页端"></a>8、网页端</h2><p>网页不再靠 busybox httpd。板端应用自己带一个 HTTP 服务，端口 8080。</p>
+<p>自己带服务的好处是抓拍、录像列表、设置都能直接进应用，不用写 CGI；坏处是静态文件、Range、POST 解析这些活得自己写。</p>
+<p>前端结构很轻，一个 <code>index.html</code> 加内联脚本，不引框架。核心就三个对象：<code>pc</code>（PeerConnection）、<code>ws</code>（信令）、<code>remoteStream</code>（画面）。</p>
+<p>这样抓拍、录像列表、设置都能直接进应用，不用 CGI。</p>
+<p>接口不多：</p>
+<table>
+<thead>
+<tr>
+<th>路径</th>
+<th>方法</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/</code></td>
+<td>GET</td>
+<td>静态页</td>
+</tr>
+<tr>
+<td><code>/api/status</code></td>
+<td>GET</td>
+<td>版本、运行时长、剩余空间、事件数</td>
+</tr>
+<tr>
+<td><code>/api/config</code></td>
+<td>GET&#x2F;POST</td>
+<td>读改设置</td>
+</tr>
+<tr>
+<td><code>/api/snapshot</code></td>
+<td>POST</td>
+<td>抓拍一张</td>
+</tr>
+<tr>
+<td><code>/api/records</code></td>
+<td>GET</td>
+<td>录像列表</td>
+</tr>
+<tr>
+<td><code>/rec/&lt;文件&gt;</code></td>
+<td>GET</td>
+<td>下载或内嵌播放，支持 <code>Range</code></td>
+</tr>
+<tr>
+<td><code>/api/records/delete</code></td>
+<td>POST</td>
+<td>删片段</td>
+</tr>
+<tr>
+<td><code>/api/log</code></td>
+<td>GET</td>
+<td>日志尾部 64KB</td>
+</tr>
+<tr>
+<td><code>/api/storage</code></td>
+<td>GET</td>
+<td>容量</td>
+</tr>
+<tr>
+<td><code>/api/storage/format</code></td>
+<td>POST</td>
+<td>格式化 SD</td>
+</tr>
+<tr>
+<td><code>/api/events</code></td>
+<td>GET</td>
+<td>最近运动事件</td>
+</tr>
+<tr>
+<td><code>/api/preview</code></td>
+<td>GET&#x2F;POST</td>
+<td>查&#x2F;切预览码流，&#96;source&#x3D;main</td>
+</tr>
+</tbody></table>
+<p>默认不开鉴权，开了就是 HTTP Basic，浏览器会弹框。设置、密码、报警地址都存在 SD 卡的 <code>ipc.conf</code> 里。</p>
+<p><img src="/images/web-main.png" srcset="/img/loading.gif" lazyload alt="网页整体界面：预览区、录像区、设置面板"></p>
+<p>前端核心还是三件事：连信令、收板子的流、按住说话。页面上电话按钮压在视频底部，抓拍、声音、重连放右上角，不用往下滚。左上角是清晰度下拉框，切完自动重连 WebRTC。录像区改成卡片流：封面、时长、事件类型、播放&#x2F;下载&#x2F;删除，点封面出播放器，进度条可拖。播放器右上角有“全屏”和“收起”，全屏后按 Esc 或点“收起”回到小窗。</p>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><code class="hljs javascript"><span class="hljs-keyword">const</span> P = <span class="hljs-keyword">new</span> <span class="hljs-title class_">URLSearchParams</span>(location.<span class="hljs-property">search</span>);<br><span class="hljs-keyword">const</span> <span class="hljs-variable constant_">ROOM</span> = P.<span class="hljs-title function_">get</span>(<span class="hljs-string">&#x27;room&#x27;</span>) || <span class="hljs-string">&#x27;ipc&#x27;</span>;<br><span class="hljs-keyword">const</span> <span class="hljs-variable constant_">WS</span> = <span class="hljs-string">&#x27;ws://&#x27;</span> + (P.<span class="hljs-title function_">get</span>(<span class="hljs-string">&#x27;signal&#x27;</span>) || location.<span class="hljs-property">hostname</span>) + <span class="hljs-string">&#x27;:8081&#x27;</span>;<br><span class="hljs-keyword">let</span> remoteStream = <span class="hljs-literal">null</span>;<br><br><span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">ensurePC</span>(<span class="hljs-params"></span>) &#123;<br>  pc = <span class="hljs-keyword">new</span> <span class="hljs-title class_">RTCPeerConnection</span>(&#123; <span class="hljs-attr">iceServers</span>: [&#123; <span class="hljs-attr">urls</span>: <span class="hljs-string">&#x27;stun:stun.l.google.com:19302&#x27;</span> &#125;] &#125;);<br>  pc.<span class="hljs-property">ontrack</span> = <span class="hljs-function">(<span class="hljs-params">ev</span>) =&gt;</span> &#123;<br>    <span class="hljs-keyword">if</span> (!remoteStream) &#123;<br>      remoteStream = <span class="hljs-keyword">new</span> <span class="hljs-title class_">MediaStream</span>();<br>      video.<span class="hljs-property">srcObject</span> = remoteStream;<br>    &#125;<br>    remoteStream.<span class="hljs-title function_">addTrack</span>(ev.<span class="hljs-property">track</span>);<br>  &#125;;<br>  pc.<span class="hljs-title function_">addTransceiver</span>(<span class="hljs-string">&#x27;video&#x27;</span>, &#123; <span class="hljs-attr">direction</span>: <span class="hljs-string">&#x27;recvonly&#x27;</span> &#125;);<br>  pc.<span class="hljs-title function_">addTransceiver</span>(<span class="hljs-string">&#x27;audio&#x27;</span>, &#123; <span class="hljs-attr">direction</span>: <span class="hljs-string">&#x27;sendrecv&#x27;</span> &#125;);<br>  dc = pc.<span class="hljs-title function_">createDataChannel</span>(<span class="hljs-string">&#x27;ctrl&#x27;</span>);<br><br>  <span class="hljs-keyword">const</span> offer = <span class="hljs-keyword">await</span> pc.<span class="hljs-title function_">createOffer</span>();<br>  <span class="hljs-keyword">await</span> pc.<span class="hljs-title function_">setLocalDescription</span>(offer);<br>  ws.<span class="hljs-title function_">send</span>(<span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(&#123; <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;offer&#x27;</span>, <span class="hljs-attr">room</span>: <span class="hljs-variable constant_">ROOM</span>, <span class="hljs-attr">sdp</span>: offer.<span class="hljs-property">sdp</span> &#125;));<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs javascript"><span class="hljs-keyword">let</span> sender = <span class="hljs-literal">null</span>;<br>talkBtn.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;pointerdown&#x27;</span>, <span class="hljs-title function_">async</span> () =&gt; &#123;<br>  sender = sender || pc.<span class="hljs-title function_">getTransceivers</span>()<br>    .<span class="hljs-title function_">find</span>(<span class="hljs-function"><span class="hljs-params">t</span> =&gt;</span> t.<span class="hljs-property">receiver</span>.<span class="hljs-property">track</span> &amp;&amp; t.<span class="hljs-property">receiver</span>.<span class="hljs-property">track</span>.<span class="hljs-property">kind</span> === <span class="hljs-string">&#x27;audio&#x27;</span>).<span class="hljs-property">sender</span>;<br>  <span class="hljs-keyword">const</span> stream = <span class="hljs-keyword">await</span> navigator.<span class="hljs-property">mediaDevices</span>.<span class="hljs-title function_">getUserMedia</span>(&#123; <span class="hljs-attr">audio</span>: <span class="hljs-literal">true</span> &#125;);<br>  <span class="hljs-keyword">await</span> sender.<span class="hljs-title function_">replaceTrack</span>(stream.<span class="hljs-title function_">getAudioTracks</span>()[<span class="hljs-number">0</span>]);<br>&#125;);<br>talkBtn.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;pointerup&#x27;</span>, <span class="hljs-function">() =&gt;</span> &#123;<br>  sender.<span class="hljs-title function_">replaceTrack</span>(<span class="hljs-literal">null</span>);<br>&#125;);<br></code></pre></td></tr></table></figure>
+
+<p>信令服务器用 Node 起一个房间转发，跑在 PC 上：</p>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><code class="hljs javascript"><span class="hljs-keyword">const</span> &#123; <span class="hljs-title class_">WebSocketServer</span> &#125; = <span class="hljs-built_in">require</span>(<span class="hljs-string">&#x27;ws&#x27;</span>);<br><span class="hljs-keyword">const</span> wss = <span class="hljs-keyword">new</span> <span class="hljs-title class_">WebSocketServer</span>(&#123; <span class="hljs-attr">port</span>: <span class="hljs-number">8081</span> &#125;);<br><span class="hljs-keyword">const</span> rooms = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Map</span>();<br><br>wss.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;connection&#x27;</span>, <span class="hljs-function">(<span class="hljs-params">sock</span>) =&gt;</span> &#123;<br>  sock.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;message&#x27;</span>, <span class="hljs-function">(<span class="hljs-params">raw</span>) =&gt;</span> &#123;<br>    <span class="hljs-keyword">const</span> msg = <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">parse</span>(raw);<br>    <span class="hljs-keyword">if</span> (!msg.<span class="hljs-property">room</span>) <span class="hljs-keyword">return</span>;<br>    <span class="hljs-keyword">if</span> (msg.<span class="hljs-property">type</span> === <span class="hljs-string">&#x27;join&#x27;</span>) &#123;<br>      <span class="hljs-keyword">if</span> (!rooms.<span class="hljs-title function_">has</span>(msg.<span class="hljs-property">room</span>)) rooms.<span class="hljs-title function_">set</span>(msg.<span class="hljs-property">room</span>, <span class="hljs-keyword">new</span> <span class="hljs-title class_">Set</span>());<br>      rooms.<span class="hljs-title function_">get</span>(msg.<span class="hljs-property">room</span>).<span class="hljs-title function_">add</span>(sock);<br>      <span class="hljs-keyword">return</span>;<br>    &#125;<br>    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> peer <span class="hljs-keyword">of</span> rooms.<span class="hljs-title function_">get</span>(msg.<span class="hljs-property">room</span>) || []) &#123;<br>      <span class="hljs-keyword">if</span> (peer !== sock &amp;&amp; peer.<span class="hljs-property">readyState</span> === <span class="hljs-number">1</span>) peer.<span class="hljs-title function_">send</span>(raw.<span class="hljs-title function_">toString</span>());<br>    &#125;<br>  &#125;);<br>&#125;);<br></code></pre></td></tr></table></figure>
+
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash">npm i ws<br>node signaling/server.js<br></code></pre></td></tr></table></figure>
+
+<p>注意麦克风权限。Chrome 只在 HTTPS 或 localhost 下给 <code>getUserMedia</code>。局域网 http 会拒绝。</p>
+<p>调试时把板子地址加进 Chrome 的白名单。地址是 <code>chrome://flags/#unsafely-treat-insecure-origin-as-secure</code>。</p>
+<h2 id="9、部署"><a href="#9、部署" class="headerlink" title="9、部署"></a>9、部署</h2><p>调试阶段不用烧镜像，传文件就行：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs powershell">curl.exe <span class="hljs-literal">-T</span> .\ipc_app tftp://<span class="hljs-number">192.168</span>.<span class="hljs-number">10.169</span>/<br></code></pre></td></tr></table></figure>
+
+<p>TFTP 能传，前提是镜像里带 tftpd。base 镜像原来没开 TFTPD 和 wget，会卡在连接这一步。这次重编把 TFTPD、TFTP、wget、nc、ftpget&#x2F;ftpput 都打开了，S94tftpd 自动监听 69，S95sdmount 负责 SD 卡自动挂载。旧镜像没开的话，先把 <code>CONFIG_TFTPD=y</code> 打开再编。</p>
+<p>自己编的镜像还会缺 <code>libmbuf</code> 这类中间件库，直接跑会报 <code>Error loading shared library libmbuf.so</code>。把 SDK 里的运行库一起拷到 <code>/root/lib</code>，启动前加 <code>export LD_LIBRARY_PATH=/root/lib:$LD_LIBRARY_PATH</code>。</p>
+<p><img src="/images/serial-libs.png" srcset="/img/loading.gif" lazyload alt="板端 &#x2F;root&#x2F;lib 运行库列表"></p>
+<p>还有个内存坑。base 镜像默认 <code>mem=32m</code>，跑 WebRTC 会 OOM。改成 <code>mem=56m</code>，加载脚本里的 MMZ 参数改成 <code>0x43800000/72M</code>，再重编烧录。</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs sh"><span class="hljs-built_in">cp</span> /mnt/ipc_app /root/ &amp;&amp; <span class="hljs-built_in">chmod</span> +x /root/ipc_app<br>/root/ipc_app --room ipc --signaling ws://192.168.10.100:8081 &amp;<br></code></pre></td></tr></table></figure>
+
+<p>网页和自启脚本一起推到板子：</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs sh"><span class="hljs-built_in">mkdir</span> -p /root/www<br><span class="hljs-built_in">cp</span> -r www/* /root/www/<br><span class="hljs-built_in">cp</span> S99ipc /etc/init.d/S99ipc<br><span class="hljs-built_in">chmod</span> +x /etc/init.d/S99ipc<br></code></pre></td></tr></table></figure>
+
+<p><code>S99ipc</code> 做两件事：开机对时、守护进程（代码里还留着一个换文件的分支，这版没在用）：</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><code class="hljs sh"><span class="hljs-meta">#!/bin/sh</span><br><span class="hljs-built_in">mkdir</span> -p /mnt/rec /mnt/update<br>ntpd -q -p ntp.aliyun.com &gt;/dev/null 2&gt;&amp;1<br><span class="hljs-keyword">while</span> <span class="hljs-literal">true</span><br><span class="hljs-keyword">do</span><br>    <span class="hljs-keyword">if</span> [ -f /mnt/update/ipc_app.new ]<br>    <span class="hljs-keyword">then</span><br>        <span class="hljs-built_in">mv</span> /mnt/update/ipc_app.new /root/ipc_app<br>        <span class="hljs-built_in">chmod</span> +x /root/ipc_app<br>    <span class="hljs-keyword">fi</span><br>    /root/ipc_app --room ipc &gt;&gt; /tmp/ipc.log 2&gt;&amp;1<br>    <span class="hljs-built_in">sleep</span> 2<br><span class="hljs-keyword">done</span><br></code></pre></td></tr></table></figure>
+
+<p>网页由应用自己托管，不需要 busybox httpd，也不用把录像目录软链到 <code>/www</code>。</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/76e6efa2f8734ec379e90fed4daa2dc3.png" srcset="/img/loading.gif" lazyload alt="image-20261213200659399"></p>
+<h3 id="9-1-调试用到的几个工具"><a href="#9-1-调试用到的几个工具" class="headerlink" title="9.1 调试用到的几个工具"></a>9.1 调试用到的几个工具</h3><p><strong>串口脚本</strong>。板子的 u-boot 只有 2 秒 autoboot，提示符是 <code>#</code> 不是 <code>hisilicon #</code>。一开始按长提示符匹配，满屏都是回车回显。改成固定等待读：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">read_for</span>(<span class="hljs-params">ser, seconds</span>):<br>    buf = <span class="hljs-string">b&#x27;&#x27;</span><br>    t0 = time.time()<br>    <span class="hljs-keyword">while</span> time.time() - t0 &lt; seconds:<br>        chunk = ser.read(<span class="hljs-number">8192</span>)<br>        <span class="hljs-keyword">if</span> chunk:<br>            buf += chunk<br>    <span class="hljs-keyword">return</span> buf<br></code></pre></td></tr></table></figure>
+
+<p>用起来是这样，一条命令等固定时间，不依赖提示符长什么样：</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs sh">python serial_cmd.py COM13 <span class="hljs-string">&quot;nand dump 0x900000&quot;</span> <span class="hljs-string">&quot;nand dump.oob 0x900000&quot;</span> --<span class="hljs-built_in">wait</span> 3<br></code></pre></td></tr></table></figure>
+
+<p><strong>TFTP 推包</strong>。板端 tftpd 的根目录是 <code>/mnt</code>，推上去直接落 SD 卡：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs powershell">curl.exe <span class="hljs-literal">-T</span> .\ipc_app tftp://<span class="hljs-number">192.168</span>.<span class="hljs-number">10.123</span>/<br></code></pre></td></tr></table></figure>
+
+<p>这里有个坑，路径要写相对路径，写成 <code>/mnt/xxx</code> 会 File Not Found。</p>
+<p><strong>nc 传大文件</strong>。TFTP 传 7MB 的二进制不太稳，直接起 nc：</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs sh"><span class="hljs-comment"># 板端</span><br>nc -l -p 9999 &gt; /tmp/ipc_app.bin &amp;<br><br><span class="hljs-comment"># WSL</span><br>nc 192.168.10.123 9999 &lt; ipc_app<br></code></pre></td></tr></table></figure>
+
+<p>7.2MB 几秒传完，传完 <code>md5sum</code> 对一下再动。</p>
+<p><strong>构建目标</strong>。<code>scripts/build.sh</code> 默认的 target 是 <code>samples/base</code>，编 ipc_app 要显式指定：</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs sh">bash scripts/build.sh build --target cv610_ev_board solutions ipc_app<br></code></pre></td></tr></table></figure>
+
+<p>不指定的话编出来的是 base 案例的镜像，里面没有 ipc_app。</p>
+<p><strong>打包 rootfs</strong>。staging 目录是 <code>_build/rootfs/base_rootfs_tmp</code>，往里加完文件再打包：</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs sh">mkfs.ubifs -m 2048 -e 126976 -c 908 -x zlib -o rootfs.ubifs -r _build/rootfs/base_rootfs_tmp<br>ubinize -o rootfs.ubi -m 2048 -p 128KiB -s 2048 ubinize.cfg<br></code></pre></td></tr></table></figure>
+
+<p>ubinize.cfg 里 <code>vol_size=200MiB</code>、<code>vol_flags=autoresize</code>。247M 的分区留这个余量是必须的，UBI 容量红线见第 10 节。</p>
+<p><strong>BurnTool</strong>。初烧只能走它，u-boot 的 <code>nand write</code> 遇到坏块是留洞不是跳过。</p>
+<p><strong>wget 从 PC 拉</strong>。这是最省事的方式，PC 上起一个 HTTP 服务，板端主动拉：</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs sh"><span class="hljs-comment"># PC 上，文件放在当前目录</span><br>python -m http.server 9000 --<span class="hljs-built_in">bind</span> 0.0.0.0<br><br><span class="hljs-comment"># 板端</span><br>wget -O /root/yolov8.om http://192.168.10.105:9000/yolov8.om<br></code></pre></td></tr></table></figure>
+
+<p>3.7MB 一秒就完了。</p>
+<p><strong>这里要注意方向：让板子来拉，比往板子推省事。</strong> 板子能连 PC 的端口（信令 8081 一直在连），但 PC 连板子的非常用端口会被中间网络拦掉。实测 8080、554、22 通，9995、69（TFTP）都不通，板端也没有 iptables，所以不是板子这边拦的。所以能用 wget 拉就别用 nc 推。</p>
+<p><strong>串口 base64</strong>。网络彻底不通时的兜底：</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs sh"><span class="hljs-comment"># 板端</span><br><span class="hljs-built_in">base64</span> -d &gt; /root/yolov8.om<br><br><span class="hljs-comment"># PC 上把文件 base64 编码，分块写串口，写完发 EOF</span><br></code></pre></td></tr></table></figure>
+
+<p>3.7MB 的模型 base64 之后 5.2MB，115200 波特率下要 20 分钟。只适合小文件，参数文件、脚本这种还行。</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/19533a4cc31ffa7e04dbccfe13beb66f.png" srcset="/img/loading.gif" lazyload alt="image-20261213202622461"></p>
+<h2 id="10、页面挪进-tmpfs"><a href="#10、页面挪进-tmpfs" class="headerlink" title="10、页面挪进 tmpfs"></a>10、页面挪进 tmpfs</h2><p>网页是从 <code>/www/index.html</code> 读的。跑着跑着页面打不开了，浏览器一片空白。</p>
+<p>curl 看一下，状态码是 200，<code>Content-Length</code> 写的 27297，实际只收到 16384 就断连：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash">curl --noproxy <span class="hljs-string">&#x27;*&#x27;</span> -s -o /dev/null -w <span class="hljs-string">&quot;HTTP %&#123;http_code&#125; %&#123;size_download&#125;B\n&quot;</span> http://192.168.10.123:8080/<br><span class="hljs-comment"># HTTP 200 16384B</span><br></code></pre></td></tr></table></figure>
+
+<p>16384 正好是 4×4096。串口上看文件本身：</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs sh"><span class="hljs-built_in">cat</span> /www/index.html | <span class="hljs-built_in">wc</span> -c<br></code></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs text">UBIFS error (ubi0:0 pid 1222): ubifs_decompress: cannot decompress 1719 bytes, compressor zlib, error -22<br>UBIFS error (ubi0:0 pid 1222): do_readpage: bad data node (block 4, inode 725)<br></code></pre></td></tr></table></figure>
+
+<p><code>wc -c</code> 仍然报 27297，但 <code>fread</code> 在第 5 个 4K 块返回 0，http_srv 的发送循环就退出了，只发出前 16384 字节。文件大小看着是对的，这个很坑。</p>
+<p><code>cat /sys/class/ubi/ubi0/bad_peb_count</code> 是 0，<code>dmesg</code> 里也没有 bad PEB，不是物理坏块。写进去的数据本身就是坏的，具体原因不明，我怀疑是 DDR 翻转。</p>
+<p>重写能顶一阵：</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs sh"><span class="hljs-built_in">cp</span> /root/www/index.html /www/index.html<br></code></pre></td></tr></table></figure>
+
+<p>但过一会儿又坏，而且每次都是 block 4。<strong>根治的办法是别把页面放 UBIFS。</strong></p>
+<p>当时以为 <code>/tmp</code> 就是 tmpfs，直接把页面指了过去。后来才发现这块板子的 <code>/tmp</code> 默认落在 UBIFS 上，并没有单独挂 tmpfs（这个坑在第 12 节 yolo 模型那里踩得更彻底）。先把 http_srv 里改两行：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">define</span> WWW_ROOT     <span class="hljs-string">&quot;/tmp/www&quot;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> WWW_ROOT_ALT <span class="hljs-string">&quot;/www&quot;</span></span><br></code></pre></td></tr></table></figure>
+
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs c">&#123;<br>    <span class="hljs-type">const</span> <span class="hljs-type">char</span> *root = access(WWW_ROOT <span class="hljs-string">&quot;/index.html&quot;</span>, R_OK) == <span class="hljs-number">0</span> ? WWW_ROOT : WWW_ROOT_ALT;<br>    <span class="hljs-keyword">if</span> (<span class="hljs-built_in">strcmp</span>(path, <span class="hljs-string">&quot;/&quot;</span>) == <span class="hljs-number">0</span>)<br>    &#123;<br>        <span class="hljs-built_in">snprintf</span>(file, <span class="hljs-keyword">sizeof</span>(file), <span class="hljs-string">&quot;%s/index.html&quot;</span>, root);<br>    &#125;<br>    <span class="hljs-keyword">else</span><br>    &#123;<br>        <span class="hljs-built_in">snprintf</span>(file, <span class="hljs-keyword">sizeof</span>(file), <span class="hljs-string">&quot;%s%s&quot;</span>, root, path);<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p><code>/www</code> 留作兜底，<code>/tmp</code> 没就绪时还能用旧文件。</p>
+<p><code>S99ipc</code> 跟着改，开机往内存里拷一份：</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs sh"><span class="hljs-keyword">if</span> [ -d /root/www ]<br><span class="hljs-keyword">then</span><br>    <span class="hljs-built_in">mkdir</span> -p /tmp/www<br>    <span class="hljs-built_in">cp</span> -rf /root/www/* /tmp/www/ 2&gt;/dev/null<br><span class="hljs-keyword">fi</span><br></code></pre></td></tr></table></figure>
+
+<p>掉电就丢，反正每次开机重新拷。改完 <code>curl</code> 能收到完整的 27297 字节，尾部是 <code>&lt;/html&gt;</code>。</p>
+<p><img src="/images/serial-tmpfs.png" srcset="/img/loading.gif" lazyload alt="页面在 tmpfs 里，根分区挂载信息"></p>
+<h3 id="10-1-重新烧之后的两个坑"><a href="#10-1-重新烧之后的两个坑" class="headerlink" title="10.1 重新烧之后的两个坑"></a>10.1 重新烧之后的两个坑</h3><p>打包 rootfs 重烧，烧完页面正常了，直播却没画面。板端日志：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs text">[Sig] Connecting to ws://192.168.10.100:8081<br>Connection to 192.168.10.100:8081 failed<br></code></pre></td></tr></table></figure>
+
+<p>信令地址是 <code>main.c</code> 里的编译默认值 <code>ws://192.168.10.100:8081</code>，PC 的实际地址是 192.168.10.105。之前板端的 <code>S99ipc</code> 里带了 <code>--signaling</code>，我重新打包时用的脚本只有 <code>--room ipc</code>，参数丢了。</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs sh">/root/ipc_app --room ipc --signaling ws://192.168.10.105:8081 &gt;&gt; /tmp/ipc.log 2&gt;&amp;1<br></code></pre></td></tr></table></figure>
+
+<p><strong>DHCP 环境下这个地址迟早会漂。</strong> 现在写死在 S99ipc 里，改地址要重新推脚本，最好后面做成读配置。</p>
+<p><img src="/images/serial-webrtc.png" srcset="/img/loading.gif" lazyload alt="板端日志里信令连上之后的记录"></p>
+<p>第二个坑更麻烦。烧完跑了 6 分钟，kill 一次进程之后整个 rootfs 挂了：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs text">UBIFS error (ubi0:0 pid 922): ubifs_iget: failed to read inode 720, error -117<br>UBIFS error (ubi0:0 pid 922): ubifs_lookup: dead directory entry &#x27;update&#x27;, error -117<br></code></pre></td></tr></table></figure>
+
+<p>重启直接 <code>switched to read-only mode</code>，shell 都不响应，只有 ping 通。UBIFS 遇到修不了的错误会整体转只读，这个没有修复工具，只能重烧。<strong>这块板子的存储子系统不太可靠，原因不明。</strong> 页面挪进 tmpfs 至少不会因为坏块白屏。</p>
+<h3 id="10-2-信令和代理跑在-PC-上"><a href="#10-2-信令和代理跑在-PC-上" class="headerlink" title="10.2 信令和代理跑在 PC 上"></a>10.2 信令和代理跑在 PC 上</h3><p>板端是 http，浏览器不给麦克风。所以 PC 上要跑两个 node 服务：</p>
+<ul>
+<li><code>server.js</code>，8081，房间转发，板子和浏览器都连它</li>
+<li><code>proxy.js</code>，18080 &#x2F; 8443，把板端 http 包成 https，ws 包成 wss</li>
+</ul>
+<p>本机调试走 <code>http://127.0.0.1:18080</code>，localhost 本身算安全上下文。局域网其它设备走 <code>https://192.168.10.105:8443</code>，要信任一次自签证书。</p>
+<p>一开始我用 <code>start /min</code> 起这两个进程，关个窗口就没了。改成双击 <code>run_stack.cmd</code> 启动，父进程是 explorer，跟终端和浏览器都没关系。</p>
+<figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs cmd">@<span class="hljs-built_in">echo</span> off<br><span class="hljs-built_in">cd</span> /d &quot;C:\Users\lx\Desktop\web\signaling&quot;<br><span class="hljs-built_in">set</span> HTTP_PROXY=<br><span class="hljs-built_in">set</span> HTTPS_PROXY=<br><span class="hljs-built_in">set</span> ALL_PROXY=<br><span class="hljs-built_in">set</span> &quot;BOARD=<span class="hljs-number">192</span>.<span class="hljs-number">168</span>.<span class="hljs-number">10</span>.<span class="hljs-number">123</span>&quot;<br><span class="hljs-built_in">start</span> &quot;&quot; /min &quot;D:\software\nodejs\node.exe&quot; server.js<br><span class="hljs-built_in">start</span> &quot;&quot; /min &quot;D:\software\nodejs\node.exe&quot; proxy.js<br><span class="hljs-keyword">exit</span><br></code></pre></td></tr></table></figure>
+
+<p>板子 IP 变了就改这里的 <code>BOARD</code>，<code>proxy.js</code> 读的是环境变量。</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/bbf96a97d79a1ca54c2eab8efdbfb3a6.png" srcset="/img/loading.gif" lazyload alt="image-20261213202740914"></p>
+<h2 id="11、云视频"><a href="#11、云视频" class="headerlink" title="11、云视频"></a>11、云视频</h2><p>RTMP 推流用 MediaKit，入 H.264 和 AAC。</p>
+<p>这部分还没编进 ipc_app。要开 <code>CONFIG_OS_MEDIakit=y</code>，third_party 会多编一个 ZLMediaKit，编译时间翻倍。</p>
+<p>接线注意两点。主码流从 <code>OnMainFrame</code> 再分发一路给 <code>mk_media_input_h264</code>。音频从 AENC0 拿 AAC，去掉 7 字节 ADTS 头，再入 <code>mk_media_input_aac</code>。</p>
+<h2 id="12、yolov8-目标侦测（开关共存）"><a href="#12、yolov8-目标侦测（开关共存）" class="headerlink" title="12、yolov8 目标侦测（开关共存）"></a>12、yolov8 目标侦测（开关共存）</h2><p>运动侦测只能告诉你”有东西在动”，不知道是什么。加了一个可选的目标侦测模式：设置里”侦测模式”选 yolov8，保存后应用自动重启生效；选回移动侦测就恢复原样。两种模式互斥，不同时跑。</p>
+<p>推理吃小流，结果落主码流。VPSS chn1 的 768×448 小流先 IVE DMA 到一块自建 MMZ 暂存，再最近邻缩到 640×640 喂模型。选最近邻是因为 A7 上双线性太慢，实测双线性只有 1.3fps，最近邻能到 4fps 左右，检测用途够用。检出框用 VGS 画进 chn0 的帧，再手动送 VENC0，所以主码流、录像、RTSP 都带框；事件录像的类型记成 yolo，封面照旧。</p>
+<p>缩放这里踩过坑。UV 平面是交织双通道，映射表要按半宽建：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-comment">/* 768×448 → 640×640，UV 按半宽算 */</span><br><span class="hljs-keyword">for</span> (td_u32 y = <span class="hljs-number">0</span>; y &lt; <span class="hljs-number">640</span>; y++)<br>&#123;<br>    td_u32 sy = y * <span class="hljs-number">448</span> / <span class="hljs-number">640</span>;<br>    <span class="hljs-keyword">for</span> (td_u32 x = <span class="hljs-number">0</span>; x &lt; <span class="hljs-number">320</span>; x++)   <span class="hljs-comment">/* 这里不是 640 */</span><br>    &#123;<br>        td_u32 sx = x * <span class="hljs-number">384</span> / <span class="hljs-number">320</span>;<br>        uv_dst[y * <span class="hljs-number">320</span> + x] = uv_src[sy * <span class="hljs-number">384</span> + sx];<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>拿全宽去取会越界读，按全宽去写会写穿行 stride，两种都是段错误。</p>
+<p>主码流改手动送帧后，chn0 的 VB 要留两块轮转。内存靠把 VPSS 改在线模式腾：VI 到 VPSS 那组 11MB 的中间 YUV 池不再需要。yolov8 模式下 MMZ 先剩 22.8MB，模型 3.9MB 加工作缓存 12.7MB 落进去后剩 6.6MB；md 模式保持原来的池布局，剩 17.0MB。</p>
+<p>实测：推理单帧 51~101ms，检出持续稳定，框套得准（录像抽帧能看到绿框套住水壶），事件录像按检出开合、<code>err_frames=0</code>。模式往返切换多次无崩溃。</p>
+<p><img src="/images/record-frame.jpg" srcset="/img/loading.gif" lazyload alt="事件片段抽帧，触发前 8 秒的画面也在"></p>
+<p><strong>踩的几个坑都记一下</strong>：</p>
+<ul>
+<li>模型文件读进普通 malloc 会被 <code>svp_acl_mdl_load_from_mem</code> 拒（INVALID_PARAM），要用 <code>svp_acl_rt_malloc</code> 的设备内存，而且加载后不能释放，ACL 不拷贝</li>
+<li>ACL 上下文是线程级的，推理线程开头要 <code>svp_acl_rt_set_device</code>，不然 execute 报 INVALID_PARAM</li>
+<li>UV 平面是交织双通道，缩放映射要按半宽建表，输出也要按半宽个像素对循环；拿全宽去取会越界读、按全宽去写会写穿行 stride，都是段错误</li>
+<li>配置保存接口里无条件调 <code>motion_apply_config</code>、退出时无条件 <code>motion_stop</code>，在 yolov8 模式下会碰没创建的 MD 通道，直接段错误；两处都要按模式加保护</li>
+</ul>
+<h3 id="12-1-模型又丢了：-tmp-其实不在内存里"><a href="#12-1-模型又丢了：-tmp-其实不在内存里" class="headerlink" title="12.1 模型又丢了：&#x2F;tmp 其实不在内存里"></a>12.1 模型又丢了：&#x2F;tmp 其实不在内存里</h3><p>跑了一阵发现框又不见了。日志里是这句：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs text">[ERROR][ipc.yolo] yolo_start:405: open /root/yolov8.om failed<br>[WARNING][ipc] main:111: yolo off, fallback md<br></code></pre></td></tr></table></figure>
+
+<p>模型文件放在 <code>/root/yolov8.om</code>，而 <code>/root</code> 就在 UBIFS 上。前面第 10 节页面坏了之后，rootfs 已经转只读：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs text">ubi0:rootfs on / type ubifs (ro,relatime,assert=read-only,ubi=0,vol=0)<br></code></pre></td></tr></table></figure>
+
+<p><code>/root/yolov8.om</code> 读的时候直接 I&#x2F;O error，应用只能退回 md。想删掉重建也不行，<code>/root</code> 是只读的：</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs sh"><span class="hljs-built_in">md5sum</span>: can<span class="hljs-string">&#x27;t read &#x27;</span>/root/yolov8.om<span class="hljs-string">&#x27;: I/O error</span><br><span class="hljs-string">ln: /root/yolov8.om: Read-only file system</span><br></code></pre></td></tr></table></figure>
+
+<p>之前不是把模型拷到 <code>/tmp/yolov8.om</code> 了吗？查了挂载才发现关键问题——<strong>这块板子的 <code>/tmp</code> 根本不是 tmpfs</strong>，它是 UBIFS 根分区上的一个普通目录。真正挂了 tmpfs 的只有 <code>/run</code>：</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs sh">mount<br></code></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs text">ubi0:rootfs on / type ubifs (ro,relatime,...)<br>tmpfs on /run type tmpfs (rw,nosuid,nodev,relatime,mode=755)<br>/dev/mmcblk0p1 on /mnt/sd type vfat (rw,...)<br></code></pre></td></tr></table></figure>
+
+<p>所以第 10 节那个”页面挪进 tmpfs”只做对了一半：页面确实挪进了 <code>/tmp/www</code>，但 <code>/tmp</code> 本身还在 UBIFS 上，rootfs 一坏，页面和模型照样一起坏。补的做法是在 <code>S99ipc</code> 里显式挂一个 tmpfs：</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs sh"><span class="hljs-comment"># /tmp 默认落在 UBIFS 上，会跟着 rootfs 一起损坏并转只读。</span><br><span class="hljs-keyword">if</span> ! mount | grep -q <span class="hljs-string">&#x27; /tmp type tmpfs&#x27;</span><br><span class="hljs-keyword">then</span><br>    mount -t tmpfs -o size=32m tmpfs /tmp 2&gt;/dev/null<br><span class="hljs-keyword">fi</span><br></code></pre></td></tr></table></figure>
+
+<p>板上 Linux 能用的内存只有 49M（其余划给 MMZ），32M 是上限不是预占，模型 3.7M 加页面 27K 用不了多少。挂完之后 <code>/tmp</code> 可写：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs text">tmpfs on /tmp type tmpfs (rw,relatime)<br></code></pre></td></tr></table></figure>
+
+<p>模型来源改成 SD 卡上的副本。SD 卡是 vfat，不受 UBIFS 损坏影响；<code>/mnt/sd</code> 由 <code>S95sdmount</code> 挂载，排在 <code>S99ipc</code> 前面，开机时已经就绪：</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs sh"><span class="hljs-keyword">if</span> [ ! -s /tmp/yolov8.om ]<br><span class="hljs-keyword">then</span><br>    <span class="hljs-keyword">if</span> [ -s /mnt/sd/test_dir/svp_npu/data/model/yolov8.om ]<br>    <span class="hljs-keyword">then</span><br>        <span class="hljs-built_in">cp</span> -f /mnt/sd/test_dir/svp_npu/data/model/yolov8.om /tmp/yolov8.om<br>    <span class="hljs-keyword">elif</span> [ -s /root/yolov8.om ]<br>    <span class="hljs-keyword">then</span><br>        <span class="hljs-built_in">cp</span> -f /root/yolov8.om /tmp/yolov8.om<br>    <span class="hljs-keyword">fi</span><br><span class="hljs-keyword">fi</span><br></code></pre></td></tr></table></figure>
+
+<p>代码里模型路径也从 <code>/root</code> 改到 <code>/tmp</code>，并留 <code>/root</code> 兜底——万一 SD 卡没插，老路径还在也能用：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">define</span> MODEL_PATH      <span class="hljs-string">&quot;/tmp/yolov8.om&quot;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MODEL_PATH_ALT  <span class="hljs-string">&quot;/root/yolov8.om&quot;</span></span><br></code></pre></td></tr></table></figure>
+
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">const</span> <span class="hljs-type">char</span> *model_path = MODEL_PATH;<br>FILE *fp = fopen(model_path, <span class="hljs-string">&quot;rb&quot;</span>);<br><span class="hljs-keyword">if</span> (fp == TD_NULL)<br>&#123;<br>    model_path = MODEL_PATH_ALT;<br>    fp = fopen(model_path, <span class="hljs-string">&quot;rb&quot;</span>);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>重编译、把新二进制拉到 <code>/tmp</code> 跑起来，日志里多了加载路径这一行，后面每 50 帧一次检出：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs text">[INFO][ipc.yolo] yolo_start:417: load model from /tmp/yolov8.om<br>[INFO][ipc.yolo] yolo_start:475: yolov8 on 640x640, score 0.3<br>[INFO][ipc.yolo] YoloThread:369: frame 1 boxes 1<br>[INFO][ipc.yolo] YoloThread:369: frame 51 boxes 1<br></code></pre></td></tr></table></figure>
+
+<p>拷贝前后 md5 对得上，确认拷过去的是完整模型：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs text">67e33dfe8edeb9db2affbac82f85c85d  /tmp/yolov8.om<br>67e33dfe8edeb9db2affbac82f85c85d  /mnt/sd/test_dir/svp_npu/data/model/yolov8.om<br></code></pre></td></tr></table></figure>
+
+<p><img src="/images/serial-yolo-tmpfs.png" srcset="/img/loading.gif" lazyload alt="yolo 模型从 tmpfs 加载，帧帧有框"></p>
+<p>这样页面、模型、日志都在真 tmpfs 上了。UBIFS 再怎么坏，只要内核还在跑，网页和侦测都不受影响。重烧时要记得把 <code>S99ipc</code> 这段挂载和拷贝一起打进去，不然又回到原点。</p>
+<h2 id="参考"><a href="#参考" class="headerlink" title="参考"></a>参考</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://gitcode.com/HiSpark/hi_aiot_solution_cv610_ev_board/tree/master/samples/webrtc">webrtc 样例</a></li>
+<li><a target="_blank" rel="noopener" href="https://gitcode.com/HiSpark/hi_aiot_solution_cv610_ev_board/tree/master/samples/sensor/single">sensor&#x2F;single 样例（RTSP &#x2F; 录制参考）</a></li>
+<li><a target="_blank" rel="noopener" href="https://gitcode.com/HiSpark/hi_aiot_solution_cv610_ev_board/tree/master/samples/push_stream">push_stream 样例（MediaKit &#x2F; RTMP）</a></li>
+</ul>
+<p>有问题欢迎指出，仅供个人学习参考。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%BC%80%E5%8F%91%E6%9D%BF%E6%B5%8B%E8%AF%84/" class="category-chain-item">开发板测评</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/" class="print-no-link">#嵌入式硬件</a>
+      
+        <a href="/tags/linux/" class="print-no-link">#linux</a>
+      
+        <a href="/tags/CV610/" class="print-no-link">#CV610</a>
+      
+        <a href="/tags/WebRTC/" class="print-no-link">#WebRTC</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>CV610 IPC 功能开发</div>
+      <div>https://lx2035.github.io/2026/12/12/cv610-03-IPC功能开发/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月12日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2026/12/13/libpase-PASE%E8%AE%A4%E8%AF%81%E5%8A%9F%E8%83%BD%E8%AE%BE%E8%AE%A1/" title="libpase 的 PASE 认证功能设计记录">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">libpase 的 PASE 认证功能设计记录</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/12/10/cv610-02-%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA%E4%B8%8E%E5%9B%BA%E4%BB%B6%E7%83%A7%E5%BD%95/" title="CV610 开发环境搭建与固件烧录">
+                        <span class="hidden-mobile">CV610 开发环境搭建与固件烧录</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
