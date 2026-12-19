@@ -334,6 +334,144 @@
     <article class="col-12 col-md-12 mx-auto index-info">
       <h2 class="index-header">
         
+        <a href="/2026/12/19/cv610-06-%E6%8A%8A%E5%B0%8F%E6%99%BAAI%E8%BF%81%E7%A7%BB%E5%88%B0CV610/" target="_self">
+          把小智 AI 迁移到 CV610
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/2026/12/19/cv610-06-%E6%8A%8A%E5%B0%8F%E6%99%BAAI%E8%BF%81%E7%A7%BB%E5%88%B0CV610/" target="_self">
+        <div>
+          前面的文章已经把 CV610 上的 IPC 跑起来了。最近正好有个把语音助手放到板子上的需求，就把小智也摸了一遍。小智官方的 xiaozhi-esp32 是 ESP-IDF 固件，没法直接放进 Linux，所以这里按它的设备端协议重写了一个 Linux 客户端，新起一个工程 xiaozhi_app，不动原来的 ipc_app。 板子是 Sunniwell CV610 DevBoard，Hi3516
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2026-12-19 21:00" pubdate>
+              2026-12-19
+            </time>
+          </div>
+        
+        
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%BC%80%E5%8F%91%E6%9D%BF%E6%B5%8B%E8%AF%84/" class="category-chain-item">开发板测评</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
+        
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            
+              <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/">#嵌入式硬件</a>
+            
+              <a href="/tags/CV610/">#CV610</a>
+            
+              <a href="/tags/%E5%B0%8F%E6%99%BAAI/">#小智AI</a>
+            
+              <a href="/tags/%E8%AF%AD%E9%9F%B3%E5%8A%A9%E6%89%8B/">#语音助手</a>
+            
+              <a href="/tags/WebSocket/">#WebSocket</a>
+            
+          </div>
+        
+      </div>
+    </article>
+  </div>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
+        <a href="/2026/12/18/cv610-05-%E5%86%85%E5%AD%98%E4%B8%8EFlash%E5%8D%A0%E7%94%A8%E5%88%86%E6%9E%90/" target="_self">
+          CV610 内存与 Flash 占用分析
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/2026/12/18/cv610-05-%E5%86%85%E5%AD%98%E4%B8%8EFlash%E5%8D%A0%E7%94%A8%E5%88%86%E6%9E%90/" target="_self">
+        <div>
+          板子是芯查查给的测评。前面的文章已经把 IPC 跑起来了，最近想把板子的内存占用压一压。 改之前先把占用摸清楚。不梳理就直接砍缓冲、降分辨率，很容易把某一路砍出 NO_BUF。这篇分两章记，第 1 章看内存，包括内核内存、MMZ 和进程内存；第 2 章看 Flash，包括分区、UBI、UBIFS 和文件占用。最后各自列一份能动的清单。 下面所有数据都来自这块 CV610 开发板，串口 COM13，
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2026-12-18 21:00" pubdate>
+              2026-12-18
+            </time>
+          </div>
+        
+        
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%BC%80%E5%8F%91%E6%9D%BF%E6%B5%8B%E8%AF%84/" class="category-chain-item">开发板测评</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
+        
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            
+              <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/">#嵌入式硬件</a>
+            
+              <a href="/tags/CV610/">#CV610</a>
+            
+              <a href="/tags/%E5%86%85%E5%AD%98%E5%88%86%E6%9E%90/">#内存分析</a>
+            
+              <a href="/tags/Flash/">#Flash</a>
+            
+              <a href="/tags/UBIFS/">#UBIFS</a>
+            
+          </div>
+        
+      </div>
+    </article>
+  </div>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
         <a href="/2026/12/13/cv610-04-%E7%AE%97%E6%B3%95%E6%B5%8B%E8%AF%95/" target="_self">
           CV610 算法测试（NPU）
         </a>
@@ -750,72 +888,6 @@
           <div class="post-meta mr-3">
             <i class="iconfont icon-date"></i>
             <time datetime="2026-06-27 20:48" pubdate>
-              2026-06-27
-            </time>
-          </div>
-        
-        
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h2 class="index-header">
-        
-        <a href="/2026/06/27/ros%E5%AE%89%E8%A3%85/" target="_self">
-          ros安装
-        </a>
-      </h2>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/2026/06/27/ros%E5%AE%89%E8%A3%85/" target="_self">
-        <div>
-          1、基本参考 视频网站  https://www.bilibili.com/video/BV1Jz421B7Ey?spm_id_from=333.788.player.switch&amp;vd_source=f5fd730321bc0e9ca497d98869046942  网站  https://fishros.org.cn/forum/topic/20/%E5%B0%8F%E9%B1%BC%
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2026-06-27 20:48" pubdate>
-              2026-06-27
-            </time>
-          </div>
-        
-        
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h2 class="index-header">
-        
-        <a href="/2026/06/27/k230%E8%AF%95%E7%94%A8/" target="_self">
-          k230试用
-        </a>
-      </h2>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/2026/06/27/k230%E8%AF%95%E7%94%A8/" target="_self">
-        <div>
-          1、基本资料官方资料： CanMV-K230 快速入门指南 — CanMV K230 资料下载： AI开发资料下载 - K230&#x2F;K230D&#x2F;K210&#x2F;K510 SDK与工具 - 勘智开发者社区 上手1、获取开发板 2、烧录固件参考：烧录固件 — CanMV K230 下载一下这个工具 Index of &#x2F;downloads 固件下载地址： AI开发资料下载
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2026-06-27 20:46" pubdate>
               2026-06-27
             </time>
           </div>

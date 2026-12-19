@@ -1,0 +1,1306 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/code.png">
+  <link rel="icon" href="/img/code.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="LX2035">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="前面的文章已经把 CV610 上的 IPC 跑起来了。最近正好有个把语音助手放到板子上的需求，就把小智也摸了一遍。小智官方的 xiaozhi-esp32 是 ESP-IDF 固件，没法直接放进 Linux，所以这里按它的设备端协议重写了一个 Linux 客户端，新起一个工程 xiaozhi_app，不动原来的 ipc_app。 板子是 Sunniwell CV610 DevBoard，Hi3516">
+<meta property="og:type" content="article">
+<meta property="og:title" content="把小智 AI 迁移到 CV610">
+<meta property="og:url" content="https://lx2035.github.io/2026/12/19/cv610-06-%E6%8A%8A%E5%B0%8F%E6%99%BAAI%E8%BF%81%E7%A7%BB%E5%88%B0CV610/index.html">
+<meta property="og:site_name" content="LX2035 Blog">
+<meta property="og:description" content="前面的文章已经把 CV610 上的 IPC 跑起来了。最近正好有个把语音助手放到板子上的需求，就把小智也摸了一遍。小智官方的 xiaozhi-esp32 是 ESP-IDF 固件，没法直接放进 Linux，所以这里按它的设备端协议重写了一个 Linux 客户端，新起一个工程 xiaozhi_app，不动原来的 ipc_app。 板子是 Sunniwell CV610 DevBoard，Hi3516">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/8b8e670fc6f7d3be4ca28b6122f06038.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/9f9204ba11148a22016cf92193982bf4.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/836e4e696f2673ae977247d4b91825ac.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/3c06b02a4341ea7fd7b9ab346456c9fd.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/3c397df2203821719c94e5252d368326.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/ace9a89f7a2646553dd48a5ddc43a979.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/ac1df1745b7d56d23f23be43ff56e5be.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/cabe93a95610c452bb6828e0d500f859.png">
+<meta property="og:image" content="https://typoralx2035.s3.bitiful.net/2026/12/274a952c5b4b122e7b04674a95da6007.png">
+<meta property="article:published_time" content="2026-12-19T13:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-19T10:48:09.232Z">
+<meta property="article:author" content="LX2035">
+<meta property="article:tag" content="CV610">
+<meta property="article:tag" content="WebSocket">
+<meta property="article:tag" content="小智AI">
+<meta property="article:tag" content="嵌入式硬件">
+<meta property="article:tag" content="语音助手">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://typoralx2035.s3.bitiful.net/2026/12/8b8e670fc6f7d3be4ca28b6122f06038.png">
+  
+  
+  
+  <title>把小智 AI 迁移到 CV610 - LX2035 Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"lx2035.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LX2035</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/bg.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="把小智 AI 迁移到 CV610"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-19 21:00" pubdate>
+          2026年12月19日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          20k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          164 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">把小智 AI 迁移到 CV610</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>前面的文章已经把 CV610 上的 IPC 跑起来了。最近正好有个把语音助手放到板子上的需求，就把小智也摸了一遍。小智官方的 <code>xiaozhi-esp32</code> 是 ESP-IDF 固件，没法直接放进 Linux，所以这里按它的设备端协议重写了一个 Linux 客户端，新起一个工程 <code>xiaozhi_app</code>，不动原来的 <code>ipc_app</code>。</p>
+<p>板子是 Sunniwell CV610 DevBoard，Hi3516CV610，Cortex-A7 双核 950MHz，128MB DDR，Linux 5.10，musl 工具链。外设用板载双模拟麦、喇叭、百兆网口、WS73 SDIO WiFi 和 2.8 寸 JD9853 SPI 屏，按键用板上的升级键。</p>
+<p>最后跑下来的功能包括：OTA 激活、WebSocket 语音对话、本地唤醒词“你好芯宝”、连续对话、播报中语音打断、LCD 状态和对话气泡、MCP 音量&#x2F;亮度工具、WS73 WiFi 自动连接。</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/8b8e670fc6f7d3be4ca28b6122f06038.png" srcset="/img/loading.gif" lazyload alt="image-20261219183841830"></p>
+<h2 id="1、方案和工程结构"><a href="#1、方案和工程结构" class="headerlink" title="1、方案和工程结构"></a>1、方案和工程结构</h2><h3 id="1-1-协议链路"><a href="#1-1-协议链路" class="headerlink" title="1.1 协议链路"></a>1.1 协议链路</h3><p>小智终端和服务器之间走的是公开协议。设备先向 OTA 地址查配置和激活状态，拿到 WebSocket 地址和 token，再建立 WebSocket 连接。信令走 JSON，音频走 Opus 二进制帧。ASR、LLM、TTS 都在服务端，设备端负责采集、编码、播放、显示和状态机。</p>
+<p>所以迁移不用碰 ESP-IDF，只要在 Linux 上把这套协议实现出来。ESP32 原版用到的 I2S、Wi-Fi、ESP-SR，在 CV610 上换成 MPP 音频接口、以太网&#x2F;WS73、offline_voice 和按键&#x2F;屏幕。</p>
+<table>
+<thead>
+<tr>
+<th>ESP32 原版</th>
+<th>CV610 实现</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ES8311&#x2F;ES8388 等 Codec + I2S</td>
+<td>MPP AI&#x2F;AO + 内置 Codec</td>
+</tr>
+<tr>
+<td>ESP-SR WakeNet 唤醒词</td>
+<td>SDK offline_voice（Unisound KWS + TalkV2 VQE）</td>
+</tr>
+<tr>
+<td>Wi-Fi 配网</td>
+<td>板载以太网 + WS73 SDIO WiFi</td>
+</tr>
+<tr>
+<td>LVGL 屏幕</td>
+<td>JD9853 SPI LCD + LVGL 9.5 + DRM</td>
+</tr>
+<tr>
+<td>设备端 MCP 工具</td>
+<td>自实现 MCP JSON-RPC（音量&#x2F;亮度&#x2F;状态）</td>
+</tr>
+<tr>
+<td>双分区 OTA</td>
+<td>单 rootfs 分区，OTA 目前只做配置和激活</td>
+</tr>
+</tbody></table>
+<h3 id="1-2-数据流"><a href="#1-2-数据流" class="headerlink" title="1.2 数据流"></a>1.2 数据流</h3><p><img src="https://typoralx2035.s3.bitiful.net/2026/12/9f9204ba11148a22016cf92193982bf4.png" srcset="/img/loading.gif" lazyload alt="CV610 小智终端数据流"></p>
+<p>上图是最终的数据流。唤醒词、按键或控制口触发状态机，上行从 offline_voice 的 PCM tap 取数据，攒够 960 点编一帧 Opus 进 WebSocket；下行反过来走 Opus 解码和 AO 播放。LCD 和 MCP 挂在状态机旁边，WiFi 和以太网给 WebSocket&#x2F;OTA 提供网络。</p>
+<h3 id="1-3-工程结构"><a href="#1-3-工程结构" class="headerlink" title="1.3 工程结构"></a>1.3 工程结构</h3><p>整个工程放在 <code>apps/cv610_ev_board/solutions/xiaozhi_app/</code>，和 <code>ipc_app</code> 平级。模块按职责拆开：</p>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>目录</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>app</td>
+<td><code>source/app/</code></td>
+<td>入口、事件队列、状态机、连续对话和打断</td>
+</tr>
+<tr>
+<td>audio</td>
+<td><code>source/audio/</code></td>
+<td>MPP AI&#x2F;AO、offline_voice 接入、Opus 编解码、播放队列</td>
+</tr>
+<tr>
+<td>display</td>
+<td><code>source/display/</code></td>
+<td>LVGL 界面、字体、背光控制</td>
+</tr>
+<tr>
+<td>net</td>
+<td><code>source/net/</code></td>
+<td>curl HTTP、OTA&#x2F;激活、WebSocket、TCP 控制口、MCP</td>
+</tr>
+<tr>
+<td>proto</td>
+<td><code>source/proto/</code></td>
+<td>hello、listen、abort、mcp 封装</td>
+</tr>
+<tr>
+<td>common</td>
+<td><code>source/common/</code></td>
+<td>日志、配置解析、MAC&#x2F;UUID</td>
+</tr>
+<tr>
+<td>input</td>
+<td><code>source/input/</code></td>
+<td>升级键检测，evdev 优先，sysfs gpio 兜底</td>
+</tr>
+<tr>
+<td>patch</td>
+<td><code>patch/</code></td>
+<td>面板内核补丁、内核 defconfig、BSP 编译参数</td>
+</tr>
+<tr>
+<td>dts</td>
+<td><code>dts/</code></td>
+<td>用 bsp&#x2F;dts 生成带 panel_config 的 FIT uImage</td>
+</tr>
+<tr>
+<td>rootfs</td>
+<td><code>rootfs/</code></td>
+<td>xiaozhi.conf、S98wifi、S99xiaozhi、wpa 配置、WS73 模块</td>
+</tr>
+<tr>
+<td>scripts</td>
+<td><code>scripts/</code></td>
+<td>组装 rootfs 并生成 <code>rootfs_xiaozhi.ubi</code></td>
+</tr>
+</tbody></table>
+<h3 id="1-4-构建配置"><a href="#1-4-构建配置" class="headerlink" title="1.4 构建配置"></a>1.4 构建配置</h3><p><code>app.defconfig</code> 单独写了一份，打开 OpenSSL、curl、cJSON、dropbear、LVGL、DRM、libnl、wpa_supplicant，以及 adapter、hiai、board_io_cfg、JD9853 和 WS73。没有开 MQTT、WPA3、zeroclaw 这些用不到的组件。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">cd</span> ~/my_work/cv610/hi_aiot_solution<br>bash scripts/build.sh build --target cv610_ev_board solutions xiaozhi_app \<br>    -DCONFIG_OV_NR_PROVIDER_VQE=y<br></code></pre></td></tr></table></figure>
+
+<p>这里 <code>-DCONFIG_OV_NR_PROVIDER_VQE=y</code> 不能省。offline_voice 里 TalkV2 VQE 那段代码用 <code>ENABLE_OV_NR_PROVIDER_VQE</code> 包着，不加这个参数，编译出来的库不会打开 MPP VQE。</p>
+<p>编出来的 <code>_build/bin/xiaozhi_app</code> 约 6.7MB，主要是内嵌了 GB2312 全字库和 LVGL。动态依赖 SDK 里的 <code>libss_mpi_audio.so</code>、<code>libopus.so</code>、VQE 那套库，rootfs 的 <code>/lib</code> 里本来就有。</p>
+<h2 id="2、OTA-和激活"><a href="#2、OTA-和激活" class="headerlink" title="2、OTA 和激活"></a>2、OTA 和激活</h2><p>设备第一次启动要先请求 OTA，地址默认是官方的：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs text">https://api.tenclass.net/xiaozhi/ota/<br></code></pre></td></tr></table></figure>
+
+<p>请求头带 <code>Device-Id</code>（eth0 的 MAC）、<code>Client-Id</code>（首次生成的 UUID v4，保存在 <code>/root/.xiaozhi_uuid</code>）、<code>User-Agent</code>、<code>Accept-Language</code> 和 <code>Activation-Version: 1</code>。请求体是一个描述设备的 JSON，包含语言、Flash 大小、MAC、UUID、芯片型号、应用版本、板型和协议能力。</p>
+<p>响应里主要看三块：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>activation</code></td>
+<td>有 <code>code</code> 就是未绑定，打印激活码并轮询 <code>/activate</code></td>
+</tr>
+<tr>
+<td><code>websocket</code></td>
+<td>下发 <code>url</code>、<code>token</code>、<code>version</code>，后面连它</td>
+</tr>
+<tr>
+<td><code>server_time</code></td>
+<td>同步系统时间，板子没有 RTC 电池时日志时间不会停在 1970</td>
+</tr>
+</tbody></table>
+<p>没有序列号，按激活版本 1 处理，轮询 <code>/activate</code> 时请求体就是 <code>{}</code>。返回 202 表示还没确认，隔 3 秒再试；返回 200 就重新走一遍 OTA，这时响应里不再带 <code>activation</code>，直接拿 WebSocket 配置。</p>
+<p>激活码会打到串口和 <code>/tmp/xiaozhi.log</code>，同时写到 <code>/tmp/xiaozhi_activation</code>，调试口 <code>status</code> 也能查到。LCD 上也会用白色卡片显示大号激活码，底部提示“打开控制台绑定设备”。</p>
+<p>这里有个小细节：设备身份由 eth0 的 MAC 和 <code>/root/.xiaozhi_uuid</code> 决定。重烧 rootfs 后这两个文件会重新生成，相当于一台新设备，需要重新在小智控制台绑定新的激活码。我中途重烧过一次，日志里的 <code>device_id</code> 和 <code>client_id</code> 都变了，就是这个原因。</p>
+<h2 id="3、WebSocket-和协议"><a href="#3、WebSocket-和协议" class="headerlink" title="3、WebSocket 和协议"></a>3、WebSocket 和协议</h2><h3 id="3-1-连接和-hello"><a href="#3-1-连接和-hello" class="headerlink" title="3.1 连接和 hello"></a>3.1 连接和 hello</h3><p>WebSocket 用工程里已有的 curl 8.9.1，编译时开了 <code>--enable-websockets</code>，直接调 <code>curl_ws_send</code> &#x2F; <code>curl_ws_recv</code>。连上之后先发 <code>hello</code>：</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs json"><span class="hljs-punctuation">&#123;</span><span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-string">&quot;hello&quot;</span><span class="hljs-punctuation">,</span><span class="hljs-attr">&quot;version&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-number">1</span><span class="hljs-punctuation">,</span><span class="hljs-attr">&quot;features&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-punctuation">&#123;</span><span class="hljs-attr">&quot;mcp&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span><span class="hljs-attr">&quot;mcp_20260728&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span><span class="hljs-attr">&quot;udp_probe&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span><span class="hljs-attr">&quot;aec&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span><span class="hljs-attr">&quot;glyph_push&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">&#125;</span><span class="hljs-punctuation">,</span><span class="hljs-attr">&quot;transport&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-string">&quot;websocket&quot;</span><span class="hljs-punctuation">,</span><span class="hljs-attr">&quot;audio_params&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-punctuation">&#123;</span><span class="hljs-attr">&quot;format&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-string">&quot;opus&quot;</span><span class="hljs-punctuation">,</span><span class="hljs-attr">&quot;sample_rate&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-number">16000</span><span class="hljs-punctuation">,</span><span class="hljs-attr">&quot;channels&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-number">1</span><span class="hljs-punctuation">,</span><span class="hljs-attr">&quot;frame_duration&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-number">60</span><span class="hljs-punctuation">&#125;</span><span class="hljs-punctuation">&#125;</span><br></code></pre></td></tr></table></figure>
+
+<p>服务端回 <code>hello</code>，带 <code>session_id</code> 和下行音频参数。实测返回的是 24000Hz、60ms 一帧。之后按触发方式发 <code>listen start</code>：</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs json"><span class="hljs-punctuation">&#123;</span><span class="hljs-attr">&quot;session_id&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-string">&quot;xxxx&quot;</span><span class="hljs-punctuation">,</span><span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-string">&quot;listen&quot;</span><span class="hljs-punctuation">,</span><span class="hljs-attr">&quot;state&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-string">&quot;start&quot;</span><span class="hljs-punctuation">,</span><span class="hljs-attr">&quot;mode&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-string">&quot;manual&quot;</span><span class="hljs-punctuation">&#125;</span><br><span class="hljs-punctuation">&#123;</span><span class="hljs-attr">&quot;session_id&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-string">&quot;xxxx&quot;</span><span class="hljs-punctuation">,</span><span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-string">&quot;listen&quot;</span><span class="hljs-punctuation">,</span><span class="hljs-attr">&quot;state&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-string">&quot;start&quot;</span><span class="hljs-punctuation">,</span><span class="hljs-attr">&quot;mode&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-string">&quot;auto&quot;</span><span class="hljs-punctuation">&#125;</span><br><span class="hljs-punctuation">&#123;</span><span class="hljs-attr">&quot;session_id&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-string">&quot;xxxx&quot;</span><span class="hljs-punctuation">,</span><span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-string">&quot;listen&quot;</span><span class="hljs-punctuation">,</span><span class="hljs-attr">&quot;state&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-string">&quot;stop&quot;</span><span class="hljs-punctuation">&#125;</span><br></code></pre></td></tr></table></figure>
+
+<p>按键走 <code>manual</code>，按下开始、松开结束；唤醒词和连续对话走 <code>auto</code>，由服务端 VAD 判断说话结束。播报中再按一次键或者检测到语音打断，会发 <code>abort</code>。协议版本按 OTA 下发的 <code>websocket.version</code> 走，默认 1，音频帧就是裸 Opus；版本 2、3 要加包头，代码里也按上游的 <code>BinaryProtocol2</code> &#x2F; <code>BinaryProtocol3</code> 结构体封好了。</p>
+<h3 id="3-2-单线程收发和事件队列"><a href="#3-2-单线程收发和事件队列" class="headerlink" title="3.2 单线程收发和事件队列"></a>3.2 单线程收发和事件队列</h3><p>libcurl 的一个 easy handle 不能两个线程同时收发。这里把 WebSocket 收发放在一个线程里：采集线程编码完把 Opus 帧丢进发送队列，网络线程每轮先清发送队列，再 poll socket 收数据，收到的消息通过事件队列交给主线程处理。</p>
+<p>这样音频线程不会被网络阻塞，状态也只在主线程改。事件类型很简单：<code>EV_KEY_DOWN</code>、<code>EV_KEY_UP</code>、<code>EV_WAKEUP</code>、<code>EV_BARGEIN</code>、<code>EV_WS_TEXT</code>、<code>EV_WS_BIN</code>、<code>EV_WS_CLOSED</code>、<code>EV_PB_DRAINED</code>。</p>
+<h3 id="3-3-PC-上先把协议跑通"><a href="#3-3-PC-上先把协议跑通" class="headerlink" title="3.3 PC 上先把协议跑通"></a>3.3 PC 上先把协议跑通</h3><p>板端音频还没接的时候，先把 <code>config</code>、<code>http</code>、<code>ota</code>、<code>ws</code>、<code>proto</code> 这几个模块用主机 gcc 编了个测试程序，连官方服务器跑了一遍。发的是用 libopus 编的 60ms 正弦波，不是真人说话。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs text">[17:03:02][I][ota] websocket url=wss://api.tenclass.net/xiaozhi/v1/ version=1 token=yes<br>[17:03:02][I][ws] websocket ready, session=f09b83f2<br>[17:03:02][I][proto] server audio params: rate=24000 frame=60 ms<br>[17:03:02][I][proto] send listen start (manual)<br>TEXT: &#123;&quot;type&quot;:&quot;stt&quot;,&quot;text&quot;:&quot;。&quot;,&quot;session_id&quot;:&quot;f09b83f2&quot;&#125;<br>TEXT: &#123;&quot;type&quot;:&quot;tts&quot;,&quot;state&quot;:&quot;start&quot;,&quot;sample_rate&quot;:24000,&quot;session_id&quot;:&quot;f09b83f2&quot;&#125;<br>TEXT: &#123;&quot;type&quot;:&quot;llm&quot;,&quot;emotion&quot;:&quot;happy&quot;,&quot;session_id&quot;:&quot;f09b83f2&quot;&#125;<br>TEXT: &#123;&quot;type&quot;:&quot;tts&quot;,&quot;state&quot;:&quot;sentence_start&quot;,&quot;text&quot;:&quot;怎么啦，就发了个音符给我，是想听歌吗？&quot;,&quot;session_id&quot;:&quot;f09b83f2&quot;&#125;<br>BIN: 261 bytes<br>BIN: 171 bytes<br>... 共 50 多个二进制帧 ...<br>TEXT: &#123;&quot;type&quot;:&quot;tts&quot;,&quot;state&quot;:&quot;stop&quot;,&quot;session_id&quot;:&quot;f09b83f2&quot;&#125;<br></code></pre></td></tr></table></figure>
+
+<p>服务端把正弦波识别成了“。”，回了一句 TTS，下发了五十多个 Opus 包。JSON 信令、二进制上行、二进制下行都通了，剩下就是板端音频。</p>
+<h3 id="3-4-消息处理"><a href="#3-4-消息处理" class="headerlink" title="3.4 消息处理"></a>3.4 消息处理</h3><p>主线程按 <code>type</code> 分发服务端消息：</p>
+<table>
+<thead>
+<tr>
+<th>消息</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>hello</code></td>
+<td>解析 <code>session_id</code> 和下行音频参数</td>
+</tr>
+<tr>
+<td><code>stt</code></td>
+<td>显示并记录用户识别文本</td>
+</tr>
+<tr>
+<td><code>tts</code> <code>start</code></td>
+<td>关采集、清播放队列、置 speaking、开启打断检测</td>
+</tr>
+<tr>
+<td><code>tts</code> <code>sentence_start</code></td>
+<td>把这一句显示到 LCD 气泡，记录日志</td>
+</tr>
+<tr>
+<td><code>tts</code> <code>stop</code></td>
+<td>置播放结束标志，等队列排空</td>
+</tr>
+<tr>
+<td><code>llm</code></td>
+<td>记录 <code>emotion</code></td>
+</tr>
+<tr>
+<td><code>mcp</code></td>
+<td>交给 MCP 处理函数，走 JSON-RPC</td>
+</tr>
+<tr>
+<td><code>system</code></td>
+<td><code>command=reboot</code> 时先 <code>sync()</code> 再重启</td>
+</tr>
+</tbody></table>
+<p>状态机只有四个主状态：<code>idle</code>、<code>connecting</code>、<code>listening</code>、<code>speaking</code>。按键、唤醒词、控制口 <code>start</code>&#x2F;<code>stop</code> 都投事件，不直接改状态。</p>
+<h2 id="4、音频链路"><a href="#4、音频链路" class="headerlink" title="4、音频链路"></a>4、音频链路</h2><h3 id="4-1-AI-AO-初始化"><a href="#4-1-AI-AO-初始化" class="headerlink" title="4.1 AI&#x2F;AO 初始化"></a>4.1 AI&#x2F;AO 初始化</h3><p>CV610 的音频走 MPP 的 AI&#x2F;AO。工程里直接链接 <code>sample_comm_audio.c</code>，初始化时先 <code>ss_mpi_audio_exit()</code>，再注册 VQE 模块，然后 <code>sample_comm_audio_init()</code>。不启用唤醒时直接起 AI 采集，启用唤醒时由 offline_voice 接管 AI。麦克风增益最后通过 <code>/dev/acodec</code> 的 <code>OT_ACODEC_SET_INPUT_VOLUME</code> 设成 40dB。</p>
+<p>AO 配成 16kHz、单声道、每帧 160 点，和 AI 共用时钟（<code>clk_share = 1</code>）。SDK 默认不给喇叭设音量，这里用 <code>ss_mpi_ao_set_volume</code> 设 <code>ao_gain_db</code>，默认 -10dB。播报时启动 AO，队列排空后再等 300ms 让尾巴播完，然后把 AO 停掉。这样不播报的时候 AO 不占着 I2S，麦克风采集干净一些。</p>
+<h3 id="4-2-offline-voice-接管采集"><a href="#4-2-offline-voice-接管采集" class="headerlink" title="4.2 offline_voice 接管采集"></a>4.2 offline_voice 接管采集</h3><p>加了唤醒词之后，AI 设备交给 SDK 的 <code>offline_voice</code> 组件。它内部跑 INNER CODEC + TalkV2 VQE（AEC+AGC+NR），KWS 线程用 Unisound 模型，PCM tap 回调每次给 256 点处理后的 16kHz 单声道 PCM。</p>
+<p><code>xz_audio</code> 里加了一个 16384 点的环形缓冲，采集线程攒够 960 点（60ms）就 Opus 编码上行。原来的直接 AI 采集保留着，<code>wake_enable=0</code> 或者 offline_voice 启动失败时会退回那条路，按键仍然可用。</p>
+<p>配置是：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs c">cfg.mic_source = OV_MIC_SOURCE_INNER;<br>cfg.nr_provider = OV_NR_PROVIDER_VQE;<br>cfg.sleep_timeout_s = OV_SLEEP_TIMEOUT_NONE;<br></code></pre></td></tr></table></figure>
+
+<h3 id="4-3-两处-8-字节头"><a href="#4-3-两处-8-字节头" class="headerlink" title="4.3 两处 8 字节头"></a>4.3 两处 8 字节头</h3><p>SDK 的 Opus 接口是 <code>ot_opusenc_*</code> 和 <code>ot_opusdec_*</code>，不是直接用 libopus 的 <code>opus_encode</code>。这里有个容易踩的地方：SDK 的封装在 Opus 包前面加了 8 字节私有头。</p>
+<p>编码出来的长度是 8 加裸包长度，前 4 字节是大端的包长，后 4 字节是编码器的 lookahead。发给小智服务器前要把这 8 字节去掉：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-keyword">if</span> (out_len &lt;= <span class="hljs-number">8</span>) &#123;<br>    <span class="hljs-keyword">continue</span>;<br>&#125;<br>g_tx_cb(out + <span class="hljs-number">8</span>, out_len - <span class="hljs-number">8</span>);<br></code></pre></td></tr></table></figure>
+
+<p>解码反过来，<code>ot_opusdec_process_frame</code> 要求输入也带这个 8 字节头，否则会报参数错误或者解不出来。这里按同样的格式补上：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-built_in">memset</span>(inbuf, <span class="hljs-number">0</span>, <span class="hljs-number">8</span>);<br>write_be32(inbuf, (<span class="hljs-type">uint32_t</span>)len);<br><span class="hljs-built_in">memcpy</span>(inbuf + <span class="hljs-number">8</span>, data, len);<br>in_left = (td_s32)(len + <span class="hljs-number">8</span>);<br>ret = ot_opusdec_process_frame(g_dec, &amp;in_ptr, &amp;in_left, pcm, &amp;out_bytes);<br></code></pre></td></tr></table></figure>
+
+<p>这个头不是文档里明说的，是对着 <code>libopus.so</code> 的反汇编确认的。编码器在偏移 2 写 16 位大端长度，解码器在偏移 0 读 32 位大端长度，实际取的是同一个值，所以补头的时候按 <code>[BE32 len][4 字节 0]</code> 写就行。</p>
+<p>另外服务端下行是 24kHz，设备端 AI 和 AO 都是 16kHz。这里没有自己写重采样，创建 Opus 解码器时直接指定 16000Hz 输出，让 libopus 内部转成 16kHz，解出来就是 960 点一帧，直接喂 AO。</p>
+<h3 id="4-4-解码播放线程"><a href="#4-4-解码播放线程" class="headerlink" title="4.4 解码播放线程"></a>4.4 解码播放线程</h3><p>播放线程用一个带锁的链表存下行 Opus 包，最多 200 包。主线程收到 <code>tts start</code> 时清空旧队列并置播报标志，收到二进制帧就入队，收到 <code>tts stop</code> 置结束标志。播放线程取包、补头、解码，再把 960 点 PCM 按 160 点一帧发给 AO。</p>
+<p>AO 发送是阻塞的，缓冲满的时候 <code>ss_mpi_ao_send_frame</code> 会等，所以播放节奏由 AO 自己控制，不用额外定时器。排空后回调通知主线程，状态从 speaking 回到 idle，或者进入下一轮连续对话。</p>
+<h3 id="4-5-连续对话和语音打断"><a href="#4-5-连续对话和语音打断" class="headerlink" title="4.5 连续对话和语音打断"></a>4.5 连续对话和语音打断</h3><p>连续对话靠 <code>continuous_active</code> 标志。唤醒词触发的会话会置这个标志，每轮 TTS 播完（播放队列排空）后不直接回 idle，而是自动再发一次 <code>listen start (auto)</code>，超时改成 <code>followup_timeout_s</code>（默认 8 秒）。用户在 8 秒内继续说话就接着聊，超时才发 <code>listen stop</code>、回 idle 并调用 <code>ov_reset_to_wakeup_mode()</code> 恢复唤醒监听。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs text">[18:00:56.682][I][app] assistant: 想听什么歌呀？<br>[18:00:58.063][I][app] assistant: 给我个歌名或者歌手，<br>[18:00:59.984][I][app] assistant: 我帮你找找看～<br>[18:01:01.576][I][app] continuous follow-up, listening again<br>[18:01:01.576][I][proto] send listen start (auto)<br>[18:01:01.576][I][app] listening... (mode=auto)<br>[18:01:03.586][I][app] user: 都可以。<br></code></pre></td></tr></table></figure>
+
+<p>语音打断是在 TTS 播报时，采集线程不编码上行，但仍然读 PCM tap。<code>barge_in=1</code> 时对每 60ms 帧算 RMS，连续 4 帧超过 <code>bargein_rms</code>（默认 2000）就判定用户在说话，回调主线程发 <code>abort</code>、清空播放队列，然后直接发 <code>listen start (auto)</code>。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs text">[18:01:23.889][I][audio] barge-in detected (rms=3551)<br>[18:01:23.889][I][app] voice barge-in, interrupt speaking<br></code></pre></td></tr></table></figure>
+
+<p>实测播报中说话触发过 <code>rms=3551</code>、<code>rms=2567</code>，都能打断并接上下一轮，正常播报时没有误触发。阈值和开关都在 <code>/etc/xiaozhi.conf</code> 里。</p>
+<p>连续对话这里还踩了一个 WebSocket 发送队列的坑。<code>auto</code> 模式下没人说话时音频帧也持续入队，20 秒能把 128 个队列槽位占满，之后 <code>listen start</code> &#x2F; <code>listen stop</code> 文本也会失败，表现就是超时后下一次唤醒没反应。现在发送文本时如果队列满会先丢掉最旧的二进制音频帧，<code>tts start</code>、聆听超时和语音打断时会主动清掉队列里残留的音频，<code>listen start</code> 失败也会清队列后重试一次。语音打断改成连续 5 帧（300ms）判定，发完 <code>abort</code> 等 250ms 再发 <code>listen start</code>，避免服务端还在收尾 TTS。</p>
+<h2 id="5、按键、LCD-和语音唤醒"><a href="#5、按键、LCD-和语音唤醒" class="headerlink" title="5、按键、LCD 和语音唤醒"></a>5、按键、LCD 和语音唤醒</h2><h3 id="5-1-按键和引脚冲突"><a href="#5-1-按键和引脚冲突" class="headerlink" title="5.1 按键和引脚冲突"></a>5.1 按键和引脚冲突</h3><p>板上升级键接在 GPIO0_0，设备树里的 gpio-keys 给的是 <code>KEY_WAKEUP</code>（143）。按键线程先遍历 <code>/dev/input/event0..9</code>，找支持 143 的设备，读 <code>input_event</code>，按下上报 down，松手上报 up。找不到 evdev 就退回 sysfs：导出 gpio 0，设成输入，轮询 value，低电平算按下。</p>
+<p>这里踩了一个坑。最早 sysfs 的 <code>value</code> 文件只 open 一次，每轮用 <code>lseek(fd, 0, SEEK_SET)</code> 回到文件头再读。结果板子上 gpio0 电平已经从 1 变成 0 了，应用里一个按键事件都没有。查下来是 sysfs 属性文件不支持这种 lseek 回绕，返回失败后按键线程直接 break 退出了。后来改成每次轮询重新 <code>open/read/close</code>，按下和松开就都能报上来了。</p>
+<p>另外原理图上核对过，升级键是 SW2，通过 100R 电阻接到 <code>GPIO0_0/UPDATE_MODE_N</code>，和 dts 里的 gpio 0 对得上。</p>
+<p>加 LCD 之后又遇到一个引脚冲突。屏幕的触摸中断 TP_INT 也接在 GPIO0_0 上，屏幕驱动起来后触摸芯片会把 GPIO0_0 顶成高电平，升级键按下去电平不变。现在不用触摸，<code>S99xiaozhi</code> 和 <code>S98wifi</code> 在启动前把触摸复位脚 GPIO4_2（sysfs 里是 gpio34）导出并拉低，让触摸芯片停在复位高阻态，GPIO0_0 就还给按键了。</p>
+<p>主线程收到按键事件后切状态：</p>
+<table>
+<thead>
+<tr>
+<th>当前状态</th>
+<th>按下</th>
+<th>松开</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>idle</td>
+<td>连 WebSocket，发 listen start，开采集，进 listening</td>
+<td>-</td>
+</tr>
+<tr>
+<td>listening</td>
+<td>忽略</td>
+<td>关采集，发 listen stop，等回复</td>
+</tr>
+<tr>
+<td>speaking</td>
+<td>发 abort，清播放队列，重新 listen start</td>
+<td>-</td>
+</tr>
+</tbody></table>
+<h3 id="5-2-LCD-显示"><a href="#5-2-LCD-显示" class="headerlink" title="5.2 LCD 显示"></a>5.2 LCD 显示</h3><p>2.8 寸屏型号 M028-0603-1B0，控制器是 JD9853，240×320，SPI0，触摸 IC 是 CST3530。内核用面板案例的 <code>hi3516cv610_drm_touch_defconfig</code> 重新编了一遍，打开 DRM、FB、pwm-backlight，设备树用 <code>bsp/dts/panel_config.dtsi</code> 默认的 JD9853 节点。rootfs 里带上 <code>jd9853.ko</code> 和 <code>ot_board_io_cfg.ko</code>，<code>S99xiaozhi</code> 里在 <code>sys_config.ko</code> 之后 insmod。</p>
+<p>注意 <code>ot_board_io_cfg.ko</code> 必须在 <code>sys_config.ko</code> 之后加载。另外 FIT uImage 要用 CMake 的 <code>fit_assemble</code> 生成的 <code>pub/uImage</code>，里面 DTB 才带 panel_config；BSP make 自己生成的 <code>pub/hi3516cv610_image_debug_musl/uImage</code> 是旧 DTB，不带面板节点。</p>
+<p>应用侧用 LVGL 9.5 + libdrm，直接调 <code>lv_linux_drm_create()</code> 和 <code>lv_linux_drm_set_file(&quot;/dev/dri/card0&quot;)</code>，单独起一个显示线程每 10ms 跑 <code>lv_tick_inc</code> &#x2F; <code>lv_timer_handler</code>，所有控件更新用互斥锁保护。</p>
+<p>界面 240×320 做成浅色渐变背景：顶部左边是“小智 AI”标题，右边是圆角状态胶囊（待机灰、连接蓝、聆听绿、思考黄、回复青）；中间是渐变圆形小助手和白色笑脸，外圈 270° 旋转光环在聆听&#x2F;回复时转得快、思考时转得慢，颜色跟着状态变；用户说的话是右侧浅蓝气泡，助手回复是左侧白色卡片气泡；激活码单独用白色卡片配 32px 大号数字；底部是半透明提示胶囊“你好芯宝 或 长按按键”。</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/836e4e696f2673ae977247d4b91825ac.png" srcset="/img/loading.gif" lazyload alt="image-20261219184029824"></p>
+<p>执行</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/3c06b02a4341ea7fd7b9ab346456c9fd.png" srcset="/img/loading.gif" lazyload alt="image-20261219184044562"></p>
+<p>正式播放</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/3c397df2203821719c94e5252d368326.png" srcset="/img/loading.gif" lazyload alt="image-20261219184105343"></p>
+<p>中文字体是内嵌的。LVGL 自带的 CJK 字体只有 1338 字，像“聆”这种都不全。这里用 <code>lv_font_conv</code> 从 simhei.ttf 生成了 16px 和 20px 两份 GB2312 全字库（6783 字 + ASCII + 常用标点），C 源码分别约 5.8MB 和 8.6MB。字形数多了会触发 <code>LV_FONT_FMT_TXT_LARGE</code> 检查，要在 <code>lv_conf_template.h</code> 里把 <code>LV_FONT_FMT_TXT_LARGE</code> 改成 1 再重编 LVGL。生成完应用从 2.4MB 涨到 6.7MB，RSS 从 2.9MB 涨到 6.8MB。</p>
+<h3 id="5-3-语音唤醒"><a href="#5-3-语音唤醒" class="headerlink" title="5.3 语音唤醒"></a>5.3 语音唤醒</h3><p>本地唤醒用 SDK 的 offline_voice 组件。KWS 命中后回调里把事件投给主线程，主线程连 WebSocket 并发 <code>listen start mode=auto</code>。播完回到 idle 后调 <code>ov_reset_to_wakeup_mode()</code> 切回唤醒监听，不然它会停在 ivm 命令词模式，下一轮就唤醒不了。</p>
+<p>唤醒词是模型自带的，实际是“你好芯宝”，日志里会打印 <code>&lt;wakeup_&gt;你好芯宝&lt;/wakeup_&gt;</code> 和分数，实测在 4.36 到 5.54 之间。想改成“你好小智”得找厂商定制模型，SDK 里这个模型改不了。</p>
+<h3 id="5-4-调试控制口"><a href="#5-4-调试控制口" class="headerlink" title="5.4 调试控制口"></a>5.4 调试控制口</h3><p>为了方便调试，加了一个 TCP 控制口，默认 9090：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">echo</span> start  | nc 192.168.10.129 9090<br><span class="hljs-built_in">echo</span> stop   | nc 192.168.10.129 9090<br><span class="hljs-built_in">echo</span> status | nc 192.168.10.129 9090<br></code></pre></td></tr></table></figure>
+
+<p><code>status</code> 会返回当前状态、是否在采集、AO 是否在跑、session、WebSocket 地址和激活码。按键、唤醒词和 <code>start</code>&#x2F;<code>stop</code> 走的是同一套事件，不会绕过状态机。</p>
+<h3 id="5-5-运行配置"><a href="#5-5-运行配置" class="headerlink" title="5.5 运行配置"></a>5.5 运行配置</h3><p>运行配置在 <code>/etc/xiaozhi.conf</code>，下面是主要配置项：</p>
+<table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>mic_gain_db</code></td>
+<td>40</td>
+<td>麦克风输入增益</td>
+</tr>
+<tr>
+<td><code>ao_gain_db</code></td>
+<td>-10</td>
+<td>喇叭输出增益</td>
+</tr>
+<tr>
+<td><code>listen_mode</code></td>
+<td>manual</td>
+<td>按键模式，manual 或 auto</td>
+</tr>
+<tr>
+<td><code>wake_enable</code></td>
+<td>1</td>
+<td>是否启用 offline_voice 唤醒</td>
+</tr>
+<tr>
+<td><code>continuous</code></td>
+<td>1</td>
+<td>回复后是否自动继续聆听</td>
+</tr>
+<tr>
+<td><code>followup_timeout_s</code></td>
+<td>8</td>
+<td>连续对话等待秒数</td>
+</tr>
+<tr>
+<td><code>barge_in</code></td>
+<td>1</td>
+<td>播报中是否允许语音打断</td>
+</tr>
+<tr>
+<td><code>bargein_rms</code></td>
+<td>2000</td>
+<td>打断能量阈值</td>
+</tr>
+<tr>
+<td><code>ctrl_port</code></td>
+<td>9090</td>
+<td>调试控制口端口</td>
+</tr>
+</tbody></table>
+<h2 id="6、MCP-工具和系统命令"><a href="#6、MCP-工具和系统命令" class="headerlink" title="6、MCP 工具和系统命令"></a>6、MCP 工具和系统命令</h2><p>hello 里把 <code>features.mcp</code> 打开后，服务端会下发 JSON-RPC 请求，走 <code>{&quot;session_id&quot;:&quot;...&quot;,&quot;type&quot;:&quot;mcp&quot;,&quot;payload&quot;:{...}}</code> 这条消息。设备端实现了 <code>initialize</code>、<code>tools/list</code>、<code>tools/call</code>，返回 2024-11-05 协议的 <code>protocolVersion</code> 和 <code>serverInfo</code>。</p>
+<p>工具列表里放了三个：</p>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>参数</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>self.get_device_status</code></td>
+<td>无</td>
+<td>返回当前音量、亮度、状态、网络</td>
+</tr>
+<tr>
+<td><code>self.audio_speaker.set_volume</code></td>
+<td><code>volume</code> 0~100</td>
+<td>设置喇叭音量，映射到 -40~0 dB</td>
+</tr>
+<tr>
+<td><code>self.screen.set_brightness</code></td>
+<td><code>brightness</code> 0~100</td>
+<td>写 <code>/sys/class/backlight/backlight/brightness</code></td>
+</tr>
+</tbody></table>
+<p>实测日志：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs text">[18:01:44.767][I][mcp] tool call: self.get_device_status<br>[18:01:45.745][I][audio] volume set to 90% (-4 dB)<br>[18:01:45.745][I][mcp] tool call: self.audio_speaker.set_volume<br>[18:02:10.953][I][display] brightness set to 10%<br>[18:02:10.953][I][mcp] tool call: self.screen.set_brightness<br>[18:02:18.998][I][display] brightness set to 100%<br>[18:02:18.998][I][mcp] tool call: self.screen.set_brightness<br></code></pre></td></tr></table></figure>
+
+<p>另外服务端下发 <code>type=system, command=reboot</code> 时会先 <code>sync()</code> 再 <code>reboot(RB_AUTOBOOT)</code>。</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/ace9a89f7a2646553dd48a5ddc43a979.png" srcset="/img/loading.gif" lazyload alt="image-20261219184156297"></p>
+<h2 id="7、WS73-WiFi"><a href="#7、WS73-WiFi" class="headerlink" title="7、WS73 WiFi"></a>7、WS73 WiFi</h2><p>WiFi 用板载 SDIO 接口的 WS73 模组，SDK 里带了预编译的四个模块：<code>plat_soc.ko</code>、<code>wifi_soc.ko</code>、<code>sle_soc.ko</code>、<code>ble_soc.ko</code>，固件在 <code>components/adapter/wifi/ws73/firmware/us/</code>。接入时踩了两个坑。</p>
+<p>第一个坑是 vermagic 不匹配。预编译模块的 vermagic 是 <code>5.10.221</code>，而当前内核是 <code>5.10.221+</code>，直接 insmod 会报：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs text">plat_soc: version magic &#x27;5.10.221 SMP mod_unload ARMv7 thumb2 p2v8 &#x27; should be &#x27;5.10.221+ SMP mod_unload ARMv7 thumb2 p2v8 &#x27;<br>insmod: can&#x27;t insert &#x27;/root/plat_soc.ko&#x27;: invalid module format<br></code></pre></td></tr></table></figure>
+
+<p>这里用交叉 objcopy 取出 <code>.modinfo</code>，把 <code>vermagic=5.10.221 SMP</code> 改成 <code>vermagic=5.10.221+ SMP</code> 再写回，四个模块都能正常加载。</p>
+<p>第二个坑是 <code>wifi_soc.ko</code> 依赖 cfg80211，而原来的 <code>hi3516cv610_drm_touch_defconfig</code> 没开 wireless，insmod 会报一堆 <code>Unknown symbol cfg80211_*</code>。在内核配置里补上 <code>CONFIG_WIRELESS=y</code> 和 <code>CONFIG_CFG80211=y</code> 重新编译内核，<code>Module.symvers</code> 里能看到 <code>wiphy_register</code>、<code>cfg80211_inform_bss_frame_data</code> 等符号后，<code>wifi_soc.ko</code> 才能加载。</p>
+<p>rootfs 里补了 <code>/ws73/</code> 固件和 <code>ws73_cfg.ini</code>、<code>/root/ws73/</code> 四个模块、<code>/bin/wpa_supplicant</code>、<code>wpa_cli</code>、<code>wpa_passphrase</code>，以及 <code>/etc/init.d/S98wifi</code> 和 <code>/root/start_wifi.sh</code>。</p>
+<p>S98wifi 开机先加载 <code>ot_board_io_cfg.ko</code> 和 WS73 模块，检测到 <code>/etc/wireless/wpa_supplicant.conf</code> 里有 <code>network={...}</code> 就后台启动 <code>start_wifi.sh</code>：拉起 <code>wlan0</code>、启动 <code>wpa_supplicant</code>、<code>udhcpc</code> 获取地址。</p>
+<p>这里也踩了个小坑。最开始给 <code>wpa_supplicant</code> 传了 <code>-f /tmp/wpa_supplicant.log</code>，这个编译配置没开 <code>CONFIG_DEBUG_FILE</code>，它直接打印 usage 退出了。去掉 <code>-f</code> 就正常。</p>
+<p>实测日志：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs text">wifi_host_init_finish![wifi_cali2 cost -1071278216 ms].<br>wpa_state=COMPLETED<br>ssid=lx2020<br>bssid=dc:d8:7c:26:ce:71<br>freq=2412<br>pairwise_cipher=CCMP<br>key_mgmt=WPA2-PSK<br>[udhcpc] wlan0: ip=192.168.10.169 mask=255.255.255.0 gw=192.168.10.1 dns=192.168.10.1<br></code></pre></td></tr></table></figure>
+
+<p>重启后 <code>wlan0</code> 会自动连上热点并拿到 DHCP 地址，<code>ifconfig -a</code> 里同时有 <code>eth0</code> 和 <code>wlan0</code>。</p>
+<p>这里还有一个路由优先级的问题。默认的 udhcpc 脚本给 <code>wlan0</code> 加的默认路由和 <code>eth0</code> 一样都是 metric 0，两个网口都在线时内核会优先走 <code>wlan0</code>。实测这条 WiFi 链路时延很不稳定，OTA 会超时，WebSocket 建连要 7 秒，上行音频还会把发送队列堆满。后来给 <code>wlan0</code> 单独写了 <code>/usr/share/udhcpc/wlan0.script</code>，默认路由加 <code>metric 100</code>，<code>eth0</code> 的 metric 0 优先；只有 <code>eth0</code> 没路由时才会走 WiFi。改完路由表是这样的：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs text">0.0.0.0         192.168.10.1    0.0.0.0         UG    0      0        0 eth0<br>0.0.0.0         192.168.10.1    0.0.0.0         UG    100    0        0 wlan0<br></code></pre></td></tr></table></figure>
+
+<p>改完再重启，OTA 和 WebSocket 都恢复到 100ms 左右。</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/ac1df1745b7d56d23f23be43ff56e5be.png" srcset="/img/loading.gif" lazyload alt="image-20261219184142268"></p>
+<h2 id="8、打包和烧录"><a href="#8、打包和烧录" class="headerlink" title="8、打包和烧录"></a>8、打包和烧录</h2><p>rootfs 从 BSP 的干净骨架重新组装，脚本是 <code>scripts/pack_rootfs.sh</code>，做这些事：</p>
+<ul>
+<li>拷 BSP 骨架 <code>rootfs_debug_musl_arm</code></li>
+<li>覆盖 base 的 S80network、S81load3516cv610、S90dropbear、S94tftpd、S95sdmount、inittab、set_eth_mac.sh 和 udhcpc 脚本</li>
+<li>换成 xiaozhi 的 <code>S99xiaozhi</code> 和 <code>rcK</code>，加 <code>/etc/xiaozhi.conf</code></li>
+<li>拷 dropbear、<code>/drv/ko</code> 的 MPP 驱动、<code>/lib</code> 下全部 SDK 动态库、<code>sdk_server</code></li>
+<li>拷 <code>jd9853.ko</code>、<code>ot_board_io_cfg.ko</code> 和 <code>model1.bin</code></li>
+<li>拷 WS73 固件、<code>/root/ws73/*.ko</code>、<code>wpa_supplicant</code> 工具、<code>S98wifi</code>、<code>start_wifi.sh</code> 和 <code>wpa_supplicant.conf</code></li>
+<li>把 <code>xiaozhi_app</code> 放到 <code>/root/xiaozhi_app</code></li>
+</ul>
+<p>启动顺序是 <code>S98wifi</code> 先加载 <code>ot_board_io_cfg.ko</code> 和 WS73 驱动，<code>S99xiaozhi</code> 再把 <code>/tmp</code> 挂成 32MB tmpfs，拉低 gpio34 释放触摸中断，加载 <code>jd9853.ko</code>，然后起守护循环跑 <code>/root/xiaozhi_app</code>，日志重定向到 <code>/tmp/xiaozhi.log</code>。rcK 里停的服务从 <code>S99ipc</code> &#x2F; <code>ipc_app</code> 换成了 <code>S99xiaozhi</code> &#x2F; <code>xiaozhi_app</code>，其余逻辑不变，还是先停进程、sync、再显式 remount 成只读。</p>
+<p>LCD 和 cfg80211 都需要新内核，所以除了 rootfs 还要重新出 uImage。内核重编命令：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">cd</span> ~/my_work/cv610/hi_aiot_solution/sdk/Hi3516CV610/boards/dmeb<br>make SHELL=/bin/bash LIB_TYPE=musl CHIP=hi3516cv610 DEBUG=1 \<br>    KERNEL_CFG=hi3516cv610_drm_touch_defconfig kernel -j20<br></code></pre></td></tr></table></figure>
+
+<p>之后 <code>build.sh</code> 里的 <code>dts</code> 目标会重新编译带 panel_config 的 DTB，并组装 FIT uImage 到 <code>pub/uImage</code>。</p>
+<p>打包命令：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash">mkfs.ubifs -F -m 2048 -e 126976 -c 908 -x zlib -r stage -o rootfs_xiaozhi.ubifs<br>ubinize -o rootfs_xiaozhi.ubi -m 2048 -p 128KiB -s 2048 ubinize_xiaozhi.cfg<br></code></pre></td></tr></table></figure>
+
+<p><code>-F</code> 不能省。前面 IPC 镜像就是因为漏了 <code>-F</code>，跑一段时间就坏 inode，UBIFS 转只读。这次脚本里固定带上，UBI 配置还是 <code>vol_name=rootfs</code>、<code>vol_size=200MiB</code>、<code>vol_flags=autoresize</code>。</p>
+<p>产物：</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>大小</th>
+<th>md5</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>uImage</code></td>
+<td>3,659,865 字节</td>
+<td><code>08b230d987965850e2953f955c2c7816</code></td>
+</tr>
+<tr>
+<td><code>rootfs_xiaozhi.ubi</code></td>
+<td>23,592,960 字节</td>
+<td><code>34d839284f9d641333ee26c809798837</code></td>
+</tr>
+</tbody></table>
+<p>已经放到 <code>C:/Users/lx/Desktop/cv610_burn_single/</code> 的 <code>uImage</code> 和 <code>rootfs.ubi</code>。<code>boot_image.bin</code>、<code>nand_env.bin</code> 没动，烧的时候把 kernelA、kernelB、rootfs 勾上，boot 和 env 取消勾选就行。</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/cabe93a95610c452bb6828e0d500f859.png" srcset="/img/loading.gif" lazyload alt="image-20261219184214558"></p>
+<p>旧镜像备份在 <code>.workbuddy/backup/</code>，包括 IPC 版 <code>rootfs.ubi.bak-20261219-ipc-final</code>、无 LCD 版 <code>uImage.bak-20261219-nolcd</code>、<code>rootfs.ubi.bak-20261219-xz-nolcd</code> 和无 WiFi 版 <code>uImage.bak-20261219-nocfg80211</code>、<code>rootfs.ubi.bak-20261219-nowifi</code>。</p>
+<h2 id="9、板端验证"><a href="#9、板端验证" class="headerlink" title="9、板端验证"></a>9、板端验证</h2><h3 id="9-1-启动和激活"><a href="#9-1-启动和激活" class="headerlink" title="9.1 启动和激活"></a>9.1 启动和激活</h3><p>烧完重启，串口日志如下：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><code class="hljs text">[xz][I][config] device_id=02:2f:51:40:f7:82 client_id=cae40a20-0fe9-46ee-93af-71fc60cfe9d5<br>[xz][I][config] mic_gain=40 dB ao_gain=-10 dB listen_mode=manual wake=1 cont=1 followup=8s bargein=1/2000 ctrl_port=9090<br>[xz][I][display] LCD ready: 240x320 (JD9853, LVGL DRM)<br>[xz][I][ctrl] control port listening on 9090<br>[xz][I][audio] wake word engine ready (offline_voice, INNER + VQE)<br>[xz][I][audio] audio ready: offline_voice 16k/mono, opus 60ms, mic_gain=40 dB, ao_gain=-10 dB<br>[xz][I][key] use sysfs gpio 0 (/sys/class/gpio/gpio0/value)<br>[xz][I][app] checking OTA / activation...<br>[xz][I][ota] system time synced from server<br>[xz][I][ota]   activation required<br>[xz][I][ota]   code: 555264<br>[xz][I][ota]   open https://xiaozhi.me/console/ and bind device<br>[xz][I][ota] activating... 1/10<br></code></pre></td></tr></table></figure>
+
+<p>设备树里没有生成 <code>/dev/input</code> 节点，按键线程自动退回了 sysfs gpio0。首次启动设备需要在小智控制台绑定激活码，绑定完成后程序下一次轮询会拿到 200：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs text">[17:20:50.218][I][ota] activation success<br>[17:20:50.285][I][ota] websocket url=wss://api.tenclass.net/xiaozhi/v1/ version=1 token=yes<br>[17:20:50.285][I][app] ready: press upgrade key or send &#x27;start&#x27; to tcp port 9090<br></code></pre></td></tr></table></figure>
+
+<h3 id="9-2-按键对话"><a href="#9-2-按键对话" class="headerlink" title="9.2 按键对话"></a>9.2 按键对话</h3><p>绑定完成后按升级键说“你好，小智”，松开，按键模式的实际日志如下：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><code class="hljs text">[17:28:18.684][I][app] key down<br>[17:28:18.684][I][app] connecting...<br>[17:28:18.684][I][ws] connecting wss://api.tenclass.net/xiaozhi/v1/ (version 1)<br>[17:28:18.786][I][ws] websocket ready, session=4f7fba00<br>[17:28:18.786][I][proto] server audio params: rate=24000 frame=60 ms<br>[17:28:18.786][I][proto] send listen start (manual)<br>[17:28:18.786][I][app] listening... (press release or send stop to finish)<br>[17:28:20.844][I][app] key up<br>[17:28:20.844][I][proto] send listen stop<br>[17:28:20.844][I][app] waiting for server reply...<br>[17:28:20.954][I][app] user: 你好，小智。<br>[17:28:20.961][I][app] speaking...<br>[17:28:21.685][I][app] emotion: happy<br>[17:28:21.776][I][app] assistant: 嗨～你好呀，<br>[17:28:23.277][I][app] assistant: 今天过得怎么样？<br>[17:28:24.753][I][app] idle<br></code></pre></td></tr></table></figure>
+
+<p>按键 down&#x2F;up 都检测到了，服务端识别出“你好，小智。”，回了“嗨，你好呀，今天过得怎么样？”，喇叭出声，<code>speaking...</code> 到 <code>idle</code> 大约 3.8 秒，和播报时长对得上。</p>
+<h3 id="9-3-语音唤醒和连续对话"><a href="#9-3-语音唤醒和连续对话" class="headerlink" title="9.3 语音唤醒和连续对话"></a>9.3 语音唤醒和连续对话</h3><p>语音唤醒模式说“你好芯宝”，等屏幕变成“聆听中”后直接说“今天天气怎么样？”，实际日志：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><code class="hljs text">[17:48:37.371][I][audio] wakeup detected: [wakeup_] score=4.36<br>[17:48:37.371][I][app] wake word trigger, connecting...<br>[17:48:37.372][I][ws] connecting wss://api.tenclass.net/xiaozhi/v1/ (version 1)<br>[17:48:37.496][I][ws] websocket ready, session=e4f39025<br>[17:48:37.496][I][proto] server audio params: rate=24000 frame=60 ms<br>[17:48:37.496][I][proto] send listen start (auto)<br>[17:48:37.496][I][app] listening... (mode=auto)<br>[17:48:40.719][I][app] user: 今天天气怎么样？<br>[17:48:40.726][I][app] speaking...<br>[17:48:42.303][I][app] emotion: confused<br>[17:48:42.422][I][app] assistant: 深圳现在14度，<br>[17:48:44.043][I][app] assistant: 阵雨，<br>[17:48:44.883][I][app] assistant: 北风二级，<br>[17:48:46.263][I][app] assistant: 湿度挺高的，<br>[17:48:47.644][I][app] assistant: 体感只有10度，<br>[17:48:49.324][I][app] assistant: 出门记得带伞，<br>[17:48:50.764][I][app] assistant: 多穿一件喔。<br>[17:48:52.298][I][app] idle<br></code></pre></td></tr></table></figure>
+
+<p>唤醒命中后自动发 <code>listen start (auto)</code>，服务端 VAD 判断说完后返回识别文本和 TTS，播完回到 idle 并切回唤醒模式。屏幕同步显示“聆听中”、识别文本和回复文本，换成 GB2312 全字库后“聆”字也正常了。</p>
+<blockquote>
+<p><strong>【待补图 9｜语音对话过程实拍】</strong><br>画面：唤醒后屏幕显示回复气泡，比如“深圳现在 14 度，阵雨”，旁边能看到开发板。</p>
+</blockquote>
+<h3 id="9-4-语音打断"><a href="#9-4-语音打断" class="headerlink" title="9.4 语音打断"></a>9.4 语音打断</h3><p>播报过程中直接说话，日志会打印打断能量和状态切换：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs text">[18:01:23.889][I][audio] barge-in detected (rms=3551)<br>[18:01:23.889][I][app] voice barge-in, interrupt speaking<br></code></pre></td></tr></table></figure>
+
+<p>打断后设备会发 <code>abort</code>、清空播放队列并直接进入 <code>listen start (auto)</code>，不需要再喊唤醒词。</p>
+<h3 id="9-5-MCP-工具"><a href="#9-5-MCP-工具" class="headerlink" title="9.5 MCP 工具"></a>9.5 MCP 工具</h3><p>唤醒后说“把音量调到 90%”“屏幕亮度调到 10%”“亮度恢复原来的”，服务端会调用对应 MCP 工具，日志里能看到 <code>tool call</code> 和实际生效的数值，见第 6 节日志。</p>
+<h3 id="9-6-WiFi"><a href="#9-6-WiFi" class="headerlink" title="9.6 WiFi"></a>9.6 WiFi</h3><p>重启后 <code>wlan0</code> 自动连接 <code>lx2020</code>，<code>wpa_cli -i wlan0 status</code> 返回 <code>wpa_state=COMPLETED</code>，<code>udhcpc</code> 拿到 <code>192.168.10.169</code>。<code>ifconfig -a</code> 里同时能看到 <code>eth0</code>、<code>wlan0</code>、<code>wlan1</code>。</p>
+<h3 id="9-7-资源占用和排查"><a href="#9-7-资源占用和排查" class="headerlink" title="9.7 资源占用和排查"></a>9.7 资源占用和排查</h3><p>顺带看了下板端状态：</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/proc/umap/ai</code></td>
+<td>16kHz &#x2F; 16bit &#x2F; mono &#x2F; 160 点 &#x2F; clk_share&#x3D;1，user_get 和 user_release 持续增长且相等，<code>buf_full</code> 为 0</td>
+</tr>
+<tr>
+<td><code>xiaozhi_app</code> 进程</td>
+<td>VmRSS 约 6.8MB，空闲时 12 个线程（含 offline_voice、LVGL）</td>
+</tr>
+<tr>
+<td>监听端口</td>
+<td>22（dropbear）、9090（控制口）</td>
+</tr>
+<tr>
+<td><code>free</code></td>
+<td>MemTotal 50104KB，used 约 18MB</td>
+</tr>
+</tbody></table>
+<p>没按键时用控制口测试：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">echo</span> start | nc 192.168.10.129 9090<br><span class="hljs-comment"># 说两秒话</span><br><span class="hljs-built_in">echo</span> stop  | nc 192.168.10.129 9090<br><span class="hljs-built_in">echo</span> status| nc 192.168.10.129 9090<br></code></pre></td></tr></table></figure>
+
+<p>不说话只按 start&#x2F;stop 的话，服务端 VAD 等不到语音不会回复，20 秒后客户端打 <code>listen/reply timeout</code> 回 idle，这是预期行为。</p>
+<p>如果没声音，先看 <code>status</code> 里 <code>ao=1</code> 有没有出现，再调 <code>/etc/xiaozhi.conf</code> 的 <code>ao_gain_db</code> 和 <code>mic_gain_db</code>。如果 WebSocket 连不上，检查板子 DNS 和网关，<code>wss</code> 走 443 端口。日志里 <code>open channel failed</code> 一般是网络没起来或者 OTA 没拿到 url。如果按键没反应，先 <code>cat /sys/class/gpio/gpio0/value</code>，再看 <code>S99xiaozhi</code> 有没有把 gpio34 拉低。如果 WiFi 没起来，看 <code>/root/wifi.log</code> 和 <code>wpa_cli -i wlan0 status</code>。</p>
+<p><img src="https://typoralx2035.s3.bitiful.net/2026/12/274a952c5b4b122e7b04674a95da6007.png" srcset="/img/loading.gif" lazyload alt="image-20261219184254572"></p>
+<h2 id="11、源码和参考"><a href="#11、源码和参考" class="headerlink" title="11、源码和参考"></a>11、源码和参考</h2><ul>
+<li>工程目录：<code>~/my_work/cv610/hi_aiot_solution/apps/cv610_ev_board/solutions/xiaozhi_app/</code></li>
+<li>打包产物：<code>/home/lx/cv610_pack_xiaozhi/rootfs_xiaozhi.ubi</code>，内核 <code>sdk/Hi3516CV610/boards/dmeb/pub/uImage</code></li>
+<li>烧录目录：<code>C:/Users/lx/Desktop/cv610_burn_single/</code> 下的 <code>uImage</code> 和 <code>rootfs.ubi</code></li>
+<li>小智固件仓库：<a target="_blank" rel="noopener" href="https://github.com/78/xiaozhi-esp32">https://github.com/78/xiaozhi-esp32</a></li>
+<li>官方文档：<a target="_blank" rel="noopener" href="https://docs.xiaozhi.me/zh/">https://docs.xiaozhi.me/zh/</a></li>
+<li>控制台：<a target="_blank" rel="noopener" href="https://xiaozhi.me/console/">https://xiaozhi.me/console/</a></li>
+</ul>
+<p>仅供个人学习参考，有问题欢迎指出。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%BC%80%E5%8F%91%E6%9D%BF%E6%B5%8B%E8%AF%84/" class="category-chain-item">开发板测评</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6/" class="print-no-link">#嵌入式硬件</a>
+      
+        <a href="/tags/CV610/" class="print-no-link">#CV610</a>
+      
+        <a href="/tags/%E5%B0%8F%E6%99%BAAI/" class="print-no-link">#小智AI</a>
+      
+        <a href="/tags/%E8%AF%AD%E9%9F%B3%E5%8A%A9%E6%89%8B/" class="print-no-link">#语音助手</a>
+      
+        <a href="/tags/WebSocket/" class="print-no-link">#WebSocket</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>把小智 AI 迁移到 CV610</div>
+      <div>https://lx2035.github.io/2026/12/19/cv610-06-把小智AI迁移到CV610/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>LX2035</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月19日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/12/18/cv610-05-%E5%86%85%E5%AD%98%E4%B8%8EFlash%E5%8D%A0%E7%94%A8%E5%88%86%E6%9E%90/" title="CV610 内存与 Flash 占用分析">
+                        <span class="hidden-mobile">CV610 内存与 Flash 占用分析</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
